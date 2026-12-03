@@ -1,0 +1,364 @@
+// T2.6: map importer v1 — data/export/maps/<id> (Faz 1) -> Assets/_Game/Maps/<id>/<id>.unity (blockout) + MapInfo.
+// The plan is the old game's exactly (Q11): terrain from the height grid, house walls with every door/window opening,
+// floor/roof slabs, the old collision boxes, trees, and per mission the start, stage points and enemy spawns.
+// Art comes later (Faz 3/7) on top of this layout.
+//
+// Axes: old (x east, y up, z south) -> Unity (x, y, -z); old yaw a -> Unity yaw -a (data/export/README.md).
+// Which maps: env BQ_MAPS ("shusha", "shusha murovdag", "all"); default "shusha" (T2.6 acceptance).
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BQ.Data;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace BQ.EditorTools
+{
+    public static class MapImporter
+    {
+        public const string MapsDir = "Assets/_Game/Maps";
+        const string MatDir = "Assets/_Game/Settings/Blockout";
+        const float FloorH = 3.5f, WallT = 0.25f;
+
+        static Vector3 U(double x, double y, double z) => new Vector3((float)x, (float)y, (float)-z);
+
+        [MenuItem("Böyük Qayıdış/3. Xəritələri import et (BQ_MAPS və ya Şuşa)")]
+        public static void ImportFromEnv()
+        {
+            string env = Environment.GetEnvironmentVariable("BQ_MAPS");
+            var all = Directory.GetDirectories(Path.Combine(DataImporter.ExportDir, "maps"))
+                .Where(d => File.Exists(Path.Combine(d, "world.json"))).Select(Path.GetFileName).OrderBy(s => s).ToList();
+            var ids = string.IsNullOrWhiteSpace(env) ? new List<string> { "shusha" }
+                : env.Trim() == "all" ? all : env.Split(new[] { ' ', ',' }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            foreach (var id in ids)
+            {
+                if (!all.Contains(id)) { Debug.LogError("[BQ] Xəritə tapılmadı: " + id); continue; }
+                Import(id);
+            }
+        }
+
+        public static void Import(string id)
+        {
+            var t0 = DateTime.Now;
+            string src = Path.Combine(DataImporter.ExportDir, "maps", id);
+            string dst = $"{MapsDir}/{id}";
+            Directory.CreateDirectory(dst + "/Data");
+            var world = JObject.Parse(File.ReadAllText(Path.Combine(src, "world.json")));
+            var def = JObject.Parse(File.ReadAllText(Path.Combine(src, "def_az.json")));
+            var tables = AssetDatabase.LoadAssetAtPath<GameTables>(DataImporter.TablesAsset);
+            EnsureMaterials();
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = new GameObject("Map_" + id);
+
+            // ---- terrain
+            var terrain = BuildTerrain(id, src, dst, (JObject)world["height"]);
+            terrain.transform.SetParent(root.transform, true);
+
+            // ---- houses: walls with openings, floor + roof slabs
+            var housesGo = Child(root, "Houses");
+            var walls = (JArray)world["walls"];
+            foreach (JObject w in walls) BuildWall(w, housesGo.transform);
+            int hi = 0;
+            foreach (JObject h in (JArray)world["houses"])
+            {
+                var hg = Child(housesGo, $"House_{hi++:000}");
+                float gf = DataImporter.F(h["gf"]), top = DataImporter.F(h["top"]);
+                int floors = Math.Max(1, DataImporter.I(h["floors"]));
+                double x0 = (double)h["x0"], x1 = (double)h["x1"], z0 = (double)h["z0"], z1 = (double)h["z1"];
+                for (int f = 1; f < floors; f++) Slab(hg.transform, x0, x1, z0, z1, gf + f * FloorH, 0.2f, M("floor"));
+                Slab(hg.transform, x0, x1, z0, z1, top, 0.3f, M("roof"));
+                if (h["dmg"] != null && h["dmg"].Type == JTokenType.Boolean && (bool)h["dmg"]) hg.name += "_dmg";
+            }
+
+            // ---- collision boxes that are not house volumes (walls of stone, sandbags, rocks, props...)
+            var boxesGo = Child(root, "Boxes");
+            int nb = 0;
+            foreach (JObject b in (JArray)world["boxes"])
+            {
+                if (b["house"] != null && b["house"].Type != JTokenType.Null) continue;
+                var mn = (JArray)b["min"]; var mx = (JArray)b["max"];
+                Vector3 a = U((double)mn[0], (double)mn[1], (double)mn[2]), c = U((double)mx[0], (double)mx[1], (double)mx[2]);
+                var size = new Vector3(Mathf.Abs(c.x - a.x), Mathf.Abs(c.y - a.y), Mathf.Abs(c.z - a.z));
+                if (size.x < 0.01f || size.y < 0.01f || size.z < 0.01f) continue;
+                string mat = (string)b["mat"] ?? "plain";
+                var go = Cube(boxesGo.transform, $"Box_{nb++:0000}_{mat}_{(string)b["cover"] ?? "none"}", (a + c) * 0.5f, size, M(mat));
+                if (b["solid"] != null && !(bool)b["solid"]) UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
+            }
+
+            // ---- trees [x, z, scale, colour, conifer]
+            var treesGo = Child(root, "Trees");
+            foreach (JArray tr in (JArray)world["trees"])
+            {
+                float x = (float)(double)tr[0], z = (float)(double)tr[1], s = (float)(double)tr[2];
+                bool con = tr.Count > 4 && tr[4].Type == JTokenType.Boolean && (bool)tr[4];
+                float y = terrain.SampleHeight(U(x, 0, z)) + terrain.transform.position.y;
+                Prim(PrimitiveType.Cylinder, treesGo.transform, "Tree", U(x, y + 1.5f * s, z), new Vector3(0.35f, 1.5f, 0.35f) * s, M("wood"));
+                Prim(con ? PrimitiveType.Capsule : PrimitiveType.Sphere, treesGo.transform, "Crown", U(x, y + (con ? 5f : 4.2f) * s, z),
+                    con ? new Vector3(2.4f, 3.6f, 2.4f) * s : new Vector3(4.2f, 3.6f, 4.2f) * s, M("leaves"), true);
+            }
+
+            // ---- labels (old 3D names), minimap rects are kept in data
+            var labelsGo = Child(root, "Labels");
+            foreach (JObject l in (JArray)world["labels"])
+            {
+                var go = new GameObject("Label_" + (string)l["text"]);
+                go.transform.SetParent(labelsGo.transform, false);
+                go.transform.position = U((double)l["x"], (double)l["y"], (double)l["z"]);
+            }
+
+            // ---- lighting from the main mission's time of day
+            var missionFiles = Directory.GetFiles(src, "mission_*.json").OrderBy(f => f).ToList();
+            int mainTod = 0;
+            var mainFile = missionFiles.FirstOrDefault(f => Path.GetFileName(f) == "mission_main.json");
+            if (mainFile != null) mainTod = DataImporter.I(JObject.Parse(File.ReadAllText(mainFile))["tod"]);
+            ApplyTod(tables, mainTod);
+
+            // ---- missions: markers + MapInfo
+            var info = AssetDatabase.LoadAssetAtPath<MapInfo>($"{dst}/{id}_Info.asset");
+            if (info == null) { info = ScriptableObject.CreateInstance<MapInfo>(); AssetDatabase.CreateAsset(info, $"{dst}/{id}_Info.asset"); }
+            info.id = id; info.nameAz = (string)def["name"]; info.order = DataImporter.I(def["order"]);
+            info.kind = def["special"] != null && def["special"].Type == JTokenType.Boolean && (bool)def["special"] ? MapKind.Special
+                : def["inf"] != null && def["inf"].Type == JTokenType.Boolean && (bool)def["inf"] ? MapKind.Endless : MapKind.Campaign;
+            info.coords = (string)def["coords"]; info.date = (string)def["date"]; info.occupied = (string)def["occupied"]; info.liberated = (string)def["liberated"];
+            info.heli = Flag(def, "heli"); info.tank = Flag(def, "tank"); info.uav = Flag(def, "uav"); info.xt = Flag(def, "xt"); info.jet = Flag(def, "jet"); info.br = Flag(def, "br");
+            info.defJson = CopyText(Path.Combine(src, "def_az.json"), $"{dst}/Data/def_az.json");
+            info.worldJson = CopyText(Path.Combine(src, "world.json"), $"{dst}/Data/world.json");
+            info.missions.Clear();
+            var misGo = Child(root, "Missions");
+            foreach (var f in missionFiles)
+            {
+                string mid = Path.GetFileNameWithoutExtension(f).Substring("mission_".Length);
+                var m = JObject.Parse(File.ReadAllText(f));
+                var mi = new MissionInfo
+                {
+                    id = mid, tod = DataImporter.I(m["tod"]), rain = DataImporter.F(m["rain"]),
+                    stageCount = (m["stages"] as JArray)?.Count ?? 0,
+                    enemySpawns = (m["units"] as JArray)?.Sum(u => (u["list"] as JArray)?.Count ?? 0) ?? 0,
+                    json = CopyText(f, $"{dst}/Data/{Path.GetFileName(f).Replace('@', '_')}"),
+                };
+                var title = (m["stages"] as JArray)?.FirstOrDefault()?["title"];
+                mi.title = title != null ? (string)title : mid;
+                info.missions.Add(mi);
+                if (mid.Contains("@")) continue;                         // variants share the base layout markers
+                var mg = Child(misGo, "Mission_" + mid);
+                mg.SetActive(mid == "main");
+                if (m["start"] is JObject st && st["x"] != null)
+                {
+                    var s = Marker(mg.transform, "Start", Ground(terrain, (double)st["x"], (double)st["z"]), M("m_start"), 1.2f);
+                    s.transform.rotation = Quaternion.Euler(0, -(float)(double)(st["yaw"] ?? 0) * Mathf.Rad2Deg, 0);
+                }
+                int si = 0;
+                foreach (var sp in (JArray)m["stagePoints"] ?? new JArray())
+                {
+                    si++;
+                    if (sp is JObject p && p["x"] != null) Marker(mg.transform, $"Stage_{si}", Ground(terrain, (double)p["x"], (double)p["z"]), M("m_stage"), 1.5f);
+                }
+                foreach (JObject u in (JArray)m["units"] ?? new JArray())
+                {
+                    var ug = Child(mg, "Group_" + (string)u["group"]);
+                    foreach (var e in (JArray)u["list"] ?? new JArray())
+                        if (e is JObject o && o["x"] != null && o["x"].Type != JTokenType.Null)
+                            Marker(ug.transform, "Enemy_" + ((string)o["role"] ?? "rifle"), Ground(terrain, (double)o["x"], (double)o["z"]), M("m_enemy"), 0.6f);
+                }
+            }
+            EditorUtility.SetDirty(info);
+
+            // ---- camera at the main start
+            var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+            var start = misGo.transform.Find("Mission_main/Start");
+            if (start != null) { cam.transform.position = start.position + Vector3.up * 1.65f; cam.transform.rotation = start.rotation; }
+            cam.GetComponent<Camera>().farClipPlane = 2000;
+
+            string scenePath = $"{dst}/{id}.unity";
+            EditorSceneManager.SaveScene(scene, scenePath);
+            info.scenePath = scenePath;
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[BQ] Xəritə {id}: {walls.Count} divar, {hi} ev, {nb} qutu, {((JArray)world["trees"]).Count} ağac, {info.missions.Count} missiya — {(DateTime.Now - t0).TotalSeconds:0.0} s");
+        }
+
+        // ------------------------------------------------------------------ terrain
+        static Terrain BuildTerrain(string id, string src, string dst, JObject h)
+        {
+            int w = (int)h["w"], d = (int)h["d"]; double x0 = (double)h["x0"], z0 = (double)h["z0"];
+            var raw = File.ReadAllBytes(Path.Combine(src, "height.f32"));
+            var H = new float[w * d];
+            Buffer.BlockCopy(raw, 0, H, 0, Math.Min(raw.Length, H.Length * 4));
+            float hmin = H.Min(), hmax = H.Max(), range = Mathf.Max(1f, hmax - hmin);
+            int n = Math.Max(w, d) - 1, res = 33;
+            while (res - 1 < n && res < 4097) res = (res - 1) * 2 + 1;
+            float sizeX = w - 1, sizeZ = d - 1;
+            var heights = new float[res, res];
+            for (int r = 0; r < res; r++)
+            {
+                // Unity row r -> unity z = -(z0+d-1) + r/(res-1)*sizeZ -> old z = (z0+d-1) - r/(res-1)*sizeZ
+                double oz = (d - 1) - (double)r / (res - 1) * sizeZ;      // grid row (old z - z0)
+                for (int c = 0; c < res; c++)
+                {
+                    double ox = (double)c / (res - 1) * sizeX;
+                    heights[r, c] = (Bilinear(H, w, d, ox, oz) - hmin) / range;
+                }
+            }
+            var td = new TerrainData { heightmapResolution = res };
+            td.size = new Vector3(sizeX, range, sizeZ);
+            td.SetHeights(0, 0, heights);
+            string tdPath = $"{dst}/{id}_Terrain.asset";
+            AssetDatabase.DeleteAsset(tdPath);
+            AssetDatabase.CreateAsset(td, tdPath);
+            var go = Terrain.CreateTerrainGameObject(td);
+            go.name = "Terrain";
+            go.transform.position = new Vector3((float)x0, hmin, (float)-(z0 + d - 1));
+            var t = go.GetComponent<Terrain>();
+            t.materialTemplate = M("terrain");
+            return t;
+        }
+
+        static float Bilinear(float[] H, int w, int d, double x, double z)
+        {
+            x = Math.Max(0, Math.Min(w - 1, x)); z = Math.Max(0, Math.Min(d - 1, z));
+            int i = Math.Min(w - 2, (int)x), j = Math.Min(d - 2, (int)z);
+            double fx = x - i, fz = z - j;
+            double a = H[j * w + i], b = H[j * w + i + 1], c = H[(j + 1) * w + i], e = H[(j + 1) * w + i + 1];
+            return (float)((a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + e * fx) * fz);
+        }
+
+        static Vector3 Ground(Terrain t, double x, double z)
+        {
+            var p = U(x, 0, z);
+            p.y = t.SampleHeight(p) + t.transform.position.y;
+            return p;
+        }
+
+        // ------------------------------------------------------------------ walls with openings
+        // Wall record: centre (cx,cz), outward normal (nx,nz), along (ux,uz), length L, base Y, top; ha = [u0,u1,y0,y1]
+        // with u measured from the wall start = centre - along*L/2 (old k(at,u,y,off)).
+        static void BuildWall(JObject w, Transform parent)
+        {
+            double cx = (double)w["cx"], cz = (double)w["cz"], nx = (double)w["nx"], nz = (double)w["nz"], ux = (double)w["ux"], uz = (double)w["uz"];
+            double L = (double)w["L"], Y = (double)w["Y"], top = (double)w["top"];
+            var holes = ((JArray)w["ha"] ?? new JArray()).Select(a => new[] { (double)a[0], (double)a[1], (double)a[2], (double)a[3] }).ToList();
+            var go = new GameObject("Wall");
+            go.transform.SetParent(parent, false);
+            var mat = M((string)w["mat"] == "stone" ? "stone" : "plaster");
+            foreach (var r in BQ.Core.WallOpenings.SolidRects(L, Y, top, holes))
+            {
+                double um = (r[0] + r[1]) / 2, ym = (r[2] + r[3]) / 2, off = -WallT / 2;   // wall thickness inwards
+                var centre = U(cx + ux * (um - L / 2) + nx * off, ym, cz + uz * (um - L / 2) + nz * off);
+                var piece = Cube(go.transform, "Piece", centre, new Vector3((float)(r[1] - r[0]), (float)(r[3] - r[2]), WallT), mat);
+                // local x along the wall, local z along the normal (Unity axes: along = (ux, -uz))
+                piece.transform.rotation = Quaternion.LookRotation(new Vector3((float)nx, 0, (float)-nz), Vector3.up);
+                piece.transform.localScale = new Vector3((float)(r[1] - r[0]), (float)(r[3] - r[2]), WallT);
+            }
+        }
+
+        static void Slab(Transform parent, double x0, double x1, double z0, double z1, float y, float thick, Material m)
+        {
+            Cube(parent, "Slab", U((x0 + x1) / 2, y - thick / 2, (z0 + z1) / 2), new Vector3((float)(x1 - x0), thick, (float)(z1 - z0)), m);
+        }
+
+        // ------------------------------------------------------------------ lighting
+        static void ApplyTod(GameTables tables, int idx)
+        {
+            var sunGo = new GameObject("Sun");
+            var sun = sunGo.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.shadows = LightShadows.Soft;
+            if (tables != null && idx >= 0 && idx < tables.tod.Count)
+            {
+                var p = tables.tod[idx];
+                sun.color = p.sunColor; sun.intensity = p.sun;
+                var dir = p.SunDirUnity.normalized;
+                sunGo.transform.rotation = Quaternion.LookRotation(-dir, Vector3.up);
+                RenderSettings.ambientMode = AmbientMode.Trilight;
+                RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f;
+                RenderSettings.ambientEquatorColor = p.horizon * 0.5f;
+                RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f;
+                RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
+                RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.35f; RenderSettings.fogEndDistance = p.far * 4f;
+            }
+            else sunGo.transform.rotation = Quaternion.Euler(50, -30, 0);
+            RenderSettings.sun = sun;
+        }
+
+        // ------------------------------------------------------------------ helpers
+        static readonly Dictionary<string, Material> Mats = new Dictionary<string, Material>();
+        static readonly Dictionary<string, Color> MatColors = new Dictionary<string, Color>
+        {
+            { "plaster", new Color(0.86f, 0.82f, 0.74f) }, { "stone", new Color(0.66f, 0.6f, 0.5f) }, { "brick", new Color(0.6f, 0.33f, 0.25f) },
+            { "wood", new Color(0.42f, 0.3f, 0.2f) }, { "metal", new Color(0.45f, 0.47f, 0.5f) }, { "plain", new Color(0.55f, 0.55f, 0.55f) },
+            { "bag", new Color(0.62f, 0.55f, 0.38f) }, { "floor", new Color(0.5f, 0.45f, 0.4f) }, { "roof", new Color(0.55f, 0.3f, 0.22f) },
+            { "leaves", new Color(0.24f, 0.36f, 0.18f) }, { "terrain", new Color(0.4f, 0.45f, 0.3f) },
+            { "m_start", new Color(0.1f, 1f, 0.3f) }, { "m_stage", new Color(1f, 0.9f, 0.1f) }, { "m_enemy", new Color(0.9f, 0.1f, 0.1f) },
+        };
+
+        static void EnsureMaterials()
+        {
+            Directory.CreateDirectory(MatDir);
+            var sh = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+            var shT = Shader.Find("Universal Render Pipeline/Terrain/Lit") ?? sh;
+            foreach (var kv in MatColors)
+            {
+                string p = $"{MatDir}/BO_{kv.Key}.mat";
+                var m = AssetDatabase.LoadAssetAtPath<Material>(p);
+                if (m == null) { m = new Material(kv.Key == "terrain" ? shT : sh); AssetDatabase.CreateAsset(m, p); }
+                m.color = kv.Value;
+                if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", kv.Value);
+                EditorUtility.SetDirty(m);
+                Mats[kv.Key] = m;
+            }
+        }
+
+        static Material M(string key) => Mats.TryGetValue(key ?? "plain", out var m) ? m : Mats["plain"];
+
+        static GameObject Child(GameObject parent, string name)
+        {
+            var g = new GameObject(name);
+            g.transform.SetParent(parent.transform, false);
+            return g;
+        }
+
+        static GameObject Cube(Transform parent, string name, Vector3 centre, Vector3 size, Material m)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            g.name = name;
+            g.transform.SetParent(parent, false);
+            g.transform.position = centre;
+            g.transform.localScale = size;
+            g.GetComponent<MeshRenderer>().sharedMaterial = m;
+            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ContributeGI);
+            return g;
+        }
+
+        static GameObject Prim(PrimitiveType type, Transform parent, string name, Vector3 pos, Vector3 scale, Material m, bool noCollider = false)
+        {
+            var g = GameObject.CreatePrimitive(type);
+            g.name = name;
+            g.transform.SetParent(parent, true);
+            g.transform.position = pos;
+            g.transform.localScale = scale;
+            g.GetComponent<MeshRenderer>().sharedMaterial = m;
+            if (noCollider) UnityEngine.Object.DestroyImmediate(g.GetComponent<Collider>());
+            return g;
+        }
+
+        static GameObject Marker(Transform parent, string name, Vector3 pos, Material m, float size)
+        {
+            var g = Prim(PrimitiveType.Sphere, parent, name, pos + Vector3.up * size * 0.5f, Vector3.one * size, m, true);
+            g.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+            return g;
+        }
+
+        static bool Flag(JObject o, string k) => o[k] != null && o[k].Type == JTokenType.Boolean && (bool)o[k];
+
+        static TextAsset CopyText(string from, string to)
+        {
+            File.Copy(from, to, true);
+            AssetDatabase.ImportAsset(to);
+            return AssetDatabase.LoadAssetAtPath<TextAsset>(to);
+        }
+    }
+}

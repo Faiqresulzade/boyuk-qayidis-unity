@@ -1,0 +1,167 @@
+name: Unity (compile, tests, setup, Android build)
+# Trigger: change ci/unity.trigger and push (or run by hand). Keys in ci/unity.trigger:
+#   compile=1  packages + script compilation only          tests=1  EditMode tests (parity tests incl.)
+#   setup=1    ProjectSetup.RunAllBatch (player settings, URP tiers, data + map import -> generated files committed back)
+#   maps=...   maps for setup (default "shusha"; "all")    build=1  APK (backend=mono|il2cpp), artifact + "apk" branch
+# Needs secrets UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD (same as Baku-quarantine). Without them the job only warns (Q30).
+on:
+  workflow_dispatch:
+    inputs:
+      line:
+        description: "ci/unity.trigger kimi sətir (məs. compile=1 tests=1 setup=1 maps=shusha build=0)"
+        default: "compile=1 tests=1 setup=0 build=0 backend=mono"
+  push:
+    paths:
+      - "ci/unity.trigger"
+permissions:
+  contents: write
+concurrency:
+  group: unity
+  cancel-in-progress: false
+jobs:
+  unity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - name: Secret yoxlaması
+        id: sec
+        run: |
+          ok=1
+          for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do [ -n "${!v}" ] || { echo "::warning::$v secret yoxdur (Settings > Secrets and variables > Actions). Unity addımları buraxıldı."; ok=0; }; done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: Disk yeri boşalt
+        if: steps.sec.outputs.ok == '1'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/share/boost /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /usr/local/share/chromium /usr/lib/jvm || true
+          docker image prune -af >/dev/null || true
+          df -h /
+
+      - uses: actions/checkout@v4
+        if: steps.sec.outputs.ok == '1'
+        with:
+          lfs: false
+
+      - name: Git LFS (yalnız Assets/Packages)
+        if: steps.sec.outputs.ok == '1'
+        run: |
+          git lfs install --local
+          git lfs pull --include="Assets/**,Packages/**" || echo "LFS pull xətası (LFS obyekti yoxdursa normaldır)"
+
+      - name: Rejim
+        if: steps.sec.outputs.ok == '1'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then LINE="${{ github.event.inputs.line }}"; else LINE=$(grep -v '^#' ci/unity.trigger | tr '\n' ' '); fi
+          get() { echo " $LINE " | grep -oP "(^|\s)$1=\K\S+" | tail -1; }
+          for k in compile tests setup build; do v=$(get $k); echo "BQ_$(echo $k | tr a-z A-Z)=${v:-0}" >> $GITHUB_ENV; done
+          B=$(get backend); echo "BQ_BACKEND=${B:-mono}" >> $GITHUB_ENV
+          M=$(get maps); echo "BQ_MAPS=${M:-shusha}" >> $GITHUB_ENV
+          echo "Rejim: $LINE"
+
+      - name: Unity image (ProjectVersion-dakı 6000.x üçün ən son Android image)
+        if: steps.sec.outputs.ok == '1'
+        id: img
+        run: |
+          VER=$(grep -oP 'm_EditorVersion: \K\S+' ProjectSettings/ProjectVersion.txt); MINOR=$(echo "$VER" | cut -d. -f1-2)
+          TOK=$(curl -s "https://auth.docker.io/token?service=registry.docker.io&scope=repository:unityci/editor:pull" | jq -r .token)
+          TAGS=$(curl -s -H "Authorization: Bearer $TOK" "https://registry-1.docker.io/v2/unityci/editor/tags/list?n=100000" | jq -r '.tags[]?' | grep "^ubuntu-$MINOR\.")
+          TAG=$(echo "$TAGS" | grep -E "^ubuntu-$MINOR\.[0-9]+f[0-9]+-android-[0-9.]+$" | sort -V | tail -1)
+          [ -n "$TAG" ] || { echo "::error::$MINOR üçün Android image tapılmadı"; exit 1; }
+          UV=$(echo "$TAG" | sed -E 's/^ubuntu-(.*)-android-.*/\1/')
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          printf 'm_EditorVersion: %s\nm_EditorVersionWithRevision: %s\n' "$UV" "$UV" > ProjectSettings/ProjectVersion.txt
+          echo "Image: unityci/editor:$TAG (Unity $UV)"
+
+      - uses: actions/cache@v4
+        if: steps.sec.outputs.ok == '1'
+        with:
+          path: Library
+          key: Library-${{ steps.img.outputs.tag }}-${{ hashFiles('Packages/manifest.json') }}
+          restore-keys: Library-${{ steps.img.outputs.tag }}-
+
+      - name: Unity
+        if: steps.sec.outputs.ok == '1'
+        run: |
+          IMG="unityci/editor:${{ steps.img.outputs.tag }}"
+          docker pull -q "$IMG"; mkdir -p ci-logs
+          cat > /tmp/run.sh <<'EOS'
+          set -u
+          SERIAL=$(printf '%s' "$UNITY_LICENSE" | grep -oP 'DeveloperData Value="\K[^"]+' | base64 -d | tail -c +5)
+          [ -n "$SERIAL" ] || { echo "!!! UNITY_LICENSE-dən seriya oxunmadı"; exit 1; }
+          return_license() {
+            unity-editor -batchmode -nographics -quit -logFile /project/ci-logs/9_return.log -returnlicense -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" || true
+            rm -f /project/ci-logs/0_license.log /project/ci-logs/9_return.log
+          }
+          trap return_license EXIT
+          unity-editor -batchmode -nographics -quit -logFile /project/ci-logs/0_license.log -serial "$SERIAL" -username "$UNITY_EMAIL" -password "$UNITY_PASSWORD" || true
+          U="unity-editor -batchmode -nographics -projectPath /project"
+          run() { n=$1; shift; echo "===== $n"; $U "$@" -logFile /project/ci-logs/$n.log; c=$?
+            grep -E "\[BQ|error CS|Exception|Scripts have compiler errors" /project/ci-logs/$n.log | tail -80
+            [ $c -eq 0 ] || { echo "!!! $n uğursuz (kod $c)"; tail -40 /project/ci-logs/$n.log; exit $c; }; }
+          run 1_packages -executeMethod BQ.EditorBootstrap.CiEntry.InstallPackages
+          run 2_compile -quit
+          if [ "${BQ_TESTS:-0}" = "1" ]; then
+            echo "===== 3_tests"
+            $U -runTests -testPlatform EditMode -testResults /project/ci-logs/tests.xml -logFile /project/ci-logs/3_tests.log; TC=$?
+            grep -oE 'total="[0-9]+" passed="[0-9]+" failed="[0-9]+"' /project/ci-logs/tests.xml | head -1 || true
+            grep -B2 -A6 'result="Failed"' /project/ci-logs/tests.xml | grep -E "test-case|message" | head -40 || true
+            [ $TC -eq 0 ] || { echo "!!! testlər uğursuz (kod $TC)"; exit $TC; }
+          fi
+          if [ "${BQ_COMPILE:-0}" = "1" ] && [ "${BQ_SETUP:-0}" != "1" ] && [ "${BQ_BUILD:-0}" != "1" ]; then echo "===== yalnız kompilyasiya/test: OK"; exit 0; fi
+          if [ "${BQ_SETUP:-0}" = "1" ]; then run 4_setup -executeMethod BQ.EditorTools.ProjectSetup.RunAllBatch; fi
+          if [ "${BQ_BUILD:-0}" = "1" ]; then run 5_build -executeMethod BQ.EditorBootstrap.CiEntry.BuildAndroid; fi
+          EOS
+          docker run --rm -e UNITY_LICENSE -e UNITY_EMAIL -e UNITY_PASSWORD -e BQ_COMPILE -e BQ_TESTS -e BQ_SETUP -e BQ_BUILD -e BQ_BACKEND -e BQ_MAPS \
+            -v "$PWD":/project -v /tmp/run.sh:/run.sh "$IMG" bash /run.sh
+
+      - name: Loglar
+        if: always() && steps.sec.outputs.ok == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-logs
+          path: ci-logs/
+          if-no-files-found: ignore
+
+      - name: APK
+        if: success() && steps.sec.outputs.ok == '1' && env.BQ_BUILD == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoyukQayidis-apk
+          path: Build/Android/*.apk
+
+      - name: APK-nı "apk" budağına yaz
+        if: success() && steps.sec.outputs.ok == '1' && env.BQ_BUILD == '1'
+        run: |
+          APK=$(ls Build/Android/*.apk | head -1); rm -rf /tmp/apkb && mkdir -p /tmp/apkb && cd /tmp/apkb
+          git init -q && git checkout -q -b apk
+          split -b 45m -d "$GITHUB_WORKSPACE/$APK" "$(basename "$APK").part"
+          (cd "$GITHUB_WORKSPACE" && sha256sum "$APK") > SHA256; echo "${{ github.sha }}" > COMMIT
+          git add . && git -c user.name=apk-bot -c user.email=apk-bot@users.noreply.github.com commit -qm "APK $(basename "$APK") @ ${GITHUB_SHA::7}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk
+
+      - name: Yaradılan faylları repoya yaz
+        if: success() && steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_COMPILE == '1')
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .
+          git checkout -- ProjectSettings/ProjectVersion.txt 2>/dev/null || true
+          git config user.name "unity-bot"; git config user.email "unity-bot@users.noreply.github.com"
+          git add -A Assets ProjectSettings Packages
+          git diff --cached --name-only --diff-filter=ACMRT > /tmp/changed.txt; git diff --cached --name-only --diff-filter=D > /tmp/deleted.txt
+          echo "Dəyişən: $(wc -l < /tmp/changed.txt), silinən: $(wc -l < /tmp/deleted.txt)"
+          [ -s /tmp/changed.txt ] && tar -cf /tmp/gen.tar -T /tmp/changed.txt
+          git reset -q
+          for attempt in 1 2 3; do
+            git fetch -q origin "${GITHUB_REF_NAME}"; git checkout -q -f -B "${GITHUB_REF_NAME}" "origin/${GITHUB_REF_NAME}"
+            [ -s /tmp/changed.txt ] && { tar -xf /tmp/gen.tar; xargs -a /tmp/changed.txt -d '\n' git add -f --; }
+            [ -s /tmp/deleted.txt ] && xargs -a /tmp/deleted.txt -d '\n' git rm -q --ignore-unmatch --
+            git add --renormalize . || true
+            if git diff --cached --quiet; then echo "Dəyişiklik yoxdur"; exit 0; fi
+            git commit -q -m "unity: avtomatik quraşdırma nəticəsi [skip ci]"
+            git push -q origin "HEAD:${GITHUB_REF_NAME}" && { echo "Push OK"; exit 0; }
+            sleep 5
+          done
+          exit 1
