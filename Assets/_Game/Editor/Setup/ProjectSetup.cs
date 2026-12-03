@@ -32,6 +32,7 @@ namespace BQ.EditorTools
             SetupPlayerSettings();
             SetupRenderPipelines();
             DataImporter.ImportAll();
+            PolyHavenSetup.Run();
             MapImporter.ImportFromEnv();
             CreateBootScene();
             UpdateBuildSettings();

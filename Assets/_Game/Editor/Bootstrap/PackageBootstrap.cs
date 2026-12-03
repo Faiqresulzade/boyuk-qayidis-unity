@@ -20,6 +20,7 @@ namespace BQ.EditorBootstrap
             "com.unity.ai.navigation",
             "com.unity.nuget.newtonsoft-json",
             "com.unity.test-framework",
+            "com.unity.cloud.gltfast",          // Poly Haven models (.gltf)
         };
 
         static AddAndRemoveRequest _request;

@@ -62,6 +62,17 @@ jobs:
           M=$(get maps); echo "BQ_MAPS=${M:-shusha}" >> $GITHUB_ENV
           echo "Rejim: $LINE"
 
+      - uses: actions/cache@v4
+        if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
+        with:
+          path: Assets/_Game/Art/PolyHaven
+          key: polyhaven-${{ hashFiles('tools/assets/polyhaven.json', 'tools/assets/fetch_polyhaven.py') }}
+          restore-keys: polyhaven-
+
+      - name: Poly Haven assetləri (CC0, git-də deyil)
+        if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
+        run: python3 tools/assets/fetch_polyhaven.py
+
       - name: Unity image (ProjectVersion-dakı 6000.x üçün ən son Android image)
         if: steps.sec.outputs.ok == '1'
         id: img
