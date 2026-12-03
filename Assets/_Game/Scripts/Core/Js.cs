@@ -7,6 +7,9 @@ namespace BQ.Core
 {
     public static class Js
     {
+        const char DottedCapitalI = (char)0x0130;      // 'İ'
+        const char CombiningDotAbove = (char)0x0307;
+
         /// <summary>JS Math.round: halves go towards +infinity (Math.round(-2.5) = -2, Math.round(2.5) = 3).
         /// C# Math.Round defaults to banker's rounding — never use it for parity values.</summary>
         public static double Round(double x)
@@ -29,12 +32,12 @@ namespace BQ.Core
         {
             switch (c)
             {
-                case '\u0009': case '\u000A': case '\u000B': case '\u000C': case '\u000D': case ' ':
-                case ' ': case ' ': case ' ': case ' ': case ' ': case ' ':
-                case '　': case '﻿':
+                case (char)0x09: case (char)0x0A: case (char)0x0B: case (char)0x0C: case (char)0x0D: case (char)0x20:
+                case (char)0xA0: case (char)0x1680: case (char)0x2028: case (char)0x2029: case (char)0x202F: case (char)0x205F:
+                case (char)0x3000: case (char)0xFEFF:
                     return true;
             }
-            return c >= ' ' && c <= ' ';
+            return c >= (char)0x2000 && c <= (char)0x200A;
         }
 
         public static string Trim(string s)
@@ -53,7 +56,7 @@ namespace BQ.Core
             var sb = new StringBuilder(s.Length + 4);
             foreach (char c in s)
             {
-                if (c == 'İ') sb.Append("i̇");
+                if (c == DottedCapitalI) sb.Append('i').Append(CombiningDotAbove);
                 else sb.Append(char.ToLowerInvariant(c));
             }
             return sb.ToString();
