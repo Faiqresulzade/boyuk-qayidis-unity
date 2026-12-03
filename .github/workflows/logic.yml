@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "Assets/_Game/Scripts/Core/**"
+      - "Assets/_Game/Scripts/Kit/**"
       - "Assets/_Game/Tests/EditMode/Core/**"
       - "tools/dotnet/**"
       - "data/export/vectors/**"

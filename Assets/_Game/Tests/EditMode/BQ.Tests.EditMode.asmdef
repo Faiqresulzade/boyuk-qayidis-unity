@@ -3,6 +3,7 @@
     "rootNamespace": "BQ.Tests",
     "references": [
         "BQ.Core",
+        "BQ.Kit",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

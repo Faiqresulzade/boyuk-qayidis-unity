@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../../Assets/_Game/Scripts/Core/**/*.cs" />
+    <Compile Include="../../../Assets/_Game/Scripts/Kit/**/*.cs" />
     <Compile Include="../../../Assets/_Game/Tests/EditMode/Core/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
