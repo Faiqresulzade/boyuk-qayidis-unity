@@ -1,0 +1,30 @@
+name: Logic (BQ.Core parity tests, no Unity)
+# Pure C# rules (Assets/_Game/Scripts/Core) against the old game's own results (data/export/vectors, vo lines).
+# Runs on every push that touches them; needs no Unity licence and no secrets.
+on:
+  push:
+    paths:
+      - "Assets/_Game/Scripts/Core/**"
+      - "Assets/_Game/Tests/EditMode/Core/**"
+      - "tools/dotnet/**"
+      - "data/export/vectors/**"
+      - ".github/workflows/logic.yml"
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: dotnet test
+        run: dotnet test tools/dotnet/BQ.Core.Tests --logger "console;verbosity=normal" 2>&1 | tee test.log | grep -E "Passed|Failed|error|Total|Assert|Expected|But was" | head -200; exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logic-test-log
+          path: test.log
