@@ -70,7 +70,7 @@ boyuk-qayidis-unity/
 ## 5. Kod qatları (assembly definition-lar)
 | Assembly | Nə edir | Asılı olduğu |
 |---|---|---|
-| `BQ.Kit` | Oyundan asılı olmayan sistemlər (§4): giriş, kamera, keyfiyyət, save, audio, UI dəsti, platforma interfeysləri | — |
+| `BQ.Kit` | Oyundan asılı olmayan sistemlər (§4). İndi: platforma interfeysləri + `FakePlatform` (mühərriksiz, `noEngineReferences`). Giriş/kamera/keyfiyyət/audio/UI kimi mühərrikli hissələr `BQ.Kit.Runtime`-da olacaq | — |
 | `BQ.Core` | ID-lər, data tipləri, RNG (köhnə oyunla eyni), hadisə şinası (event bus), servis lokatoru, köhnə oyunun formulları (C# port) | Kit |
 | `BQ.Data` | ScriptableObject tərifləri: WeaponDef, VehicleDef, EnemyDef, MapDef, MissionDef, StageDef, ShopItem, RankDef… | Core |
 | `BQ.Gameplay` | Oyunçu, silah istifadəsi, can/zireh, inventar/loot, interaksiya | Kit, Core, Data |
@@ -82,7 +82,8 @@ boyuk-qayidis-unity/
 | `BQ.Platform` | Android implementasiyaları (reklam, analitika, push, referrer, paylaşma, Play Games, miqrasiya oxuyucu) | Core |
 | `BQ.UI` | Menyu, ekranlar, HUD, layout redaktoru | hamısı (yalnız oxuyur, hadisə göndərir) |
 | `BQ.Editor` | Importerlər (data/export → SO + səhnə), xəritə alətləri, look-dev alətləri, build skriptləri | — |
-| `BQ.Tests` | EditMode (formul paritet testləri) + PlayMode (bot ilə missiya keçmə, perf) | — |
+| `BQ.Tests` | EditMode (formul paritet testləri) + PlayMode (bot ilə missiya keçmə, perf). Mühərriksiz testlər (`Tests/EditMode/Core`) həm Unity-də, həm `dotnet test`-də (`tools/dotnet`, `logic.yml`) işləyir | — |
+| `BQ.Bootstrap` | Editor: paket quraşdırma (adla), CI giriş nöqtələri, Android build — heç nəyə istinad etmir, həmişə kompilyasiya olunur | — |
 
 Qayda: Gameplay UI-ı tanımır (UI hadisələrə qulaq asır). Platforma kodu yalnız `BQ.Platform`-da, qalanı interfeysi görür.
 

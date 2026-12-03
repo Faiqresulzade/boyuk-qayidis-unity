@@ -33,23 +33,29 @@
   (`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` + `Claude-Session: <cari sessiya url>`).
 - Köhnə WebView oyunu **dondurulub** (Q7): yalnız xəta düzəlişi + bir dəfəlik köçürmə export yeniləməsi (T1.10).
 
-## 4. Cari vəziyyət (3 dekabr 2026)
+## 4. Cari vəziyyət (4 dekabr 2026)
 | | |
 |---|---|
-| Faz | **Faz 0 bitib** (sənədlər). Kod yoxdur. |
-| Növbəti | **Faz 1** (köhnə oyundan data ixracı) — yalnız Faiq "başla" deyəndə; Karantinin cari mərhələsi əvvəl gedir (Q23) |
-| Unity layihəsi | hələ yaradılmayıb (T2.2). `.gitignore` və `.gitattributes` (LFS) hazırdır |
-| Köhnə oyun | 2.9.16, versionCode 96, Play-də canlı. Növbəti köhnə versiya (export) = versionCode 97 |
-| Karantin | `Faiqresulzade/Baku-quarantine` — Unity 6000.3.30f1, URP, Netcode + UGS, GitHub Actions CI (`ci/unity.trigger`). Ortaq nüvə oradan çıxarılacaq |
+| Faz | **Faz 1 bitib** (data ixracı). **Faz 2 kodu hazır** (Unity skeleti, importerlər, CI); Unity-də yoxlama CI secret-ləri gələndə (Q30) |
+| Növbəti | Faiq secret-ləri əlavə edəndə: `ci/unity.trigger`-də `compile=1 tests=1 setup=1 maps=shusha` → push → xətaları düzəlt → Şuşa blokautunun kadrları. Paralel: Faz 3 hazırlığı (T3.1 asset siyahısı), mühərriksiz qaydaların C# portu (BQ.Core + paritet testləri) |
+| Unity | 6.3 LTS (`6000.3.30f1`), min API 25, target 36 (Q27). Karantinlə ortaq paket yoxdur (Q28) |
+| Testlər | `logic.yml` (Unity-siz `dotnet test`): 11/11 — çətinlik 612 hal, dəstə 450, rütbələr, təkmilləşdirmələr, 256 radio açarı, 3028 divar, platforma |
+| Köhnə oyun | 2.9.16, versionCode 96, Play-də canlı, dondurulub. Export yeniləməsi (T1.10, vc 97) Unity hazır olmağa yaxın (Q25). Unity versionCode 100-dən başlayır |
+| Repo | public (Q29). Keystore/parol/secret yazılmır |
 
 ## 5. Yeni sessiyada iş mühiti
-1. Bu repo: `git clone https://github.com/Faiqresulzade/boyuk-qayidis-unity` (əgər sessiyada yoxdursa `add_repo` ilə əlavə et).
-2. Köhnə oyun lazımdırsa: `add_repo Faiqresulzade/boyuk-qayidis`, klonla, onun `HANDOFF.md` "Fresh session setup"
-   (restore_bq.sh, Playwright Chromium, b213.sh).
-3. Karantin lazımdırsa (ortaq nüvə, CI nümunəsi): `add_repo Faiqresulzade/Baku-quarantine`
-   (LFS fayllarını çəkməmək üçün `GIT_LFS_SKIP_SMUDGE=1`).
-4. Unity Editor bu sessiya mühitində işləmir → build və Unity testləri **GitHub Actions CI** ilə (Karantin kimi).
-5. Sessiyanın bash-ında şəbəkə məhduddur (paket yükləmək olmaya bilər) — nə varsa onunla işlə, lazım olanı Faiqə de.
+1. Bu repo: `add_repo` (access push) → `git clone`. **LFS bu sessiyalarda yüklənmir** (push ilişir): `data/export/**` adi git blob-dur
+   (`.gitattributes`), Assets-ə binar fayl qoyma — CI bot (`unity.yml`) `--renormalize` ilə LFS-ə köçürür.
+2. Köhnə oyun (ixrac üçün): `add_repo Faiqresulzade/boyuk-qayidis`, klonla, sonra `bash tools/export/run_all.sh`
+   (köhnə oyunu qurur, export səhifələrini yaradır, hamısını ixrac edir, ~25 dəq). Format: `data/export/README.md`.
+3. C# yalnız CI-da kompilyasiya olunur (sessiyada dotnet/mono yoxdur): mühərriksiz kod → push → `gh run list` / `gh run view <id> --log`
+   (`logic.yml`). Unity kodu → `ci/unity.trigger` dəyiş + push (`unity.yml`, secret lazımdır).
+4. Karantin (`Faiqresulzade/Baku-quarantine`) yalnız istinad: CI modeli və Unity 6.3 API nümunələri. **Ona toxunma** (Q28, orada paralel iş gedir).
+   Qeyd: orada `ProjectSetup.Assign` enum-a `enumValueIndex` yazır → URP əlavə işıqları PerVertex olur (bizdə `intValue`).
+5. Sessiyanın bash-ında şəbəkə məhduddur (paket yükləmək olmur) — nə varsa onunla işlə, lazım olanı Faiqə de.
 
 ## 6. Tarixçə (bu repoda)
 - 2026-12-03 — Repo yaradıldı. Faiqin qərarları (Q1–Q23), arxitektura layihəsi, paritet siyahısı, asset siyahısı, plan.
+- 2026-12-03/04 — Faiq "başla" (Q24–Q30). Faz 1: `tools/export` + `data/export` (34 xəritə, 128 missiya + 34 variant, cədvəllər, formullar,
+  mətnlər, save açarları, analitika, inf vektorları, istinad kadrları, VO). Faz 2: Unity skeleti (assembly-lər, ProjectSetup, URP 4 səviyyə,
+  DataImporter, MapImporter v1, platforma qatı), CI (`logic.yml` işləyir, `unity.yml` secret gözləyir).

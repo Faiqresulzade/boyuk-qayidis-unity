@@ -1,6 +1,6 @@
 # İş planı — Böyük Qayıdış (Unity)
 
-Qayda: işi **fazalarla, hər fazanı tasklarla** edirik (Q3). Hər task: nə edilir → nəticə (fayl/build) → qəbul meyarı.
+Qayda: işi **fazalarla, hər fazanı tasklarla** edirik (Q3). İşarələr: `[x]` bitib, `[~]` kod hazır / Unity-də yoxlanmayıb, `[-]` ləğv. Hər task: nə edilir → nəticə (fayl/build) → qəbul meyarı.
 Task bitəndə: `[ ]` → `[x]`, tarix, commit; FUNKSIYALAR.md-də uyğun bəndi işarələ; HANDOFF.md-də "Cari vəziyyət"i yenilə.
 
 **Başlama vaxtı:** Faiq 3 dekabr 2026-da "başla" dedi (Q24): fazalar dayanmadan gedir, hər fazanın sonunda qısa hesabat (Q26).
@@ -61,18 +61,20 @@ icmal: `data/export/SUMMARY.md`): 34 xəritə (17 kampaniya + 9 xüsusi + r1–r
 762 ev, 1 808 düşmən spawn-u, 200 cədvəl, qayda funksiyalarının mənbəyi, 9 642 mətn cütü, save açarları, 62 analitika hadisəsi,
 r1–r30 generator test vektorları, istinad kadrları + kamera nöqtələri, 90 VO. Dünya ixracı deterministikdir (iki qaçış bayt-bayt eyni).
 
-## Faz 2 — Unity skeleti, ortaq nüvə, CI, cihaz yoxlaması
-- [ ] T2.1 Minimum Android API yoxlaması: Unity 6.3, Firebase Unity SDK, Google Mobile Ads plugin, Play Games plugin.
-      Nəticə Faiqə (Android 7 saxlanılırmı?). Q12.
-- [ ] T2.2 Unity layihəsi (Karantinlə eyni versiya), URP, Android parametrləri (paket adı, IL2CPP, ARMv7+ARM64, Vulkan+GLES),
-      `.gitignore`, Git LFS, assembly-lər (§5).
-- [ ] T2.3 CI: GitHub Actions (Karantinin `ci/unity.trigger` modeli), secret-lər; test APK artifact. Upload key ilə imza (secret).
-- [ ] T2.4 Ortaq nüvə paketi: Karantinlə birlikdə `fps-core` repo + submodule; Karantindən çıxarılan ilk hissələr (giriş, kamera,
+## Faz 2 — Unity skeleti, CI, importerlər (3–4 dekabr 2026) — kod hazır; Unity-də yoxlama CI secret-ləri gələndə (Q30)
+- [x] T2.1 (3.12) Minimum Android API yoxlaması: Unity 6.3, Firebase Unity SDK, Google Mobile Ads plugin, Play Games plugin.
+      Nəticə: Unity 6.3 minimumu API 25 → Q27 (Android 7.1+, Unity 6.3 LTS).
+- [~] T2.2 (4.12) Unity layihəsi (Karantinlə eyni versiya), URP, Android parametrləri (paket adı, IL2CPP, ARMv7+ARM64, Vulkan+GLES),
+      `.gitignore`, Git LFS, assembly-lər (§5). Fayllar hazırdır (`ProjectSetup` ayarları CI-da yazır); Unity-də ilk açılış secret-lərdən sonra.
+- [x] T2.3 (4.12) CI: GitHub Actions (Karantinin `ci/unity.trigger` modeli), secret-lər; test APK artifact. Upload key ilə imza (secret — Faz 13).
+      `logic.yml`: Unity-siz `dotnet test` (BQ.Core/BQ.Kit + paritet testləri) — işləyir, 11/11. `unity.yml`: compile/tests/setup/build — secret-lər gələndə.
+- [-] ~~T2.4 Ortaq nüvə paketi:~~ **Ləğv (Q28)** — ümumi sistemlər `BQ.Kit`-də. Karantinlə birlikdə `fps-core` repo + submodule; Karantindən çıxarılan ilk hissələr (giriş, kamera,
       keyfiyyət səviyyələri, save çərçivəsi, platforma interfeysləri).
-- [ ] T2.5 Data importerləri: `data/export/*.json` → ScriptableObject-lər (silah, texnika, düşmən, mağaza, rütbə, missiya).
-- [ ] T2.6 Xəritə importeri v1: heightfield → Terrain, yollar, evlərin yer tutanları (boz qutular), spawn/mərhələ nöqtələri.
-      Qəbul: Şuşa redaktorda açılır, plan köhnə ilə üst-üstə düşür (T1.2 PNG ilə).
-- [ ] T2.7 Platforma qatının saxta (fake) implementasiyaları + Android implementasiyası üçün boş siniflər.
+- [~] T2.5 (4.12) Data importerləri: `data/export/*.json` → ScriptableObject-lər (silah, texnika, düşmən, mağaza, rütbə, missiya).
+- [~] T2.6 (4.12) Xəritə importeri v1: heightfield → Terrain, yollar, evlərin yer tutanları (boz qutular), spawn/mərhələ nöqtələri.
+      Qəbul: Şuşa redaktorda açılır, plan köhnə ilə üst-üstə düşür (T1.2 PNG ilə). Kod: `MapImporter` (terrain, açılışlı divarlar,
+      mərtəbə/dam, qutular, ağaclar, missiya markerləri, `MapInfo`); divar alqoritmi 3028 divarda test olunub. Unity-də qəbul — secret-lərdən sonra.
+- [x] T2.7 (4.12) Platforma qatının saxta (fake) implementasiyaları + Android implementasiyası üçün boş siniflər.
 - [ ] T2.8 Perf baza: boş Şuşa + 20 əsgər + atış — **Faiqin zəif telefonunda** ölçmə (F test edir). Büdcə cədvəli (§17) yenilənir.
 
 ## Faz 3 — Qrafika hədəfi (look-dev): Şuşa, sonra Füzuli (düzən) və Murovdağ (dağ/meşə)
