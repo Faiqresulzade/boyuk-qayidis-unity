@@ -1,0 +1,199 @@
+# İş planı — Böyük Qayıdış (Unity)
+
+Qayda: işi **fazalarla, hər fazanı tasklarla** edirik (Q3). Hər task: nə edilir → nəticə (fayl/build) → qəbul meyarı.
+Task bitəndə: `[ ]` → `[x]`, tarix, commit; FUNKSIYALAR.md-də uyğun bəndi işarələ; HANDOFF.md-də "Cari vəziyyət"i yenilə.
+
+**Başlama vaxtı:** Faz 0 bitib (bu sənədlər). Faz 1-dən etibarən kodlama **Karantinin cari mərhələsi bitəndən sonra**
+başlayır (Q23) — Faiq "başla" deyəndə.
+
+Rollar: **C** = Claude (hər şeyi edir), **F** = Faiq (asset yükləyir, telefonda test edir, hesab/konsol işləri, qərar verir).
+
+Fazaların ardıcıllığı və asılılığı:
+```
+F0 → F1 (ixrac) → F2 (skelet + nüvə + CI) → F3 (qrafika hədəfi: Şuşa look-dev)  ← Faiqin "bəli"si olmadan F7-yə keçmirik
+                         └→ F4 (oyunçu + silahlar) → F5 (AI + dəstə) → F6 (missiya sistemi)
+                                                                        └→ F7 (17 kampaniya xəritəsi + xt + at)
+                                                                        └→ F8 (texnika: 13 maşın, 6 xəritə)
+                                                   F9 (meta) paralel F6-dan sonra
+                                                   F10 (sonsuz bölgələr) F7-dən sonra
+                                                   F11 (onlayn + battleground) F6, F9-dan sonra
+                                                   F12 (platforma + köçürmə) F2-dən sonra hissə-hissə, sonu F13-dən əvvəl
+                                                   F13 (QA + buraxılış)
+                                                   F14 (yeni xəritələr: Xocalı, Laçın) — Faiqin qərarı ilə F13-dən əvvəl və ya sonra
+```
+
+---
+
+## Faz 0 — Hazırlıq ✅ (3 dekabr 2026)
+- [x] T0.1 Köhnə oyunun təhlili, Faiqin sualları cavablandırması (QERARLAR.md)
+- [x] T0.2 Arxitektura layihəsi (ARXITEKTURA.md)
+- [x] T0.3 Paritet siyahısı (FUNKSIYALAR.md), asset siyahısı (ASSETLER.md), köhnə oyun xəritəsi (KOHNE_OYUN.md)
+- [x] T0.4 Bu plan + HANDOFF.md
+
+## Faz 1 — Köhnə oyundan data ixracı (Unity tələb etmir)
+Məqsəd: köhnə oyunun bütün rəqəm və planlarını maşın oxuya bilən JSON-a çıxarmaq — 1:1 paritetin təməli.
+Mühit: köhnə repo + `workspace/restore_bq.sh` + Playwright (köhnə HANDOFF "Fresh session setup").
+- [ ] T1.1 İxrac alətinin skeleti `tools/export/` (Node + Playwright): köhnə test səhifəsini açır, xəritəni yükləyir, JSON yazır.
+      Qəbul: `murovdag` üçün boş-olmayan JSON.
+- [ ] T1.2 Xəritə ixracı: heightfield (addım, ölçü), su/çay, yollar, evlər (`__gwRec`: fasad, açılışlar, material, rəng),
+      xüsusi binalar, landmark-lar (ad, fakt az/en, yer), proplar (instanced qatlar), bitki nöqtələri (növ), spawn-lar,
+      örtüklər, uzaq dağ halqası parametrləri. 17 kampaniya + `hava mil ter araz xt zr jt at br`.
+      Qəbul: hər xəritə üçün JSON + yuxarıdan görünüş PNG (yoxlama üçün), köhnə oyunun xəritəsi ilə üst-üstə düşür.
+- [ ] T1.3 Missiya/mərhələ ixracı: hər xəritənin bütün missiyaları, mərhələ növləri və parametrləri, tod/hava, loadout,
+      dəstə, radio mətnləri (az/en), brifinq mətnləri, uğursuzluq mətnləri. Qəbul: 105+ missiyanın hamısı, sayı köhnə
+      `qa/sweep.js` ilə eyni.
+- [ ] T1.4 Statistik cədvəllər: silahlar (`PWS`/`PWM` + `__ARMS` + upgrade), texnika (`__TKK`, heli, jet `__JTK`, dron),
+      düşmənlər (`yg`, rollar, çətinlik çarpanları, `__nbD`, `__lvE`), mağaza qiymətləri, rütbələr (19 + mükafatlar),
+      gündəlik (seriya, tapşırıqlar, sandıq), reklam limitləri (`IH`), coin qaydaları. Qəbul: JSON + qısa cədvəl Markdown-da.
+- [ ] T1.5 Mətnlər: bütün UI sətirləri az/en (köhnə `workspace/i18n` + oyundan), radio xətləri + vo açarları, divar adları
+      (`__NAMES`), sprey qliflər (`__GLY`) — Unity-də istifadə üçün.
+- [ ] T1.6 Saxlama açarları: oyunun yazdığı bütün `localStorage` açarları və formatları (köçürmə üçün). Qəbul: siyahı +
+      nümunə JSON (test hesabından).
+- [ ] T1.7 Sonsuz bölgələr: generatorun PRNG-si və r1…r30 üçün gözlənilən ad/missiya nəticələri (C# portunu yoxlamaq üçün).
+- [ ] T1.8 İstinad kamera nöqtələri: hər xəritədə 4–6 nöqtədən skrinşot (vizual müqayisə üçün) + nöqtələrin koordinatları.
+- [ ] T1.9 Köhnə səslər/VO: `app/src/main/assets/vo/*.mp3` köçürülür; prosedur silah səsləri istinad üçün wav-a dump.
+- [ ] T1.10 **Köçürmə export yeniləməsi** (köhnə WebView oyunu, 2.9.17, versionCode 97): JS → bridge → `filesDir/bq_migrate.json`.
+      Q7-yə görə donmuş oyuna icazə verilən yeganə funksional dəyişiklik. Faiq Play-ə yükləyir (erkən — çox oyunçu alsın).
+      Qəbul: test APK-da fayl yaranır, məzmunu T1.6 ilə uyğundur.
+
+## Faz 2 — Unity skeleti, ortaq nüvə, CI, cihaz yoxlaması
+- [ ] T2.1 Minimum Android API yoxlaması: Unity 6.3, Firebase Unity SDK, Google Mobile Ads plugin, Play Games plugin.
+      Nəticə Faiqə (Android 7 saxlanılırmı?). Q12.
+- [ ] T2.2 Unity layihəsi (Karantinlə eyni versiya), URP, Android parametrləri (paket adı, IL2CPP, ARMv7+ARM64, Vulkan+GLES),
+      `.gitignore`, Git LFS, assembly-lər (§5).
+- [ ] T2.3 CI: GitHub Actions (Karantinin `ci/unity.trigger` modeli), secret-lər; test APK artifact. Upload key ilə imza (secret).
+- [ ] T2.4 Ortaq nüvə paketi: Karantinlə birlikdə `fps-core` repo + submodule; Karantindən çıxarılan ilk hissələr (giriş, kamera,
+      keyfiyyət səviyyələri, save çərçivəsi, platforma interfeysləri).
+- [ ] T2.5 Data importerləri: `data/export/*.json` → ScriptableObject-lər (silah, texnika, düşmən, mağaza, rütbə, missiya).
+- [ ] T2.6 Xəritə importeri v1: heightfield → Terrain, yollar, evlərin yer tutanları (boz qutular), spawn/mərhələ nöqtələri.
+      Qəbul: Şuşa redaktorda açılır, plan köhnə ilə üst-üstə düşür (T1.2 PNG ilə).
+- [ ] T2.7 Platforma qatının saxta (fake) implementasiyaları + Android implementasiyası üçün boş siniflər.
+- [ ] T2.8 Perf baza: boş Şuşa + 20 əsgər + atış — **Faiqin zəif telefonunda** ölçmə (F test edir). Büdcə cədvəli (§17) yenilənir.
+
+## Faz 3 — Qrafika hədəfi (look-dev): Şuşa, sonra Füzuli (düzən) və Murovdağ (dağ/meşə)
+Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsalına (Faz 7) keçilmir.
+- [ ] T3.1 Asset siyahısının 1-ci dalğası Faiqə (ASSETLER.md §1): ev dəstləri, daş/suvaq teksturları, bitki, səma, Şuşa landmark istinadları.
+- [ ] T3.2 Modulyar ev sistemi: ixracdakı ölçü/açılışlardan real ev yığmaq (daş, suvaq, kərpic, dam növləri, pəncərə/qapı, balkon),
+      müharibə dağıntısı variantları.
+- [ ] T3.3 Terrain materialları, yollar (spline mesh), qayalar, uzaq dağlar.
+- [ ] T3.4 Bitki örtüyü: ağac/kol/ot, LOD + impostor, külək.
+- [ ] T3.5 İşıq: 16 vaxt presetinin hamısı (səma, günəş, duman, ambient, gecə), bişmiş işıq sınağı (APV scenario və ya lightmap set),
+      runtime xəritə üçün real vaxt variantı — vizual uyğunluq.
+- [ ] T3.6 Post-processing və keyfiyyət səviyyələri (Low/Medium/High/Ultra) — hər biri üçün skrinşot və perf.
+- [ ] T3.7 Şuşa landmark-ları (Gəncə qapısı, Yuxarı/Aşağı Gövhər Ağa, Saatlı məscidi, Vaqif türbəsi, Natəvan evi, Bülbül evi, Üzeyir
+      evi, güllələnmiş heykəllər, Pənahəli xan sarayı, Mehmandarov mülkü, Xan qızı bulağı, Cıdır düzü…) — Blender, foto istinadla.
+- [ ] T3.8 Decal-lar: güllə izləri, krater, his, graffiti (GƏNCƏ, İSİ 052, sprey adlar — köhnə qliflərlə), yerləşdirmə qaydaları.
+- [ ] T3.9 Personaj sınağı: bizim əsgər + düşmən (real pulsuz model, Azərbaycan forması Blender-də), FPS əllər + AK-74M.
+- [ ] T3.10 **Faiqə təqdimat:** köhnə vs yeni yan-yana (T1.8 nöqtələri), 4 keyfiyyət səviyyəsi, gecə/gündüz, qısa video.
+      Faiq "bəli" deyənə qədər T3.2–T3.9 təkrarlanır. Qəbul edilən görünüş = "Qrafika standartı" (yazılı + şəkillər `docs/look/`).
+
+## Faz 4 — Oyunçu və silahlar
+- [ ] T4.1 Hərəkət: yerimə/qaçış/sprint/crouch/prone/sürünmə/tullanma/lean/yıxılma zərəri (köhnə rəqəmlər) — A1
+- [ ] T4.2 FPS kamera + viewmodel; TPS kamera (çiyin, divar toqquşması, çiyin dəyişmə) — A2
+- [ ] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
+- [ ] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
+- [ ] T4.5 Attachment-lər və nişangahlar (red-dot, 2×, 3×, PSO, öz optikası, lazer, səsboğucu) — A8
+- [ ] T4.6 Qumbara, tüstü, bıçaq, RPG-7, İqla (hədəf kilidi) — A7, B1
+- [ ] T4.7 Can, zireh səviyyələri, aptek, ölüm — A4
+- [ ] T4.8 Çanta/inventar/loot, "Yaxınlıqda", silah slotları — A5, A6
+- [ ] T4.9 Durbin, mina detektoru, interaksiya [F], bayraq qaldırma — A10, A11
+- [ ] T4.10 Touch idarəetmə (ergonomik default), layout redaktoru, giroskop, avtomatik atəş, auto-aim — K3, K4, A9
+- [ ] T4.11 Upgrade-lər və skin shader — B4, B5
+- [ ] T4.12 Silah modelləri: 30+ silah (ASSETLER.md §2) — pulsuz modellər + Blender (Vaşaq, İstiqlal, UP-7.62, Zəfər)
+- [ ] T4.13 Silah səsləri: yeni real səslər + məsafə qatları + mühit əks-sədası — B6
+- [ ] T4.14 Paritet testləri: zərər/rate/reload köhnə ilə eyni (EditMode)
+
+## Faz 5 — AI və dəstə
+- [ ] T5.1 Persepsiya (görmə/səs/gecə), FSM, örtük nöqtələri, NavMesh — D1
+- [ ] T5.2 Rollar: avtomatçı, pulemyotçu, snayper, RPG, pəncərə garnizonu — D2
+- [ ] T5.3 Çətinlik və yüngülləşdirmələr (`yg`, `__nbD`, `__lvE`, `__sqF`, `__more`) — D3, C2 (paritet testi ilə)
+- [ ] T5.4 Dəstə: ölçü 2–10 (reklamla 6/8/10), formasiya, əmrlər, yaralı + Qaldır, forma — C1, C3–C5
+- [ ] T5.5 Dost personajlar: konvoy mühafizəsi, girovlar, yaralılar — C6
+- [ ] T5.6 Düşmən artilleriyası/minomyotu — D5
+- [ ] T5.7 AI LOD + animasiya LOD (100 düşmən üçün) — battleground hazırlığı
+- [ ] T5.8 Düşmən modelləri (real pulsuz model, rollara görə silah) — D6
+
+## Faz 6 — Missiya sistemi və HUD
+- [ ] T6.1 `MissionRunner`, mərhələ ardıcıllığı, checkpoint, qələbə/uğursuzluq — E1–E3
+- [ ] T6.2 Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
+- [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
+- [ ] T6.4 Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
+- [ ] T6.5 Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5
+- [ ] T6.6 Radio + VO + yazı effekti — E7
+- [ ] T6.7 HUD: kompas, minimap, naviqasiya, işarələr, HVT etiketləri, mərhələ qutuları — E8, E9
+- [ ] T6.8 Dəstək: PUA zərbəsi, ART (dron görünüşündən koordinat), HAVA, dron kəşfiyyatı, seriyalar — H8, I7
+- [ ] T6.9 Kampaniya ekranı (2 səhifə), icmal xəritəsi, jurnal, yan missiya kilidi — F18, E10
+- [ ] T6.10 Bot sürücüsü (köhnə `qa/sweep.js` portu) — hər missiyanı avtomatik keçir (CI-da)
+
+## Faz 7 — Xəritələr (F3-də təsdiqlənmiş standartla)
+Hər xəritə üçün eyni addımlar: import (plan) → ev/landmark yığımı → bitki/terrain → işıq (istifadə olunan presetlər) →
+missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotlar → Faiqə.
+- [ ] T7.1 Şuşa (F3-dən davam) · T7.2 Murovdağ · T7.3 Böyük Mərcanlı · T7.4 Talış · T7.5 Suqovuşan · T7.6 Cəbrayıl
+- [ ] T7.7 Hadrut · T7.8 Xocavənd meşələri · T7.9 Füzuli · T7.10 Xudafərin · T7.11 Zəngilan · T7.12 Mincivan
+- [ ] T7.13 Ağbənd · T7.14 Qubadlı · T7.15 Azıx və Tuğ · T7.16 Ağdam · T7.17 Gədəbəy
+- [ ] T7.18 Xüsusi tapşırıqlar `xt` (4 missiya + xüsusi handler-lər: snipe/demine/cover/evac) — G1
+- [ ] T7.19 Antiterror `at` (8 missiya + hostage/cqb/hvt/hevac) — G2
+- [ ] T7.20 Divar adları + graffiti + dağıntı bütün xəritələrdə (köhnə say və qaydalarla) — F19, F20
+
+## Faz 8 — Texnika
+- [ ] T8.1 Texnika çərçivəsi: girmə/çıxma, kamera, HUD, zərər modeli (istiqamət əmsalları), təmir/doldurma, reklamla təmir — H7
+- [ ] T8.2 Mi-35M + `hava` xəritəsi (3 missiya) — H1
+- [ ] T8.3 T-72B + `mil` (3) — H2
+- [ ] T8.4 BTR-82A (üzmə, desant) + `ter` (3) — H3
+- [ ] T8.5 TB2 + Harop + Osa/S-300 + `araz` (3) — H4
+- [ ] T8.6 T-90S, BMP-3, Kobra 4×4, MRAP + `zr` (4) — H5
+- [ ] T8.7 Su-25, MiG-29, JF-17 + `jt` (3) — H6
+- [ ] T8.8 Düşmən texnikası modelləri (tank, BTR, BMP, yük maşını, Grad, top, ZU-23, Osa, S-300, Mi-24, qırıcılar) — D4
+- [ ] T8.9 Texnika modelləri: pulsuz model + Blender (bayraqlar, nömrələr, Azərbaycan rəngləri; brend adı yox — HO §2.4.1)
+
+## Faz 9 — Meta
+- [ ] T9.1 Coin, XP, 19 rütbə + çiyin nişanları + mükafatlar — I1, I2
+- [ ] T9.2 Mağaza: silahlar, upgrade, texnika (missiya kilidi), formalar, rənglər — I3
+- [ ] T9.3 Gündəlik: seriya, qayıdış, günün missiyası, tapşırıqlar, sandıq — I4
+- [ ] T9.4 Adın divarda + hədiyyə kodları — I5
+- [ ] T9.5 Dostunu çağır — I6
+- [ ] T9.6 Reytinq sayğacları (Play Games-ə Faz 12-də bağlanır) — I8
+- [ ] T9.7 Test build-i (sonsuz coin, hamısı açıq) — I9
+- [ ] T9.8 Parametrlər ekranı (bütün seçimlər), dil, keyfiyyət — K5, K6
+
+## Faz 10 — Müharibədən sonra (sonsuz bölgələr)
+- [ ] T10.1 Generator C# portu (PRNG eyni, T1.7 testləri keçir) — G3
+- [ ] T10.2 Biomlar (dağ/düzən/çay), kəndlər/ferma/anbar/yüksəklik/snayper yuvası, real vaxt işıq + hava
+- [ ] T10.3 Missiya şablonları (3 əsas + 11 yan növ, hər 5-ci ağır), mükafat əmsalları
+- [ ] T10.4 Kampaniya ekranında fəsil II, kilidli bölgələr (+7), "ən uzaq əməliyyat"
+
+## Faz 11 — Onlayn və Döyüş meydanı
+- [ ] T11.1 Firebase Auth + RTDB transport (interfeys), mock transport (redaktor testləri üçün), mobil perf ölçüsü
+- [ ] T11.2 Profil: nik, dost kodu, dostlar, dəvətlər; köhnə kimliyin bağlanması (ARXITEKTURA §12) — J1
+- [ ] T11.3 Otaq + avtomatik lobbi + host missiya seçimi + READY/START + saxlanan otaq + yenidən qoşulma — J2, J4
+- [ ] T11.4 3D lobbi (forma, silah, skin, etiketlər) — J3
+- [ ] T11.5 Co-op sinxron pv 4 (sahiblik, puppet, hadisələr, lobbiyə qayıdış, ad etiketləri, botlar) — J5, J6, J10
+- [ ] T11.6 Bulud yaddaşı — J7
+- [ ] T11.7 Döyüş meydanı: 1.4 km xəritə, 100 düşmən, zona, helikopter drop, loot, minimap, reklamla dirilmə — G4
+- [ ] T11.8 Battleground co-op — J8
+- [ ] T11.9 RTDB qaydaları (yeni sahələr varsa) — Faiqin konsolunda dərc
+- [ ] T11.10 İki telefonda real test (F)
+
+## Faz 12 — Platforma və köçürmə
+- [ ] T12.1 Reklam: AdMob rewarded + Unity Ads mediation, bütün növlər və limitlər, offline/backoff — L1, L2
+- [ ] T12.2 UMP razılığı + Parametrlərdə "Reklam razılığı" — L2
+- [ ] T12.3 Firebase Analytics (bütün `bq_*` hadisələri + user properties), Crashlytics — L3, L4
+- [ ] T12.4 Push (FCM topic-lər) + lokal bildirişlər — L5, L6
+- [ ] T12.5 Install Referrer + paylaşma (mətn, şəkil) — L7
+- [ ] T12.6 Play Games: giriş + 5 reytinq — L8
+- [ ] T12.7 Proqres köçürmə: `bq_migrate.json` oxuyucu + LevelDB ehtiyat yolu + hadisə; test: köhnə APK → oyna → Unity APK üstündən quraşdır — L10
+- [ ] T12.8 Immersive, notch, aşağı yaddaş, şəbəkə izləmə — L9
+
+## Faz 13 — QA və buraxılış
+- [ ] T13.1 Bütün missiyalar bot ilə (CI), 0 xəta; texnika missiyaları skriptli keçid
+- [ ] T13.2 Perf: zəif (2 GB) və güclü telefonda hər xəritə növü; büdcə daxilində
+- [ ] T13.3 FUNKSIYALAR.md-də hər bənd `[x]` — çatışmayan qalmayıb
+- [ ] T13.4 Mağaza materialları: yeni skrinşotlar, feature graphic, təsvir yenilənməsi (az/en) — M1
+- [ ] T13.5 Release AAB: versionCode > köhnə sonuncu, upload key, `jarsigner -verify`; test APK (Google test ad unit)
+- [ ] T13.6 Faiq yükləyir (Claude heç vaxt Publish/Upload basmır)
+- [ ] T13.7 Buraxılışdan sonra: Crashlytics/ANR, GA (retention, `bq_screen`), köçürmə uğuru (`bq_migrate`)
+
+## Faz 14 — Yeni məzmun (Faiqin qərarı ilə)
+- [ ] T14.1 Xocalı xəritəsi (əsas + yan missiyalar, radio, faktlar yoxlanmış)
+- [ ] T14.2 Laçın dəhlizi xəritəsi
+- [ ] T14.3 TikTok video pipeline-ı (Unity Recorder) — M2
