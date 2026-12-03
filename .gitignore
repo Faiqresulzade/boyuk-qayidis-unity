@@ -21,6 +21,7 @@ crashlytics-build.properties
 .idea/
 .vscode/
 *.csproj
+!tools/dotnet/**/*.csproj
 *.sln
 *.suo
 *.user
@@ -45,3 +46,5 @@ data/export/maps/*/geo.bin
 data/export/maps/*/geo.json
 data/export/maps/*/geo.glb
 data/export/maps/_log_*.json
+tools/dotnet/**/bin/
+tools/dotnet/**/obj/
