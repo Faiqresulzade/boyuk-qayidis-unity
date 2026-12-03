@@ -104,6 +104,18 @@ def main():
                 except Exception as e:
                     failed.append(f'{kind}/{aid}: {e}')
                     print(f'FAIL {kind:8} {aid}: {e}', flush=True)
+    # prune what the manifest no longer lists (a restored cache may hold removed assets)
+    import shutil
+    keep = {'Textures': set(out['textures']), 'Models': set(out['models'])}
+    for sub, ids in keep.items():
+        d = os.path.join(root, sub)
+        for name in (os.listdir(d) if os.path.isdir(d) else []):
+            if name not in ids and not name.endswith('.meta'):
+                shutil.rmtree(os.path.join(d, name), ignore_errors=True); print('pruned', sub, name)
+    hd = os.path.join(root, 'HDRI')
+    for name in (os.listdir(hd) if os.path.isdir(hd) else []):
+        if name.endswith('.hdr') and name.rsplit('_', 1)[0] not in out['hdris']:
+            os.remove(os.path.join(hd, name)); print('pruned HDRI', name)
     os.makedirs(root, exist_ok=True)
     with open(os.path.join(root, 'polyhaven_manifest.json'), 'w') as f:
         json.dump(out, f, indent=1, sort_keys=True)
