@@ -1,0 +1,799 @@
+{
+ "mapId": "r5",
+ "mid": "s2basqin",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 1,
+ "rain": 0.95,
+ "start": {
+  "x": -44.1127,
+  "z": -59.8247,
+  "yaw": 2.4775
+ },
+ "lend": {
+  "rifle": {
+   "muzzle": "supp"
+  }
+ },
+ "stages": [
+  {
+   "id": "post",
+   "title": "Yoldakı post",
+   "obj": "Postu səssiz ələ keçir",
+   "group": 1,
+   "zone": [
+    -85.4583,
+    -6.9991
+   ],
+   "flagAt": [
+    -80.4583,
+    -0.9991
+   ],
+   "cp": [
+    -44.1127,
+    -59.8247,
+    2.4775
+   ],
+   "hint": "Gecədir — düşmən səni gec görür. Çömbəl və səssiz hərəkət et.",
+   "radio": "Yolda post var. Anbara qədər görünməməlisən."
+  },
+  {
+   "id": "anbar",
+   "title": "Anbar",
+   "obj": "Anbara partlayıcı qoy",
+   "type": "stealth",
+   "at": {
+    "x": -142.2617,
+    "z": 19.9554
+   },
+   "atYaw": 0.3,
+   "group": 2,
+   "alarm": {
+    "group": 3,
+    "hint": "Həyəcan! İstiyurd kəndindəki dəstə köməyə gəlir."
+   },
+   "fuse": 8,
+   "exit": {
+    "x": -193.3618,
+    "z": 51.4003,
+    "r": 9
+   },
+   "exitObj": "Meşəyə çəkil",
+   "exitHint": "Anbar partladı! Çəkil.",
+   "cp": [
+    -85.4583,
+    -6.9991,
+    2.0139
+   ],
+   "hint": "Keşikçilərin patrul yolunu izlə.",
+   "radio": "Anbar yolun sonundadır. Görünmə."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -85.4583,
+   "z": -6.9991
+  },
+  {
+   "x": -142.2617,
+   "z": 19.9554
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · XOCAVƏND",
+  "title": "Anbar məhv edildi!",
+  "text": "Təxribat qrupu gecə düşmənin sursat anbarını məhv etdi."
+ },
+ "units": [
+  {
+   "group": 1,
+   "total": 3,
+   "cx": -83.9643,
+   "cz": -9.3308,
+   "r": 7.148,
+   "spawned": true,
+   "list": [
+    {
+     "group": 1,
+     "x": -88.4035,
+     "z": -13.5527,
+     "yaw": -0.7635
+    },
+    {
+     "group": 1,
+     "x": -83.6084,
+     "z": -10.9758,
+     "yaw": -0.6799
+    },
+    {
+     "group": 1,
+     "x": -79.881,
+     "z": -3.464,
+     "yaw": -0.5655
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 2,
+   "total": 3,
+   "cx": -141.9283,
+   "cz": 24.2887,
+   "r": 11.1006,
+   "spawned": false,
+   "list": [
+    {
+     "group": 2,
+     "x": -136.2617,
+     "z": 24.9554,
+     "yaw": -1.0093
+    },
+    {
+     "group": 2,
+     "x": -149.2617,
+     "z": 15.9554,
+     "yaw": 2.2478
+    },
+    {
+     "group": 2,
+     "x": -140.2617,
+     "z": 31.9554,
+     "yaw": 0,
+     "patrol": [
+      [
+       -140.2617,
+       31.9554
+      ],
+      [
+       -118.2617,
+       21.9554
+      ],
+      [
+       -162.2617,
+       21.9554
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 3,
+   "total": 4,
+   "cx": -44.4107,
+   "cz": -40.2581,
+   "r": 6.1847,
+   "spawned": true,
+   "list": [
+    {
+     "group": 3,
+     "x": -45.6882,
+     "z": -39.472,
+     "yaw": 2.1224
+    },
+    {
+     "group": 3,
+     "x": -48.8327,
+     "z": -44.582,
+     "yaw": 2.1753,
+     "role": "mg"
+    },
+    {
+     "group": 3,
+     "x": -42.5437,
+     "z": -34.362,
+     "yaw": 2.0696
+    },
+    {
+     "group": 3,
+     "x": -40.5782,
+     "z": -42.6165,
+     "yaw": 2.1224
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [
+  {
+   "id": 284,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -88.4035,
+    "z": -13.5527,
+    "yaw": -0.7635
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.1881,
+    "react": 0.9747,
+    "patience": 1.1941
+   },
+   "pos": {
+    "x": -88.4035,
+    "y": 41.4139,
+    "z": -13.5527
+   },
+   "yaw": -0.0983,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 285,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -83.6084,
+    "z": -10.9758,
+    "yaw": -0.6799
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.1123,
+    "react": 1.1429,
+    "patience": 0.9434
+   },
+   "pos": {
+    "x": -83.6084,
+    "y": 41.3947,
+    "z": -10.9758
+   },
+   "yaw": 0.3078,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 286,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -79.881,
+    "z": -3.464,
+    "yaw": -0.5655
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.4809,
+    "react": 0.8945,
+    "patience": 1.22
+   },
+   "pos": {
+    "x": -79.881,
+    "y": 40.9315,
+    "z": -3.464
+   },
+   "yaw": -1.041,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 287,
+   "group": 3,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -45.6882,
+    "z": -39.472,
+    "yaw": 2.1224
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.9177,
+    "react": 1.2432,
+    "patience": 0.7409
+   },
+   "pos": {
+    "x": -45.6882,
+    "y": 38.7476,
+    "z": -39.472
+   },
+   "yaw": 2.0755,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 288,
+   "group": 3,
+   "role": "mg",
+   "role2": "hold",
+   "at": 0,
+   "static": true,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -48.8327,
+    "z": -44.582,
+    "yaw": 2.1753
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.764,
+    "react": 0.9972,
+    "patience": 0.97
+   },
+   "pos": {
+    "x": -48.8327,
+    "y": 38.7334,
+    "z": -44.582
+   },
+   "yaw": 2.1233,
+   "health": 130,
+   "grenades": 0,
+   "mag": 80,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 289,
+   "group": 3,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -42.5437,
+    "z": -34.362,
+    "yaw": 2.0696
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.3484,
+    "react": 1.1694,
+    "patience": 0.754
+   },
+   "pos": {
+    "x": -42.5437,
+    "y": 38.7872,
+    "z": -34.362
+   },
+   "yaw": 1.3541,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 290,
+   "group": 3,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -40.5782,
+    "z": -42.6165,
+    "yaw": 2.1224
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.7867,
+    "react": 1.1218,
+    "patience": 1.1756
+   },
+   "pos": {
+    "x": -40.5782,
+    "y": 38.6313,
+    "z": -42.6165
+   },
+   "yaw": 1.2173,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  }
+ ],
+ "crates": [
+  {
+   "x": -48.0297,
+   "z": -60.9856,
+   "y": 38.6566,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -48.6547,
+    "minY": 38.3566,
+    "minZ": -61.3606,
+    "maxX": -47.4047,
+    "maxY": 39.3166,
+    "maxZ": -60.6106,
+    "cover": "low",
+    "id": 1069,
+    "stamp": 11642905,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -45.9542,
+   "z": -102.5601,
+   "y": 40.8622,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -46.5792,
+    "minY": 40.5622,
+    "minZ": -102.9351,
+    "maxX": -45.3292,
+    "maxY": 41.5222,
+    "maxZ": -102.1851,
+    "cover": "low",
+    "id": 1070,
+    "stamp": 11482137,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -24.7229,
+   "z": -72.7128,
+   "y": 38.335,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -25.3479,
+    "minY": 38.035,
+    "minZ": -73.0878,
+    "maxX": -24.0979,
+    "maxY": 38.995,
+    "maxZ": -72.3378,
+    "cover": "low",
+    "id": 1071,
+    "stamp": 11484139,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -38.8121,
+   "z": -40.4255,
+   "y": 38.6222,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -39.4371,
+    "minY": 38.3222,
+    "minZ": -40.8005,
+    "maxX": -38.1871,
+    "maxY": 39.2822,
+    "maxZ": -40.0505,
+    "cover": "low",
+    "id": 1072,
+    "stamp": 11642900,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 1.1297,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {
+  "1": {
+   "x": -142.2617,
+   "z": 19.9554,
+   "y": 49.3607,
+   "box": {
+    "minX": -144.4617,
+    "minY": 49.0607,
+    "minZ": 18.4554,
+    "maxX": -140.0617,
+    "maxY": 50.9607,
+    "maxZ": 21.4554,
+    "cover": "tall",
+    "id": 1073,
+    "stamp": 11538228,
+    "solid": true,
+    "nav": false,
+    "mat": "wood",
+    "kids": null,
+    "house": null
+   },
+   "blown": false
+  }
+ },
+ "checkpoint": {
+  "x": -44.1127,
+  "z": -59.8247,
+  "yaw": 2.4775
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -40.497024539897225,
+   "z": -60.550446927102605
+  },
+  {
+   "name": "Elvin",
+   "x": -46.237243253679,
+   "z": -60.829919778690865
+  },
+  {
+   "name": "Ramil",
+   "x": -45.401979838858956,
+   "z": -60.51748843086149
+  },
+  {
+   "name": "Tural",
+   "x": -36.706485685194494,
+   "z": -62.48826102371844
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -44.1127,
+   "y": 38.5605,
+   "z": -59.8247
+  },
+  "yaw": 2.4775027502682905,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

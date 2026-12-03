@@ -1,6 +1,6 @@
 # Arxitektura — Böyük Qayıdış (Unity)
 
-Status: **layihə (draft)**, 3 dekabr 2026. Kodlama başlamayıb. "Yoxlanmalı" yazılan yerlər Faz 2-də prototiplə
+Status: **layihə (draft)**, 3 dekabr 2026; Q24–Q30-dan sonra yeniləndi (ortaq paket yox, Unity 6.3 / API 25, Faz 1 ixracı hazır). "Yoxlanmalı" yazılan yerlər Faz 2-də prototiplə
 təsdiqlənməli və bu fayl yenilənməlidir. Qərarlar: [QERARLAR.md](QERARLAR.md). Funksiyalar: [FUNKSIYALAR.md](FUNKSIYALAR.md).
 
 ---
@@ -15,15 +15,16 @@ təsdiqlənməli və bu fayl yenilənməlidir. Qərarlar: [QERARLAR.md](QERARLAR
 4. **Platforma qatı ayrıdır** (Q8). Reklam, analitika, push, paylaşma, Play Games — hamısı interfeys arxasında; Android
    implementasiyası, Editor üçün saxta (fake) implementasiya. iOS sonra eyni interfeysə əlavə olunur.
 5. **Böyüməyə hazır**. Yeni xəritə / silah / texnika = yeni data + (lazım olsa) yeni mərhələ handler-i. Mərkəzi kodu dəyişmədən.
-6. **Ortaq nüvə Karantinlə** (Q22): ümumi sistemlər ayrıca paketdə, oyuna xas olanlar oyun repo-sunda.
+6. **Karantindən asılılıq yoxdur** (Q28): ümumi sistemlər (giriş, kamera, keyfiyyət, save, audio, UI dəsti, platforma) bu repoda
+   `BQ.Kit` assembly-sindədir. Karantindən fikir/kod götürmək olar, paket paylaşılmır.
 
 ## 2. Texnologiya
 | Sahə | Seçim | Qeyd |
 |---|---|---|
-| Mühərrik | Unity 6 (Karantin ilə **eyni versiya**, indi `6000.3.30f1`) | Ortaq paket üçün versiyalar eyni olmalıdır |
+| Mühərrik | **Unity 6.3 LTS** (`6000.3.30f1`, dəstək dekabr 2027-yə qədər) — Q27 | CI image ProjectVersion-dakı 6000.3 üçün ən son Android image-i seçir |
 | Render | URP (Universal Render Pipeline) | HDRP Android-də yoxdur. URP + yaxşı işıq + post = mobil üçün ən real yol |
 | Skript backend | IL2CPP, **ARMv7 + ARM64** | 2 GB RAM-lı köhnə telefonların bir qismi 32-bit-dir; Play 64-bit tələb edir — ikisi birlikdə |
-| Min Android | Hədəf Android 7 (API 24) — Q12 | **Yoxlanmalı:** Unity 6.3-ün, Firebase Unity SDK-nın və Google Mobile Ads Unity plugin-in minimum API-si. Əgər biri API 24-ü dəstəkləmirsə, Faiqə seçim verilir |
+| Min Android | **API 25 (Android 7.1)** — Q27 (T2.1) | Unity 6.3-ün minimumu API 25-dir; GMA Next-Gen SDK API 24, Firebase (BoM 35) API 23 — Unity həlledicidir. Target API 36 |
 | Grafik API | Vulkan + OpenGL ES 3.x fallback | Köhnə/zəif telefonlarda Vulkan driver-ləri problemli olur — cihaz siyahısı ilə GLES-ə məcburi keçid |
 | Giriş | Input System (yeni) | Touch, giroskop, klaviatura/siçan (redaktor testləri) |
 | Animasiya | Mecanim Humanoid + Animation Rigging (IK) | Mixamo klipləri humanoid olaraq retarget |
@@ -51,7 +52,6 @@ boyuk-qayidis-unity/
 │  ├─ ThirdParty/             ← pulsuz assetlər (lisenziya faylı ilə, bax ASSETLER.md)
 ├─ Packages/
 │  ├─ manifest.json
-│  └─ com.faig.fpscore/       ← ortaq nüvə (Karantinlə), git submodule — bax §4
 ├─ data/export/               ← köhnə oyundan ixrac olunmuş JSON (Faz 1), importerin girişi
 ├─ tools/
 │  ├─ export/                 ← köhnə oyundan data ixracı (Node + Playwright)
@@ -61,25 +61,19 @@ boyuk-qayidis-unity/
 └─ .github/workflows/
 ```
 
-## 4. Ortaq nüvə paketi (Karantin ilə)
-- Ayrıca private repo (təklif: `Faiqresulzade/fps-core`), hər iki layihədə `Packages/com.faig.fpscore` kimi **git submodule**.
-  (Git URL ilə UPM paketi private repoda CI-da əlavə token tələb edir; submodule daha sadədir. Faz 2-də Karantinlə birlikdə qərar.)
-- Karantin əvvəl getdiyi üçün (Q23) nüvə Karantinin kodundan çıxarılır, bu oyun onu istifadə edir.
-- **Nüvəyə girən:** silah çərçivəsi (atış, ballistika, ADS, geri təpmə, attachment, skin shader), oyunçu hərəkəti və kamera
-  (FPS/TPS), animasiya sistemi (humanoid, foot IK, aksiya klipləri), touch idarəetmə + layout redaktoru + giroskop, keyfiyyət
-  səviyyələri və adaptiv keyfiyyət, audio menecer, UI dəsti (düymə, panel, dialog stilləri), saxlama (save) çərçivəsi,
-  platforma interfeysləri (reklam, analitika, bildiriş, paylaşma), lokalizasiya köməkçiləri, debug/perf alətləri.
-- **Nüvəyə girməyən:** onlayn qatı (Karantin = Netcode/UGS, bu oyun = Firebase), missiya/mərhələ sistemi, AI davranışları,
-  texnika, meta (mağaza, rütbə, gündəlik), xəritələr.
-- Qayda: nüvədə bir oyuna xas dəyişiklik edilmir; fərq konfiqurasiya/data ilə verilir. Nüvə dəyişikliyi hər iki oyunda
-  test olunur.
+## 4. Ümumi sistemlər (`BQ.Kit`) — Karantinlə paylaşılmır (Q28)
+- Əvvəlki plan (ortaq `fps-core` paketi, Q22) ləğv olundu. Ümumi, oyundan asılı olmayan sistemlər bu repoda `BQ.Kit` assembly-sindədir:
+  giriş (touch, giroskop, klaviatura), kamera (FPS/TPS), keyfiyyət səviyyələri və adaptiv keyfiyyət, save çərçivəsi, audio menecer,
+  UI dəsti, platforma interfeysləri (`IAds`, `IAnalytics`…), lokalizasiya köməkçiləri, debug/perf alətləri.
+- `BQ.Kit` oyunun heç bir assembly-sinə istinad etmir (yuxarı asılılıq yoxdur) — lazım olsa gələcəkdə ayrıca paketə çıxarmaq asandır.
 
 ## 5. Kod qatları (assembly definition-lar)
 | Assembly | Nə edir | Asılı olduğu |
 |---|---|---|
-| `BQ.Core` | ID-lər, data tipləri, RNG (köhnə oyunla eyni), hadisə şinası (event bus), servis lokatoru | fpscore |
+| `BQ.Kit` | Oyundan asılı olmayan sistemlər (§4): giriş, kamera, keyfiyyət, save, audio, UI dəsti, platforma interfeysləri | — |
+| `BQ.Core` | ID-lər, data tipləri, RNG (köhnə oyunla eyni), hadisə şinası (event bus), servis lokatoru, köhnə oyunun formulları (C# port) | Kit |
 | `BQ.Data` | ScriptableObject tərifləri: WeaponDef, VehicleDef, EnemyDef, MapDef, MissionDef, StageDef, ShopItem, RankDef… | Core |
-| `BQ.Gameplay` | Oyunçu, silah istifadəsi, can/zireh, inventar/loot, interaksiya | Core, Data, fpscore |
+| `BQ.Gameplay` | Oyunçu, silah istifadəsi, can/zireh, inventar/loot, interaksiya | Kit, Core, Data |
 | `BQ.AI` | Düşmən AI, dəstə AI, persepsiya, örtük, AI LOD | Gameplay |
 | `BQ.Missions` | Missiya icrası, mərhələ handler-ləri, checkpoint, radio, kinematika, generator (sonsuz bölgələr) | Gameplay, AI |
 | `BQ.Vehicles` | Ümumi texnika çərçivəsi + heli, jet, tank/APC, dron, Harop | Gameplay |
@@ -94,7 +88,8 @@ Qayda: Gameplay UI-ı tanımır (UI hadisələrə qulaq asır). Platforma kodu y
 
 ## 6. Data axını: köhnə oyun → Unity (paritetin açarı)
 Köhnə oyunda xəritələr **kodla qurulur** (seed + build funksiyası). 1:1 köçürmə üçün onları yenidən əl ilə yazmırıq —
-köhnə oyunu headless brauzerdə işlədib **qurulmuş nəticəni ixrac edirik** (Faz 1):
+köhnə oyunu headless brauzerdə işlədib **qurulmuş nəticəni ixrac edirik** (Faz 1 — **hazırdır**, 3 dekabr 2026). Real format və
+fayllar: [`data/export/README.md`](../data/export/README.md); aşağıdakı sxem ilkin plandır:
 
 ```
 köhnə game.html (Playwright, /root/bq/t2 test səhifəsi)
@@ -215,8 +210,7 @@ köhnə game.html (Playwright, /root/bq/t2 test səhifəsi)
 
 ## 15. UI
 - Bütün köhnə ekranlar və düymələr qalır, yeni dizayn (Q15). Dizayn Faz 3-də maket kimi Faiqə göstərilir.
-- Texnologiya: Karantin nə seçibsə (ortaq UI dəsti). Təklif: menyular üçün UI Toolkit, HUD üçün uGUI (Canvas, az draw call).
-  Faz 2-də Karantinlə birlikdə qərar.
+- Texnologiya: menyular üçün UI Toolkit, HUD üçün uGUI (Canvas, az draw call, touch üçün sadə).
 - Touch layout redaktoru: hər düymə sürüklənir, ölçü dəyişir, JSON-da saxlanılır; köhnə "ergonomik" default düzülüş
   (HO §2.9.9–2.9.11) başlanğıc kimi.
 - Mətnlər yalnız Localization cədvəllərindən (az/en).
@@ -255,4 +249,4 @@ köhnə game.html (Playwright, /root/bq/t2 test səhifəsi)
 | Firebase RTDB real vaxt atışma üçün zəif | Köhnə optimallaşdırmalar (dead reckoning, sahiblik) saxlanılır; ölçülür |
 | Proqres köçürməsi | Export yeniləməsi erkən (Faz 12-dən əvvəl, Faz 1-in sonunda hazırlanır) |
 | İş həcmi çox böyükdür (105+ missiya, 13 texnika) | Data ixracı + importerlər; mərhələ handler-ləri təkrar istifadə; bot testləri |
-| Unity build-ləri bu sessiya mühitində işləmir | Karantin kimi GitHub Actions CI ilə build; lokal yalnız kod + data |
+| Unity build-ləri bu sessiya mühitində işləmir | Karantin kimi GitHub Actions CI ilə build; lokal yalnız kod + data. Saf C# qaydalar (formullar, generator) Unity-siz `dotnet` ilə də test olunur |

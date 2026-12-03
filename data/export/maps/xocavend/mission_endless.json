@@ -1,0 +1,415 @@
+{
+ "mapId": "xocavend",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 10,
+ "rain": 0,
+ "start": {
+  "x": 44,
+  "z": -66,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    44,
+    -66
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 44,
+   "z": -66
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 47.8,
+   "z": -67.5,
+   "y": 53.5235,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 47.175,
+    "minY": 53.2235,
+    "minZ": -67.875,
+    "maxX": 48.425,
+    "maxY": 54.1835,
+    "maxZ": -67.125,
+    "cover": "low",
+    "id": 633,
+    "stamp": 5769394,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -15.0288,
+   "z": -42.4995,
+   "y": 24.1794,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -15.6538,
+    "minY": 23.8794,
+    "minZ": -42.8745,
+    "maxX": -14.4038,
+    "maxY": 24.8394,
+    "maxZ": -42.1245,
+    "cover": "low",
+    "id": 634,
+    "stamp": 5605422,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 67.7853,
+   "z": -58.5599,
+   "y": 53.8468,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 67.1603,
+    "minY": 53.5468,
+    "minZ": -58.9349,
+    "maxX": 68.4103,
+    "maxY": 54.5068,
+    "maxZ": -58.1849,
+    "cover": "low",
+    "id": 635,
+    "stamp": 5619142,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 49.2,
+   "z": -64.4,
+   "y": 53.4913,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 48.575,
+    "minY": 53.1913,
+    "minZ": -64.775,
+    "maxX": 49.825,
+    "maxY": 54.1513,
+    "maxZ": -64.025,
+    "cover": "low",
+    "id": 636,
+    "stamp": 0,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -150,
+   "y": 82.3884,
+   "z": 110,
+   "text": "Xocavənd rayonu 1992-ci il oktyabrın 2-də işğal olunmuşdu. Hadrut 9 oktyabr 2020-ci ildə azad edildi və döyüşlər şimaldakı meşəli dağ kəndlərinə doğru genişləndi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": -20,
+   "y": 47.5353,
+   "z": 70,
+   "text": "Axullu işğaldan əvvəl azərbaycanlıların yaşadığı kənd idi — 1992-ci ilin yanvarında sakinlər doğma yurdlarını tərk etməyə məcbur oldular.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 90,
+   "y": 19.5129,
+   "z": 40,
+   "text": "İşğaldan əvvəl Xocavənd rayonunun meşə fondu 22 428 hektar idi; işğal illərində 3 500 hektardan çox meşə məhv edildi.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -60,
+   "y": 42.0291,
+   "z": -120,
+   "text": "Xocavənd rayonunda 7 şərq çinarı və 5 azat ağacı təbiət abidəsi kimi qorunur.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 130,
+   "y": 50.12,
+   "z": -20,
+   "text": "«İlk növbədə, ətraf dağlar götürüldü» — Prezident İlham Əliyev Hadrut ətrafındakı döyüşlər haqqında.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 7.1029,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 47,
+  "z": -63,
+  "yaw": -1.8055
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 46.04995509126139,
+   "z": -65.98539453726723
+  },
+  {
+   "name": "Elvin",
+   "x": 43.08854125323025,
+   "z": -61.26204416847885
+  },
+  {
+   "name": "Ramil",
+   "x": 41.748074101241826,
+   "z": -64.25589583722265
+  },
+  {
+   "name": "Tural",
+   "x": 41.807274896611275,
+   "z": -67.9432384122796
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 47,
+   "y": 53.3738,
+   "z": -63
+  },
+  "yaw": -1.805519031784336,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

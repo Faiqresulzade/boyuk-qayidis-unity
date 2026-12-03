@@ -1,0 +1,1050 @@
+{
+ "id": "r7",
+ "inf": true,
+ "infK": 7,
+ "infBiome": "riv",
+ "infDistrict": "agdam",
+ "heavy": false,
+ "name": "Sarımeşə",
+ "opTitle": "Əməliyyat «Soyuq bulaq»",
+ "order": 1007,
+ "date": "Ağdam rayonu",
+ "day": 0,
+ "coords": "39.96°N 46.91°E",
+ "occupied": "—",
+ "liberated": "ərazi təmizləndi",
+ "seed": 3091,
+ "drones": 1,
+ "rpg": 3,
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 26,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 16,
+  "k": 1.1
+ },
+ "world": {
+  "minX": -262,
+  "maxX": 262,
+  "minZ": -262,
+  "maxZ": 262
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -600,
+   "x1": 600,
+   "z0": -600,
+   "z1": 600
+  },
+  "hbounds": {
+   "x0": -310,
+   "x1": 310,
+   "z0": -310,
+   "z1": 310
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "isWater": {
+   "$fn": ""
+  },
+  "palette": {
+   "grassA": "#5d7038",
+   "grassB": "#6a783f",
+   "grassC": "#526433",
+   "rockSlope": 0.72,
+   "rockA": "#8a837a",
+   "rockB": "#69635c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "v1",
+   "name": "Sarımeşə",
+   "x": 15.8501,
+   "z": 50.7197,
+   "r": 50,
+   "h": 12,
+   "text": "Ağdam rayonunda kənd. Evlərin çoxu uçulub, küçələrdə köhnə maşınlar qalıb."
+  },
+  {
+   "id": "h2",
+   "name": "Aşağı Bozyemiş",
+   "x": -14.4858,
+   "z": -137.8852,
+   "r": 32,
+   "h": 10,
+   "text": "Yolun üstündə kiçik kənd."
+  },
+  {
+   "id": "ht",
+   "name": "Ağdağ yüksəkliyi",
+   "x": -67.4416,
+   "z": -184.1048,
+   "r": 24,
+   "h": 12,
+   "text": "Ətrafa baxan yüksəklik: buradan yol və hər iki kənd görünür."
+  },
+  {
+   "id": "op",
+   "name": "Daşlı qayası",
+   "x": -160.4303,
+   "z": 81.4541,
+   "r": 20,
+   "h": 12,
+   "text": "Kəndə baxan sıldırım qaya."
+  },
+  {
+   "id": "dp",
+   "name": "Köhnə anbar",
+   "x": 130.5789,
+   "z": -17.7927,
+   "r": 16,
+   "h": 9,
+   "text": "Tərk edilmiş anbar binaları."
+  },
+  {
+   "id": "fm",
+   "name": "Çayyurd ferması",
+   "x": 149.0901,
+   "z": 127.6124,
+   "r": 22,
+   "h": 9,
+   "text": "Uçulmuş ferma və bağ."
+  },
+  {
+   "id": "cay",
+   "name": "Qarqar çayı",
+   "x": 0.6821,
+   "z": -79.1347,
+   "r": 18,
+   "h": 8,
+   "text": "Qarqar çayı. Keçid yalnız körpüdəndir."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "P": {
+  "B": {
+   "x": -98.6003,
+   "z": 215
+  },
+  "V1": {
+   "x": 15.8501,
+   "z": 50.7197
+  },
+  "H2": {
+   "x": -14.4858,
+   "z": -137.8852
+  },
+  "HT": {
+   "x": -67.4416,
+   "z": -184.1048
+  },
+  "DP": {
+   "x": 130.5789,
+   "z": -17.7927
+  },
+  "AR": {
+   "x": 161.9786,
+   "z": -141.3667
+  },
+  "OP": {
+   "x": -160.4303,
+   "z": 81.4541
+  },
+  "FM": {
+   "x": 149.0901,
+   "z": 127.6124
+  },
+  "LZ": {
+   "x": 61.4082,
+   "z": 196
+  },
+  "A1": {
+   "x": -98.6003,
+   "z": 150
+  },
+  "A2": {
+   "x": 15.8501,
+   "z": 150
+  },
+  "A3": {
+   "x": 15.8501,
+   "z": 98.7197
+  },
+  "BR": {
+   "x": 0.6821,
+   "z": -79.1347
+  }
+ },
+ "C": {
+  "B": {
+   "u": -215,
+   "v": -98.6003
+  },
+  "V1": {
+   "u": -50.7197,
+   "v": 15.8501
+  },
+  "H2": {
+   "u": 137.8852,
+   "v": -14.4858
+  },
+  "HT": {
+   "u": 184.1048,
+   "v": -67.4416
+  },
+  "DP": {
+   "u": 17.7927,
+   "v": 130.5789
+  },
+  "AR": {
+   "u": 141.3667,
+   "v": 161.9786
+  },
+  "OP": {
+   "u": -81.4541,
+   "v": -160.4303
+  },
+  "FM": {
+   "u": -127.6124,
+   "v": 149.0901
+  },
+  "LZ": {
+   "u": -196,
+   "v": 61.4082
+  },
+  "A1": {
+   "u": -150,
+   "v": -98.6003
+  },
+  "A2": {
+   "u": -150,
+   "v": 15.8501
+  },
+  "A3": {
+   "u": -98.7197,
+   "v": 15.8501
+  },
+  "RU": 58,
+  "ruA": 16.3054,
+  "ruB": 5.1932,
+  "ruP": 1.7205,
+  "BRv": 0.6821,
+  "BR": {
+   "u": 79.1347,
+   "v": 0.6821
+  }
+ },
+ "W": {
+  "$fn": "W"
+ },
+ "HV": [
+  {
+   "x": 21.0112,
+   "z": 56.5218
+  },
+  {
+   "x": 9.1852,
+   "z": 51.0197
+  },
+  {
+   "x": 14.0752,
+   "z": 44.3229
+  }
+ ],
+ "NEST": {
+  "x": -156.4303,
+  "z": 77.4541
+ },
+ "G1": {
+  "x": 158.9786,
+  "z": -134.3667
+ },
+ "G2": {
+  "x": 165.9786,
+  "z": -149.3667
+ },
+ "GR": {
+  "x": 177.9786,
+  "z": -143.3667
+ },
+ "RD": [
+  [
+   [
+    -98.6003,
+    215
+   ],
+   [
+    -98.6003,
+    150
+   ],
+   [
+    15.8501,
+    150
+   ],
+   [
+    15.8501,
+    98.7197
+   ],
+   [
+    15.8501,
+    50.7197
+   ],
+   [
+    0.6821,
+    -63.1347
+   ],
+   [
+    0.6821,
+    -95.1347
+   ],
+   [
+    -14.4858,
+    -137.8852
+   ],
+   [
+    -47.2091,
+    -160.1048
+   ]
+  ],
+  [
+   [
+    15.8501,
+    50.7197
+   ],
+   [
+    73.2145,
+    8.4635
+   ],
+   [
+    130.5789,
+    -17.7927
+   ]
+  ],
+  [
+   [
+    -14.4858,
+    -137.8852
+   ],
+   [
+    83.7464,
+    -139.6259
+   ],
+   [
+    153.9786,
+    -131.3667
+   ]
+  ],
+  [
+   [
+    150,
+    -255
+   ],
+   [
+    120,
+    -200
+   ],
+   [
+    110,
+    -150
+   ],
+   [
+    80,
+    -110
+   ],
+   [
+    5.5142,
+    -131.8852
+   ]
+  ],
+  [
+   [
+    149.0901,
+    127.6124
+   ],
+   [
+    97.2492,
+    161.8062
+   ],
+   [
+    61.4082,
+    196
+   ]
+  ]
+ ],
+ "EB": {
+  "x": 150,
+  "z": -255
+ },
+ "names": {
+  "V1n": "Sarımeşə",
+  "H2n": "Aşağı Bozyemiş",
+  "HTn": "Ağdağ yüksəkliyi",
+  "FMn": "Çayyurd ferması",
+  "OPx": "Daşlı qayası",
+  "RVn": "Qarqar",
+  "dn": "Ağdam",
+  "opT": "Əməliyyat «Soyuq bulaq»",
+  "ops": [
+   "Soyuq bulaq",
+   "Cold Spring"
+  ]
+ },
+ "T": {
+  "$fn": "__iT"
+ },
+ "spSub": "MÜHARİBƏDƏN SONRA · AĞDAM RAYONU<span class=\"wide-only\"> · 39.96°N 46.91°E</span>",
+ "spOcc": "<div><small>Rayon</small>Ağdam</div><div class=\"lib\"><small>Əməliyyat</small>Soyuq bulaq</div>",
+ "missions": [
+  {
+   "id": "s1mudafie",
+   "title": "Gecə növbəsi",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Sarımeşə kəndi bizimdir, amma kəşfiyyat düşmənin gecə hücuma hazırlaşdığını bildirir. Kəndi dalğa-dalğa gələn hücumdan qoru, səhərə yaxın isə hücumun gəldiyi postu təmizlə.",
+   "start": {
+    "x": 17.1205,
+    "z": 58.6182,
+    "yaw": 0.1595
+   },
+   "stages": [
+    {
+     "id": "mevqe",
+     "type": "reach",
+     "title": "Mövqe",
+     "obj": "Kəndin şərq kənarında mövqe tut",
+     "at": {
+      "x": 14.262,
+      "z": 40.8466
+     },
+     "r": 8,
+     "cp": [
+      17.1205,
+      58.6182,
+      0.1595
+     ],
+     "radio": "Kəşfiyyat düşmənin hücuma hazırlaşdığını bildirir. Şərq kənarında mövqe tut."
+    },
+    {
+     "id": "eks",
+     "title": "Gecə hücumu",
+     "obj": "Kəndə gecə hücumunu dəf et",
+     "type": "defend",
+     "group": 1,
+     "zone": [
+      15.8501,
+      50.7197
+     ],
+     "target": {
+      "x": 15.8501,
+      "z": 50.7197
+     },
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": -4.7943,
+      "z": -77.6306,
+      "spread": 16,
+      "depth": 8
+     },
+     "cp": [
+      16.8029,
+      56.6436,
+      0.1595
+     ],
+     "hint": "Düşmən dalğalarla gəlir. Daşların və divarların arxasında qal.",
+     "radio": "Düşmən gecə kəndi geri almağa çalışacaq. Mövqe tut!"
+    },
+    {
+     "id": "post",
+     "title": "Aşağı Bozyemiş",
+     "obj": "Hücumun gəldiyi postu təmizlə",
+     "group": 2,
+     "zone": [
+      -13.533,
+      -131.9613
+     ],
+     "cp": [
+      -7.1809,
+      -92.4689,
+      0.1595
+     ],
+     "radio": "Hücum dəf edildi. İndi onların postunu götür.",
+     "flagAt": [
+      -7.533,
+      -123.9613
+     ]
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "victory": {
+    "eyebrow": "SSENARİ · AĞDAM",
+    "title": "Kənd saxlanıldı!",
+    "text": "Gecə hücumu dəf edildi, düşmən postu səhərə yaxın təmizləndi."
+   }
+  },
+  {
+   "id": "s2pusqu",
+   "title": "Dar keçid",
+   "scenario": true,
+   "brief": "Ssenari. Düşmənin təchizat kolonu şərq yolu ilə Aşağı Bozyemiş kəndinə gəlir. Yolun kənarında pusqu qur, kolonu kəndə çatmamış məhv et, sonra kənddəki postu təmizlə.",
+   "start": {
+    "x": 209.0476,
+    "z": -184.0625,
+    "yaw": 1.7745
+   },
+   "stages": [
+    {
+     "id": "mov",
+     "title": "Pusqu mövqeyi",
+     "obj": "Yolun kənarındakı pusqu mövqeyinə çat",
+     "type": "reach",
+     "at": {
+      "x": 140.4951,
+      "z": -169.901
+     },
+     "r": 8,
+     "cp": [
+      209.0476,
+      -184.0625,
+      1.7745
+     ],
+     "radio": "Düşmənin təchizat kolonu şərq yolu ilə gələcək. Mövqe tut."
+    },
+    {
+     "id": "kolon",
+     "type": "destroy",
+     "title": "Təchizat kolonu",
+     "obj": "Kolonu kəndə çatmamış məhv et",
+     "targets": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "group": 3,
+     "timer": 100,
+     "drone": 1,
+     "cp": [
+      140.4951,
+      -169.901,
+      1.3734
+     ],
+     "hint": "Əvvəlcə BTR-i vur — yük maşınları onsuz dayanır. Qumbaraatan (3) və PUA (B).",
+     "radio": "Kolon görünür! Atəş!",
+     "failText": "Kolon kəndə çatdı — tapşırıq uğursuz oldu."
+    },
+    {
+     "id": "kend2",
+     "title": "Aşağı Bozyemiş",
+     "obj": "Aşağı Bozyemiş kəndindəki postu təmizlə",
+     "group": 4,
+     "zone": [
+      -14.4858,
+      -137.8852
+     ],
+     "flagAt": [
+      -8.4858,
+      -129.8852
+     ],
+     "cp": [
+      140.4951,
+      -169.901,
+      1.7745
+     ],
+     "radio": "Kolon məhv edildi. İndi kənddəki postu təmizlə."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [
+    {
+     "key": "c1",
+     "type": "btr",
+     "x": 150,
+     "z": -255,
+     "yaw": 2.6422,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       150,
+       -255
+      ],
+      [
+       144,
+       -244
+      ],
+      [
+       138,
+       -233
+      ],
+      [
+       132,
+       -222
+      ],
+      [
+       126,
+       -211
+      ],
+      [
+       120,
+       -200
+      ],
+      [
+       117.5,
+       -187.5
+      ],
+      [
+       115,
+       -175
+      ],
+      [
+       112.5,
+       -162.5
+      ],
+      [
+       110,
+       -150
+      ],
+      [
+       102.5,
+       -140
+      ],
+      [
+       95,
+       -130
+      ],
+      [
+       87.5,
+       -120
+      ],
+      [
+       80,
+       -110
+      ],
+      [
+       67.5857,
+       -113.6475
+      ],
+      [
+       55.1714,
+       -117.2951
+      ],
+      [
+       42.7571,
+       -120.9426
+      ],
+      [
+       30.3428,
+       -124.5901
+      ],
+      [
+       17.9285,
+       -128.2377
+      ],
+      [
+       5.5142,
+       -131.8852
+      ]
+     ]
+    },
+    {
+     "key": "c2",
+     "type": "truck",
+     "x": 150,
+     "z": -255,
+     "yaw": 2.6422,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       157.8,
+       -269.3
+      ],
+      [
+       144,
+       -244
+      ],
+      [
+       138,
+       -233
+      ],
+      [
+       132,
+       -222
+      ],
+      [
+       126,
+       -211
+      ],
+      [
+       120,
+       -200
+      ],
+      [
+       117.5,
+       -187.5
+      ],
+      [
+       115,
+       -175
+      ],
+      [
+       112.5,
+       -162.5
+      ],
+      [
+       110,
+       -150
+      ],
+      [
+       102.5,
+       -140
+      ],
+      [
+       95,
+       -130
+      ],
+      [
+       87.5,
+       -120
+      ],
+      [
+       80,
+       -110
+      ],
+      [
+       67.5857,
+       -113.6475
+      ],
+      [
+       55.1714,
+       -117.2951
+      ],
+      [
+       42.7571,
+       -120.9426
+      ],
+      [
+       30.3428,
+       -124.5901
+      ],
+      [
+       17.9285,
+       -128.2377
+      ],
+      [
+       5.5142,
+       -131.8852
+      ]
+     ]
+    },
+    {
+     "key": "c3",
+     "type": "truck",
+     "x": 150,
+     "z": -255,
+     "yaw": 2.6422,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       165.6,
+       -283.6
+      ],
+      [
+       144,
+       -244
+      ],
+      [
+       138,
+       -233
+      ],
+      [
+       132,
+       -222
+      ],
+      [
+       126,
+       -211
+      ],
+      [
+       120,
+       -200
+      ],
+      [
+       117.5,
+       -187.5
+      ],
+      [
+       115,
+       -175
+      ],
+      [
+       112.5,
+       -162.5
+      ],
+      [
+       110,
+       -150
+      ],
+      [
+       102.5,
+       -140
+      ],
+      [
+       95,
+       -130
+      ],
+      [
+       87.5,
+       -120
+      ],
+      [
+       80,
+       -110
+      ],
+      [
+       67.5857,
+       -113.6475
+      ],
+      [
+       55.1714,
+       -117.2951
+      ],
+      [
+       42.7571,
+       -120.9426
+      ],
+      [
+       30.3428,
+       -124.5901
+      ],
+      [
+       17.9285,
+       -128.2377
+      ],
+      [
+       5.5142,
+       -131.8852
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    3,
+    4,
+    5
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "victory": {
+    "eyebrow": "SSENARİ · AĞDAM",
+    "title": "Kolon məhv edildi!",
+    "text": "Düşmənin təchizat kolonu yolda məhv edildi, post təmizləndi."
+   }
+  }
+ ],
+ "infSides": [
+  "mudafie",
+  "pusqu"
+ ],
+ "start": {
+  "x": -98.6003,
+  "z": 215,
+  "yaw": -0.6085
+ },
+ "stages": [
+  {
+   "id": "giris",
+   "title": "Kəndin girişi",
+   "obj": "Kəndin girişindəki postu təmizlə",
+   "group": 1,
+   "zone": [
+    15.8501,
+    98.7197
+   ],
+   "cp": [
+    -12.209,
+    127.2274,
+    -0.7775
+   ],
+   "hint": "Postda pulemyot var. Yolun kənarındakı kolların arxası ilə yaxınlaş.",
+   "radio": "Yol Sarımeşə kəndindən keçir. Əvvəlcə girişdəki postu götür.",
+   "flagAt": [
+    21.8501,
+    106.7197
+   ]
+  },
+  {
+   "id": "kend",
+   "title": "Sarımeşə",
+   "obj": "Sarımeşə kəndini təmizlə",
+   "group": 2,
+   "zone": [
+    15.8501,
+    50.7197
+   ],
+   "cp": [
+    15.8501,
+    90.7197,
+    0
+   ],
+   "hint": "Evlərin pəncərələrinə diqqət — atıcılar içəridədir.",
+   "radio": "Kəndin xarabalıqlarında düşmən möhkəmlənib. Ev-ev təmizlə.",
+   "flagAt": [
+    21.8501,
+    58.7197
+   ]
+  },
+  {
+   "id": "top",
+   "title": "Top mövqeyi",
+   "obj": "Yayladakı topları məhv et",
+   "type": "destroy",
+   "targets": [
+    "g1",
+    "g2"
+   ],
+   "timer": 260,
+   "drone": 1,
+   "group": 3,
+   "cp": [
+    101.9903,
+    -140.1832,
+    -1.5511
+   ],
+   "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir. Qırmızı dairə mərmilərin düşəcəyi yerdir!",
+   "radio": "Yayladakı toplar yolu atəşə tutur. Tez sustur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "yuksek",
+   "title": "Ağdağ yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": -67.4416,
+    "z": -184.1048
+   },
+   "group": 4,
+   "zone": [
+    -67.4416,
+    -184.1048
+   ],
+   "cp": [
+    -44.8396,
+    -164.3779,
+    0.8532
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at; daşın üstündəki atıcıya diqqət.",
+   "radio": "Ağdağ yüksəkliyi bütün vadiyə nəzarət edir. Onu almadan yol açılmayacaq.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Ağdam · Ağdağ yüksəkliyi"
+   ]
+  }
+ ],
+ "spawns": {
+  "$fn": ""
+ },
+ "vehicles": [
+  {
+   "key": "g1",
+   "type": "artillery",
+   "x": 158.9786,
+   "z": -134.3667,
+   "yaw": 2.5063,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "g2",
+   "type": "artillery",
+   "x": 165.9786,
+   "z": -149.3667,
+   "yaw": 2.5135,
+   "group": 3,
+   "target": true
+  }
+ ],
+ "tod": [
+  11,
+  11,
+  11,
+  13
+ ],
+ "menuTod": 11,
+ "brief": "Ssenari. Ağdam rayonu, Sarımeşə kəndi. Kəşfiyyatın məlumatına görə, düşmənin diversiya-kəşfiyyat qrupu kəndin xarabalıqlarında və Ağdağ yüksəkliyində mövqe qurub. Kəndin girişindəki postu təmizlə, sonra Sarımeşə kəndini təmizlə, yayladakı topları sustur və Ağdağ yüksəkliyinə bayraq sanc.",
+ "menuCam": {
+  "x": -41.3751,
+  "z": 132.8599,
+  "r": 170,
+  "h": 80,
+  "look": [
+   15.8501,
+   10,
+   50.7197
+  ]
+ },
+ "victory": {
+  "eyebrow": "MÜHARİBƏDƏN SONRA · AĞDAM",
+  "title": "Ağdağ yüksəkliyi bizimdir!",
+  "text": "Sarımeşə kəndi təmizləndi, Ağdağ yüksəkliyinə bayraq sancıldı. Əməliyyat «Soyuq bulaq» başa çatdı. Bu missiya oyun ssenarisidir."
+ },
+ "facts": [
+  "Ağdam Cümə məscidi 1868–1870-ci illərdə tikilib.",
+  "Dağlarda səs uzağa gedir: gecə atəş açmaq mövqeyini kilometrlərlə uzaqdan bildirə bilər.",
+  "Ağdam rayonu 20 noyabr 2020-ci ildə Azərbaycana qaytarıldı."
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "mapId": "jt",
+ "mid": "zerbe",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 8,
+ "rain": 0,
+ "start": {
+  "x": 500,
+  "z": 820,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "zrk1",
+   "type": "destroy",
+   "targets": [
+    "sam1",
+    "zu4"
+   ],
+   "cp": [
+    500,
+    820,
+    0
+   ],
+   "title": "Birinci ZRK",
+   "obj": "Qərbdəki zenit raket qurğusunu və ZU-23-ü məhv et",
+   "radio": "«Şimşək», birinci hədəf qərbdəki «Osa» qurğusudur. Alçaqdan get, hədəfi kilidlə və LS-6 at.",
+   "hint": "İdarəolunan bomba: ⇄ ilə LS-6 seç, hədəfi dairədə saxla — çərçivə qırmızı olanda at."
+  },
+  {
+   "id": "zrk2",
+   "type": "destroy",
+   "targets": [
+    "sam2"
+   ],
+   "manpads": 1,
+   "cp": [
+    0,
+    700,
+    0
+   ],
+   "title": "İkinci ZRK",
+   "obj": "Şimaldakı ikinci zenit raket qurğusunu məhv et",
+   "radio": "İkinci qurğu şimalda, dağların ətəyindədir. Diqqət — kənddə PZRK var."
+  },
+  {
+   "id": "qirici",
+   "type": "destroy",
+   "targets": [
+    "f3",
+    "f4"
+   ],
+   "cp": [
+    0,
+    500,
+    0
+   ],
+   "title": "Qırıcılar",
+   "obj": "Havaya qalxan iki qırıcını vur",
+   "radio": "Düşmən iki qırıcı qaldırdı! PL-5 raketlərini hazırla."
+  },
+  {
+   "id": "qrad",
+   "type": "destroy",
+   "targets": [
+    "gr1",
+    "gr2",
+    "gr3",
+    "dt1"
+   ],
+   "group": 4,
+   "cp": [
+    0,
+    500,
+    0
+   ],
+   "title": "«Qrad» batareyası",
+   "obj": "«Qrad» qurğularını və sursat maşınını məhv et",
+   "radio": "Batareya meşənin yanındadır. S-8 raketləri və topla vur."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -600,
+   "z": -700
+  },
+  {
+   "x": 150,
+   "z": -860
+  },
+  {
+   "x": -400,
+   "z": -1800
+  },
+  {
+   "x": -182,
+   "z": -620
+  }
+ ],
+ "victory": {
+  "eyebrow": "Yol açıldı",
+  "title": "Dərin zərbə",
+  "text": "Zenit raket qurğuları və «Qrad» batareyası məhv edildi, düşmən qırıcıları vuruldu. Hücum başlaya bilər."
+ },
+ "units": [
+  {
+   "group": 4,
+   "total": 6,
+   "cx": -170,
+   "cz": -620,
+   "r": 24,
+   "spawned": false,
+   "list": [
+    {
+     "group": 4,
+     "x": -147.0719,
+     "z": -612.9075,
+     "yaw": 3.1416,
+     "role": "mg"
+    },
+    {
+     "group": 4,
+     "x": -164.6782,
+     "z": -596.5975,
+     "yaw": 3.1416
+    },
+    {
+     "group": 4,
+     "x": -187.6063,
+     "z": -603.6899,
+     "yaw": 3.1416
+    },
+    {
+     "group": 4,
+     "x": -192.9281,
+     "z": -627.0925,
+     "yaw": 3.1416
+    },
+    {
+     "group": 4,
+     "x": -175.3218,
+     "z": -643.4025,
+     "yaw": 3.1416
+    },
+    {
+     "group": 4,
+     "x": -152.3937,
+     "z": -636.3101,
+     "yaw": 3.1416
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 5,
+   "total": 4,
+   "cx": -600,
+   "cz": -700,
+   "r": 22,
+   "spawned": false,
+   "list": [
+    {
+     "group": 5,
+     "x": -578.9826,
+     "z": -693.4986,
+     "yaw": 3.1416
+    },
+    {
+     "group": 5,
+     "x": -606.5014,
+     "z": -678.9826,
+     "yaw": 3.1416
+    },
+    {
+     "group": 5,
+     "x": -621.0174,
+     "z": -706.5014,
+     "yaw": 3.1416
+    },
+    {
+     "group": 5,
+     "x": -593.4986,
+     "z": -721.0174,
+     "yaw": 3.1416
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [],
+ "items": [],
+ "flags": [],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 500,
+  "z": 820,
+  "yaw": 0
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [],
+ "lootMarks": [],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.6,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "gr1",
+  "gr2",
+  "gr3",
+  "dt1",
+  "zu4",
+  "zu5",
+  "f3",
+  "f4",
+  "sam1",
+  "sam2"
+ ],
+ "vehicles": [
+  {
+   "id": "v86",
+   "type": "grad",
+   "group": 4,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": -182,
+    "y": 19.2574,
+    "z": -620
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.9454484900029416,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 13.004961017972352,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 1.3877787807814457e-17,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v87",
+   "type": "grad",
+   "group": 4,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": -160,
+    "y": 19.8034,
+    "z": -614
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.2840903705748348,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 13.02908250097702,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 1.3877787807814457e-17,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v88",
+   "type": "grad",
+   "group": 4,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": -170,
+    "y": 18.4504,
+    "z": -634
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.6135916762087987,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 11.34998036144669,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 1.3877787807814457e-17,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v89",
+   "type": "truck",
+   "group": 4,
+   "name": "Yük maşını",
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": -148,
+    "y": 21.7406,
+    "z": -604
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.825031928235224,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 8.051083133792975,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 1.3877787807814457e-17,
+   "canSee": false,
+   "soundSeq": 0
+  }
+ ],
+ "air": [],
+ "squad": null,
+ "player": {
+  "pos": {
+   "x": 500,
+   "y": 319,
+   "z": 638.8797
+  },
+  "yaw": 0,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

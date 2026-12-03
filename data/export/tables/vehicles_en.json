@@ -1,0 +1,1528 @@
+{
+ "__TKK": {
+  "tank": {
+   "id": "tank",
+   "apc": 0,
+   "ad": "tank",
+   "name": "T-72B",
+   "amx": [
+    18,
+    22
+   ],
+   "low": [
+    4,
+    4
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    2,
+    2
+   ],
+   "circ": [
+    -2.4,
+    0,
+    2.4
+   ],
+   "cr": 1.72,
+   "crush": [
+    1.9,
+    3.6
+   ],
+   "box": [
+    [
+     -1.8,
+     1.8
+    ],
+    [
+     0.42,
+     2.3
+    ],
+    [
+     -3.55,
+     3.62
+    ]
+   ],
+   "turY": 1.55,
+   "turZ": 0.38,
+   "half": [
+    1.8,
+    3.5
+   ],
+   "face": [
+    0.6,
+    1,
+    1.45
+   ],
+   "turF": [
+    0.55,
+    0.9,
+    1.2
+   ],
+   "bul": 0.006,
+   "bla": 0.075,
+   "dm": {
+    "tank": 20,
+    "rocket": 14,
+    "other": 10,
+    "atgm": 28
+   },
+   "cam": [
+    10.8,
+    2.05,
+    2.45
+   ],
+   "sight": [
+    -0.56,
+    1.04,
+    -0.5
+   ],
+   "fov": 10,
+   "zl": "×7",
+   "trn": [
+    0,
+    0.42,
+    -1.02
+   ],
+   "trav": 0.78,
+   "el": [
+    -0.105,
+    0.245
+   ],
+   "sv": [
+    1100,
+    720
+   ],
+   "sg": [
+    2,
+    4.9
+   ],
+   "pl": [
+    -0.42,
+    0.32
+   ],
+   "mgo": [
+    0.3,
+    -0.03,
+    -0.36
+   ],
+   "smN": 4,
+   "smA": 0.36,
+   "smP": [
+    0,
+    0.75,
+    -0.7
+   ],
+   "head": 2.35,
+   "exh": [
+    -1.66,
+    1.56,
+    2.05
+   ],
+   "relT": 7
+  },
+  "btr": {
+   "id": "btr",
+   "apc": 1,
+   "ad": "btr",
+   "name": "BTR-82A",
+   "amx": [
+    120,
+    180
+   ],
+   "low": [
+    20,
+    30
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    10,
+    15
+   ],
+   "circ": [
+    -2.3,
+    0,
+    2.3
+   ],
+   "cr": 1.5,
+   "crush": [
+    1.6,
+    3.9
+   ],
+   "box": [
+    [
+     -1.45,
+     1.45
+    ],
+    [
+     0.5,
+     2.42
+    ],
+    [
+     -3.84,
+     3.84
+    ]
+   ],
+   "turY": 2.12,
+   "turZ": 0.75,
+   "half": [
+    1.45,
+    3.7
+   ],
+   "face": [
+    0.8,
+    1,
+    1.2
+   ],
+   "turF": [
+    0.75,
+    0.95,
+    1.15
+   ],
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 55,
+    "rocket": 30,
+    "other": 16,
+    "atgm": 60
+   },
+   "cam": [
+    9.6,
+    2,
+    2.6
+   ],
+   "sight": [
+    -0.42,
+    1,
+    -0.55
+   ],
+   "fov": 13,
+   "zl": "",
+   "trn": [
+    0,
+    0.5,
+    -0.42
+   ],
+   "trav": 1.25,
+   "el": [
+    -0.12,
+    1
+   ],
+   "sv": [
+    980,
+    900
+   ],
+   "sg": [
+    3.2,
+    3.6
+   ],
+   "pl": [
+    -0.42,
+    0.78
+   ],
+   "mgo": [
+    0.2,
+    -0.02,
+    -0.62
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.55,
+    -0.4
+   ],
+   "head": 2.5,
+   "exh": [
+    -1.2,
+    1.86,
+    3
+   ],
+   "relT": 0.55,
+   "rof": 0.18,
+   "mz": -2.98,
+   "vf": 22,
+   "vr": 6.5,
+   "vs": 3.4,
+   "draft": 1.3
+  },
+  "t90": {
+   "id": "t90",
+   "apc": 0,
+   "ad": "tank",
+   "name": "T-90S",
+   "amx": [
+    20,
+    22
+   ],
+   "low": {
+    "$ref": "$.tank.low"
+   },
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": {
+    "$ref": "$.tank.svc"
+   },
+   "circ": {
+    "$ref": "$.tank.circ"
+   },
+   "cr": 1.72,
+   "crush": {
+    "$ref": "$.tank.crush"
+   },
+   "box": {
+    "$ref": "$.tank.box"
+   },
+   "turY": 1.55,
+   "turZ": 0.38,
+   "half": {
+    "$ref": "$.tank.half"
+   },
+   "face": {
+    "$ref": "$.tank.face"
+   },
+   "turF": {
+    "$ref": "$.tank.turF"
+   },
+   "bul": 0.006,
+   "bla": 0.075,
+   "dm": {
+    "tank": 14,
+    "rocket": 9,
+    "other": 7,
+    "atgm": 18
+   },
+   "cam": {
+    "$ref": "$.tank.cam"
+   },
+   "sight": {
+    "$ref": "$.tank.sight"
+   },
+   "fov": 10,
+   "zl": "×7",
+   "trn": {
+    "$ref": "$.tank.trn"
+   },
+   "trav": 0.92,
+   "el": {
+    "$ref": "$.tank.el"
+   },
+   "sv": {
+    "$ref": "$.tank.sv"
+   },
+   "sg": {
+    "$ref": "$.tank.sg"
+   },
+   "pl": {
+    "$ref": "$.tank.pl"
+   },
+   "mgo": {
+    "$ref": "$.tank.mgo"
+   },
+   "smN": 4,
+   "smA": 0.36,
+   "smP": {
+    "$ref": "$.tank.smP"
+   },
+   "head": 2.35,
+   "exh": {
+    "$ref": "$.tank.exh"
+   },
+   "relT": 6.5
+  },
+  "bmp3": {
+   "id": "bmp3",
+   "apc": 1,
+   "ad": "btr",
+   "name": "BMP-3",
+   "amx": [
+    300,
+    22
+   ],
+   "low": [
+    40,
+    4
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    15,
+    2
+   ],
+   "circ": [
+    -2.4,
+    0,
+    2.4
+   ],
+   "cr": 1.62,
+   "crush": [
+    1.7,
+    3.7
+   ],
+   "box": [
+    [
+     -1.6,
+     1.6
+    ],
+    [
+     0.42,
+     2.35
+    ],
+    [
+     -3.6,
+     3.5
+    ]
+   ],
+   "turY": 1.72,
+   "turZ": -0.15,
+   "half": [
+    1.6,
+    3.55
+   ],
+   "face": {
+    "$ref": "$.btr.face"
+   },
+   "turF": {
+    "$ref": "$.btr.turF"
+   },
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 44,
+    "rocket": 25,
+    "other": 13,
+    "atgm": 48
+   },
+   "cam": [
+    10.4,
+    2.1,
+    2.7
+   ],
+   "sight": [
+    -0.56,
+    0.76,
+    -0.62
+   ],
+   "fov": 12,
+   "zl": "×8",
+   "trn": [
+    0,
+    0.3,
+    -0.5
+   ],
+   "trav": 1.1,
+   "el": [
+    -0.1,
+    0.6
+   ],
+   "sv": [
+    980,
+    250
+   ],
+   "sg": [
+    3.2,
+    9.8
+   ],
+   "pl": {
+    "$ref": "$.btr.pl"
+   },
+   "mgo": [
+    -0.3,
+    -0.02,
+    -0.7
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.55,
+    -0.7
+   ],
+   "head": 2.7,
+   "exh": [
+    1.55,
+    1.3,
+    2.4
+   ],
+   "relT": 1.1,
+   "rof": 0.18,
+   "mz": -2.5,
+   "vf": 19,
+   "vr": 5.5,
+   "vs": 2.8,
+   "draft": 1.6,
+   "trk": 1,
+   "rofB": [
+    0.18,
+    2.6
+   ],
+   "he": [
+    [
+     3.4,
+     140,
+     0.3
+    ],
+    [
+     7.2,
+     320,
+     0.95
+    ]
+   ],
+   "hk": [
+    [
+     1,
+     1
+    ],
+    [
+     70,
+     8
+    ]
+   ]
+  },
+  "cobra": {
+   "id": "cobra",
+   "apc": 1,
+   "ad": "btr",
+   "name": "Kobra 4×4",
+   "amx": [
+    400,
+    96
+   ],
+   "low": [
+    60,
+    12
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    25,
+    6
+   ],
+   "circ": [
+    -1.5,
+    0,
+    1.5
+   ],
+   "cr": 1.2,
+   "crush": [
+    1.2,
+    2.7
+   ],
+   "box": [
+    [
+     -1.15,
+     1.15
+    ],
+    [
+     0.5,
+     2.25
+    ],
+    [
+     -2.65,
+     2.65
+    ]
+   ],
+   "turY": 1.98,
+   "turZ": 0.25,
+   "half": [
+    1.15,
+    2.65
+   ],
+   "face": {
+    "$ref": "$.btr.face"
+   },
+   "turF": {
+    "$ref": "$.btr.turF"
+   },
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 62,
+    "rocket": 36,
+    "other": 19,
+    "atgm": 72
+   },
+   "cam": [
+    8.4,
+    1.75,
+    2.4
+   ],
+   "sight": [
+    -0.22,
+    0.62,
+    -0.25
+   ],
+   "fov": 15,
+   "zl": "×5",
+   "trn": [
+    0,
+    0.42,
+    -0.2
+   ],
+   "trav": 2,
+   "el": [
+    -0.2,
+    0.95
+   ],
+   "sv": [
+    920,
+    190
+   ],
+   "sg": [
+    3.6,
+    9.8
+   ],
+   "pl": {
+    "$ref": "$.btr.pl"
+   },
+   "mgo": [
+    0.24,
+    -0.04,
+    -0.5
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.35,
+    0
+   ],
+   "head": 2.4,
+   "exh": [
+    -0.95,
+    0.95,
+    2.6
+   ],
+   "relT": 0.6,
+   "rof": 0.18,
+   "mz": -1.45,
+   "vf": 29,
+   "vr": 7,
+   "vs": 2.4,
+   "draft": 1.2,
+   "rofB": [
+    0.1,
+    0.46
+   ],
+   "he": [
+    [
+     2.2,
+     70,
+     0.2
+    ],
+    [
+     4.6,
+     190,
+     0.45
+    ]
+   ],
+   "hk": [
+    [
+     0.3,
+     0.42
+    ],
+    [
+     1.6,
+     2
+    ]
+   ],
+   "wb": 3
+  },
+  "mrap": {
+   "id": "mrap",
+   "apc": 1,
+   "ad": "btr",
+   "name": "MRAP",
+   "amx": [
+    500,
+    300
+   ],
+   "low": [
+    60,
+    40
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    25,
+    15
+   ],
+   "circ": [
+    -2,
+    0,
+    2
+   ],
+   "cr": 1.35,
+   "crush": [
+    1.4,
+    3.3
+   ],
+   "box": [
+    [
+     -1.3,
+     1.3
+    ],
+    [
+     0.7,
+     2.7
+    ],
+    [
+     -3.25,
+     3.25
+    ]
+   ],
+   "turY": 2.65,
+   "turZ": 0.6,
+   "half": [
+    1.3,
+    3.25
+   ],
+   "face": {
+    "$ref": "$.btr.face"
+   },
+   "turF": {
+    "$ref": "$.btr.turF"
+   },
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 40,
+    "rocket": 20,
+    "other": 11,
+    "atgm": 50
+   },
+   "cam": [
+    9.6,
+    2.1,
+    2.9
+   ],
+   "sight": [
+    -0.2,
+    0.55,
+    -0.2
+   ],
+   "fov": 15,
+   "zl": "×5",
+   "trn": [
+    0,
+    0.4,
+    -0.2
+   ],
+   "trav": 1.9,
+   "el": [
+    -0.22,
+    0.9
+   ],
+   "sv": [
+    920,
+    880
+   ],
+   "sg": [
+    3.6,
+    3.8
+   ],
+   "pl": {
+    "$ref": "$.btr.pl"
+   },
+   "mgo": [
+    0.2,
+    -0.04,
+    -0.5
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.3,
+    0
+   ],
+   "head": 3.05,
+   "exh": [
+    1.05,
+    2.6,
+    -1.25
+   ],
+   "relT": 0.6,
+   "rof": 0.18,
+   "mz": -1.4,
+   "vf": 25,
+   "vr": 6,
+   "vs": 2,
+   "draft": 1.5,
+   "rofB": [
+    0.1,
+    0.1
+   ],
+   "he": [
+    [
+     2.2,
+     70,
+     0.2
+    ],
+    [
+     2.6,
+     110,
+     0.25
+    ]
+   ],
+   "hk": [
+    [
+     0.32,
+     0.42
+    ],
+    [
+     0.25,
+     0.55
+    ]
+   ],
+   "mine": 1,
+   "wb": 3.8
+  }
+ },
+ "__JTK": {
+  "su25": {
+   "id": "su25",
+   "name": "Su-25",
+   "vmin": 62,
+   "vmax": 210,
+   "vst": 55,
+   "acc": 0.34,
+   "wmax": 0.62,
+   "gmax": 6.5,
+   "hp": 140,
+   "cam": [
+    26,
+    6.5
+   ],
+   "gun": 250,
+   "gunN": "GŞ-30-2",
+   "w2": [
+    {
+     "k": "rk",
+     "n": "S-8",
+     "N": 40,
+     "cd": 0.12
+    },
+    {
+     "k": "bm",
+     "n": "FAB-250",
+     "N": 6,
+     "cd": 0.45
+    },
+    {
+     "k": "aam",
+     "n": "R-60",
+     "N": 2,
+     "cd": 1.2
+    }
+   ],
+   "fl": 32,
+   "col": [
+    "#6d7148",
+    "#8b7b55",
+    "#b9bdb7"
+   ],
+   "tail": 1
+  },
+  "mig29": {
+   "id": "mig29",
+   "name": "MiG-29",
+   "vmin": 75,
+   "vmax": 285,
+   "vst": 62,
+   "acc": 0.5,
+   "wmax": 0.85,
+   "gmax": 9,
+   "hp": 100,
+   "cam": [
+    24,
+    6
+   ],
+   "gun": 150,
+   "gunN": "GŞ-301",
+   "w2": [
+    {
+     "k": "aam",
+     "n": "R-73",
+     "N": 4,
+     "cd": 1
+    },
+    {
+     "k": "aam2",
+     "n": "R-27",
+     "N": 2,
+     "cd": 1.5
+    },
+    {
+     "k": "rk",
+     "n": "S-8",
+     "N": 20,
+     "cd": 0.12
+    }
+   ],
+   "fl": 30,
+   "col": [
+    "#8f989e",
+    "#6f7a82",
+    "#c3c8ca"
+   ],
+   "twin": 1
+  },
+  "jf17": {
+   "id": "jf17",
+   "name": "JF-17",
+   "vmin": 70,
+   "vmax": 260,
+   "vst": 60,
+   "acc": 0.44,
+   "wmax": 0.78,
+   "gmax": 8.5,
+   "hp": 110,
+   "cam": [
+    23,
+    6
+   ],
+   "gun": 200,
+   "gunN": "GŞ-23",
+   "w2": [
+    {
+     "k": "aam",
+     "n": "PL-5",
+     "N": 2,
+     "cd": 1
+    },
+    {
+     "k": "gb",
+     "n": "LS-6",
+     "N": 4,
+     "cd": 1
+    },
+    {
+     "k": "rk",
+     "n": "S-8",
+     "N": 20,
+     "cd": 0.12
+    }
+   ],
+   "fl": 30,
+   "col": [
+    "#9aa1a5",
+    "#7d868c",
+    "#c9cdcf"
+   ]
+  }
+ },
+ "__TKL": {
+  "helpD": "W/S — forward/back · A/D — turn · mouse — turret and aim · left button — main gun · right button — PKT · Q / 1 / 2 — shell type · Shift / V — gunner's sight · F — smoke",
+  "helpT": "Left stick — drive · right side — turret and aim · fire — main gun · PKT — machine gun · AP/HE — shell type · ◎ — gunner's sight · ☁ — smoke screen",
+  "noAmmo": "Out of shells — drive back to the assembly area to rearm",
+  "noAP": "No AP (BOPS) shells left — loading HE",
+  "noHE": "No HE (OFS) shells left — loading AP",
+  "apName": "Armour-piercing shell — AP",
+  "apSub": "against tanks and BTRs",
+  "heName": "High-explosive shell — HE",
+  "heSub": "against infantry and positions",
+  "apShort": "AP",
+  "heShort": "HE",
+  "smShort": "SMOKE",
+  "mgName": "PKT machine gun",
+  "ammoLbl": "Shell type",
+  "zoomLbl": "Gunner's sight",
+  "repLbl": "Repair",
+  "noMg": "Out of PKT ammunition",
+  "noSmoke": "Out of smoke grenades — refill at the assembly area",
+  "smoke": "Smoke screen",
+  "svc": "Field service",
+  "svcSub": "repairing and rearming",
+  "dmg50": "Tank damaged",
+  "dmg25": "\"Steel\", your tank is badly damaged! Drive back to the assembly area — we will repair it there.",
+  "dAtgm": "Tank hit by a missile",
+  "dShell": "Tank hit by a shell",
+  "dRpg": "Tank hit by an RPG",
+  "dGen": "Tank knocked out",
+  "dBan": "TANK KNOCKED OUT",
+  "deathEb": "T-72B lost",
+  "tips": [
+   "When a missile is launched, fire smoke at once or get behind cover.",
+   "An enemy tank is hard to kill from the front — hit it in the side or rear.",
+   "Do not stand still: a moving tank is much harder to hit.",
+   "At the assembly area the tank is repaired and its shells and smoke grenades are refilled.",
+   "HE shells work best against infantry, AP shells against armour."
+  ],
+  "atName": "Anti-tank missile launcher",
+  "atKill": "Missile launcher destroyed",
+  "atCrew": "Missile team neutralised",
+  "atgmBan": "MISSILE LAUNCH!",
+  "atgmSubT": "Fire smoke — ☁ button",
+  "atgmSubD": "Fire smoke — F key",
+  "atgmHint": "Anti-tank guided missile! The operator steers it onto you — lay a smoke screen or get behind cover.",
+  "rpgHint": "RPG gunners! Hit them from a distance with HE or the PKT.",
+  "artyHint": "Artillery fire! Do not stand still — keep moving.",
+  "hitFront": "Front armour",
+  "hitFrontSub": "hit the side",
+  "spd": "SPD",
+  "kmh": "km/h",
+  "clock": "at",
+  "wAtgm": "MISSILE!",
+  "wBound": "EDGE OF THE OPERATION AREA",
+  "wCrit": "ARMOUR CRITICAL — RETURN TO BASE",
+  "wCrit2": "ARMOUR CRITICAL",
+  "repDone": "Tank repaired",
+  "opsName": "Tank operation",
+  "opsDone": "completed ✓",
+  "opsNew": "new"
+ },
+ "__TKL0": {
+  "helpD": "W/S — forward/back · A/D — turn · mouse — turret and aim · left button — main gun · right button — PKT · Q / 1 / 2 — shell type · Shift / V — gunner's sight · F — smoke",
+  "helpT": "Left stick — drive · right side — turret and aim · fire — main gun · PKT — machine gun · AP/HE — shell type · ◎ — gunner's sight · ☁ — smoke screen",
+  "noAmmo": "Out of shells — drive back to the assembly area to rearm",
+  "noAP": "No AP (BOPS) shells left — loading HE",
+  "noHE": "No HE (OFS) shells left — loading AP",
+  "apName": "Armour-piercing shell — AP",
+  "apSub": "against tanks and BTRs",
+  "heName": "High-explosive shell — HE",
+  "heSub": "against infantry and positions",
+  "apShort": "AP",
+  "heShort": "HE",
+  "smShort": "SMOKE",
+  "mgName": "PKT machine gun",
+  "ammoLbl": "Shell type",
+  "zoomLbl": "Gunner's sight",
+  "repLbl": "Repair",
+  "noMg": "Out of PKT ammunition",
+  "noSmoke": "Out of smoke grenades — refill at the assembly area",
+  "smoke": "Smoke screen",
+  "svc": "Field service",
+  "svcSub": "repairing and rearming",
+  "dmg50": "Tank damaged",
+  "dmg25": "\"Steel\", your tank is badly damaged! Drive back to the assembly area — we will repair it there.",
+  "dAtgm": "Tank hit by a missile",
+  "dShell": "Tank hit by a shell",
+  "dRpg": "Tank hit by an RPG",
+  "dGen": "Tank knocked out",
+  "dBan": "TANK KNOCKED OUT",
+  "deathEb": "T-72B lost",
+  "tips": [
+   "When a missile is launched, fire smoke at once or get behind cover.",
+   "An enemy tank is hard to kill from the front — hit it in the side or rear.",
+   "Do not stand still: a moving tank is much harder to hit.",
+   "At the assembly area the tank is repaired and its shells and smoke grenades are refilled.",
+   "HE shells work best against infantry, AP shells against armour."
+  ],
+  "atName": "Anti-tank missile launcher",
+  "atKill": "Missile launcher destroyed",
+  "atCrew": "Missile team neutralised",
+  "atgmBan": "MISSILE LAUNCH!",
+  "atgmSubT": "Fire smoke — ☁ button",
+  "atgmSubD": "Fire smoke — F key",
+  "atgmHint": "Anti-tank guided missile! The operator steers it onto you — lay a smoke screen or get behind cover.",
+  "rpgHint": "RPG gunners! Hit them from a distance with HE or the PKT.",
+  "artyHint": "Artillery fire! Do not stand still — keep moving.",
+  "hitFront": "Front armour",
+  "hitFrontSub": "hit the side",
+  "spd": "SPD",
+  "kmh": "km/h",
+  "clock": "at",
+  "wAtgm": "MISSILE!",
+  "wBound": "EDGE OF THE OPERATION AREA",
+  "wCrit": "ARMOUR CRITICAL — RETURN TO BASE",
+  "wCrit2": "ARMOUR CRITICAL",
+  "repDone": "Tank repaired",
+  "opsName": "Tank operation",
+  "opsDone": "completed ✓",
+  "opsNew": "new"
+ },
+ "__TKT": {
+  "name": "Mil Plain",
+  "opTitle": "Armoured breakthrough",
+  "date": "Scenario",
+  "page": "History page",
+  "spSub": "SCENARIO · T-72B TANK",
+  "spOcc": "<div><small>Tank</small>T-72B</div><div class=\"lib\"><small>Weapons</small>2A46M · PKT · 902A smoke</div>",
+  "facts": [
+   "The T-72 is a main battle tank with a crew of three: commander, gunner and driver. An autoloader does the job of a loader.",
+   "The T-72's 125 mm smoothbore gun fires armour-piercing, shaped-charge (HEAT) and high-explosive fragmentation rounds.",
+   "Kontakt-1 explosive reactive armour blocks greatly weaken hits from shaped-charge shells and missiles.",
+   "The Mil Plain is part of the Kura–Aras Lowland between the Kura and Aras rivers."
+  ],
+  "lm": [
+   [
+    "Assembly area",
+    "The tank company's assembly area. When the tank stops here, it is repaired and its shells and smoke grenades are refilled."
+   ],
+   [
+    "Irrigation canal",
+    "Farming in the Kura–Aras Lowland depends on irrigation, and many canals cross the plain. The tank can ford a shallow canal, but the road crossing is easier."
+   ],
+   [
+    "Plain village",
+    "A village on the plain: brick houses, gardens and cotton fields. The houses give the tank good cover."
+   ]
+  ],
+  "m1": {
+   "brief": "Scenario. On the Mil Plain the enemy has fortified a defensive line: trenches north of the canal, dug-in tanks on a hill and an anti-tank missile team in the village. Leave the assembly area in a T-72B, cross the canal, break through the trench line, destroy the tanks on the hill and liberate the village. Then repel the enemy counterattack. At the assembly area the tank is repaired and rearmed.",
+   "s": [
+    [
+     "Move out",
+     "Reach the canal crossing",
+     "\"Steel\", this is \"HQ\". Move out — follow the road to the canal crossing.",
+     "Left stick or W/S/A/D — drive, right side or mouse — turret. You are faster on the road."
+    ],
+    [
+     "Trench line",
+     "Clear the trench line and destroy the BTR",
+     "Trenches north of the canal: machine-gun nests and a BTR. Careful!",
+     "Use HE shells and the PKT machine gun against infantry, AP shells against armour."
+    ],
+    [
+     "Tanks on the hill",
+     "Destroy the two tanks dug in on the hill",
+     "Two enemy tanks are dug in on the hill — they are covering the road!",
+     "A tank is hard to kill from the front — hit it in the side or rear. Open the gunner's sight for distant targets. Move after every shot."
+    ],
+    [
+     "The village",
+     "Clear the village and destroy the missile launcher",
+     "There is an anti-tank missile team at the south edge of the village. When a missile is launched, lay a smoke screen!",
+     "When a missile is in the air, fire smoke or get behind cover — if the operator cannot see you, the missile misses. Watch out for RPG gunners too."
+    ],
+    [
+     "Counterattack",
+     "Destroy the tanks and the BTR coming from the north",
+     "The enemy is counterattacking! Two tanks and a BTR are coming from the north.",
+     "Take cover between the village houses and pick the targets off one by one."
+    ]
+   ],
+   "vic": [
+    "SCENARIO · TANK OPERATION",
+    "The line is broken!",
+    "The T-72B broke through the trench line, destroyed the tanks on the hill and the missile team in the village, and repelled the enemy counterattack. The village is free."
+   ]
+  },
+  "m2": {
+   "title": "Supply convoy",
+   "brief": "Scenario. A convoy carrying ammunition and fuel to the village must cross the Mil Plain. Recon has spotted ambushes along the road, an anti-tank missile team at the farm and enemy tanks behind the hill. Escort the convoy in the T-72B: silence the ambushes in time and bring the convoy to the village entrance.",
+   "fail": "The convoy took heavy damage and stopped — mission failed.",
+   "s": [
+    [
+     "Setting off",
+     "Escort the convoy to the canal",
+     "\"Steel\", the convoy is ready. Drive ahead of it and clear the road.",
+     "The convoy stops when it sees the enemy — remove the threat. Do not get too far from the convoy."
+    ],
+    [
+     "The farm",
+     "Destroy the missile launcher and the tank at the farm",
+     "A missile launch from the farm! There is a tank there too.",
+     "The farm is west of the road. Approach behind the buildings."
+    ],
+    [
+     "Old trenches",
+     "Take the convoy past the old trench line",
+     "The road is clear. The convoy is crossing the canal — there may be an ambush in the old trenches.",
+     ""
+    ],
+    [
+     "Tank attack",
+     "Destroy the two tanks coming down the hill",
+     "Two enemy tanks are coming down the hill! The convoy has stopped.",
+     "Get between the tanks and the convoy. Try to hit them from the side."
+    ],
+    [
+     "To the village",
+     "Bring the convoy to the village entrance",
+     "Last stretch — RPG gunners and a missile launcher at the edge of the village.",
+     ""
+    ]
+   ],
+   "vic": [
+    "SCENARIO · TANK OPERATION",
+    "The convoy made it!",
+    "The T-72B escorted the convoy all the way: the ambushes were silenced and the tanks at the farm and on the hill destroyed. The ammunition and fuel reached the village."
+   ]
+  },
+  "m3": {
+   "title": "Morning assault",
+   "brief": "Scenario. The enemy has placed guns on the northern ridge and a Grad battery behind it, and is shelling the village. Attack in the morning haze: silence the guns on the ridge, destroy the Grads and repel the enemy tank counterattack. Warning: as long as the guns survive, your position will be under fire — keep moving.",
+   "fail": "The guns were not silenced — the unit took heavy losses. Try again.",
+   "s": [
+    [
+     "Jump-off line",
+     "Reach the jump-off line north of the village",
+     "\"Steel\", it is time to attack. Move to the north edge of the village.",
+     ""
+    ],
+    [
+     "The guns",
+     "Destroy the two guns on the east side of the ridge",
+     "The guns can see us — our position is under fire! Silence them quickly.",
+     "Do not stop when shells are falling — keep moving. The guns are on the east side of the ridge."
+    ],
+    [
+     "Grad battery",
+     "Destroy the three Grads and the missile launcher behind the ridge",
+     "The Grads are preparing a salvo! There is a missile launcher in the pass.",
+     "Hit the missile launcher in the pass with HE from a distance."
+    ],
+    [
+     "Tank counterattack",
+     "Destroy the tanks and the BTR coming from the north-west",
+     "Enemy tanks are coming from the north-west! Hold the ridge.",
+     "Fire from the crest of the ridge so that only your turret shows."
+    ]
+   ],
+   "vic": [
+    "SCENARIO · TANK OPERATION",
+    "The ridge is ours!",
+    "The guns and the Grad battery were destroyed and the enemy tank counterattack was repelled. The village is no longer under fire."
+   ]
+  }
+ },
+ "__hcLD": null,
+ "__DRL": {
+  "helpD": "W/A/S/D — move the orbit · mouse — aim the camera · left button — drop a MAM-L · right button / Space — lock the target · V / wheel — zoom · T — EO / IR · C — TB2 view · R — rearm with an ad",
+  "helpT": "Left stick — move the orbit · drag on the right — aim the camera · fire — MAM-L · ⌖ — lock the target · ×1/×3/×7 — zoom · EO/IR — camera mode",
+  "hHelpD": "Mouse or W/A/S/D — steer the Harop · left button / Space — ATTACK (dive on the target) · T — EO / IR",
+  "hHelpT": "Drag on the right or use the left stick — steer the Harop · ATTACK — dive on the target · EO/IR — camera mode",
+  "zN": [
+   "×1",
+   "×3",
+   "×7"
+  ],
+  "zoomLbl": "Zoom",
+  "irLbl": "Camera mode",
+  "lkLbl": "Lock the target",
+  "lkShort": "LOCK",
+  "camLbl": "TB2 view",
+  "adLbl": "Rearm with an ad",
+  "irS": "IR",
+  "irOn": "IR (thermal) camera",
+  "irSub": "hot targets show white",
+  "eoOn": "EO (daylight) camera",
+  "eoSub": "colour picture",
+  "camExt": "TB2 view",
+  "camSens": "Camera view",
+  "lkOn": "Target tracked",
+  "lkObj": "object",
+  "lkOff": "Tracking stopped",
+  "lkPt": "Tracking a point",
+  "lkPtSub": "no object found — put the crosshair closer to the target",
+  "lkLost": "Target lost",
+  "rearmGo": "Out of MAM-Ls — rearming has started. Watch an ad to rearm at once.",
+  "rearmDone": "Rearming complete",
+  "noMam": "No MAM-Ls — rearmed in %s s",
+  "noMam0": "No MAM-Ls",
+  "tooFar": "The target is too far — move the orbit closer",
+  "away": "MAM-L away — keep the crosshair on the target",
+  "dBan": "TB2 SHOT DOWN",
+  "hBan": "HAROP LOST",
+  "dSam": "A SAM hit the drone",
+  "deathEb": "Bayraktar TB2 lost",
+  "tips": [
+   "The red ring is the Osa's engagement zone. Strike from outside the ring.",
+   "When the radar lock warning appears, move the orbit away at once — no lock, no missile.",
+   "The Osa missile is radio-command guided: destroy the launcher while the missile is in the air and it loses its way.",
+   "Lock moving targets — the MAM-L will follow them on its own.",
+   "At night switch to the IR camera: hot vehicles and people show white."
+  ],
+  "stN": {
+   "osa": "Osa SAM",
+   "s300r": "S-300 radar",
+   "s300l": "S-300 launcher",
+   "depot": "Ammunition depot"
+  },
+  "stKill": "%s destroyed",
+  "samB": "MISSILE LAUNCH!",
+  "samS": "A SAM is coming — get out of the red ring!",
+  "samW": "MISSILE!",
+  "samHint": "An Osa missile is coming! Move the orbit away from the launcher (left stick / W-A-S-D) or destroy the launcher — the missile will lose guidance.",
+  "lost": "NO SIGNAL",
+  "hLow": "LOW ALTITUDE",
+  "hBnd": "EDGE OF THE AREA",
+  "rwr": "RADAR LOCK",
+  "alt": "ALT",
+  "hdg": "HDG",
+  "spd": "SPD",
+  "kmh": "km/h",
+  "fuel": "FUEL",
+  "slant": "SLANT",
+  "trk": "TRACK: OBJECT",
+  "ptk": "TRACK: POINT",
+  "lzr": "LASER ●",
+  "lzrOff": "LASER ○",
+  "rearm": "REARMING",
+  "hDive": "ATTACK!",
+  "hDiveSub": "The Harop is diving on the target — keep the crosshair on it",
+  "hDiveShort": "ATTACK",
+  "hDiveOn": "ATTACK",
+  "hCruise": "LOITER",
+  "hLeft": "Left",
+  "hNext": "Next Harop launched",
+  "hEarly": "Climb first",
+  "hFuel": "Fuel is running low — find the target!",
+  "hFuel0": "Out of fuel",
+  "hNone": "All Harops are spent — the targets were not destroyed.",
+  "time": "time",
+  "icLead": "to our positions",
+  "icLeft": "targets left",
+  "spotHold": "Watching the target",
+  "spotZoom": "zoom in (×3)",
+  "opsName": "Drone operation",
+  "opsDone": "completed ✓",
+  "opsNew": "new"
+ },
+ "__btDL": {
+  "x": 0,
+  "z": 0
+ },
+ "__BTL": {
+  "helpD": "W/S — forward/back · A/D — steer · mouse — turret and aim · left button — 30 mm cannon (hold) · right button — PKTM · Q / 1 / 2 — ammo belt (AP/HE) · Shift / V — gunner's sight · F — smoke",
+  "helpT": "Left stick — drive and steer · right side — turret and aim · fire — 30 mm cannon (hold) · PKT — machine gun · AP/HE — ammo belt · ◎ — gunner's sight · ☁ — smoke",
+  "noAmmo": "Out of cannon rounds — drive back to the assembly area to rearm",
+  "noAP": "AP belt empty — switching to HE",
+  "noHE": "HE belt empty — switching to AP",
+  "apName": "Armour-piercing rounds — AP",
+  "apSub": "against BTRs and vehicles",
+  "heName": "High-explosive rounds — HE",
+  "heSub": "against infantry and positions",
+  "apShort": "AP",
+  "heShort": "HE",
+  "smShort": "SMOKE",
+  "mgName": "PKTM machine gun",
+  "ammoLbl": "Ammo belt",
+  "zoomLbl": "Gunner's sight",
+  "repLbl": "Repair",
+  "noMg": "Out of PKTM ammunition",
+  "noSmoke": "Out of smoke grenades — refill at the assembly area",
+  "smoke": "Smoke screen",
+  "svc": "Field service",
+  "svcSub": "repairing and rearming",
+  "dmg50": "BTR damaged",
+  "dmg25": "\"Falcon\", your BTR is badly damaged! Drive back to the assembly area — we will repair it there.",
+  "dAtgm": "BTR hit by a missile",
+  "dShell": "BTR hit by a shell",
+  "dRpg": "BTR hit by an RPG",
+  "dGen": "BTR knocked out",
+  "dBan": "BTR KNOCKED OUT",
+  "deathEb": "BTR-82A lost",
+  "tips": [
+   "A BTR is not armoured like a tank: keep away from RPGs and missiles and keep moving.",
+   "When a missile is launched, fire smoke at once or get behind cover.",
+   "A BTR is slow in the water — cross the river where the enemy cannot see you.",
+   "When the squad is fighting, support them with the cannon: silence machine-gun nests and RPG gunners first.",
+   "HE rounds work best against infantry, AP rounds against vehicles and BTRs."
+  ],
+  "atName": "Anti-tank missile launcher",
+  "atKill": "Missile launcher destroyed",
+  "atCrew": "Missile team neutralised",
+  "atgmBan": "MISSILE LAUNCH!",
+  "atgmSubT": "Fire smoke — ☁ button",
+  "atgmSubD": "Fire smoke — F key",
+  "atgmHint": "Anti-tank guided missile! The operator steers it onto you — lay a smoke screen or get behind cover.",
+  "rpgHint": "RPG gunners! Hit them from a distance with HE or the PKTM.",
+  "artyHint": "Artillery fire! Do not stand still — keep moving.",
+  "hitFront": "Front armour",
+  "hitFrontSub": "hit the side",
+  "spd": "SPD",
+  "kmh": "km/h",
+  "clock": "at",
+  "wAtgm": "MISSILE!",
+  "wBound": "EDGE OF THE OPERATION AREA",
+  "wCrit": "ARMOUR CRITICAL — RETURN TO BASE",
+  "wCrit2": "ARMOUR CRITICAL",
+  "repDone": "BTR repaired",
+  "opsName": "BTR operation",
+  "opsDone": "completed ✓",
+  "opsNew": "new",
+  "swim": "AFLOAT",
+  "swimHint": "The BTR is swimming! It is slow in the water — head for the bank and keep going as you climb out.",
+  "tankImm": "Tank armour",
+  "tankImmSub": "the 30 mm cannon cannot get through",
+  "sqShort": "SQUAD",
+  "sqLost": "The squad took heavy losses — mission failed.",
+  "sqDown": "%s is wounded! We will carry him to the BTR after the fight.",
+  "drRadio": "The squad is out! Support them with the cannon.",
+  "drStop": "Stop — let the squad get out",
+  "brdGo": "The squad is coming back to the BTR — stay where you are.",
+  "brdWnd": "We are taking the wounded too — they are being carried to the BTR.",
+  "brdT": "Aboard",
+  "brdIn": "Squad boarding",
+  "brdDone": "The squad is aboard. You can move off.",
+  "brdDoneW": "The squad and the wounded are aboard. You can move off.",
+  "ldStart": "The BTR has stopped! Bring the wounded, quickly!",
+  "ldHint": "Hold still — the wounded are getting into the BTR. Hit anyone who comes close with the cannon.",
+  "ldWave": "The enemy is attacking the village — protect the wounded!",
+  "ldT": "Wounded aboard",
+  "ldIn": "Wounded boarding",
+  "ldWait": "The wounded are waiting — stop the BTR",
+  "ldDoneB": "EVERYONE IS ABOARD",
+  "ldDoneS": "hurry to the hospital",
+  "time": "time",
+  "icLead": "junction",
+  "icLeft": "targets left"
+ },
+ "__BTT": {
+  "name": "Tartar River",
+  "opTitle": "River crossing",
+  "date": "Scenario",
+  "page": "History page",
+  "truck": "Truck",
+  "spSub": "SCENARIO · BTR-82A",
+  "spOcc": "<div><small>Vehicle</small>BTR-82A</div><div class=\"lib\"><small>Weapons</small>2A72 · PKTM</div>",
+  "facts": [
+   "The BTR-82A is an eight-wheeled armoured personnel carrier. Its turret carries a 30 mm 2A72 automatic cannon and a 7.62 mm PKTM machine gun.",
+   "The BTR-82A can swim: in the water it is driven by a water jet.",
+   "The Azerbaijani Army operates BTR-82A armoured personnel carriers.",
+   "The Tartar is a left tributary of the Kura; it is 184 km long."
+  ],
+  "lm": [
+   [
+    "Assembly area",
+    "The motor rifle company's assembly area. When the BTR stops here, it is repaired and its ammunition and smoke grenades are refilled."
+   ],
+   [
+    "Destroyed bridge",
+    "Scenario: the enemy blew up the bridge while retreating. A tank cannot cross the river, but the BTR-82A can swim to the other bank."
+   ],
+   [
+    "Tartar river",
+    "The Tartar is a left tributary of the Kura. It is 184 km long and flows through the Kalbajar, Tartar and Barda districts. The Sarsang reservoir on the river was built in 1976."
+   ],
+   [
+    "Riverside village",
+    "A village on the north bank: stone walls, orchards and narrow streets."
+   ],
+   [
+    "Field hospital",
+    "The wounded get first aid here before they are taken to hospitals in the rear."
+   ]
+  ],
+  "m1": {
+   "brief": "Scenario. While retreating, the enemy blew up the bridge over the Tartar river and set up a checkpoint on the north bank and an observation post on the hill. Swim across the river in the BTR-82A, destroy the checkpoint and its BTR, then take the squad to the foot of the hill and support their assault on the post with the cannon. Pick the squad up again and repel the enemy counterattack. At the assembly area the BTR is repaired and rearmed.",
+   "s": [
+    [
+     "Cross the river",
+     "Swim across the river and climb out on the north bank",
+     "\"Falcon\", this is \"HQ\". The bridge is down — swim across. Cross to the west, out of sight of the checkpoint.",
+     "The BTR-82A can swim: drive into the river, it is slow in the water. Keep going as you climb out on the bank."
+    ],
+    [
+     "The checkpoint",
+     "Clear the checkpoint at the north end of the bridge and destroy the BTR",
+     "We are on the north bank. The checkpoint is to the east: trenches and a BTR. Careful!",
+     "Use HE and the PKTM against infantry, AP against the BTR. Hold the trigger — the cannon fires in bursts."
+    ],
+    [
+     "Dismount",
+     "Take the squad to the foot of the hill",
+     "The checkpoint is silenced. Now take the squad to the foot of the hill — they will take the post.",
+     "Stop at the spot marked with yellow smoke — the squad will get out."
+    ],
+    [
+     "The observation post",
+     "Help the squad take the post on the hill",
+     "The squad is attacking! Support them with the cannon — silence the machine gun and the RPG gunners first.",
+     "If the whole squad is wounded, the mission fails. There is also an anti-tank missile on the hill — use smoke."
+    ],
+    [
+     "Pick up the squad",
+     "Drive up to the squad and stop so they can board",
+     "The post is ours! Pick up the squad — a counterattack is expected.",
+     ""
+    ],
+    [
+     "Counterattack",
+     "Destroy the BTRs and the truck coming from the north",
+     "The enemy is counterattacking! Two BTRs and a truck full of infantry are coming from the north.",
+     "Hit the BTRs in the side with AP. Break up their infantry with HE."
+    ]
+   ],
+   "vic": [
+    "SCENARIO · BTR OPERATION",
+    "The river is crossed!",
+    "The BTR-82A swam across the river and silenced the checkpoint, the squad took the observation post, and the enemy counterattack was repelled."
+   ]
+  },
+  "m2": {
+   "title": "Evacuation",
+   "brief": "Scenario. Our recon group is surrounded in the village on the north bank, and some of them are wounded. The bridge is down, so the only way to the village is to swim across. Hurry to the village in the BTR-82A, pick up the wounded and bring them to the field hospital on the south bank. Warning: time is short.",
+   "fail0": "You did not get there in time — the recon group could not hold out.",
+   "fail2": "The wounded did not reach the hospital in time. Try again.",
+   "s": [
+    [
+     "Hurry to the village",
+     "Cross the river and reach the village centre",
+     "\"Falcon\", the recon group needs help! Hurry to the village — cross the river to the west.",
+     "Stop at the spot in the village marked with green smoke."
+    ],
+    [
+     "The wounded",
+     "Hold still — let the wounded get into the BTR",
+     "We are here! We are bringing out the wounded — cover us!",
+     ""
+    ],
+    [
+     "Field hospital",
+     "Bring the wounded to the hospital on the south bank",
+     "Everyone is aboard! Hurry to the hospital — the wounded are in a bad way.",
+     "There is a missile launcher near the bridge — cross the river well away from it."
+    ]
+   ],
+   "vic": [
+    "SCENARIO · BTR OPERATION",
+    "The wounded are safe!",
+    "The BTR-82A reached the surrounded village, picked up the wounded under enemy fire and brought them to the field hospital in time."
+   ]
+  },
+  "m3": {
+   "title": "Ambush",
+   "brief": "Scenario. Recon reports that at dawn an enemy supply column — trucks escorted by a BTR — will drive to the front along the road on the north bank. Cross the river to the east, set up an ambush by the road and destroy the column before it reaches the junction. Then take the squad to the grove, where the enemy has a battery of guns.",
+   "fail": "The column reached the junction — the enemy got its supplies to the front.",
+   "s": [
+    [
+     "Ambush position",
+     "Cross the river and reach the position by the road",
+     "\"Falcon\", the column is on the move. Cross the river and take up a position by the road.",
+     "The position is south of the road — hide behind the trees."
+    ],
+    [
+     "The column",
+     "Destroy the column before it reaches the junction",
+     "The column is coming! Hit the escort BTR first, then the trucks.",
+     "HE for the trucks, AP for the BTR. If the column reaches the junction, the mission fails."
+    ],
+    [
+     "Dismount",
+     "Take the squad to the south edge of the grove",
+     "The column is destroyed! Now the gun battery — take the squad to the grove.",
+     "Stop at the spot marked with yellow smoke."
+    ],
+    [
+     "The gun battery",
+     "Destroy the guns and the missile launcher in the grove",
+     "The squad is attacking! Silence the guns — they are shelling our positions.",
+     "The guns are among the trees. If a missile is launched, fire smoke."
+    ],
+    [
+     "Pick up the squad",
+     "Drive up to the squad and stop so they can board",
+     "The battery is destroyed! Pick up the squad.",
+     ""
+    ],
+    [
+     "Head back",
+     "Cross the river back to the south bank",
+     "Everyone is aboard. Cross the river back to our bank — there may be a missile launcher by the river.",
+     ""
+    ]
+   ],
+   "vic": [
+    "SCENARIO · BTR OPERATION",
+    "The ambush worked!",
+    "The supply column was destroyed before it reached the junction, the squad silenced the gun battery and the BTR-82A made it back to our bank."
+   ]
+  }
+ }
+}

@@ -1,0 +1,347 @@
+{
+ "id": "azix",
+ "name": "Azıx və Tuğ",
+ "order": 15,
+ "date": "9 noyabr 2020",
+ "day": 44,
+ "coords": "39.60°N 46.98°E",
+ "occupied": "30 oktyabr 1991 (Tuğ)",
+ "liberated": "9 noyabr 2020",
+ "seed": 911,
+ "drones": 2,
+ "rpg": 4,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": -88,
+   "z": -78,
+   "yaw": -2.5536,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "tank1",
+   "type": "tank",
+   "x": -70,
+   "z": -82,
+   "yaw": 2.5133,
+   "group": 3,
+   "path": [
+    [
+     -70,
+     -82
+    ],
+    [
+     -54,
+     -48
+    ],
+    [
+     -70,
+     -82
+    ]
+   ],
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 45,
+  "wrecks": 3,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "hedgehogs": 2,
+  "rubble": 35,
+  "burnt": 0.12,
+  "intensity": 0.7
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -165,
+  "maxZ": 175
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -230,
+   "z1": 240
+  },
+  "height": {
+   "$fn": "PN"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#646034",
+   "grassB": "#73693a",
+   "grassC": "#58582f",
+   "rockSlope": 0.7,
+   "rockA": "#a39c8c",
+   "rockB": "#8a8476"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "azix",
+   "name": "Azıx mağarası",
+   "x": 36,
+   "z": -110,
+   "r": 18,
+   "h": 12,
+   "text": "Qafqazın ən böyük əhəngdaşı mağaralarından biridir; 10 arxeoloji təbəqəsi var. 1968-ci ildə burada təxminən 350–400 min il əvvəl yaşamış qədim insanın — Azıxantropun çənə sümüyü tapılıb."
+  },
+  {
+   "id": "taglar",
+   "name": "Tağlar mağarası",
+   "x": 78,
+   "z": -16,
+   "r": 14,
+   "h": 8,
+   "text": "Quruçayın sol sahilindədir. Neandertalların Mustye dövrünə aid düşərgəsidir; burada 7000-dən çox daş alət tapılıb."
+  },
+  {
+   "id": "korpu",
+   "name": "Tağlı daş körpü",
+   "x": 0.9139,
+   "z": 14,
+   "r": 14,
+   "h": 9,
+   "text": "XVIII əsrdə tikilmiş daş körpüdür və köhnə Tuğ–Tağlar–Azıx yolunun üstündədir. Daşqından qorunmaq üçün çay yatağından hündürdə ucaldılıb."
+  },
+  {
+   "id": "tug",
+   "name": "Tuğun bəy evləri",
+   "x": -40,
+   "z": 106,
+   "r": 24,
+   "h": 13,
+   "text": "Tuğun mərkəzində iki mərtəbəli, aşağı mərtəbəsi tağlı daş evlər olub. İşğal illərində onların çoxu dağıdılıb, amma həyətlərdəki quyular qalıb."
+  },
+  {
+   "id": "mekteb",
+   "name": "Tuğ məktəbi",
+   "x": -88,
+   "z": 82,
+   "r": 14,
+   "h": 8,
+   "text": "«Kitabi-tarixi-Qarabağ» əsərinin müəllifi Mirmehdi Xəzani 1859-cu ildən Tuğda yaşayıb və müəllimlik edib. Məktəb binası 1885-ci ildə tikilib."
+  }
+ ],
+ "brief": "Müharibənin 44-cü günü — Şuşa dünən azad edildi. Bölmələr Quruçay vadisi ilə şimala irəliləyir. Tuğun kənarındakı mövqeləri təmizlə, köhnə tağlı körpünü al və əks-hücuma qarşı saxla, Tağlar mağarasının yanından vadini müşahidə et, şimal-qərbdəki haubitsanı və tankı məhv et, Azıx mağarasının önündəki mövqeləri təmizləyib bayraq qaldır. Xəritə ərazinin xarakterik yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "9 noyabr 2020 — Vətən müharibəsinin 44-cü günü. Səhər Prezident İlham Əliyev Xocavəndin Susanlıq, Domi, Tuğ, Akaku və Azıx kəndlərinin işğaldan azad edildiyini elan etdi.",
+  "9 noyabr Azərbaycanın Dövlət Bayrağı Günüdür. 2020-ci ildə həmin gün 72 yaşayış məntəqəsi işğaldan azad edildi.",
+  "1968-ci ildə Azıx mağarasında qədim insanın alt çənə sümüyü tapıldı. Elmdə «Azıxantrop» adlanan bu insanın təxminən 350–400 min il əvvəl yaşadığı hesab edilir."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": -150,
+    "z": 120,
+    "text": "Tuğ 30 oktyabr 1991-ci ildə işğal olunmuşdu. Xocavənd rayonunun rəsmi işğal tarixi 2 oktyabr 1992-dir."
+   },
+   {
+    "x": 70,
+    "z": 100,
+    "text": "Azıx mağarası 1960-cı ildə arxeoloq Məmmədəli Hüseynovun rəhbərlik etdiyi ekspedisiya tərəfindən tədqiq olunmağa başlandı; qazıntılar 20 ildən çox davam etdi."
+   },
+   {
+    "x": 100,
+    "z": -60,
+    "text": "Azıxantropun çənəsi 18–22 yaşlı qadına məxsus olub; bu tapıntı Azərbaycan Milli Tarix Muzeyində saxlanılır."
+   },
+   {
+    "x": -40,
+    "z": -40,
+    "text": "Mağaranın ən qədim təbəqələrindəki çay daşından alətlər Quruçay çayının adı ilə «Quruçay mədəniyyəti» adlandırılıb."
+   },
+   {
+    "x": -130,
+    "z": -130,
+    "text": "2021-ci ildə Azıx və Tağlar mağaraları UNESCO-nun Ümumdünya İrsi namizədlərinin ilkin siyahısına daxil edildi."
+   }
+  ]
+ },
+ "start": {
+  "x": -140,
+  "z": 166,
+  "yaw": -1.0304
+ },
+ "stages": [
+  {
+   "id": "tug",
+   "title": "Tuğun kənarı",
+   "obj": "Kəndin kənarındakı mövqeləri təmizlə",
+   "group": 1,
+   "zone": [
+    -40,
+    106
+   ],
+   "flagAt": [
+    -32,
+    96
+   ],
+   "cp": [
+    -62,
+    130,
+    -0.497
+   ],
+   "hint": "Daş evlərin pəncərələrində atıcılar var. Daş hasarların arxası ilə yaxınlaş.",
+   "radio": "Quruçay vadisinə giririk. Əvvəlcə Tuğun kənarını təmizləyin!"
+  },
+  {
+   "id": "korpu",
+   "title": "Tağlı körpü",
+   "obj": "Körpünü al və əks-hücuma qarşı saxla",
+   "type": "hold",
+   "group": 10,
+   "zone": [
+    0.9139,
+    14
+   ],
+   "r": 24,
+   "time": 90,
+   "cp": [
+    -17.0861,
+    20,
+    0
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -11.3027,
+      "z": -60,
+      "spread": 6
+     },
+     {
+      "x": 70,
+      "z": 20,
+      "spread": 8
+     },
+     {
+      "x": -70,
+      "z": -10,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     5
+    ],
+    "every": 24,
+    "mg": true
+   },
+   "holdObj": "Körpünü saxla",
+   "holdBanner": "KÖRPÜNÜ SAXLA",
+   "heldBanner": "KÖRPÜ BİZİMDİR",
+   "holdHint": "Düşmən vadidən və yamaclardan gələcək. Körpünün daş məhəccəri örtükdür."
+  },
+  {
+   "id": "taglar",
+   "title": "Tağlar mağarası",
+   "obj": "Mağaranın yanında [F] basıb saxla — vadini müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": 70,
+    "z": -10
+   },
+   "reveal": [
+    3,
+    4
+   ],
+   "revealFor": 150,
+   "cp": [
+    64,
+    -2,
+    1.0964
+   ],
+   "radio": "Tağlar mağarasının yanından vadinin şimalı görünür. Düşmən texnikasını tap."
+  },
+  {
+   "id": "texnika",
+   "title": "Haubitsa və tank",
+   "obj": "Şimal-qərb düzəngahındakı haubitsanı və tankı məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1",
+    "tank1"
+   ],
+   "timer": 260,
+   "drone": 1,
+   "cp": [
+    64,
+    -2,
+    3.1416
+   ],
+   "hint": "PUA zərbəsi (B) və ya qumbaraatan (3). Tank hərəkətdədir — PUA ilə qabaqla.",
+   "radio": "Haubitsa vadini atəşə tutur, tank onu qoruyur. Hər ikisini məhv et!",
+   "failText": "Haubitsa mövqelərimizi dağıtdı. Yenidən cəhd et."
+  },
+  {
+   "id": "azix",
+   "title": "Azıx mağarası",
+   "obj": "Mağaranın önündəki mövqeləri təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 30,
+    "z": -100
+   },
+   "group": 4,
+   "zone": [
+    36,
+    -102
+   ],
+   "cp": [
+    26,
+    -80,
+    3.1416
+   ],
+   "hint": "Qayanın üstündə snayper var. Köhnə yolun döngələri ilə yuxarı qalx.",
+   "raisedBanner": [
+    "AZIX VƏ TUĞ AZADDIR",
+    "9 noyabr 2020 · müharibənin 44-cü günü"
+   ]
+  }
+ ],
+ "tod": [
+  8,
+  8,
+  8,
+  10,
+  10
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 10,
+  "r": 160,
+  "h": 85,
+  "look": [
+   10,
+   30,
+   -40
+  ]
+ },
+ "victory": {
+  "eyebrow": "9 NOYABR 2020",
+  "title": "Azıx və Tuğ azad edildi!",
+  "text": "Müharibənin 44-cü günü, Dövlət Bayrağı Günündə Tuğ və Azıx kəndləri azad edildi. Ertəsi gün — 10 noyabrda üçtərəfli bəyanat imzalandı."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "BN"
+ }
+}

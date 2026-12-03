@@ -1,0 +1,385 @@
+{
+ "id": "mincivan",
+ "name": "Mincivan",
+ "order": 11,
+ "date": "21 oktyabr 2020",
+ "day": 25,
+ "coords": "39.03°N 46.72°E",
+ "occupied": "oktyabr 1993",
+ "liberated": "21 oktyabr 2020",
+ "seed": 2110,
+ "drones": 1,
+ "rpg": 4,
+ "vehicles": [
+  {
+   "key": "tank1",
+   "type": "tank",
+   "x": -44,
+   "z": -52,
+   "yaw": -1.5708,
+   "group": 4,
+   "path": [
+    [
+     -44,
+     -52
+    ],
+    [
+     -44,
+     -26
+    ],
+    [
+     -100,
+     -26
+    ],
+    [
+     -100,
+     -52
+    ]
+   ],
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 70,
+  "wrecks": 4,
+  "burning": 0.6,
+  "ruinFires": 3,
+  "hedgehogs": 4,
+  "rubble": 55,
+  "burnt": 0.15,
+  "intensity": 0.75
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -165,
+  "maxZ": 150
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -230,
+   "z1": 240
+  },
+  "height": {
+   "$fn": "vN"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#727044",
+   "grassB": "#7f7748",
+   "grassC": "#64663c",
+   "rockSlope": 0.9
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "qesebe",
+   "name": "Mincivan qəsəbəsi",
+   "x": -66,
+   "z": -46,
+   "r": 26,
+   "h": 14,
+   "text": "Mincivan Zəngilan şəhərindən təxminən 12–13 km cənub-şərqdə, Arazın sol sahilindəki düzənlikdə yerləşir."
+  },
+  {
+   "id": "stansiya",
+   "name": "Mincivan stansiyası",
+   "x": 0,
+   "z": 6,
+   "r": 22,
+   "h": 12,
+   "text": "Sovet dövründə Bakı–Naxçıvan xəttinin mühüm qovşağı idi; buradan Qafana qol xətti ayrılırdı. İşğal illərində stansiya binası tamamilə dağıdılmış, relslər sökülüb aparılmışdı."
+  },
+  {
+   "id": "maneə",
+   "name": "Relslərdən maneələr",
+   "x": 70,
+   "z": -50,
+   "r": 18,
+   "h": 6,
+   "text": "Düşmən sökdüyü dəmir yolu relslərinin bir hissəsindən tank əleyhinə istehkamlar düzəltmişdi."
+  },
+  {
+   "id": "araz",
+   "name": "Araz sahili",
+   "x": 30,
+   "z": 138,
+   "r": 24,
+   "h": 6,
+   "text": "Mincivan Arazın sol sahilindəki düzənlikdə yerləşir; çayın o tayı İran ərazisidir. 1993-cü ildə mühasirədə qalan sakinlərin bir hissəsi Arazı keçərək xilas olmuşdu."
+  },
+  {
+   "id": "oxcucay",
+   "name": "Oxçuçay istiqaməti",
+   "x": 150,
+   "z": 60,
+   "r": 18,
+   "h": 6,
+   "text": "Oxçuçay Zəngilan və Mincivanın yaxınlığından axaraq qəsəbədən təxminən 4 km şərqdə Araza qovuşur."
+  }
+ ],
+ "brief": "Müharibənin 25-ci günü. Zəngilan azad edilib, bölmələr Araz boyunca irəliləyir. Düşmən stansiya ərazisində sökdüyü relslərdən tank əleyhinə maneələr qurub. Təpədən kəşfiyyat apar, maneələrin arxasındakı səngəri təmizlə, texnika kolonunu stansiyaya qədər müşayiət et, dağıdılmış stansiyanı al və qəsəbənin mərkəzində bayraq qaldır. Xəritə ərazinin xarakterik yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Mincivan qəsəbəsi 2020-ci il oktyabrın 21-də, Vətən müharibəsinin 25-ci günü işğaldan azad edildi. Həmin gün Zəngilan rayonunun 13 kəndi də azad olundu.",
+  "1941-ci ildə Horadiz–Mincivan dəmir yolu Naxçıvanı ölkənin əsas hissəsi ilə birləşdirdi; Mincivan stansiyası mühüm dəmir yolu qovşağı idi.",
+  "İşğal illərində dəmir yolu sökülüb aparıldı: relslərin bir hissəsindən tank əleyhinə istehkamlar düzəldildi, stansiya binası tamamilə dağıdıldı."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 140,
+    "z": -20,
+    "text": "Mincivanın əsasını 1795–1798-ci illərdə Cənubi Azərbaycandakı eyniadlı kənddən aclıq səbəbindən köçən ailələr qoyub."
+   },
+   {
+    "x": 60,
+    "z": 80,
+    "text": "1989-cu ildə Mincivan qəsəbəsinin əhalisi 5506 nəfər idi."
+   },
+   {
+    "x": -130,
+    "z": 70,
+    "text": "Zəngilan rayonu 1993-cü ilin oktyabr ayının sonunda işğal edildi. Mühasirədə qalan sakinlərin bir hissəsi Arazı keçərək xilas oldu."
+   },
+   {
+    "x": -140,
+    "z": -130,
+    "text": "Azad edildikdən sonra, 2020-ci il noyabrın 8-də Mincivanda Dövlət Sərhəd Xidmətinin sərhəd zastavası açıldı."
+   },
+   {
+    "x": 20,
+    "z": -130,
+    "text": "Yeni Horadiz–Ağbənd dəmir yolunun stansiyalarından biri Mincivandır. 2024-cü il mayın 18-də yeni Mincivan qəsəbəsinin təməli qoyuldu."
+   }
+  ]
+ },
+ "start": {
+  "x": 154,
+  "z": -60,
+  "yaw": 0.3971
+ },
+ "stages": [
+  {
+   "id": "tepe",
+   "title": "Təpədən kəşfiyyat",
+   "obj": "Təpədə [F] basıb saxla — maneə xəttini və qəsəbəni müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": 122,
+    "z": -114
+   },
+   "reveal": [
+    1,
+    6,
+    3
+   ],
+   "revealFor": 150,
+   "cp": [
+    128,
+    -104,
+    2.4053
+   ],
+   "hint": "Təpədən bütün düzənlik görünür. Mövqeləri müəyyənləşdir.",
+   "radio": "Kəşfiyyat: stansiyanın şərqində düşmən maneə xətti qurub. Təpədən bax."
+  },
+  {
+   "id": "maneə",
+   "title": "Relslərdən maneələr",
+   "obj": "Maneə xəttinin arxasındakı səngəri təmizlə",
+   "group": 1,
+   "zone": [
+    58,
+    -40
+   ],
+   "flagAt": [
+    66,
+    -32.2736
+   ],
+   "cp": [
+    90,
+    -33.1452,
+    -1.5708
+   ],
+   "hint": "Relslərdən qurulmuş «kirpilər» texnikanı saxlayır, amma piyadanı yox — onların arasından keç. Pulemyotu qumbara ilə susdur.",
+   "radio": "Maneələrin arxasında səngər var. Kolon keçə bilmir!"
+  },
+  {
+   "id": "kolon",
+   "title": "Stansiyaya yol",
+   "obj": "Texnika kolonunu stansiyaya qədər müşayiət et",
+   "type": "escort",
+   "groups": [
+    6
+   ],
+   "cp": [
+    66,
+    -32.2736,
+    -1.5708
+   ],
+   "convoy": {
+    "types": [
+     "btr",
+     "truck",
+     "btr"
+    ],
+    "path": [
+     [
+      148,
+      -27.93
+     ],
+     [
+      138.4,
+      -27.7
+     ],
+     [
+      128.9,
+      -27.32
+     ],
+     [
+      119.3,
+      -26.85
+     ],
+     [
+      109.7,
+      -26.3
+     ],
+     [
+      100.1,
+      -25.73
+     ],
+     [
+      90.6,
+      -25.18
+     ],
+     [
+      81,
+      -24.69
+     ],
+     [
+      71.4,
+      -24.32
+     ],
+     [
+      61.9,
+      -24.08
+     ],
+     [
+      52.3,
+      -24
+     ],
+     [
+      42.7,
+      -24.08
+     ],
+     [
+      33.1,
+      -24.32
+     ],
+     [
+      23.6,
+      -24.7
+     ],
+     [
+      14,
+      -25.18
+     ]
+    ],
+    "speed": 4,
+    "gap": 13,
+    "hp": 100
+   },
+   "hint": "Pusqu qəsəbənin şərq binalarındadır. Kolondan 85 m-dən çox uzaqlaşma.",
+   "radio": "Keçid açıldı! Kolon maneələrdən keçir — binalardakı atıcılara diqqət!"
+  },
+  {
+   "id": "stansiya",
+   "title": "Dağıdılmış stansiya",
+   "obj": "Stansiyanın xarabalıqlarını təmizlə",
+   "group": 3,
+   "zone": [
+    0,
+    6
+   ],
+   "flagAt": [
+    12,
+    -8
+   ],
+   "cp": [
+    20,
+    -14,
+    -1.5708
+   ],
+   "hint": "Stansiyanın uçuq divarının üstündə snayper var. Perronlar alçaq örtükdür."
+  },
+  {
+   "id": "merkez",
+   "title": "Mincivan mərkəzi",
+   "obj": "Qəsəbənin mərkəzini təmizlə, tankı məhv et",
+   "type": "raise",
+   "flag": {
+    "x": -66,
+    "z": -46
+   },
+   "group": 4,
+   "targets": [
+    "tank1"
+   ],
+   "zone": [
+    -66,
+    -46
+   ],
+   "cp": [
+    -46,
+    -32,
+    -1.5708
+   ],
+   "hint": "Küçələrdə tank var — qumbaraatan (3) və ya PUA (B). Məktəbin damında snayper var.",
+   "raisedBanner": [
+    "MİNCİVAN AZADDIR",
+    "21 oktyabr 2020 · müharibənin 25-ci günü"
+   ]
+  }
+ ],
+ "tod": [
+  8,
+  8,
+  10,
+  10,
+  12
+ ],
+ "menuCam": {
+  "x": -10,
+  "z": -20,
+  "r": 150,
+  "h": 70,
+  "look": [
+   -20,
+   18,
+   -20
+  ]
+ },
+ "victory": {
+  "eyebrow": "21 OKTYABR 2020",
+  "title": "Mincivan azad edildi!",
+  "text": "Zəngilan şəhərinin azad edilməsindən bir gün sonra — 21 oktyabr 2020-ci ildə Mincivan qəsəbəsi və Zəngilan rayonunun 13 kəndi işğaldan azad edildi."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "_N"
+ }
+}

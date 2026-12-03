@@ -1,0 +1,939 @@
+{
+ "id": "xt",
+ "name": "Xüsusi tapşırıqlar",
+ "special": true,
+ "xt": true,
+ "order": 103,
+ "opTitle": "Qartal yuvası",
+ "spSub": "SSENARİ · XÜSUSİ TAPŞIRIQLAR",
+ "spOcc": "<div><small>Missiyalar</small>4</div><div class=\"lib\"><small>Rejim</small>Piyada</div>",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "—",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2191,
+ "drones": 0,
+ "rpg": 1,
+ "xtW": "svd",
+ "xtSq": 1,
+ "missions": [
+  {
+   "id": "mina",
+   "title": "Təhlükəsiz keçid",
+   "scenario": true,
+   "xtSq": 0,
+   "xtW": null,
+   "card": [
+    "Minatəmizləmə",
+    "mine"
+   ],
+   "brief": "Ssenari. İstehkamçı tapşırığı. Mühəndis kolonu kəndə getməlidir, amma köhnə cəbhə xəttindən keçən yol minalanıb. Metal detektorla iki zolağı təmizlə: detektor minaya yaxınlaşdıqca tez-tez səs verir, mina 1,5 metrdən görünür — yanında [F] saxla və zərərsizləşdir. Yavaş hərəkət et — minaya basmaq ölümdür. Zolaqlar təmizlənəndən sonra kolonu kəndə qədər müşayiət et.",
+   "start": {
+    "x": -160,
+    "z": 200,
+    "yaw": -0.9828
+   },
+   "stages": [
+    {
+     "id": "zolaq1",
+     "xt": "demine",
+     "type": "minefield",
+     "title": "Zolaq 1 · cəbhə xətti",
+     "obj": "Yoldakı minaları detektorla tap və zərərsizləşdir",
+     "zone": {
+      "x0": -104,
+      "x1": -96,
+      "z0": 64,
+      "z1": 156
+     },
+     "axis": "x",
+     "exit": {
+      "x": -100,
+      "z": 58,
+      "r": 4
+     },
+     "mines": 9,
+     "n": 9,
+     "cp": [
+      -112,
+      178,
+      -0.4049
+     ],
+     "hint": "Detektor səsi tezləşirsə — mina yaxındadır. Yavaş yeri, mina görünəndə yanında [F] saxla.",
+     "radio": "Yol köhnə cəbhə xəttindən keçir — burada minalar var. Zolağı təmizlə, kolon gözləyir.",
+     "done": "İşğaldan azad edilən ərazilər minalarla ağır çirklənib; minatəmizləməni ANAMA aparır."
+    },
+    {
+     "id": "pusqu",
+     "title": "Səngərdəki pusqu",
+     "obj": "Səngərdən atəş açanları zərərsizləşdir",
+     "group": 2,
+     "zone": [
+      -58,
+      92
+     ],
+     "cp": [
+      -100,
+      60,
+      -2.2219
+     ],
+     "radio": "Səngərdən atəş açırlar! Kolon dayanıb — onları sustur."
+    },
+    {
+     "id": "zolaq2",
+     "xt": "demine",
+     "type": "minefield",
+     "title": "Zolaq 2 · kəndin girişi",
+     "obj": "Kəndə gedən yolu minalardan təmizlə",
+     "zone": {
+      "x0": -92,
+      "x1": -28,
+      "z0": -16,
+      "z1": -8
+     },
+     "exit": {
+      "x": -22,
+      "z": -12,
+      "r": 4
+     },
+     "mines": 20,
+     "n": 9,
+     "cp": [
+      -100,
+      4,
+      -0.5586
+     ],
+     "radio": "Kəndin girişi də minalanıb. Diqqətli ol — burada tələ minaları ola bilər."
+    },
+    {
+     "id": "kolon",
+     "type": "escort",
+     "title": "Mühəndis kolonu",
+     "obj": "Kolonu kəndə qədər müşayiət et",
+     "groups": [
+      6
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        -150,
+        192
+       ],
+       [
+        -112,
+        180
+       ],
+       [
+        -100,
+        164
+       ],
+       [
+        -100,
+        -12
+       ],
+       [
+        -20,
+        -12
+       ],
+       [
+        30,
+        -14
+       ],
+       [
+        60,
+        -14
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "cp": [
+      -30,
+      -6,
+      -1.4817
+     ],
+     "hint": "Kolon pusqu yaxınlığında dayanır — atıcıları zərərsizləşdir.",
+     "radio": "Yol təmizdir! Kolon yola çıxır — kəndin kənarında pusqu ola bilər."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    6,
+    6,
+    7,
+    7
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · İSTEHKAMÇI",
+    "title": "Keçid təhlükəsizdir!",
+    "text": "İki zolaq minalardan təmizləndi, mühəndis kolonu kəndə itkisiz çatdı."
+   }
+  },
+  {
+   "id": "gozcu",
+   "title": "Gözcü",
+   "scenario": true,
+   "xtSq": 0,
+   "xtW": null,
+   "card": [
+    "Artilleriya kəşfiyyatı",
+    "eye"
+   ],
+   "brief": "Ssenari. Artilleriya kəşfiyyatçısı. Gözətçi təpəsinə gizli çat və durbinlə şərq yaylasındakı batareyanı tap: nişan al (sağ düymə), hədəfi mərkəzdə saxla — koordinatlar ölçülüb göndəriləcək və artilleriyamız zərbə endirəcək. Düşmənin kəşfiyyat qrupu səni axtaracaq — təpəni saxla. Sonra yolla gələn zirehli kolonu cəbhəyə çatmamış məhv etdir.",
+   "start": {
+    "x": -58,
+    "z": 262,
+    "yaw": -0.5962
+   },
+   "stages": [
+    {
+     "id": "tepe",
+     "spawn": [
+      1
+     ],
+     "title": "Gözətçi təpəsi",
+     "obj": "Təpədəki gözətçi postuna çat",
+     "type": "reach",
+     "at": {
+      "x": 18,
+      "z": 150
+     },
+     "r": 5,
+     "cp": [
+      -50,
+      250,
+      -0.5972
+     ],
+     "hint": "Təpənin yamacında düşmən patrulu var. Çömbələrək kolların arxası ilə qalx.",
+     "radio": "Təpəyə çat. Oradan bütün yayla görünür."
+    },
+    {
+     "id": "batareya",
+     "xt": "spot",
+     "spawn": [
+      2
+     ],
+     "title": "Düşmən batareyası",
+     "obj": "Durbinlə topları və «Qrad»ı tap, koordinatları göndər",
+     "at": {
+      "x": 18,
+      "z": 150
+     },
+     "targets": [
+      "g1",
+      "g2",
+      "gr"
+     ],
+     "delay": 7,
+     "cp": [
+      15,
+      152,
+      -1.3503
+     ],
+     "names": {
+      "g1": "Top 1",
+      "g2": "Top 2",
+      "gr": "«Qrad»",
+      "c1": "Tank",
+      "c2": "BTR 1",
+      "c3": "BTR 2"
+     },
+     "hint": "Nişan al (sağ düymə) — durbin. Hədəfi 2 saniyə mərkəzdə saxla.",
+     "radio": "Artilleriya hazırdır. Koordinatları gözləyirik!"
+    },
+    {
+     "id": "eks",
+     "type": "defend",
+     "title": "Kəşfiyyat qrupu",
+     "obj": "Təpəni saxla — düşmən kəşfiyyatı gəlir",
+     "target": {
+      "x": 18,
+      "z": 150
+     },
+     "group": 3,
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": 138,
+      "z": 160,
+      "spread": 24,
+      "depth": 10
+     },
+     "cp": [
+      15,
+      152,
+      -1.5708
+     ],
+     "hint": "Düşmən səni pelenqlədi — şərqdən gəlirlər. Təpənin daşlarından istifadə et.",
+     "radio": "Diqqət! Düşmən kəşfiyyat qrupu təpəyə doğru gəlir!"
+    },
+    {
+     "id": "kolon",
+     "xt": "spot",
+     "title": "Zirehli kolon",
+     "obj": "Şərq yolu ilə gələn kolonu tap və vur",
+     "at": {
+      "x": 18,
+      "z": 150
+     },
+     "targets": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "names": {
+      "$ref": "$.missions[1].stages[1].names"
+     },
+     "delay": 6,
+     "timer": 130,
+     "cp": [
+      15,
+      152,
+      -0.7958
+     ],
+     "failText": "Kolon cəbhə xəttinə çatdı — tapşırıq uğursuz oldu.",
+     "radio": "Şimaldan zirehli kolon gəlir! Yol yaylanın şərq kənarı ilə gedir — onları cəbhəyə buraxma."
+    },
+    {
+     "id": "cekil",
+     "title": "Geri çəkil",
+     "obj": "Təpədən qərbə çəkil",
+     "type": "reach",
+     "at": {
+      "x": -58,
+      "z": 262
+     },
+     "r": 10,
+     "cp": [
+      15,
+      152,
+      2.5454
+     ],
+     "radio": "Əla iş! Batareya və kolon məhv edildi. Geri çəkil."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "drones": 0,
+   "rpg": 1,
+   "vehicles": [
+    {
+     "key": "g1",
+     "type": "artillery",
+     "x": 226,
+     "z": 62,
+     "yaw": 1.7832,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "g2",
+     "type": "artillery",
+     "x": 250,
+     "z": 98,
+     "yaw": 1.6906,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "gr",
+     "type": "grad",
+     "x": 262,
+     "z": 150,
+     "yaw": 1.5708,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "c1",
+     "type": "tank",
+     "x": 214,
+     "z": -150,
+     "yaw": 3.1416,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "speed": 3,
+     "path": [
+      [
+       214,
+       -150
+      ],
+      [
+       212,
+       -40
+      ],
+      [
+       222,
+       24
+      ]
+     ]
+    },
+    {
+     "key": "c2",
+     "type": "btr",
+     "x": 214,
+     "z": -166,
+     "yaw": 3.1416,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "speed": 3,
+     "path": [
+      [
+       214,
+       -166
+      ],
+      {
+       "$ref": "$.missions[1].vehicles[3].path[1]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[3].path[2]"
+      }
+     ]
+    },
+    {
+     "key": "c3",
+     "type": "btr",
+     "x": 214,
+     "z": -182,
+     "yaw": 3.1416,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "speed": 3,
+     "path": [
+      [
+       214,
+       -182
+      ],
+      {
+       "$ref": "$.missions[1].vehicles[3].path[1]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[3].path[2]"
+      }
+     ]
+    }
+   ],
+   "tod": [
+    7,
+    7,
+    7,
+    7,
+    8
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · GÖZCÜ",
+    "title": "Hədəflər məhv edildi!",
+    "text": "Gözcünün koordinatları ilə artilleriya düşmən batareyasını və zirehli kolonu məhv etdi."
+   }
+  },
+  {
+   "id": "xilas",
+   "title": "Heç kəs geridə qalmır",
+   "scenario": true,
+   "xtSq": 0,
+   "xtW": null,
+   "card": [
+    "Yaralının xilası",
+    "cross"
+   ],
+   "brief": "Ssenari. Xilasetmə. Kəşfiyyatçımız fermanın yanında yaralanıb və rabitə ilə kömək istəyir. Fermanı təmizlə, yaralıya çat və ilk yardım göstər ([F] saxla). İlk yardımdan sonra o ayağa qalxacaq, amma yavaş gedəcək — onu bağ və arx boyunca pusqulardan qoruyaraq vertolyot meydançasına apar. Vertolyot gələnə qədər meydançanı saxla.",
+   "start": {
+    "x": -52,
+    "z": 246,
+    "yaw": -1.4324
+   },
+   "stages": [
+    {
+     "id": "ferma",
+     "title": "Ferma",
+     "obj": "Fermanı düşməndən təmizlə",
+     "group": 1,
+     "zone": [
+      112,
+      214
+     ],
+     "cp": [
+      30,
+      236,
+      -1.3087
+     ],
+     "hint": "Ferma divarlarla əhatələnib — cənub tərəfdəki maşının arxası ilə yaxınlaş.",
+     "radio": "Yaralı fermanın şimal-şərqində yatır. Əvvəlcə fermanı təmizlə — yaralını vurmasınlar!"
+    },
+    {
+     "id": "yarali",
+     "type": "rescue",
+     "title": "Yaralı kəşfiyyatçı",
+     "obj": "Yaralıya çat və ilk yardım göstər",
+     "at": {
+      "x": 120,
+      "z": 222,
+      "yaw": 0.6
+     },
+     "group": 2,
+     "waves": [
+      3,
+      3
+     ],
+     "waveFrom": {
+      "x": 192,
+      "z": 204,
+      "spread": 16,
+      "depth": 8
+     },
+     "cp": [
+      108,
+      230,
+      -2.3562
+     ],
+     "waveHint": "Düşmən yaralını aparmağa imkan vermir — əks-hücum! Mövqe tut.",
+     "radio": "Yaralının yanında [F] saxla — qanaxmanı dayandır."
+    },
+    {
+     "id": "evak",
+     "xt": "evac",
+     "type": "overwatch",
+     "title": "Meydançaya apar",
+     "obj": "Yaralını vertolyot meydançasına apar",
+     "groups": [
+      3,
+      4
+     ],
+     "stopR": 60,
+     "squad": {
+      "path": [
+       [
+        120,
+        222
+       ],
+       [
+        96,
+        232
+       ],
+       [
+        60,
+        238
+       ],
+       [
+        30,
+        236
+       ],
+       [
+        0,
+        232
+       ],
+       [
+        -24,
+        236
+       ],
+       [
+        -40,
+        236
+       ]
+      ],
+      "n": 1,
+      "speed": 1.7,
+      "hp": 100,
+      "limp": 1
+     },
+     "cp": [
+      108,
+      230,
+      1.7091
+     ],
+     "failText": "Yaralı həlak oldu — tapşırıq uğursuz oldu.",
+     "hint": "Yaralı atəş altında yerə yatır. Pusquları ondan əvvəl təmizlə — bağda və arxda düşmən var.",
+     "radio": "Yaralı ayağa qalxdı, amma yavaş gedir. Ondan uzaqlaşma!"
+    },
+    {
+     "id": "lz",
+     "type": "defend",
+     "title": "Vertolyot meydançası",
+     "obj": "Vertolyot gələnə qədər meydançanı saxla",
+     "target": {
+      "x": -46,
+      "z": 236
+     },
+     "group": 5,
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": 64,
+      "z": 230,
+      "spread": 22,
+      "depth": 10
+     },
+     "cp": [
+      -50,
+      242,
+      -1.4324
+     ],
+     "hint": "Vertolyot yoldadır. Düşmən şərqdən gəlir — meydançanı saxla.",
+     "radio": "Vertolyot 3 dəqiqəyə burada olacaq. Meydançanı saxla!"
+    }
+   ],
+   "spawns": {
+    "$fn": "sp4"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    8,
+    8,
+    7,
+    7
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · XİLAS",
+    "title": "Yaralı təxliyə edildi!",
+    "text": "Kəşfiyyatçı vertolyotla hospitala çatdırıldı. Heç kəs geridə qalmadı."
+   }
+  }
+ ],
+ "card": [
+  "Snayper",
+  "scope"
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [],
+ "war": {
+  "craters": 36,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 30,
+  "burnt": 0.1,
+  "intensity": 0.45
+ },
+ "backdrop": {
+  "y": 20,
+  "k": 1.2
+ },
+ "world": {
+  "minX": -300,
+  "maxX": 300,
+  "minZ": -300,
+  "maxZ": 300
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -640,
+   "x1": 640,
+   "z0": -640,
+   "z1": 640
+  },
+  "hbounds": {
+   "x0": -360,
+   "x1": 360,
+   "z0": -360,
+   "z1": 360
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#768043",
+   "grassB": "#83854b",
+   "grassC": "#667339",
+   "rockSlope": 0.7,
+   "rockA": "#8a837a",
+   "rockB": "#69635c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "baza",
+   "name": "Toplanma məntəqəsi",
+   "x": -212,
+   "z": 206,
+   "r": 44,
+   "h": 10,
+   "text": "Bölmənin toplanma məntəqəsi: çadırlar, sursat və vertolyot meydançası."
+  },
+  {
+   "id": "silsile",
+   "name": "Qartal qayası",
+   "x": -40,
+   "z": -162,
+   "r": 40,
+   "h": 14,
+   "text": "Kəndə və yola baxan sıldırım silsilə — snayper üçün ideal mövqe."
+  },
+  {
+   "id": "kend",
+   "name": "Kənd",
+   "x": 82,
+   "z": -16,
+   "r": 50,
+   "h": 12,
+   "text": "Düşmənin tutduğu kənd. Meydanda qərargah çadırı var."
+  },
+  {
+   "id": "cebhe",
+   "name": "Köhnə cəbhə xətti",
+   "x": -150,
+   "z": 108,
+   "r": 30,
+   "h": 8,
+   "text": "Köhnə səngərlər və minalanmış sahələr. Ərazi minalardan təmizlənməyib."
+  },
+  {
+   "id": "tepe",
+   "name": "Gözətçi təpəsi",
+   "x": 18,
+   "z": 150,
+   "r": 30,
+   "h": 12,
+   "text": "Təpədən şərq yaylası və düşmən artilleriyası görünür."
+  },
+  {
+   "id": "ferma",
+   "name": "Ferma",
+   "x": 112,
+   "z": 214,
+   "r": 28,
+   "h": 9,
+   "text": "Uçulmuş ferma. Kəşfiyyatçılarımızdan biri burada yaralanıb."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "brief": "Ssenari. Snayper tapşırığı. Qartal qayasındakı keşikçiləri səssiz zərərsizləşdir, kəndə baxan yuvaya çat və SVD ilə işarələnmiş üç hədəfi — komandiri, rabitəçini və pulemyotçunu vur. Hər atəş mövqeyini üzə çıxarır: aşkarlanma şkalası dolanda yuvanı minaatan atəşi ilə vururlar — ehtiyat yuvaya keç. Sonra kəndə girən dəstəmizi yuxarıdan qoru və geri çəkil. Yanında bir müşahidəçi olacaq.",
+ "facts": [
+  "Snayper cütü adətən iki nəfərdən ibarət olur: atıcı və müşahidəçi. Müşahidəçi məsafəni, küləyi ölçür və atəşi düzəldir.",
+  "SVD — 7,62×54 mm-lik özüdolan snayper tüfəngidir; PSO-1 nişangahı 4 dəfə böyüdür."
+ ],
+ "start": {
+  "x": -170,
+  "z": -226,
+  "yaw": -2.1754
+ },
+ "stages": [
+  {
+   "id": "keşik",
+   "title": "Silsilədəki keşikçilər",
+   "obj": "Qartal qayasındakı keşikçiləri zərərsizləşdir",
+   "group": 1,
+   "zone": [
+    -96,
+    -190
+   ],
+   "cp": [
+    -160,
+    -228,
+    -2.3097
+   ],
+   "hint": "Səsboğuculu tapança (2) səs salmır. Çömbəl və yaxından vur.",
+   "radio": "Silsilədə düşmən keşikçiləri var. Səs salma — kənd səni eşitməməlidir."
+  },
+  {
+   "id": "yuva",
+   "title": "Snayper yuvası",
+   "obj": "Kəndə baxan yuvaya çat",
+   "type": "reach",
+   "at": {
+    "x": -60,
+    "z": -150
+   },
+   "r": 4,
+   "cp": [
+    -96,
+    -190,
+    -2.4088
+   ],
+   "radio": "Yuva qayanın şərq tərəfindədir. Yerə yat və SVD-ni hazırla."
+  },
+  {
+   "id": "hedef",
+   "xt": "snipe",
+   "spawn": [
+    3,
+    4
+   ],
+   "title": "Üç hədəf",
+   "obj": "İşarələnmiş hədəfləri vur",
+   "at": {
+    "x": -60,
+    "z": -150
+   },
+   "hvt": 3,
+   "hvp": [
+    {
+     "x": 70,
+     "z": -5
+    },
+    {
+     "x": 83,
+     "z": -13
+    },
+    {
+     "x": 55,
+     "z": -25
+    }
+   ],
+   "alt": {
+    "x": -14,
+    "z": -176
+   },
+   "perShot": 0.3,
+   "cp": [
+    -63,
+    -152,
+    -2.3272
+   ],
+   "hint": "Hədəflər kənd meydanındadır (~200 m) və qırmızı işarə ilə göstərilir. Nişan al (sağ düymə), bir az yuxarı tut. Aşkarlanma şkalasına bax!",
+   "radio": "Meydanda üç hədəf: komandir, rabitəçi və pulemyotçu. Hamısını vur.",
+   "names": [
+    "Komandir",
+    "Rabitəçi",
+    "Pulemyotçu"
+   ]
+  },
+  {
+   "id": "deste",
+   "xt": "cover",
+   "type": "overwatch",
+   "title": "Dəstəni qoru",
+   "obj": "Kəndə girən dəstəmizi yuxarıdan qoru",
+   "groups": [
+    4,
+    5
+   ],
+   "stopR": 75,
+   "squad": {
+    "path": [
+     [
+      -176,
+      -14
+     ],
+     [
+      -130,
+      -12
+     ],
+     [
+      -60,
+      -12
+     ],
+     [
+      -20,
+      -12
+     ],
+     [
+      30,
+      -14
+     ],
+     [
+      56,
+      -12
+     ],
+     [
+      68,
+      -6
+     ]
+    ],
+    "n": 4,
+    "speed": 2.4,
+    "hp": 100
+   },
+   "cp": [
+    -63,
+    -152,
+    -2.3272
+   ],
+   "hint": "Dəstə atəş altında yerə yatır — onu atəşə tutanları vur.",
+   "radio": "Dəstə yola çıxdı. Kəndin girişini və damları izlə!"
+  },
+  {
+   "id": "cekil",
+   "title": "Geri çəkil",
+   "obj": "Silsilənin qərbinə çəkil",
+   "type": "reach",
+   "at": {
+    "x": -150,
+    "z": -232
+   },
+   "r": 10,
+   "cp": [
+    -63,
+    -152,
+    0.8319
+   ],
+   "radio": "Kənd bizimdir. Yaxşı iş idi — çəkilmə nöqtəsinə gəl."
+  }
+ ],
+ "tod": [
+  7,
+  7,
+  7,
+  8,
+  8
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": -20,
+  "z": -60,
+  "r": 200,
+  "h": 90,
+  "look": [
+   40,
+   10,
+   -40
+  ]
+ },
+ "victory": {
+  "eyebrow": "XÜSUSİ TAPŞIRIQ · SNAYPER",
+  "title": "Qartal yuvası tamamlandı!",
+  "text": "Komandir, rabitəçi və pulemyotçu vuruldu, dəstə kəndi itkisiz ələ keçirdi."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ }
+}

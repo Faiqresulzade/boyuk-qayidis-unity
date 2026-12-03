@@ -1,0 +1,366 @@
+{
+ "mapId": "murovdag",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 13,
+ "rain": 0,
+ "start": {
+  "x": 11,
+  "z": -112,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    11,
+    -112
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 11,
+   "z": -112
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 14.8,
+   "z": -113.5,
+   "y": 157.3145,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 14.175,
+    "minY": 157.0145,
+    "minZ": -113.875,
+    "maxX": 15.425,
+    "maxY": 157.9745,
+    "maxZ": -113.125,
+    "cover": "low",
+    "id": 587,
+    "stamp": 990960,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 76.5414,
+   "z": 79.9431,
+   "y": 32.0037,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 75.9164,
+    "minY": 31.7037,
+    "minZ": 79.5681,
+    "maxX": 77.1664,
+    "maxY": 32.6637,
+    "maxZ": 80.3181,
+    "cover": "low",
+    "id": 588,
+    "stamp": 909530,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 16.7303,
+   "z": -109.8697,
+   "y": 152.9242,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 16.1053,
+    "minY": 152.6242,
+    "minZ": -110.2447,
+    "maxX": 17.3553,
+    "maxY": 153.5842,
+    "maxZ": -109.4947,
+    "cover": "low",
+    "id": 589,
+    "stamp": 990785,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -20,
+   "y": 9.1483,
+   "z": 150,
+   "text": "44 günlük Vətən müharibəsi 27 sentyabr 2020-ci ildə başladı. Elə həmin gün Murov zirvəsi azad edildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 110,
+   "y": 43.8605,
+   "z": 40,
+   "text": "Kəlbəcər 2 aprel 1993-cü ildə işğal edildi; 25 noyabr 2020-ci ildə döyüşsüz qaytarıldı.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -120,
+   "y": 60.5079,
+   "z": 20,
+   "text": "Murovdağ silsiləsi təxminən 70 km uzanır; ən hündür zirvəsi Gamış dağıdır (3724 m).",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": 40,
+   "y": 95.0045,
+   "z": -60,
+   "text": "Göygöl gölü 1139-cu il zəlzələsi zamanı Kəpəz dağının uçqunu nəticəsində yaranıb.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -70,
+   "y": 118.3149,
+   "z": -80,
+   "text": "Tərtər çayı Kəlbəcər rayonunun dağlarından başlayır.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 7.3812,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 14.5303,
+  "z": -108.4697,
+  "yaw": -1.5177
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 15.524712161190061,
+   "z": -112.09070234655414
+  },
+  {
+   "name": "Elvin",
+   "x": 14.87241837841497,
+   "z": -112.61653962191036
+  },
+  {
+   "name": "Ramil",
+   "x": 13.978084217157614,
+   "z": -112.4199030217619
+  },
+  {
+   "name": "Tural",
+   "x": 15.934048795848325,
+   "z": -112.90760106229821
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 14.5303,
+   "y": 150.7528,
+   "z": -108.4697
+  },
+  "yaw": -1.5177342887320573,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

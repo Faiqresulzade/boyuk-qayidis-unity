@@ -1,0 +1,1224 @@
+{
+ "id": "ter",
+ "name": "Tərtərçay",
+ "special": true,
+ "tank": true,
+ "apc": true,
+ "order": 101,
+ "opTitle": "Çay keçidi",
+ "spSub": "SSENARİ · BTR-82A",
+ "spOcc": "<div><small>Texnika</small>BTR-82A</div><div class=\"lib\"><small>Silahlar</small>2A72 · PKTM</div>",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "40.35°N 47.00°E",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2082,
+ "drones": 0,
+ "rpg": 0,
+ "missions": [
+  {
+   "id": "texliye",
+   "title": "Təxliyə",
+   "scenario": true,
+   "brief": "Ssenari. Kəşfiyyat qrupumuz çayın şimal sahilindəki kənddə mühasirədədir, aralarında yaralılar var. Körpü dağılıb, kəndə yalnız çayı üzərək çatmaq olar. BTR-82A ilə kəndə tələs, yaralıları götür və onları cənub sahilindəki səhra hospitalına çatdır. Diqqət: vaxt azdır.",
+   "start": {
+    "x": -74,
+    "z": 236,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "kende",
+     "type": "reach",
+     "at": {
+      "x": -140,
+      "z": -93
+     },
+     "r": 22,
+     "timer": 300,
+     "failText": "Vaxtında çatmadın — kəşfiyyat qrupu mövqeyi saxlaya bilmədi.",
+     "cp": [
+      -132,
+      -83,
+      3.1416
+     ],
+     "title": "Kəndə tələs",
+     "obj": "Çayı keç və kəndin mərkəzinə çat",
+     "radio": "«Şahin», kəşfiyyat qrupu kömək istəyir! Kəndə tələs — çayı qərbdən keç.",
+     "hint": "Kənddə yaşıl tüstü ilə işarələnmiş yerdə dayan."
+    },
+    {
+     "id": "yarali",
+     "bt": "load",
+     "at": {
+      "x": -140,
+      "z": -93
+     },
+     "r": 12,
+     "n": 6,
+     "from": {
+      "x": -151,
+      "z": -106
+     },
+     "waves": [
+      [
+       -160,
+       -194
+      ],
+      [
+       -230,
+       -124
+      ],
+      [
+       -100,
+       -184
+      ],
+      [
+       -210,
+       -174
+      ]
+     ],
+     "cp": [
+      -132,
+      -83,
+      3.1416
+     ],
+     "title": "Yaralılar",
+     "obj": "Yerində dayan — yaralılar BTR-ə minsin",
+     "radio": "Biz buradayıq! Yaralıları çıxarırıq — bizi örtün!"
+    },
+    {
+     "id": "hospital",
+     "type": "reach",
+     "at": {
+      "x": 170,
+      "z": 238
+     },
+     "r": 24,
+     "timer": 330,
+     "failText": "Yaralılar vaxtında hospitala çatdırılmadı. Yenidən cəhd et.",
+     "cp": [
+      -132,
+      -83,
+      3.1416
+     ],
+     "title": "Səhra hospitalı",
+     "obj": "Yaralıları cənub sahilindəki hospitala çatdır",
+     "radio": "Hamı BTR-dədir! Hospitala tələs — yaralıların vəziyyəti ağırdır.",
+     "hint": "Körpünün yanında raket qurğusu var — çayı ondan uzaqda keç."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "tk": {
+    "SP": {
+     "x": -86,
+     "z": 252,
+     "r": 22
+    },
+    "AT": [
+     {
+      "k": "at2",
+      "x": 54,
+      "z": -11.5395,
+      "yaw": 3.1416,
+      "group": 7,
+      "stage": 2,
+      "range": 230
+     }
+    ]
+   },
+   "vehicles": [],
+   "tod": [
+    10,
+    12,
+    15
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · BTR ƏMƏLİYYATI",
+    "title": "Yaralılar xilas edildi!",
+    "text": "BTR-82A mühasirədəki kəndə çatdı, yaralıları düşmən atəşi altında götürdü və onları vaxtında səhra hospitalına çatdırdı."
+   }
+  },
+  {
+   "id": "pusqu",
+   "title": "Pusqu",
+   "scenario": true,
+   "brief": "Ssenari. Kəşfiyyatın məlumatına görə, səhər tezdən düşmənin təchizat kolonu — BTR-in müşayiəti ilə yük maşınları — şimal sahilindəki yolla cəbhəyə gedəcək. Çayı şərqdən keç, yolun yanında pusqu qur və kolonu keçidə çatmamış məhv et. Sonra desantı meşəliyə apar: orada düşmənin top batareyası var.",
+   "start": {
+    "x": 207,
+    "z": 114,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "movqe",
+     "type": "reach",
+     "at": {
+      "x": 228,
+      "z": -36
+     },
+     "r": 18,
+     "cp": [
+      228,
+      -36,
+      0
+     ],
+     "title": "Pusqu mövqeyi",
+     "obj": "Çayı keç və yolun yanındakı mövqeyə çat",
+     "radio": "«Şahin», kolon yola çıxıb. Çayı keç və yolun yanında mövqe tut.",
+     "hint": "Mövqe yolun cənubundadır — ağacların arxasında gizlən."
+    },
+    {
+     "id": "kolon",
+     "bt": "intercept",
+     "targets": [
+      "cv1",
+      "cv2",
+      "cv3",
+      "cv4"
+     ],
+     "end": {
+      "x": 20,
+      "z": -49.0453
+     },
+     "failText": "Kolon keçidə çatdı — düşmən təchizatı cəbhəyə çatdırdı.",
+     "cp": [
+      8,
+      -138,
+      3.1416
+     ],
+     "title": "Kolon",
+     "obj": "Kolonu keçidə çatmamış məhv et",
+     "radio": "Kolon gəlir! Əvvəlcə müşayiət BTR-ini vur, sonra yük maşınlarını.",
+     "hint": "Yük maşınlarına OFZ, BTR-ə BT mərmisi. Kolon keçidə çatsa, tapşırıq uğursuz olacaq."
+    },
+    {
+     "id": "desant",
+     "bt": "drop",
+     "at": {
+      "x": -12,
+      "z": -168
+     },
+     "r": 14,
+     "post": {
+      "x": -34,
+      "z": -222
+     },
+     "pts": [
+      [
+       -22.4736,
+       -193.6635
+      ],
+      [
+       -27.2603,
+       -190.0458
+      ],
+      [
+       -32.7867,
+       -192.3823
+      ],
+      [
+       -33.5264,
+       -198.3365
+      ],
+      [
+       -28.7397,
+       -201.9542
+      ],
+      [
+       -23.2133,
+       -199.6177
+      ]
+     ],
+     "cp": [
+      8,
+      -138,
+      3.1416
+     ],
+     "title": "Desant",
+     "obj": "Desantı meşəliyin cənubuna çatdır",
+     "radio": "Kolon məhv edildi! İndi top batareyasıdır — desantı meşəliyə apar.",
+     "hint": "Sarı tüstü ilə işarələnmiş yerdə dayan."
+    },
+    {
+     "id": "batareya",
+     "group": 9,
+     "zone": [
+      -34,
+      -222
+     ],
+     "targets": [
+      "gn1",
+      "gn2",
+      "at3"
+     ],
+     "cp": [
+      8,
+      -138,
+      3.1416
+     ],
+     "title": "Top batareyası",
+     "obj": "Meşəlikdəki topları və raket qurğusunu məhv et",
+     "radio": "Desant hücumdadır! Topları susdur — onlar bizim mövqeləri atəşə tutur.",
+     "hint": "Toplar ağacların arasındadır. Raket buraxılsa, tüstü at."
+    },
+    {
+     "id": "geri",
+     "bt": "board",
+     "cp": [
+      8,
+      -138,
+      3.1416
+     ],
+     "title": "Dəstəni götür",
+     "obj": "Dəstəyə yaxınlaş və dayan — desant BTR-ə minsin",
+     "radio": "Batareya məhv edildi! Dəstəni götür."
+    },
+    {
+     "id": "qayit",
+     "type": "reach",
+     "at": {
+      "x": 60,
+      "z": 75.6839
+     },
+     "r": 24,
+     "cp": [
+      8,
+      -138,
+      3.1416
+     ],
+     "title": "Geri qayıt",
+     "obj": "Çayı keç və cənub sahilinə qayıt",
+     "radio": "Hamı BTR-dədir. Çayı keç və öz sahilimizə qayıt — çayın yanında raket qurğusu ola bilər."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "tk": {
+    "SP": {
+     "x": 205,
+     "z": 128,
+     "r": 18
+    },
+    "AT": [
+     {
+      "k": "at3",
+      "x": -20,
+      "z": -206,
+      "yaw": -2.7547,
+      "group": 9,
+      "stage": 3,
+      "range": 230
+     },
+     {
+      "k": "at4",
+      "x": 100,
+      "z": -21.5409,
+      "yaw": 3.1416,
+      "group": 10,
+      "stage": 5,
+      "range": 240
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "key": "cv1",
+     "type": "btr",
+     "x": 272,
+     "z": -70.564,
+     "yaw": 1.5708,
+     "group": 8,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       272,
+       -70.564
+      ],
+      [
+       260,
+       -66.6379
+      ],
+      [
+       248,
+       -62.8049
+      ],
+      [
+       236,
+       -59.3778
+      ],
+      [
+       224,
+       -56.6121
+      ],
+      [
+       212,
+       -54.6748
+      ],
+      [
+       200,
+       -53.6244
+      ],
+      [
+       188,
+       -53.4065
+      ],
+      [
+       176,
+       -53.8643
+      ],
+      [
+       164,
+       -54.763
+      ],
+      [
+       152,
+       -55.8245
+      ],
+      [
+       140,
+       -56.7683
+      ],
+      [
+       128,
+       -57.3517
+      ],
+      [
+       116,
+       -57.4046
+      ],
+      [
+       104,
+       -56.8549
+      ],
+      [
+       92,
+       -55.7387
+      ],
+      [
+       80,
+       -54.1962
+      ],
+      [
+       68,
+       -52.4529
+      ],
+      [
+       56,
+       -50.7884
+      ],
+      [
+       44,
+       -49.4973
+      ],
+      [
+       32,
+       -48.8482
+      ],
+      [
+       26,
+       -48.8317
+      ]
+     ],
+     "dismount": 3
+    },
+    {
+     "key": "cv2",
+     "type": "truck",
+     "x": 286,
+     "z": -74.822,
+     "yaw": 1.5708,
+     "group": 8,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       286,
+       -74.822
+      ],
+      [
+       274,
+       -71.204
+      ],
+      [
+       262,
+       -67.2947
+      ],
+      [
+       250,
+       -63.4235
+      ],
+      [
+       238,
+       -59.909
+      ],
+      [
+       226,
+       -57.0188
+      ],
+      [
+       214,
+       -54.9363
+      ],
+      [
+       202,
+       -53.7389
+      ],
+      [
+       190,
+       -53.3906
+      ],
+      [
+       178,
+       -53.7503
+      ],
+      [
+       166,
+       -54.5941
+      ],
+      [
+       154,
+       -55.6484
+      ],
+      [
+       142,
+       -56.6302
+      ],
+      [
+       130,
+       -57.2878
+      ],
+      [
+       118,
+       -57.437
+      ],
+      [
+       106,
+       -56.9882
+      ],
+      [
+       94,
+       -55.9593
+      ],
+      [
+       82,
+       -54.4742
+      ],
+      [
+       70,
+       -52.746
+      ],
+      [
+       58,
+       -51.0477
+      ],
+      [
+       46,
+       -49.6745
+      ],
+      [
+       34,
+       -48.9021
+      ],
+      [
+       26,
+       -48.8317
+      ]
+     ],
+     "name": "Yük maşını"
+    },
+    {
+     "key": "cv3",
+     "type": "truck",
+     "x": 300,
+     "z": -78.28,
+     "yaw": 1.5708,
+     "group": 8,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       300,
+       -78.28
+      ],
+      [
+       288,
+       -75.3749
+      ],
+      [
+       276,
+       -71.8359
+      ],
+      [
+       264,
+       -67.9526
+      ],
+      [
+       252,
+       -64.0521
+      ],
+      [
+       240,
+       -60.4577
+      ],
+      [
+       228,
+       -57.4481
+      ],
+      [
+       216,
+       -55.2226
+      ],
+      [
+       204,
+       -53.8771
+      ],
+      [
+       192,
+       -53.3945
+      ],
+      [
+       180,
+       -53.6499
+      ],
+      [
+       168,
+       -54.4311
+      ],
+      [
+       156,
+       -55.4703
+      ],
+      [
+       144,
+       -56.483
+      ],
+      [
+       132,
+       -57.2096
+      ],
+      [
+       120,
+       -57.4526
+      ],
+      [
+       108,
+       -57.1051
+      ],
+      [
+       96,
+       -56.167
+      ],
+      [
+       84,
+       -54.7453
+      ],
+      [
+       72,
+       -53.0398
+      ],
+      [
+       60,
+       -51.3161
+      ],
+      [
+       48,
+       -49.8686
+      ],
+      [
+       36,
+       -48.979
+      ],
+      [
+       26,
+       -48.8317
+      ]
+     ],
+     "name": "Yük maşını"
+    },
+    {
+     "key": "cv4",
+     "type": "truck",
+     "x": 314,
+     "z": -80.5868,
+     "yaw": 1.5708,
+     "group": 8,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       314,
+       -80.5868
+      ],
+      [
+       302,
+       -78.6861
+      ],
+      [
+       290,
+       -75.91
+      ],
+      [
+       278,
+       -72.4582
+      ],
+      [
+       266,
+       -68.6101
+      ],
+      [
+       254,
+       -64.6893
+      ],
+      [
+       242,
+       -61.0229
+      ],
+      [
+       230,
+       -57.8995
+      ],
+      [
+       218,
+       -55.5336
+      ],
+      [
+       206,
+       -54.0396
+      ],
+      [
+       194,
+       -53.419
+      ],
+      [
+       182,
+       -53.5642
+      ],
+      [
+       170,
+       -54.2754
+      ],
+      [
+       158,
+       -55.2913
+      ],
+      [
+       146,
+       -56.3276
+      ],
+      [
+       134,
+       -57.1177
+      ],
+      [
+       122,
+       -57.4514
+      ],
+      [
+       110,
+       -57.2054
+      ],
+      [
+       98,
+       -56.3611
+      ],
+      [
+       86,
+       -55.0083
+      ],
+      [
+       74,
+       -53.333
+      ],
+      [
+       62,
+       -51.5923
+      ],
+      [
+       50,
+       -50.0783
+      ],
+      [
+       38,
+       -49.0778
+      ],
+      [
+       26,
+       -48.8317
+      ]
+     ],
+     "name": "Yük maşını"
+    },
+    {
+     "key": "gn1",
+     "type": "artillery",
+     "x": -40,
+     "z": -226,
+     "yaw": -2.9524,
+     "group": 9,
+     "target": true
+    },
+    {
+     "key": "gn2",
+     "type": "artillery",
+     "x": -24,
+     "z": -232,
+     "yaw": -2.9524,
+     "group": 9,
+     "target": true
+    }
+   ],
+   "tod": [
+    15,
+    12,
+    12,
+    6,
+    6,
+    7
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · BTR ƏMƏLİYYATI",
+    "title": "Pusqu uğurlu oldu!",
+    "text": "Təchizat kolonu keçidə çatmamış məhv edildi, desant top batareyasını susdurdu və BTR-82A öz sahilinə qayıtdı."
+   }
+  }
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": 36,
+   "z": -42,
+   "yaw": 3.1416,
+   "group": 1,
+   "target": true
+  },
+  {
+   "key": "ca1",
+   "type": "btr",
+   "x": 24,
+   "z": -316,
+   "yaw": 0,
+   "group": 4,
+   "target": true,
+   "stage": 5,
+   "once": 1,
+   "dismount": 3,
+   "path": [
+    [
+     24,
+     -316
+    ],
+    [
+     30,
+     -250
+    ],
+    [
+     24,
+     -190
+    ],
+    [
+     44,
+     -140
+    ],
+    [
+     86,
+     -118
+    ]
+   ]
+  },
+  {
+   "key": "ca2",
+   "type": "btr",
+   "x": 64,
+   "z": -318,
+   "yaw": 0,
+   "group": 4,
+   "target": true,
+   "stage": 5,
+   "once": 1,
+   "dismount": 3,
+   "path": [
+    [
+     64,
+     -318
+    ],
+    [
+     74,
+     -262
+    ],
+    [
+     92,
+     -206
+    ],
+    [
+     108,
+     -160
+    ]
+   ]
+  },
+  {
+   "key": "ca3",
+   "type": "truck",
+   "name": "Yük maşını",
+   "x": 2,
+   "z": -312,
+   "yaw": 0,
+   "group": 4,
+   "target": true,
+   "stage": 5,
+   "once": 1,
+   "dismount": 4,
+   "speed": 5.5,
+   "path": [
+    [
+     2,
+     -312
+    ],
+    [
+     18,
+     -262
+    ],
+    [
+     20,
+     -206
+    ],
+    [
+     34,
+     -170
+    ]
+   ]
+  }
+ ],
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.4,
+  "ruinFires": 2,
+  "rubble": 24,
+  "burnt": 0.1,
+  "intensity": 0.55
+ },
+ "backdrop": {
+  "y": -6,
+  "k": 0.5
+ },
+ "world": {
+  "minX": -320,
+  "maxX": 320,
+  "minZ": -320,
+  "maxZ": 320
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -640,
+   "x1": 640,
+   "z0": -640,
+   "z1": 640
+  },
+  "hbounds": {
+   "x0": -360,
+   "x1": 360,
+   "z0": -360,
+   "z1": 360
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#6f7c43",
+   "grassB": "#7d8048",
+   "grassC": "#5e6e3a",
+   "rockSlope": 0.8,
+   "rockA": "#86807a",
+   "rockB": "#66615c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "toplanma",
+   "name": "Toplanma məntəqəsi",
+   "x": -108,
+   "z": 262,
+   "r": 46,
+   "h": 10,
+   "text": "Motoatıcı bölüyün toplanma məntəqəsi. BTR burada dayananda təmir olunur, sursat və tüstü qumbaraları doldurulur."
+  },
+  {
+   "id": "korpu",
+   "name": "Dağılmış körpü",
+   "x": 20,
+   "z": 61.9547,
+   "r": 22,
+   "h": 9,
+   "text": "Ssenari: düşmən geri çəkilərkən körpünü partladıb. Tank çayı keçə bilmir, amma BTR-82A üzərək o biri sahilə çıxa bilər."
+  },
+  {
+   "id": "cay",
+   "name": "Tərtərçay",
+   "x": -60,
+   "z": 33.9014,
+   "r": 24,
+   "h": 7,
+   "text": "Tərtərçay Kür çayının sol qoludur. Uzunluğu 184 km-dir, Kəlbəcər, Tərtər və Bərdə rayonlarından keçir. Çayın üzərində 1976-cı ildə tikilmiş Sərsəng su anbarı var."
+  },
+  {
+   "id": "kend",
+   "name": "Sahil kəndi",
+   "x": -150,
+   "z": -124,
+   "r": 52,
+   "h": 12,
+   "text": "Çayın şimal sahilindəki kənd: daş hasarlar, bağlar və dar küçələr."
+  },
+  {
+   "id": "hospital",
+   "name": "Səhra hospitalı",
+   "x": 170,
+   "z": 250,
+   "r": 34,
+   "h": 9,
+   "text": "Yaralılara ilk yardım burada göstərilir, sonra onlar arxadakı hospitallara aparılır."
+  }
+ ],
+ "bt": {
+  "wl": 0,
+  "cur": 0.45
+ },
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": []
+ },
+ "brief": "Ssenari. Düşmən geri çəkilərkən Tərtərçay üzərindəki körpünü partladıb, çayın şimal sahilində isə keçid məntəqəsi və təpədə müşahidə postu qurub. BTR-82A ilə çayı üzərək keç, keçid məntəqəsini və BTR-i məhv et, sonra desantı təpənin ətəyinə çatdır və postun alınmasında onu topla dəstəklə. Dəstəni geri götür və düşmənin əks-hücumunu dəf et. Toplanma məntəqəsində BTR təmir olunur və sursat doldurulur.",
+ "facts": [
+  "BTR-82A səkkiz təkərli zirehli transportyordur. Qülləsində 30 mm-lik 2A72 avtomatik topu və 7,62 mm-lik PKTM pulemyotu var.",
+  "BTR-82A üzə bilir: suda onu su-reaktiv hərəkətverici irəli aparır.",
+  "Azərbaycan Ordusu BTR-82A zirehli transportyorlarından istifadə edir.",
+  "Tərtərçay Kür çayının sol qoludur; uzunluğu 184 km-dir."
+ ],
+ "start": {
+  "x": -70,
+  "z": 300,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "kecid",
+   "type": "reach",
+   "at": {
+    "x": -118,
+    "z": -42.139
+   },
+   "r": 20,
+   "cp": [
+    -110,
+    -44.1926,
+    4.7124
+   ],
+   "title": "Çayı keç",
+   "obj": "Çayı üzərək keç və şimal sahilinə çıx",
+   "radio": "«Şahin», bura «Qərargah». Körpü partladılıb — çayı üzərək keç. Keçid məntəqəsi görməsin deyə qərbdən keç.",
+   "hint": "BTR-82A üzə bilir: çaya gir, suda yavaş gedir. Sahildən çıxanda dayanma."
+  },
+  {
+   "id": "menteqe",
+   "group": 1,
+   "zone": [
+    20,
+    -22
+   ],
+   "targets": [
+    "btr1"
+   ],
+   "cp": [
+    40,
+    -46,
+    5.4978
+   ],
+   "title": "Keçid məntəqəsi",
+   "obj": "Körpünün şimal ucundakı məntəqəni təmizlə və BTR-i məhv et",
+   "radio": "Şimal sahilindəyik. Keçid məntəqəsi şərqdədir: səngərlər və BTR. Diqqətli ol!",
+   "hint": "Piyadaya qarşı OFZ və PKTM, BTR-ə qarşı BT mərmisi işlət. Atəşi basılı saxla — top növbə ilə vurur."
+  },
+  {
+   "id": "desant",
+   "bt": "drop",
+   "at": {
+    "x": 118,
+    "z": -112
+   },
+   "r": 14,
+   "post": {
+    "x": 150,
+    "z": -172
+   },
+   "pts": [
+    [
+     139.5264,
+     -147.6635
+    ],
+    [
+     134.7397,
+     -144.0458
+    ],
+    [
+     129.2133,
+     -146.3823
+    ],
+    [
+     128.4736,
+     -152.3365
+    ],
+    [
+     133.2603,
+     -155.9542
+    ],
+    [
+     138.7867,
+     -153.6177
+    ]
+   ],
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Desant",
+   "obj": "Desantı təpənin ətəyinə çatdır",
+   "radio": "Məntəqə susduruldu. İndi desantı təpənin ətəyinə apar — postu onlar alacaq.",
+   "hint": "Sarı tüstü ilə işarələnmiş yerdə dayan — dəstə BTR-dən düşəcək."
+  },
+  {
+   "id": "tepe",
+   "group": 2,
+   "zone": [
+    150,
+    -172
+   ],
+   "targets": [
+    "at1"
+   ],
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Müşahidə postu",
+   "obj": "Desanta təpədəki postu almağa kömək et",
+   "radio": "Desant hücuma keçdi! Onları topla dəstəklə — əvvəlcə pulemyotu və qumbaraatanları susdur.",
+   "hint": "Bütün dəstə yaralansa, tapşırıq uğursuz olacaq. Təpədə tankəleyhinə raket də var — tüstüdən istifadə et."
+  },
+  {
+   "id": "geri",
+   "bt": "board",
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Dəstəni götür",
+   "obj": "Dəstəyə yaxınlaş və dayan — desant BTR-ə minsin",
+   "radio": "Post alındı! Dəstəni götür — əks-hücum gözlənilir."
+  },
+  {
+   "id": "eks",
+   "type": "destroy",
+   "targets": [
+    "ca1",
+    "ca2",
+    "ca3"
+   ],
+   "group": 4,
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Əks-hücum",
+   "obj": "Şimaldan gələn BTR-ləri və yük maşınını məhv et",
+   "radio": "Düşmən əks-hücuma keçir! Şimaldan iki BTR və desantlı yük maşını gəlir.",
+   "hint": "BTR-ləri BT mərmisi ilə yandan vur. Onların desantını OFZ ilə dağıt."
+  }
+ ],
+ "tod": [
+  7,
+  7,
+  8,
+  8,
+  9,
+  10
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": 80,
+  "z": 145.9547,
+  "r": 170,
+  "h": 60,
+  "look": [
+   20,
+   4,
+   25.9547
+  ]
+ },
+ "victory": {
+  "eyebrow": "SSENARİ · BTR ƏMƏLİYYATI",
+  "title": "Çay keçildi!",
+  "text": "BTR-82A çayı üzərək keçdi və keçid məntəqəsini susdurdu, desant müşahidə postunu aldı, düşmənin əks-hücumu dəf edildi."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ },
+ "tk": {
+  "SP": {
+   "$ref": "$.missions[0].tk.SP"
+  },
+  "AT": [
+   {
+    "k": "at1",
+    "x": 136,
+    "z": -170,
+    "yaw": 2.6516,
+    "group": 2,
+    "stage": 3,
+    "range": 250
+   }
+  ]
+ }
+}

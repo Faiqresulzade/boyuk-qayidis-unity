@@ -1,0 +1,415 @@
+{
+ "mapId": "gedebey",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 8,
+ "rain": 0,
+ "start": {
+  "x": -78,
+  "z": -138,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    -78,
+    -138
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -78,
+   "z": -138
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -74.2,
+   "z": -139.5,
+   "y": 71.8087,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -74.825,
+    "minY": 71.5087,
+    "minZ": -139.875,
+    "maxX": -73.575,
+    "maxY": 72.4687,
+    "maxZ": -139.125,
+    "cover": "low",
+    "id": 1001,
+    "stamp": 5782710,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 41.3651,
+   "z": 91.0444,
+   "y": 25.0428,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 40.7401,
+    "minY": 24.7428,
+    "minZ": 90.6694,
+    "maxX": 41.9901,
+    "maxY": 25.7028,
+    "maxZ": 91.4194,
+    "cover": "low",
+    "id": 1002,
+    "stamp": 5722999,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -77.2821,
+   "z": -151.8136,
+   "y": 72.9972,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -77.9071,
+    "minY": 72.6972,
+    "minZ": -152.1886,
+    "maxX": -76.6571,
+    "maxY": 73.6572,
+    "maxZ": -151.4386,
+    "cover": "low",
+    "id": 1003,
+    "stamp": 5782693,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -72.8,
+   "z": -136.4,
+   "y": 71.4331,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -73.425,
+    "minY": 71.1331,
+    "minZ": -136.775,
+    "maxX": -72.175,
+    "maxY": 72.0931,
+    "maxZ": -136.025,
+    "cover": "low",
+    "id": 1004,
+    "stamp": 5782710,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 130,
+   "y": 39.8487,
+   "z": 80,
+   "text": "Siemens 1873-cü ildə Gədəbəy mədənlərində filizi daşımaq üçün atla işləyən asma yol qurdu.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": -120,
+   "y": 48.209,
+   "z": 150,
+   "text": "Qalakənd zavodunda elektroliz yolu ilə qızıl və gümüş də alınırdı.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -150,
+   "y": 49.9123,
+   "z": -20,
+   "text": "Zavodların ən məhsuldar ili 1900-cü il oldu.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": 120,
+   "y": 61.7388,
+   "z": -110,
+   "text": "Zavodlar 1914-cü ildə, Birinci Dünya müharibəsinin başlanğıcında dayandı; 1920-ci ildə milliləşdirildi.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -40,
+   "y": 46.5962,
+   "z": -170,
+   "text": "Gədəbəy–Qalakənd dəmir yolu 1915-ci ildə bağlandı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 2.0729,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -75,
+  "z": -135,
+  "yaw": -1.5182
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -77.4228003593714,
+   "z": -136.04368896941116
+  },
+  {
+   "name": "Elvin",
+   "x": -78.25864765361135,
+   "z": -132.22489361111806
+  },
+  {
+   "name": "Ramil",
+   "x": -80.39253627839555,
+   "z": -134.71618230113708
+  },
+  {
+   "name": "Tural",
+   "x": -81.38064234110351,
+   "z": -138.2691594202359
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -75,
+   "y": 71.4922,
+   "z": -135
+  },
+  "yaw": -1.5182132651839548,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

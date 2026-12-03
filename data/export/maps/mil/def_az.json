@@ -1,0 +1,1041 @@
+{
+ "id": "mil",
+ "name": "Mil düzü",
+ "special": true,
+ "tank": true,
+ "order": 100,
+ "opTitle": "Zirehli yarma",
+ "spSub": "SSENARİ · T-72B TANKI",
+ "spOcc": "<div><small>Tank</small>T-72B</div><div class=\"lib\"><small>Silahlar</small>2A46M · PKT · «Tuça»</div>",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "39.75°N 47.45°E",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2072,
+ "drones": 0,
+ "rpg": 0,
+ "missions": [
+  {
+   "id": "kolon",
+   "title": "Təchizat kolonu",
+   "scenario": true,
+   "brief": "Ssenari. Kəndə sursat və yanacaq aparan kolon Mil düzündən keçməlidir. Kəşfiyyat yol boyu pusqular, fermada tankəleyhinə raket komandası və təpənin arxasında düşmən tankları gördü. T-72B ilə kolonu müşayiət et: pusquları vaxtında susdur və kolonu kəndin girişinə çatdır.",
+   "start": {
+    "x": 8.8601,
+    "z": 276,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "kolon1",
+     "type": "escort",
+     "groups": [
+      5
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck",
+       "truck"
+      ],
+      "speed": 5,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        2.3785,
+        262
+       ],
+       [
+        2.4145,
+        250
+       ],
+       [
+        2.9693,
+        238
+       ],
+       [
+        4.1009,
+        226
+       ],
+       [
+        5.8228,
+        214
+       ],
+       [
+        8.1024,
+        202
+       ],
+       [
+        10.8622,
+        190
+       ],
+       [
+        13.9843,
+        178
+       ],
+       [
+        17.3167,
+        166
+       ],
+       [
+        20.6829,
+        154
+       ],
+       [
+        21.7798,
+        150
+       ]
+      ]
+     },
+     "waitR": 130,
+     "stopR": 62,
+     "failText": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+     "cp": [
+      8.8601,
+      276,
+      0
+     ],
+     "title": "Yola çıxış",
+     "obj": "Kolonu kanala qədər müşayiət et",
+     "radio": "«Polad», kolon hazırdır. Onun qabağında get və yolu təmizlə.",
+     "hint": "Kolon düşməni görəndə dayanır — təhlükəni aradan qaldır. Kolondan çox uzaqlaşma."
+    },
+    {
+     "id": "ferma",
+     "type": "destroy",
+     "targets": [
+      "at2",
+      "tank5"
+     ],
+     "cp": [
+      25.0073,
+      160,
+      0
+     ],
+     "title": "Ferma",
+     "obj": "Fermadakı raket qurğusunu və tankı məhv et",
+     "radio": "Fermadan raket buraxıldı! Orada tank da var.",
+     "hint": "Ferma yoldan qərbdədir. Binaların arxasından yaxınlaş."
+    },
+    {
+     "id": "kolon2",
+     "type": "escort",
+     "groups": [
+      6
+     ],
+     "convoy": {
+      "types": {
+       "$ref": "$.missions[0].stages[0].convoy.types"
+      },
+      "speed": 5,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        21.7798,
+        150
+       ],
+       [
+        24.8942,
+        138
+       ],
+       [
+        27.5972,
+        126
+       ],
+       [
+        29.7121,
+        114
+       ],
+       [
+        31.0876,
+        102
+       ],
+       [
+        31.6072,
+        90
+       ],
+       [
+        31.1969,
+        78
+       ],
+       [
+        29.8305,
+        66
+       ],
+       [
+        27.5315,
+        54
+       ],
+       [
+        24.3725,
+        42
+       ],
+       [
+        20.4712,
+        30
+       ],
+       [
+        18.2898,
+        24
+       ]
+      ]
+     },
+     "waitR": 130,
+     "stopR": 62,
+     "failText": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+     "cp": [
+      32.5216,
+      137.0502,
+      0
+     ],
+     "title": "Köhnə səngərlər",
+     "obj": "Kolonu köhnə səngər xəttindən keçir",
+     "radio": "Yol açıqdır. Kolon kanalı keçir — köhnə səngərlərdə pusqu ola bilər."
+    },
+    {
+     "id": "hucum",
+     "type": "destroy",
+     "targets": [
+      "tank6",
+      "tank7"
+     ],
+     "cp": [
+      29.7701,
+      46,
+      0
+     ],
+     "title": "Tank hücumu",
+     "obj": "Təpədən enən iki tankı məhv et",
+     "radio": "Təpədən iki düşmən tankı enir! Kolon dayandı.",
+     "hint": "Tanklarla kolonun arasına keç. Yandan vurmağa çalış."
+    },
+    {
+     "id": "kolon3",
+     "type": "escort",
+     "groups": [
+      7
+     ],
+     "convoy": {
+      "types": {
+       "$ref": "$.missions[0].stages[0].convoy.types"
+      },
+      "speed": 5,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        18.2898,
+        24
+       ],
+       [
+        13.578,
+        12
+       ],
+       [
+        8.5672,
+        0
+       ],
+       [
+        3.4673,
+        -12
+       ],
+       [
+        -1.5107,
+        -24
+       ],
+       [
+        -6.1672,
+        -36
+       ],
+       [
+        -10.3252,
+        -48
+       ],
+       [
+        -13.8402,
+        -60
+       ],
+       [
+        -16.6084,
+        -72
+       ],
+       [
+        -18.5718,
+        -84
+       ],
+       [
+        -19.7206,
+        -96
+       ],
+       [
+        -20.0928,
+        -108
+       ],
+       [
+        -19.7707,
+        -120
+       ],
+       [
+        -18.8743,
+        -132
+       ],
+       [
+        -18.0305,
+        -140
+       ]
+      ]
+     },
+     "waitR": 130,
+     "stopR": 62,
+     "failText": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+     "cp": [
+      29.7701,
+      46,
+      0
+     ],
+     "title": "Kəndə çatdır",
+     "obj": "Kolonu kəndin girişinə çatdır",
+     "radio": "Son hissə — kəndin kənarında qumbaraatanlar və raket qurğusu var."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "tk": {
+    "B": {
+     "x": -29.4741,
+     "z": 268
+    },
+    "SP": {
+     "x": -9.4741,
+     "z": 256,
+     "r": 24
+    },
+    "AT": [
+     {
+      "k": "at2",
+      "x": -146,
+      "z": 192,
+      "yaw": -1.8605,
+      "group": 5,
+      "range": 172
+     },
+     {
+      "k": "at3",
+      "x": 50,
+      "z": -128,
+      "yaw": 2.3145,
+      "group": 7,
+      "stage": 4,
+      "range": 240
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "key": "tank5",
+     "type": "tank",
+     "x": -150,
+     "z": 168,
+     "yaw": -1.77,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "tank6",
+     "type": "tank",
+     "x": -150,
+     "z": -70,
+     "yaw": 0,
+     "group": 8,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "path": [
+      [
+       -150,
+       -70
+      ],
+      [
+       -120,
+       -20
+      ],
+      [
+       -70,
+       18
+      ],
+      [
+       -30,
+       36
+      ]
+     ]
+    },
+    {
+     "key": "tank7",
+     "type": "tank",
+     "x": -182,
+     "z": -52,
+     "yaw": 0,
+     "group": 8,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "path": [
+      [
+       -182,
+       -52
+      ],
+      [
+       -160,
+       4
+      ],
+      [
+       -110,
+       40
+      ],
+      [
+       -70,
+       60
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    10,
+    10,
+    10,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · TANK ƏMƏLİYYATI",
+    "title": "Kolon çatdı!",
+    "text": "T-72B kolonu bütün yol boyu müşayiət etdi: pusqular susduruldu, fermadakı və təpədən enən tanklar məhv edildi. Sursat və yanacaq kəndə çatdı."
+   }
+  },
+  {
+   "id": "seher",
+   "title": "Səhər hücumu",
+   "scenario": true,
+   "brief": "Ssenari. Düşmən şimal təpəsində toplar, onun arxasında isə «Qrad» batareyası yerləşdirib və kəndi atəşə tutur. Səhər dumanında hücuma keç: təpədəki topları susdur, «Qrad»ları məhv et və düşmənin tank əks-hücumunu dəf et. Diqqət: toplar sağ qaldıqca mövqeyin atəş altında olacaq — dayanma.",
+   "start": {
+    "x": 60,
+    "z": -92,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "xett",
+     "type": "reach",
+     "at": {
+      "x": 74,
+      "z": -196
+     },
+     "r": 20,
+     "cp": [
+      60,
+      -92,
+      0
+     ],
+     "title": "Hücum xətti",
+     "obj": "Kəndin şimalındakı hücum xəttinə çat",
+     "radio": "«Polad», hücum vaxtıdır. Kəndin şimal kənarına çıx."
+    },
+    {
+     "id": "toplar",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2"
+     ],
+     "arty": 1,
+     "timer": 330,
+     "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et.",
+     "cp": [
+      74,
+      -180,
+      0
+     ],
+     "title": "Toplar",
+     "obj": "Təpənin şərqindəki iki topu məhv et",
+     "radio": "Toplar bizi görür — mövqeyimiz atəş altındadır! Onları tez susdur.",
+     "hint": "Mərmilər düşəndə dayanma — hərəkətdə ol. Toplar təpənin şərq hissəsindədir."
+    },
+    {
+     "id": "qrad",
+     "type": "destroy",
+     "targets": [
+      "grad1",
+      "grad2",
+      "grad3",
+      "at4"
+     ],
+     "cp": [
+      74,
+      -180,
+      0
+     ],
+     "title": "«Qrad» batareyası",
+     "obj": "Təpənin arxasındakı üç «Qrad»ı və raket qurğusunu məhv et",
+     "radio": "«Qrad»lar yaylım atəşinə hazırlaşır! Keçiddə raket qurğusu var.",
+     "hint": "Keçiddəki raket qurğusunu uzaqdan fuqas mərmisi ilə vur."
+    },
+    {
+     "id": "eks",
+     "type": "destroy",
+     "targets": [
+      "tank8",
+      "tank9",
+      "btr9"
+     ],
+     "cp": [
+      -10.7394,
+      -200,
+      0
+     ],
+     "title": "Tank əks-hücumu",
+     "obj": "Şimal-qərbdən gələn tankları və BTR-i məhv et",
+     "radio": "Şimal-qərbdən düşmən tankları gəlir! Təpəni saxla.",
+     "hint": "Təpənin zirvəsindən vur — qoy yalnız qüllən görünsün."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "tk": {
+    "B": {
+     "$ref": "$.missions[0].tk.B"
+    },
+    "SP": null,
+    "AT": [
+     {
+      "k": "at4",
+      "x": -1.0548,
+      "z": -246,
+      "yaw": 3.1416,
+      "group": 6,
+      "stage": 2,
+      "range": 240
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 96,
+     "z": -238,
+     "yaw": 3.0061,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": 124,
+     "z": -232,
+     "yaw": 2.6877,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "grad1",
+     "type": "grad",
+     "x": -76,
+     "z": -284,
+     "yaw": -2.8801,
+     "group": 6,
+     "target": true
+    },
+    {
+     "key": "grad2",
+     "type": "grad",
+     "x": -54,
+     "z": -292,
+     "yaw": -2.9587,
+     "group": 6,
+     "target": true
+    },
+    {
+     "key": "grad3",
+     "type": "grad",
+     "x": -33,
+     "z": -285,
+     "yaw": -3.0263,
+     "group": 6,
+     "target": true
+    },
+    {
+     "key": "tank8",
+     "type": "tank",
+     "x": -262,
+     "z": -318,
+     "yaw": 0,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "path": [
+      [
+       -262,
+       -318
+      ],
+      [
+       -210,
+       -296
+      ],
+      [
+       -150,
+       -276
+      ],
+      [
+       -96,
+       -262
+      ]
+     ]
+    },
+    {
+     "key": "tank9",
+     "type": "tank",
+     "x": -300,
+     "z": -262,
+     "yaw": 0,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "path": [
+      [
+       -300,
+       -262
+      ],
+      [
+       -232,
+       -262
+      ],
+      [
+       -170,
+       -254
+      ],
+      [
+       -120,
+       -246
+      ]
+     ]
+    },
+    {
+     "key": "btr9",
+     "type": "btr",
+     "x": -306,
+     "z": -300,
+     "yaw": 0,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "path": [
+      [
+       -306,
+       -300
+      ],
+      [
+       -236,
+       -300
+      ],
+      [
+       -160,
+       -290
+      ],
+      [
+       -110,
+       -282
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    13,
+    9,
+    9,
+    6
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · TANK ƏMƏLİYYATI",
+    "title": "Təpə alındı!",
+    "text": "Toplar və «Qrad» batareyası məhv edildi, düşmənin tank əks-hücumu dəf edildi. Kənd artıq atəş altında deyil."
+   }
+  }
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": 58,
+   "z": 30,
+   "yaw": -3.1416,
+   "group": 1,
+   "target": true
+  },
+  {
+   "key": "tank1",
+   "type": "tank",
+   "x": -128,
+   "z": -28,
+   "yaw": -2.079,
+   "group": 2,
+   "target": true
+  },
+  {
+   "key": "tank2",
+   "type": "tank",
+   "x": -170,
+   "z": -40,
+   "yaw": -2.0344,
+   "group": 2,
+   "target": true
+  },
+  {
+   "key": "ca1",
+   "type": "tank",
+   "x": -6,
+   "z": -312,
+   "yaw": 0,
+   "group": 4,
+   "target": true,
+   "stage": 4,
+   "once": 1,
+   "path": [
+    [
+     -6,
+     -312
+    ],
+    [
+     -4,
+     -262
+    ],
+    [
+     18,
+     -218
+    ],
+    [
+     44,
+     -196
+    ]
+   ]
+  },
+  {
+   "key": "ca2",
+   "type": "tank",
+   "x": 96,
+   "z": -316,
+   "yaw": 0,
+   "group": 4,
+   "target": true,
+   "stage": 4,
+   "once": 1,
+   "path": [
+    [
+     96,
+     -316
+    ],
+    [
+     100,
+     -268
+    ],
+    [
+     104,
+     -218
+    ]
+   ]
+  },
+  {
+   "key": "ca3",
+   "type": "btr",
+   "x": -60,
+   "z": -306,
+   "yaw": 0,
+   "group": 4,
+   "target": true,
+   "stage": 4,
+   "once": 1,
+   "path": [
+    [
+     -60,
+     -306
+    ],
+    [
+     -42,
+     -258
+    ],
+    [
+     2,
+     -214
+    ],
+    [
+     30,
+     -184
+    ]
+   ]
+  }
+ ],
+ "war": {
+  "craters": 50,
+  "wrecks": 4,
+  "burning": 0.5,
+  "ruinFires": 3,
+  "rubble": 30,
+  "burnt": 0.12,
+  "intensity": 0.6
+ },
+ "backdrop": {
+  "y": -6,
+  "k": 0.5
+ },
+ "world": {
+  "minX": -320,
+  "maxX": 320,
+  "minZ": -320,
+  "maxZ": 320
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -640,
+   "x1": 640,
+   "z0": -640,
+   "z1": 640
+  },
+  "hbounds": {
+   "x0": -360,
+   "x1": 360,
+   "z0": -360,
+   "z1": 360
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#77784a",
+   "grassB": "#867f52",
+   "grassC": "#66703f",
+   "rockSlope": 0.8,
+   "rockA": "#86807a",
+   "rockB": "#66615c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "toplanma",
+   "name": "Toplanma məntəqəsi",
+   "x": -29.4741,
+   "z": 268,
+   "r": 46,
+   "h": 10,
+   "text": "Tank bölüyünün toplanma məntəqəsi. Tank burada dayananda təmir olunur, sursat və tüstü qumbaraları doldurulur."
+  },
+  {
+   "id": "kanal",
+   "name": "Suvarma kanalı",
+   "x": 26.5216,
+   "z": 131.0502,
+   "r": 22,
+   "h": 8,
+   "text": "Kür–Araz ovalığında əkinçilik suvarmaya əsaslanır; düzənliyi çoxlu suvarma kanalları kəsir. Tank dayaz kanalı keçə bilir, amma yoldakı keçid daha rahatdır."
+  },
+  {
+   "id": "kend",
+   "name": "Düzən kəndi",
+   "x": 84,
+   "z": -150,
+   "r": 52,
+   "h": 12,
+   "text": "Düzənlikdəki kənd: kərpic evlər, bağlar və pambıq sahələri. Kəndin evləri tank üçün yaxşı örtükdür."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": []
+ },
+ "brief": "Ssenari. Mil düzündə düşmən müdafiə xəttini möhkəmləndirib: kanaldan şimalda səngərlər, təpədə basdırılmış tanklar, kənddə isə tankəleyhinə raket komandası var. T-72B tankı ilə toplanma məntəqəsindən çıx, kanalı keç, səngər xəttini yar, təpədəki tankları məhv et və kəndi azad et. Sonra düşmənin əks-hücumunu dəf et. Toplanma məntəqəsində tank təmir olunur və sursat doldurulur.",
+ "facts": [
+  "T-72 üç nəfərlik ekipajı olan əsas döyüş tankıdır: komandir, nişançı-operator və mexanik-sürücü. Yükləyicinin işini avtomatik yükləmə mexanizmi görür.",
+  "T-72-nin 125 mm-lik hamar lüləli topu zirehdələn, kumulyativ və qəlpəli-fuqas mərmilərlə atəş açır.",
+  "«Kontakt-1» reaktiv zireh blokları kumulyativ mərmi və raketlərin zərbəsini xeyli zəiflədir.",
+  "Mil düzü Kür və Araz çayları arasındakı Kür–Araz ovalığının bir hissəsidir."
+ ],
+ "start": {
+  "x": 0.3911,
+  "z": 300,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "hereket",
+   "type": "reach",
+   "at": {
+    "x": 26.5216,
+    "z": 131.0502
+   },
+   "r": 18,
+   "cp": [
+    0.3911,
+    300,
+    0
+   ],
+   "title": "Hərəkətə başla",
+   "obj": "Kanaldakı keçidə çat",
+   "radio": "«Polad», bura «Qərargah». Hərəkətə başla — yol boyu kanaldakı keçidə çıx.",
+   "hint": "Sol joystik və ya W/S/A/D — hərəkət, sağ tərəf və ya siçan — qüllə. Yolda daha sürətli gedirsən."
+  },
+  {
+   "id": "senger",
+   "group": 1,
+   "zone": [
+    0,
+    42
+   ],
+   "targets": [
+    "btr1"
+   ],
+   "cp": [
+    30.5216,
+    141.0502,
+    0
+   ],
+   "title": "Səngər xətti",
+   "obj": "Səngər xəttini təmizlə və BTR-i məhv et",
+   "radio": "Kanaldan şimalda səngərlər var: pulemyot yuvaları və BTR. Diqqətli ol!",
+   "hint": "Piyadaya qarşı fuqas (OFS) mərmisi və PKT pulemyotu, zirehli texnikaya qarşı zirehdələn (BOPS) mərmi işlət."
+  },
+  {
+   "id": "tepe",
+   "type": "destroy",
+   "targets": [
+    "tank1",
+    "tank2"
+   ],
+   "group": 2,
+   "cp": [
+    31.5147,
+    52,
+    0
+   ],
+   "title": "Təpədəki tanklar",
+   "obj": "Təpədə basdırılmış iki tankı məhv et",
+   "radio": "Təpədə iki düşmən tankı mövqe tutub — yolu atəşə tuturlar!",
+   "hint": "Tankı öndən vurmaq çətindir — yandan və ya arxadan vur. Uzaq hədəflər üçün nişangahı aç. Atəşdən sonra yerini dəyiş."
+  },
+  {
+   "id": "kend",
+   "group": 3,
+   "zone": [
+    84,
+    -150
+   ],
+   "targets": [
+    "at1"
+   ],
+   "cp": [
+    -1.6165,
+    -40,
+    0
+   ],
+   "title": "Kənd",
+   "obj": "Kəndi təmizlə və raket qurğusunu məhv et",
+   "radio": "Kəndin cənub kənarında tankəleyhinə raket komandası var. Raket buraxılanda tüstü pərdəsi qur!",
+   "hint": "Raket uçanda tüstü at və ya örtüyün arxasına keç — operator səni görməsə, raket yayınır. Qumbaraatanlı əsgərlərə də diqqət et."
+  },
+  {
+   "id": "eks",
+   "type": "destroy",
+   "targets": [
+    "ca1",
+    "ca2",
+    "ca3"
+   ],
+   "group": 4,
+   "cp": [
+    54,
+    -110,
+    0
+   ],
+   "title": "Əks-hücum",
+   "obj": "Şimaldan gələn tankları və BTR-i məhv et",
+   "radio": "Düşmən əks-hücuma keçir! Şimaldan iki tank və BTR gəlir.",
+   "hint": "Kəndin evləri arasında mövqe tut və hədəfləri bir-bir vur."
+  }
+ ],
+ "tod": [
+  7,
+  7,
+  6,
+  10,
+  12
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": 10.5259,
+  "z": 148,
+  "r": 170,
+  "h": 70,
+  "look": [
+   0,
+   6,
+   60
+  ]
+ },
+ "victory": {
+  "eyebrow": "SSENARİ · TANK ƏMƏLİYYATI",
+  "title": "Müdafiə xətti yarıldı!",
+  "text": "T-72B səngər xəttini yardı, təpədəki tankları və kənddəki raket komandasını məhv etdi, düşmənin əks-hücumunu dəf etdi. Kənd azad edildi."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ },
+ "tk": {
+  "B": {
+   "$ref": "$.missions[0].tk.B"
+  },
+  "SP": {
+   "$ref": "$.missions[0].tk.SP"
+  },
+  "AT": [
+   {
+    "k": "at1",
+    "x": 70,
+    "z": -110,
+    "yaw": 3.1416,
+    "group": 3,
+    "stage": 3,
+    "range": 260
+   }
+  ]
+ }
+}

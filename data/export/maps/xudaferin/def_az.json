@@ -1,0 +1,802 @@
+{
+ "id": "xudaferin",
+ "name": "Xudafərin",
+ "order": 9,
+ "date": "18 oktyabr 2020",
+ "day": 22,
+ "coords": "39.15°N 46.94°E",
+ "occupied": "23 avqust 1993",
+ "liberated": "18 oktyabr 2020",
+ "seed": 1018,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": 150,
+   "z": 115.5308,
+   "yaw": 1.5708,
+   "group": 2,
+   "path": [
+    [
+     160,
+     115.9877
+    ],
+    [
+     80,
+     116.4572
+    ],
+    [
+     0,
+     112
+    ],
+    [
+     -80,
+     107.5428
+    ],
+    [
+     -130,
+     108.9908
+    ],
+    [
+     0,
+     112
+    ]
+   ],
+   "dismount": 2,
+   "target": true
+  },
+  {
+   "key": "btr2",
+   "type": "btr",
+   "x": 165,
+   "z": 116.2327,
+   "yaw": 1.5708,
+   "group": 2,
+   "path": [
+    [
+     165,
+     116.2327
+    ],
+    [
+     80,
+     116.4572
+    ],
+    [
+     0,
+     112
+    ],
+    [
+     -80,
+     107.5428
+    ],
+    [
+     -125,
+     109.0049
+    ],
+    [
+     0,
+     112
+    ]
+   ],
+   "dismount": 2,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 55,
+  "wrecks": 4,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "rubble": 40,
+  "burnt": 0.15,
+  "intensity": 0.7
+ },
+ "world": {
+  "minX": -175,
+  "maxX": 175,
+  "minZ": -175,
+  "maxZ": 150
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -220,
+   "z1": 240
+  },
+  "height": {
+   "$fn": "tN"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#7d7a48",
+   "grassB": "#8c8452",
+   "grassC": "#6a713f",
+   "rockSlope": 0.8,
+   "rockA": "#8a7d68",
+   "rockB": "#6f6556"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "gx"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "korpu15",
+   "name": "Xudafərin körpüsü (15 aşırım)",
+   "x": 52,
+   "z": 128.798,
+   "y": 16,
+   "r": 22,
+   "h": 10,
+   "text": "Araz üzərindəki 15 aşırımlı körpünün uzunluğu təxminən 200 m, eni 4,5 m-dir; sudan 10–12 m hündürlükdədir. Bişmiş kərpic və çay daşından tikilib, bu gün də istifadə olunur."
+  },
+  {
+   "id": "korpu11",
+   "name": "11 aşırımlı körpü",
+   "x": -96,
+   "z": 116.2301,
+   "r": 22,
+   "h": 9,
+   "text": "«Sınıq körpü» də adlanır: uzunluğu təxminən 130 m, eni 6 m olub. Bu gün yalnız 3 orta aşırımı qalıb — sahil aşırımları 1930-cu illərdə dağıdılıb."
+  },
+  {
+   "id": "qiz",
+   "name": "Qız qalası",
+   "x": 8,
+   "z": -36,
+   "r": 20,
+   "h": 12,
+   "text": "Körpülərin yaxınlığında, zirvədə ucalan qədim qala keçidi qoruyurdu."
+  },
+  {
+   "id": "kend",
+   "name": "Xudafərin kəndi",
+   "x": -40,
+   "z": 72,
+   "r": 24,
+   "h": 10,
+   "text": "Arazın sol sahilindəki Xudafərin kəndi işğal illərində dağıdılıb. Kənd 18 oktyabr 2020-ci ildə azad edildi."
+  },
+  {
+   "id": "bend",
+   "name": "Xudafərin su qovşağı",
+   "x": -146,
+   "z": 98.6248,
+   "r": 22,
+   "h": 9,
+   "text": "Körpülərdən təxminən 1 km yuxarıda, 2010-cu ildə tikilmiş 64 m hündürlüyündə bənd. 18 oktyabr 2020-ci ildə nəzarətə götürüldü."
+  }
+ ],
+ "brief": "Müharibənin 22-ci günü. Bölmələr Araz boyunca ildırım sürətilə irəliləyir. Şimal-şərqdəki silsilədən en: tirədəki mövqeləri götür, Araz boyu yolla hərəkət edən düşmən kolonuna pusqu qur, Qız qalasını və Xudafərin su qovşağını nəzarətə al, dağıdılmış Xudafərin kəndini təmizlə və qədim körpünün üzərində bayraq qaldır. Xəritə ərazinin məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Xudafərin körpüsü 18 oktyabr 2020-ci ildə — müharibənin 22-ci günü azad edildi; qədim körpünün üzərində Azərbaycan bayrağı qaldırıldı.",
+  "Araz üzərindəki 15 aşırımlı körpünün uzunluğu təxminən 200 m-dir; 11 aşırımlı körpüdən yalnız 3 orta aşırım qalıb.",
+  "Xudafərin körpüləri XI–XIII əsrlərə aid edilir; buradan Böyük İpək Yolunun karvan yolları keçirdi."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 140,
+    "z": -100,
+    "text": "Cəbrayıl rayonu 23 avqust 1993-cü ildə işğal edilmiş, rayon mərkəzi 4 oktyabr 2020-ci ildə azad edilmişdi."
+   },
+   {
+    "x": 60,
+    "z": 60,
+    "text": "Körpülərin tağları çay yatağındakı iri qayaların üzərində ucaldılıb."
+   },
+   {
+    "x": -80,
+    "z": 20,
+    "text": "Xudafərin su qovşağı (bəndin hündürlüyü 64 m) 2010-cu ildə tikilib; 18 oktyabr 2020-ci ildə nəzarətə götürüldü."
+   },
+   {
+    "x": -120,
+    "z": -60,
+    "text": "Əməliyyatda Dövlət Sərhəd Xidmətinin bölmələri də iştirak etdi: Araz boyu dövlət sərhədi bərpa olunurdu."
+   },
+   {
+    "x": 100,
+    "z": 90,
+    "text": "Xudafərindən sonra — 20 oktyabrda Zəngilan, 22 oktyabrda Ağbənd azad edildi."
+   }
+  ]
+ },
+ "start": {
+  "x": 154,
+  "z": -161,
+  "yaw": 2.5317
+ },
+ "stages": [
+  {
+   "id": "silsile",
+   "title": "Silsilə",
+   "obj": "Tirədəki düşmən mövqelərini təmizlə",
+   "group": 1,
+   "zone": [
+    96,
+    -78
+   ],
+   "flagAt": [
+    92,
+    -72
+   ],
+   "cp": [
+    88,
+    -64,
+    2.942
+   ],
+   "hint": "Tirədə pulemyot var. Daşların arxası ilə yaxınlaş.",
+   "radio": "Silsiləni götürün — oradan Araz boyu yol görünür."
+  },
+  {
+   "id": "pusqu",
+   "title": "Kolona pusqu",
+   "obj": "Araz boyu yolla gedən düşmən kolonunu məhv et",
+   "type": "destroy",
+   "targets": [
+    "btr1",
+    "btr2"
+   ],
+   "timer": 200,
+   "drone": 1,
+   "cp": [
+    88,
+    -64,
+    3.1416
+   ],
+   "hint": "Kolon yol boyunca hərəkət edir. Yamacda mövqe tut, qumbaraatanla (3) və ya PUA zərbəsi (B) ilə vur.",
+   "radio": "Araz boyu yolla düşmən kolonu çəkilir. Pusqu qurun — keçməsin!",
+   "failText": "Kolon geri çəkildi. Yenidən cəhd et."
+  },
+  {
+   "id": "qala",
+   "title": "Qız qalası",
+   "obj": "Zirvədəki qalanı təmizlə",
+   "group": 3,
+   "zone": [
+    8,
+    -36
+   ],
+   "flagAt": [
+    18,
+    -28
+   ],
+   "cp": [
+    25,
+    -23,
+    2.2892
+   ],
+   "hint": "Qalanın qülləsində snayper var. Uçuq divarların kölgəsi ilə yaxınlaş."
+  },
+  {
+   "id": "bend",
+   "title": "Su qovşağı",
+   "obj": "Xudafərin bəndinin mühafizə postunu təmizlə",
+   "group": 5,
+   "zone": [
+    -146,
+    98.6248
+   ],
+   "flagAt": [
+    -140,
+    90.6248
+   ],
+   "cp": [
+    -136,
+    86.6248,
+    -1.3247
+   ],
+   "hint": "Bəndin üstündə də düşmən var.",
+   "radio": "Bəndi nəzarətə götürün — partlatmağa imkan verməyin!"
+  },
+  {
+   "id": "kend",
+   "title": "Xudafərin kəndi",
+   "obj": "Kəndin xarabalıqlarını təmizlə",
+   "group": 4,
+   "zone": [
+    -40,
+    72
+   ],
+   "flagAt": [
+    -32,
+    66
+   ],
+   "cp": [
+    -23,
+    70,
+    -2.3036
+   ]
+  },
+  {
+   "id": "korpu",
+   "title": "Xudafərin körpüsü",
+   "obj": "Körpünün başını təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 53.2,
+    "z": 144.798,
+    "y": 16
+   },
+   "group": 6,
+   "zone": [
+    52,
+    124.798
+   ],
+   "cp": [
+    46,
+    110.798,
+    3.1416
+   ],
+   "hint": "Bayraq körpünün göyərtəsindədir. Körpünün başında pulemyot var.",
+   "raisedBanner": [
+    "XUDAFƏRİN KÖRPÜSÜNDƏ BAYRAĞIMIZ",
+    "18 oktyabr 2020 · müharibənin 22-ci günü"
+   ]
+  }
+ ],
+ "tod": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  8,
+  8
+ ],
+ "menuCam": {
+  "x": 10,
+  "z": 60,
+  "r": 160,
+  "h": 90,
+  "look": [
+   20,
+   20,
+   110
+  ]
+ },
+ "victory": {
+  "eyebrow": "18 OKTYABR 2020",
+  "title": "Xudafərin körpüsündə bayrağımız!",
+  "text": "Qədim Xudafərin körpüsünün üzərində Azərbaycan bayrağı qaldırıldı. Araz boyu irəliləyiş davam etdi — iki gün sonra Zəngilan azad edildi."
+ },
+ "missions": [
+  {
+   "id": "araz",
+   "title": "Araz boyu kolon",
+   "scenario": true,
+   "brief": "Ssenari. Araz boyunca ildırım sürətli irəliləyiş davam edir. Mühəndislər və sursat daşıyan kolon çay boyu yolla Xudafərin su qovşağına gedir. Kolonu müşayiət et: o, yaxında düşmən olanda dayanır və səni gözləyir. Şərq yamaclarındakı pusqunu dağıt, yolu bağlayan körpü başını təmizlə, kəndin xarabalıqlarının yanından keç və bəndin postunu götür.",
+   "start": {
+    "x": 166,
+    "z": 96,
+    "yaw": 1.7798
+   },
+   "stages": [
+    {
+     "id": "kolon1",
+     "title": "Araz yolu",
+     "obj": "Kolonu körpünün yaxınlığına qədər müşayiət et",
+     "type": "escort",
+     "groups": [
+      6
+     ],
+     "cp": [
+      164,
+      98,
+      -1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        160,
+        115.99
+       ],
+       [
+        150.5,
+        115.55
+       ],
+       [
+        141,
+        115.21
+       ],
+       [
+        131.5,
+        115.02
+       ],
+       [
+        122,
+        115.01
+       ],
+       [
+        112.5,
+        115.17
+       ],
+       [
+        103,
+        115.48
+       ],
+       [
+        93.5,
+        115.88
+       ],
+       [
+        84,
+        116.3
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "hint": "Pusqu şimaldakı yamacdadır. Kolondan 85 m-dən çox uzaqlaşma.",
+     "radio": "Kolon Araz yoluna çıxır. Yamaclara diqqət!"
+    },
+    {
+     "id": "korpu",
+     "title": "Körpünün başı",
+     "obj": "Yolu bağlayan körpü başını təmizlə",
+     "group": 8,
+     "zone": [
+      52,
+      120.798
+     ],
+     "flagAt": [
+      64,
+      106.798
+     ],
+     "cp": [
+      86,
+      104,
+      -1.5708
+     ],
+     "hint": "Mövqelər qərbə — kəndə baxır. Şərqdən, yolun şimalı ilə yaxınlaş.",
+     "radio": "Körpünün başında mövqelər var — kolon keçə bilmir!"
+    },
+    {
+     "id": "kolon2",
+     "title": "Kəndin yanından",
+     "obj": "Kolonu su qovşağına çatdır",
+     "type": "escort",
+     "groups": [
+      9
+     ],
+     "cp": [
+      70,
+      104,
+      -1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        84,
+        116.3
+       ],
+       [
+        74.1,
+        116.66
+       ],
+       [
+        64.2,
+        116.87
+       ],
+       [
+        54.3,
+        116.84
+       ],
+       [
+        44.4,
+        116.53
+       ],
+       [
+        34.5,
+        115.92
+       ],
+       [
+        24.6,
+        115.03
+       ],
+       [
+        14.7,
+        113.91
+       ],
+       [
+        4.8,
+        112.64
+       ],
+       [
+        -5.1,
+        111.31
+       ],
+       [
+        -15,
+        110.05
+       ],
+       [
+        -25,
+        108.93
+       ],
+       [
+        -34.9,
+        108.05
+       ],
+       [
+        -44.8,
+        107.45
+       ],
+       [
+        -54.7,
+        107.15
+       ],
+       [
+        -64.6,
+        107.14
+       ],
+       [
+        -74.5,
+        107.35
+       ],
+       [
+        -84.4,
+        107.72
+       ],
+       [
+        -94.3,
+        108.16
+       ],
+       [
+        -104.2,
+        108.56
+       ],
+       [
+        -114.1,
+        108.87
+       ],
+       [
+        -124,
+        109
+       ]
+      ],
+      "speed": 4.2
+     },
+     "radio": "Yol açıqdır. Kolon kəndin yanından keçir — xarabalıqlara diqqət!"
+    },
+    {
+     "id": "bend",
+     "title": "Su qovşağı",
+     "obj": "Xudafərin bəndinin mühafizə postunu təmizlə",
+     "group": 5,
+     "zone": [
+      -146,
+      98.6248
+     ],
+     "flagAt": [
+      -140,
+      90.6248
+     ],
+     "cp": [
+      -112,
+      102.8136,
+      1.4482
+     ],
+     "hint": "Bəndin üstündə də düşmən var.",
+     "radio": "Bəndi nəzarətə götürün — mühəndislər onu yoxlamalıdır!"
+    }
+   ],
+   "spawns": {
+    "$fn": "rN"
+   },
+   "vehicles": [],
+   "tod": [
+    8,
+    8,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · XUDAFƏRİN",
+    "title": "Kolon su qovşağına çatdı!",
+    "text": "Pusqular aradan qaldırıldı, körpünün başı və bəndin postu təmizləndi — mühəndislər Xudafərin su qovşağına çatdı."
+   }
+  },
+  {
+   "id": "qala",
+   "title": "Qız qalasından snayper",
+   "scenario": true,
+   "brief": "Ssenari. Dan yeri. Zirvədəki Qız qalası Araz vadisinin ovuc içi kimi göründüyü yerdir. Qalanı götür, sonra oradan PSO-1 optikalı avtomatla kəndin xarabalıqlarına enən kəşfiyyat dəstəsini qoru. Dəstə kəndə çatanda düşmən Araz yolu ilə kömək göndərəcək — iki BTR-i məhv et.",
+   "start": {
+    "x": -24,
+    "z": -160,
+    "yaw": -2.889
+   },
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "stages": [
+    {
+     "id": "qala",
+     "title": "Qız qalası",
+     "obj": "Zirvədəki qalanı təmizlə — snayper mövqeyi lazımdır",
+     "group": 3,
+     "zone": [
+      8,
+      -36
+     ],
+     "flagAt": [
+      18,
+      -28
+     ],
+     "cp": [
+      25,
+      -23,
+      2.7234
+     ],
+     "hint": "Qalanın qülləsində snayper var. Avtomatında PSO-1 optikası var — uzaqdan vur.",
+     "radio": "Qalanı götür — oradan kəndə gedən yol görünür."
+    },
+    {
+     "id": "enis",
+     "title": "Kəndə eniş",
+     "obj": "Qaladan kəşfiyyat dəstəsini kəndin kənarına qədər qoru",
+     "type": "overwatch",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      -16,
+      -36,
+      2.9229
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        -74,
+        -44
+       ],
+       [
+        -64,
+        -14
+       ],
+       [
+        -58,
+        8
+       ],
+       [
+        -60,
+        22
+       ]
+      ],
+      "speed": 2.2,
+      "hp": 100
+     },
+     "hint": "Dəstə atəş altında yerə yatır. Xarabalıqlardakı atıcıları optika ilə tap.",
+     "radio": "Dəstə yamacla enir. Kəndin xarabalıqlarına diqqət!"
+    },
+    {
+     "id": "kolon",
+     "title": "Köməyə gələn kolon",
+     "obj": "Araz yolu ilə gələn iki BTR-i məhv et",
+     "type": "destroy",
+     "targets": [
+      "btr1",
+      "btr2"
+     ],
+     "timer": 220,
+     "drone": 1,
+     "cp": [
+      25,
+      -23,
+      3.1416
+     ],
+     "hint": "BTR-lər Araz yolu ilə gəlir. Qumbaraatan (3) və ya PUA zərbəsi (B).",
+     "radio": "Araz yolu ilə düşmənin iki BTR-i kəndə gəlir! Dəstəni mühasirəyə salmasınlar.",
+     "failText": "BTR-lər kəndə çatdı — dəstə mühasirəyə düşdü. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "oN"
+   },
+   "vehicles": [
+    {
+     "key": "btr1",
+     "type": "btr",
+     "x": -150,
+     "z": 108.4692,
+     "yaw": -1.5708,
+     "group": 11,
+     "stage": 2,
+     "path": [
+      [
+       -130,
+       108.9908
+      ],
+      [
+       -60,
+       107.1099
+      ],
+      [
+       0,
+       112
+      ],
+      [
+       -60,
+       107.1099
+      ]
+     ],
+     "dismount": 2,
+     "target": true
+    },
+    {
+     "key": "btr2",
+     "type": "btr",
+     "x": 165,
+     "z": 116.2327,
+     "yaw": 1.5708,
+     "group": 11,
+     "stage": 2,
+     "path": [
+      [
+       150,
+       115.5308
+      ],
+      [
+       80,
+       116.4572
+      ],
+      [
+       20,
+       114.5371
+      ],
+      [
+       80,
+       116.4572
+      ]
+     ],
+     "dismount": 2,
+     "target": true
+    }
+   ],
+   "tod": [
+    5,
+    6,
+    7
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · XUDAFƏRİN",
+    "title": "Dəstə kəndə çatdı!",
+    "text": "Qız qalasından snayper dəstəyi ilə kəşfiyyat dəstəsi kəndə itkisiz çatdı, köməyə gələn BTR-lər məhv edildi."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "iN"
+ }
+}

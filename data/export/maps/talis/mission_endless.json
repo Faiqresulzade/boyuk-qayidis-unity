@@ -1,0 +1,415 @@
+{
+ "mapId": "talis",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 8,
+ "rain": 0,
+ "start": {
+  "x": 0,
+  "z": -32,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    0,
+    -32
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 0,
+   "z": -32
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 3.8,
+   "z": -33.5,
+   "y": 23.349,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 3.175,
+    "minY": 23.049,
+    "minZ": -33.875,
+    "maxX": 4.425,
+    "maxY": 24.009,
+    "maxZ": -33.125,
+    "cover": "low",
+    "id": 645,
+    "stamp": 2426014,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 28.5444,
+   "z": 37.0806,
+   "y": 21.0775,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 27.9194,
+    "minY": 20.7775,
+    "minZ": 36.7056,
+    "maxX": 29.1694,
+    "maxY": 21.7375,
+    "maxZ": 37.4556,
+    "cover": "low",
+    "id": 646,
+    "stamp": 2343430,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -6.4322,
+   "z": -50.5222,
+   "y": 23.0283,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -7.0572,
+    "minY": 22.7283,
+    "minZ": -50.8972,
+    "maxX": -5.8072,
+    "maxY": 23.6883,
+    "maxZ": -50.1472,
+    "cover": "low",
+    "id": 647,
+    "stamp": 2426014,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 5.2,
+   "z": -30.4,
+   "y": 23.3383,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 4.575,
+    "minY": 23.0383,
+    "minZ": -30.775,
+    "maxX": 5.825,
+    "maxY": 23.9983,
+    "maxZ": -30.025,
+    "cover": "low",
+    "id": 648,
+    "stamp": 2426079,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -150,
+   "y": 7.2878,
+   "z": 120,
+   "text": "Talış 1992-ci ildə geri alınmış, lakin 1994-cü ilin aprelində yenidən işğal edilmişdi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": -96,
+   "y": 32.3533,
+   "z": 40,
+   "text": "2016-cı ilin aprel döyüşlərində Talış ətrafındakı yüksəkliklər təmizlənmişdi.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 60,
+   "y": 22.8942,
+   "z": 100,
+   "text": "28 sentyabr 2020-ci ildə kəndin ətrafındakı əlverişli yüksəkliklər azad edildi; 3 oktyabrda kənd özü azad olundu.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": 80,
+   "y": 21.6403,
+   "z": -10,
+   "text": "3 oktyabr 2021-ci ildə — azadlığın ildönümündə Talışda Azərbaycan bayrağı ucaldıldı.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -30,
+   "y": 50.6948,
+   "z": -100,
+   "text": "2023-cü il martın 16-da Talışa ilk 20 ailə qayıtdı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 5.4532,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 3,
+  "z": -29,
+  "yaw": -1.5182
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -0.43889375531853125,
+   "z": -30.00228068876405
+  },
+  {
+   "name": "Elvin",
+   "x": -0.2586476536113471,
+   "z": -26.22489361111808
+  },
+  {
+   "name": "Ramil",
+   "x": -0.1468082364699654,
+   "z": -27.74583280010385
+  },
+  {
+   "name": "Tural",
+   "x": -3.667654915377327,
+   "z": -31.576249770852435
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 3,
+   "y": 23.3854,
+   "z": -29
+  },
+  "yaw": -1.5182132651839548,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

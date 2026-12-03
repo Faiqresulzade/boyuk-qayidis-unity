@@ -1,0 +1,1528 @@
+{
+ "__TKK": {
+  "tank": {
+   "id": "tank",
+   "apc": 0,
+   "ad": "tank",
+   "name": "T-72B",
+   "amx": [
+    18,
+    22
+   ],
+   "low": [
+    4,
+    4
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    2,
+    2
+   ],
+   "circ": [
+    -2.4,
+    0,
+    2.4
+   ],
+   "cr": 1.72,
+   "crush": [
+    1.9,
+    3.6
+   ],
+   "box": [
+    [
+     -1.8,
+     1.8
+    ],
+    [
+     0.42,
+     2.3
+    ],
+    [
+     -3.55,
+     3.62
+    ]
+   ],
+   "turY": 1.55,
+   "turZ": 0.38,
+   "half": [
+    1.8,
+    3.5
+   ],
+   "face": [
+    0.6,
+    1,
+    1.45
+   ],
+   "turF": [
+    0.55,
+    0.9,
+    1.2
+   ],
+   "bul": 0.006,
+   "bla": 0.075,
+   "dm": {
+    "tank": 20,
+    "rocket": 14,
+    "other": 10,
+    "atgm": 28
+   },
+   "cam": [
+    10.8,
+    2.05,
+    2.45
+   ],
+   "sight": [
+    -0.56,
+    1.04,
+    -0.5
+   ],
+   "fov": 10,
+   "zl": "×7",
+   "trn": [
+    0,
+    0.42,
+    -1.02
+   ],
+   "trav": 0.78,
+   "el": [
+    -0.105,
+    0.245
+   ],
+   "sv": [
+    1100,
+    720
+   ],
+   "sg": [
+    2,
+    4.9
+   ],
+   "pl": [
+    -0.42,
+    0.32
+   ],
+   "mgo": [
+    0.3,
+    -0.03,
+    -0.36
+   ],
+   "smN": 4,
+   "smA": 0.36,
+   "smP": [
+    0,
+    0.75,
+    -0.7
+   ],
+   "head": 2.35,
+   "exh": [
+    -1.66,
+    1.56,
+    2.05
+   ],
+   "relT": 7
+  },
+  "btr": {
+   "id": "btr",
+   "apc": 1,
+   "ad": "btr",
+   "name": "BTR-82A",
+   "amx": [
+    120,
+    180
+   ],
+   "low": [
+    20,
+    30
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    10,
+    15
+   ],
+   "circ": [
+    -2.3,
+    0,
+    2.3
+   ],
+   "cr": 1.5,
+   "crush": [
+    1.6,
+    3.9
+   ],
+   "box": [
+    [
+     -1.45,
+     1.45
+    ],
+    [
+     0.5,
+     2.42
+    ],
+    [
+     -3.84,
+     3.84
+    ]
+   ],
+   "turY": 2.12,
+   "turZ": 0.75,
+   "half": [
+    1.45,
+    3.7
+   ],
+   "face": [
+    0.8,
+    1,
+    1.2
+   ],
+   "turF": [
+    0.75,
+    0.95,
+    1.15
+   ],
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 55,
+    "rocket": 30,
+    "other": 16,
+    "atgm": 60
+   },
+   "cam": [
+    9.6,
+    2,
+    2.6
+   ],
+   "sight": [
+    -0.42,
+    1,
+    -0.55
+   ],
+   "fov": 13,
+   "zl": "",
+   "trn": [
+    0,
+    0.5,
+    -0.42
+   ],
+   "trav": 1.25,
+   "el": [
+    -0.12,
+    1
+   ],
+   "sv": [
+    980,
+    900
+   ],
+   "sg": [
+    3.2,
+    3.6
+   ],
+   "pl": [
+    -0.42,
+    0.78
+   ],
+   "mgo": [
+    0.2,
+    -0.02,
+    -0.62
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.55,
+    -0.4
+   ],
+   "head": 2.5,
+   "exh": [
+    -1.2,
+    1.86,
+    3
+   ],
+   "relT": 0.55,
+   "rof": 0.18,
+   "mz": -2.98,
+   "vf": 22,
+   "vr": 6.5,
+   "vs": 3.4,
+   "draft": 1.3
+  },
+  "t90": {
+   "id": "t90",
+   "apc": 0,
+   "ad": "tank",
+   "name": "T-90S",
+   "amx": [
+    20,
+    22
+   ],
+   "low": {
+    "$ref": "$.tank.low"
+   },
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": {
+    "$ref": "$.tank.svc"
+   },
+   "circ": {
+    "$ref": "$.tank.circ"
+   },
+   "cr": 1.72,
+   "crush": {
+    "$ref": "$.tank.crush"
+   },
+   "box": {
+    "$ref": "$.tank.box"
+   },
+   "turY": 1.55,
+   "turZ": 0.38,
+   "half": {
+    "$ref": "$.tank.half"
+   },
+   "face": {
+    "$ref": "$.tank.face"
+   },
+   "turF": {
+    "$ref": "$.tank.turF"
+   },
+   "bul": 0.006,
+   "bla": 0.075,
+   "dm": {
+    "tank": 14,
+    "rocket": 9,
+    "other": 7,
+    "atgm": 18
+   },
+   "cam": {
+    "$ref": "$.tank.cam"
+   },
+   "sight": {
+    "$ref": "$.tank.sight"
+   },
+   "fov": 10,
+   "zl": "×7",
+   "trn": {
+    "$ref": "$.tank.trn"
+   },
+   "trav": 0.92,
+   "el": {
+    "$ref": "$.tank.el"
+   },
+   "sv": {
+    "$ref": "$.tank.sv"
+   },
+   "sg": {
+    "$ref": "$.tank.sg"
+   },
+   "pl": {
+    "$ref": "$.tank.pl"
+   },
+   "mgo": {
+    "$ref": "$.tank.mgo"
+   },
+   "smN": 4,
+   "smA": 0.36,
+   "smP": {
+    "$ref": "$.tank.smP"
+   },
+   "head": 2.35,
+   "exh": {
+    "$ref": "$.tank.exh"
+   },
+   "relT": 6.5
+  },
+  "bmp3": {
+   "id": "bmp3",
+   "apc": 1,
+   "ad": "btr",
+   "name": "BMP-3",
+   "amx": [
+    300,
+    22
+   ],
+   "low": [
+    40,
+    4
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    15,
+    2
+   ],
+   "circ": [
+    -2.4,
+    0,
+    2.4
+   ],
+   "cr": 1.62,
+   "crush": [
+    1.7,
+    3.7
+   ],
+   "box": [
+    [
+     -1.6,
+     1.6
+    ],
+    [
+     0.42,
+     2.35
+    ],
+    [
+     -3.6,
+     3.5
+    ]
+   ],
+   "turY": 1.72,
+   "turZ": -0.15,
+   "half": [
+    1.6,
+    3.55
+   ],
+   "face": {
+    "$ref": "$.btr.face"
+   },
+   "turF": {
+    "$ref": "$.btr.turF"
+   },
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 44,
+    "rocket": 25,
+    "other": 13,
+    "atgm": 48
+   },
+   "cam": [
+    10.4,
+    2.1,
+    2.7
+   ],
+   "sight": [
+    -0.56,
+    0.76,
+    -0.62
+   ],
+   "fov": 12,
+   "zl": "×8",
+   "trn": [
+    0,
+    0.3,
+    -0.5
+   ],
+   "trav": 1.1,
+   "el": [
+    -0.1,
+    0.6
+   ],
+   "sv": [
+    980,
+    250
+   ],
+   "sg": [
+    3.2,
+    9.8
+   ],
+   "pl": {
+    "$ref": "$.btr.pl"
+   },
+   "mgo": [
+    -0.3,
+    -0.02,
+    -0.7
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.55,
+    -0.7
+   ],
+   "head": 2.7,
+   "exh": [
+    1.55,
+    1.3,
+    2.4
+   ],
+   "relT": 1.1,
+   "rof": 0.18,
+   "mz": -2.5,
+   "vf": 19,
+   "vr": 5.5,
+   "vs": 2.8,
+   "draft": 1.6,
+   "trk": 1,
+   "rofB": [
+    0.18,
+    2.6
+   ],
+   "he": [
+    [
+     3.4,
+     140,
+     0.3
+    ],
+    [
+     7.2,
+     320,
+     0.95
+    ]
+   ],
+   "hk": [
+    [
+     1,
+     1
+    ],
+    [
+     70,
+     8
+    ]
+   ]
+  },
+  "cobra": {
+   "id": "cobra",
+   "apc": 1,
+   "ad": "btr",
+   "name": "Kobra 4×4",
+   "amx": [
+    400,
+    96
+   ],
+   "low": [
+    60,
+    12
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    25,
+    6
+   ],
+   "circ": [
+    -1.5,
+    0,
+    1.5
+   ],
+   "cr": 1.2,
+   "crush": [
+    1.2,
+    2.7
+   ],
+   "box": [
+    [
+     -1.15,
+     1.15
+    ],
+    [
+     0.5,
+     2.25
+    ],
+    [
+     -2.65,
+     2.65
+    ]
+   ],
+   "turY": 1.98,
+   "turZ": 0.25,
+   "half": [
+    1.15,
+    2.65
+   ],
+   "face": {
+    "$ref": "$.btr.face"
+   },
+   "turF": {
+    "$ref": "$.btr.turF"
+   },
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 62,
+    "rocket": 36,
+    "other": 19,
+    "atgm": 72
+   },
+   "cam": [
+    8.4,
+    1.75,
+    2.4
+   ],
+   "sight": [
+    -0.22,
+    0.62,
+    -0.25
+   ],
+   "fov": 15,
+   "zl": "×5",
+   "trn": [
+    0,
+    0.42,
+    -0.2
+   ],
+   "trav": 2,
+   "el": [
+    -0.2,
+    0.95
+   ],
+   "sv": [
+    920,
+    190
+   ],
+   "sg": [
+    3.6,
+    9.8
+   ],
+   "pl": {
+    "$ref": "$.btr.pl"
+   },
+   "mgo": [
+    0.24,
+    -0.04,
+    -0.5
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.35,
+    0
+   ],
+   "head": 2.4,
+   "exh": [
+    -0.95,
+    0.95,
+    2.6
+   ],
+   "relT": 0.6,
+   "rof": 0.18,
+   "mz": -1.45,
+   "vf": 29,
+   "vr": 7,
+   "vs": 2.4,
+   "draft": 1.2,
+   "rofB": [
+    0.1,
+    0.46
+   ],
+   "he": [
+    [
+     2.2,
+     70,
+     0.2
+    ],
+    [
+     4.6,
+     190,
+     0.45
+    ]
+   ],
+   "hk": [
+    [
+     0.3,
+     0.42
+    ],
+    [
+     1.6,
+     2
+    ]
+   ],
+   "wb": 3
+  },
+  "mrap": {
+   "id": "mrap",
+   "apc": 1,
+   "ad": "btr",
+   "name": "MRAP",
+   "amx": [
+    500,
+    300
+   ],
+   "low": [
+    60,
+    40
+   ],
+   "mgMax": 2000,
+   "smMax": 2,
+   "svc": [
+    25,
+    15
+   ],
+   "circ": [
+    -2,
+    0,
+    2
+   ],
+   "cr": 1.35,
+   "crush": [
+    1.4,
+    3.3
+   ],
+   "box": [
+    [
+     -1.3,
+     1.3
+    ],
+    [
+     0.7,
+     2.7
+    ],
+    [
+     -3.25,
+     3.25
+    ]
+   ],
+   "turY": 2.65,
+   "turZ": 0.6,
+   "half": [
+    1.3,
+    3.25
+   ],
+   "face": {
+    "$ref": "$.btr.face"
+   },
+   "turF": {
+    "$ref": "$.btr.turF"
+   },
+   "bul": 0.012,
+   "bla": 0.16,
+   "dm": {
+    "tank": 40,
+    "rocket": 20,
+    "other": 11,
+    "atgm": 50
+   },
+   "cam": [
+    9.6,
+    2.1,
+    2.9
+   ],
+   "sight": [
+    -0.2,
+    0.55,
+    -0.2
+   ],
+   "fov": 15,
+   "zl": "×5",
+   "trn": [
+    0,
+    0.4,
+    -0.2
+   ],
+   "trav": 1.9,
+   "el": [
+    -0.22,
+    0.9
+   ],
+   "sv": [
+    920,
+    880
+   ],
+   "sg": [
+    3.6,
+    3.8
+   ],
+   "pl": {
+    "$ref": "$.btr.pl"
+   },
+   "mgo": [
+    0.2,
+    -0.04,
+    -0.5
+   ],
+   "smN": 3,
+   "smA": 0.38,
+   "smP": [
+    0,
+    0.3,
+    0
+   ],
+   "head": 3.05,
+   "exh": [
+    1.05,
+    2.6,
+    -1.25
+   ],
+   "relT": 0.6,
+   "rof": 0.18,
+   "mz": -1.4,
+   "vf": 25,
+   "vr": 6,
+   "vs": 2,
+   "draft": 1.5,
+   "rofB": [
+    0.1,
+    0.1
+   ],
+   "he": [
+    [
+     2.2,
+     70,
+     0.2
+    ],
+    [
+     2.6,
+     110,
+     0.25
+    ]
+   ],
+   "hk": [
+    [
+     0.32,
+     0.42
+    ],
+    [
+     0.25,
+     0.55
+    ]
+   ],
+   "mine": 1,
+   "wb": 3.8
+  }
+ },
+ "__JTK": {
+  "su25": {
+   "id": "su25",
+   "name": "Su-25",
+   "vmin": 62,
+   "vmax": 210,
+   "vst": 55,
+   "acc": 0.34,
+   "wmax": 0.62,
+   "gmax": 6.5,
+   "hp": 140,
+   "cam": [
+    26,
+    6.5
+   ],
+   "gun": 250,
+   "gunN": "GŞ-30-2",
+   "w2": [
+    {
+     "k": "rk",
+     "n": "S-8",
+     "N": 40,
+     "cd": 0.12
+    },
+    {
+     "k": "bm",
+     "n": "FAB-250",
+     "N": 6,
+     "cd": 0.45
+    },
+    {
+     "k": "aam",
+     "n": "R-60",
+     "N": 2,
+     "cd": 1.2
+    }
+   ],
+   "fl": 32,
+   "col": [
+    "#6d7148",
+    "#8b7b55",
+    "#b9bdb7"
+   ],
+   "tail": 1
+  },
+  "mig29": {
+   "id": "mig29",
+   "name": "MiG-29",
+   "vmin": 75,
+   "vmax": 285,
+   "vst": 62,
+   "acc": 0.5,
+   "wmax": 0.85,
+   "gmax": 9,
+   "hp": 100,
+   "cam": [
+    24,
+    6
+   ],
+   "gun": 150,
+   "gunN": "GŞ-301",
+   "w2": [
+    {
+     "k": "aam",
+     "n": "R-73",
+     "N": 4,
+     "cd": 1
+    },
+    {
+     "k": "aam2",
+     "n": "R-27",
+     "N": 2,
+     "cd": 1.5
+    },
+    {
+     "k": "rk",
+     "n": "S-8",
+     "N": 20,
+     "cd": 0.12
+    }
+   ],
+   "fl": 30,
+   "col": [
+    "#8f989e",
+    "#6f7a82",
+    "#c3c8ca"
+   ],
+   "twin": 1
+  },
+  "jf17": {
+   "id": "jf17",
+   "name": "JF-17",
+   "vmin": 70,
+   "vmax": 260,
+   "vst": 60,
+   "acc": 0.44,
+   "wmax": 0.78,
+   "gmax": 8.5,
+   "hp": 110,
+   "cam": [
+    23,
+    6
+   ],
+   "gun": 200,
+   "gunN": "GŞ-23",
+   "w2": [
+    {
+     "k": "aam",
+     "n": "PL-5",
+     "N": 2,
+     "cd": 1
+    },
+    {
+     "k": "gb",
+     "n": "LS-6",
+     "N": 4,
+     "cd": 1
+    },
+    {
+     "k": "rk",
+     "n": "S-8",
+     "N": 20,
+     "cd": 0.12
+    }
+   ],
+   "fl": 30,
+   "col": [
+    "#9aa1a5",
+    "#7d868c",
+    "#c9cdcf"
+   ]
+  }
+ },
+ "__TKL": {
+  "helpD": "W/S — irəli/geri · A/D — dön · siçan — qüllə və nişan · sol düymə — top · sağ düymə — PKT · Q / 1 / 2 — mərmi növü · Shift / V — nişangah · F — tüstü",
+  "helpT": "Sol joystik — hərəkət · sağ tərəf — qüllə və nişan · atəş — top · PKT — pulemyot · BOPS/OFS — mərmi növü · ◎ — nişangah · ☁ — tüstü pərdəsi",
+  "noAmmo": "Mərmi bitdi — toplanma məntəqəsinə qayıt, orada sursat doldurulur",
+  "noAP": "Zirehdələn (BOPS) mərmi qalmayıb — fuqas yüklənir",
+  "noHE": "Fuqas (OFS) mərmi qalmayıb — zirehdələn yüklənir",
+  "apName": "Zirehdələn mərmi — BOPS",
+  "apSub": "tanklara və BTR-lərə qarşı",
+  "heName": "Qəlpəli-fuqas mərmi — OFS",
+  "heSub": "piyadaya və mövqelərə qarşı",
+  "apShort": "BOPS",
+  "heShort": "OFS",
+  "smShort": "TÜSTÜ",
+  "mgName": "PKT pulemyotu",
+  "ammoLbl": "Mərmi növü",
+  "zoomLbl": "Nişangah",
+  "repLbl": "Təmir",
+  "noMg": "PKT patronları bitdi",
+  "noSmoke": "Tüstü qumbaraları bitdi — toplanma məntəqəsində doldurulur",
+  "smoke": "Tüstü pərdəsi",
+  "svc": "Texniki xidmət",
+  "svcSub": "təmir və sursat doldurulur",
+  "dmg50": "Tank zədələnib",
+  "dmg25": "«Polad», tankın vəziyyəti ağırdır! Toplanma məntəqəsinə qayıt — orada təmir edəcəyik.",
+  "dAtgm": "Tank raketlə vuruldu",
+  "dShell": "Tank mərmi ilə vuruldu",
+  "dRpg": "Tank qumbaraatanla vuruldu",
+  "dGen": "Tank sıradan çıxdı",
+  "dBan": "TANK VURULDU",
+  "deathEb": "T-72B itirildi",
+  "tips": [
+   "Raket buraxılanda dərhal tüstü pərdəsi qur və ya örtüyün arxasına keç.",
+   "Düşmən tankını öndən vurmaq çətindir — yandan və ya arxadan vur.",
+   "Bir yerdə dayanma: hərəkətdə olan tanka düşmən çətin isabət edir.",
+   "Toplanma məntəqəsində tank təmir olunur, sursat və tüstü qumbaraları doldurulur.",
+   "Piyadaya qarşı fuqas (OFS), zirehli texnikaya qarşı zirehdələn (BOPS) mərmi daha təsirlidir."
+  ],
+  "atName": "Tankəleyhinə raket qurğusu",
+  "atKill": "Raket qurğusu məhv edildi",
+  "atCrew": "Raket komandası zərərsizləşdirildi",
+  "atgmBan": "RAKET BURAXILDI!",
+  "atgmSubT": "Tüstü at — ☁ düyməsi",
+  "atgmSubD": "Tüstü at — F düyməsi",
+  "atgmHint": "Tankəleyhinə idarəolunan raket! Operator raketi hədəfə yönəldir — tüstü pərdəsi qur və ya örtüyün arxasına keç.",
+  "rpgHint": "Qumbaraatanlı əsgərlər! Onları uzaqdan fuqas mərmisi və ya PKT ilə vur.",
+  "artyHint": "Artilleriya atəşi! Bir yerdə dayanma — hərəkətdə ol.",
+  "hitFront": "Ön zireh",
+  "hitFrontSub": "yandan vur",
+  "spd": "SÜR",
+  "kmh": "km/s",
+  "clock": "saat",
+  "wAtgm": "RAKET!",
+  "wBound": "ƏMƏLİYYAT ZONASININ SƏRHƏDİ",
+  "wCrit": "ZİREH KRİTİKDİR — MƏNTƏQƏYƏ QAYIT",
+  "wCrit2": "ZİREH KRİTİKDİR",
+  "repDone": "Tank təmir olundu",
+  "opsName": "Tank əməliyyatı",
+  "opsDone": "tamamlandı ✓",
+  "opsNew": "yeni"
+ },
+ "__TKL0": {
+  "helpD": "W/S — irəli/geri · A/D — dön · siçan — qüllə və nişan · sol düymə — top · sağ düymə — PKT · Q / 1 / 2 — mərmi növü · Shift / V — nişangah · F — tüstü",
+  "helpT": "Sol joystik — hərəkət · sağ tərəf — qüllə və nişan · atəş — top · PKT — pulemyot · BOPS/OFS — mərmi növü · ◎ — nişangah · ☁ — tüstü pərdəsi",
+  "noAmmo": "Mərmi bitdi — toplanma məntəqəsinə qayıt, orada sursat doldurulur",
+  "noAP": "Zirehdələn (BOPS) mərmi qalmayıb — fuqas yüklənir",
+  "noHE": "Fuqas (OFS) mərmi qalmayıb — zirehdələn yüklənir",
+  "apName": "Zirehdələn mərmi — BOPS",
+  "apSub": "tanklara və BTR-lərə qarşı",
+  "heName": "Qəlpəli-fuqas mərmi — OFS",
+  "heSub": "piyadaya və mövqelərə qarşı",
+  "apShort": "BOPS",
+  "heShort": "OFS",
+  "smShort": "TÜSTÜ",
+  "mgName": "PKT pulemyotu",
+  "ammoLbl": "Mərmi növü",
+  "zoomLbl": "Nişangah",
+  "repLbl": "Təmir",
+  "noMg": "PKT patronları bitdi",
+  "noSmoke": "Tüstü qumbaraları bitdi — toplanma məntəqəsində doldurulur",
+  "smoke": "Tüstü pərdəsi",
+  "svc": "Texniki xidmət",
+  "svcSub": "təmir və sursat doldurulur",
+  "dmg50": "Tank zədələnib",
+  "dmg25": "«Polad», tankın vəziyyəti ağırdır! Toplanma məntəqəsinə qayıt — orada təmir edəcəyik.",
+  "dAtgm": "Tank raketlə vuruldu",
+  "dShell": "Tank mərmi ilə vuruldu",
+  "dRpg": "Tank qumbaraatanla vuruldu",
+  "dGen": "Tank sıradan çıxdı",
+  "dBan": "TANK VURULDU",
+  "deathEb": "T-72B itirildi",
+  "tips": [
+   "Raket buraxılanda dərhal tüstü pərdəsi qur və ya örtüyün arxasına keç.",
+   "Düşmən tankını öndən vurmaq çətindir — yandan və ya arxadan vur.",
+   "Bir yerdə dayanma: hərəkətdə olan tanka düşmən çətin isabət edir.",
+   "Toplanma məntəqəsində tank təmir olunur, sursat və tüstü qumbaraları doldurulur.",
+   "Piyadaya qarşı fuqas (OFS), zirehli texnikaya qarşı zirehdələn (BOPS) mərmi daha təsirlidir."
+  ],
+  "atName": "Tankəleyhinə raket qurğusu",
+  "atKill": "Raket qurğusu məhv edildi",
+  "atCrew": "Raket komandası zərərsizləşdirildi",
+  "atgmBan": "RAKET BURAXILDI!",
+  "atgmSubT": "Tüstü at — ☁ düyməsi",
+  "atgmSubD": "Tüstü at — F düyməsi",
+  "atgmHint": "Tankəleyhinə idarəolunan raket! Operator raketi hədəfə yönəldir — tüstü pərdəsi qur və ya örtüyün arxasına keç.",
+  "rpgHint": "Qumbaraatanlı əsgərlər! Onları uzaqdan fuqas mərmisi və ya PKT ilə vur.",
+  "artyHint": "Artilleriya atəşi! Bir yerdə dayanma — hərəkətdə ol.",
+  "hitFront": "Ön zireh",
+  "hitFrontSub": "yandan vur",
+  "spd": "SÜR",
+  "kmh": "km/s",
+  "clock": "saat",
+  "wAtgm": "RAKET!",
+  "wBound": "ƏMƏLİYYAT ZONASININ SƏRHƏDİ",
+  "wCrit": "ZİREH KRİTİKDİR — MƏNTƏQƏYƏ QAYIT",
+  "wCrit2": "ZİREH KRİTİKDİR",
+  "repDone": "Tank təmir olundu",
+  "opsName": "Tank əməliyyatı",
+  "opsDone": "tamamlandı ✓",
+  "opsNew": "yeni"
+ },
+ "__TKT": {
+  "name": "Mil düzü",
+  "opTitle": "Zirehli yarma",
+  "date": "Ssenari",
+  "page": "Tarix vərəqi",
+  "spSub": "SSENARİ · T-72B TANKI",
+  "spOcc": "<div><small>Tank</small>T-72B</div><div class=\"lib\"><small>Silahlar</small>2A46M · PKT · «Tuça»</div>",
+  "facts": [
+   "T-72 üç nəfərlik ekipajı olan əsas döyüş tankıdır: komandir, nişançı-operator və mexanik-sürücü. Yükləyicinin işini avtomatik yükləmə mexanizmi görür.",
+   "T-72-nin 125 mm-lik hamar lüləli topu zirehdələn, kumulyativ və qəlpəli-fuqas mərmilərlə atəş açır.",
+   "«Kontakt-1» reaktiv zireh blokları kumulyativ mərmi və raketlərin zərbəsini xeyli zəiflədir.",
+   "Mil düzü Kür və Araz çayları arasındakı Kür–Araz ovalığının bir hissəsidir."
+  ],
+  "lm": [
+   [
+    "Toplanma məntəqəsi",
+    "Tank bölüyünün toplanma məntəqəsi. Tank burada dayananda təmir olunur, sursat və tüstü qumbaraları doldurulur."
+   ],
+   [
+    "Suvarma kanalı",
+    "Kür–Araz ovalığında əkinçilik suvarmaya əsaslanır; düzənliyi çoxlu suvarma kanalları kəsir. Tank dayaz kanalı keçə bilir, amma yoldakı keçid daha rahatdır."
+   ],
+   [
+    "Düzən kəndi",
+    "Düzənlikdəki kənd: kərpic evlər, bağlar və pambıq sahələri. Kəndin evləri tank üçün yaxşı örtükdür."
+   ]
+  ],
+  "m1": {
+   "brief": "Ssenari. Mil düzündə düşmən müdafiə xəttini möhkəmləndirib: kanaldan şimalda səngərlər, təpədə basdırılmış tanklar, kənddə isə tankəleyhinə raket komandası var. T-72B tankı ilə toplanma məntəqəsindən çıx, kanalı keç, səngər xəttini yar, təpədəki tankları məhv et və kəndi azad et. Sonra düşmənin əks-hücumunu dəf et. Toplanma məntəqəsində tank təmir olunur və sursat doldurulur.",
+   "s": [
+    [
+     "Hərəkətə başla",
+     "Kanaldakı keçidə çat",
+     "«Polad», bura «Qərargah». Hərəkətə başla — yol boyu kanaldakı keçidə çıx.",
+     "Sol joystik və ya W/S/A/D — hərəkət, sağ tərəf və ya siçan — qüllə. Yolda daha sürətli gedirsən."
+    ],
+    [
+     "Səngər xətti",
+     "Səngər xəttini təmizlə və BTR-i məhv et",
+     "Kanaldan şimalda səngərlər var: pulemyot yuvaları və BTR. Diqqətli ol!",
+     "Piyadaya qarşı fuqas (OFS) mərmisi və PKT pulemyotu, zirehli texnikaya qarşı zirehdələn (BOPS) mərmi işlət."
+    ],
+    [
+     "Təpədəki tanklar",
+     "Təpədə basdırılmış iki tankı məhv et",
+     "Təpədə iki düşmən tankı mövqe tutub — yolu atəşə tuturlar!",
+     "Tankı öndən vurmaq çətindir — yandan və ya arxadan vur. Uzaq hədəflər üçün nişangahı aç. Atəşdən sonra yerini dəyiş."
+    ],
+    [
+     "Kənd",
+     "Kəndi təmizlə və raket qurğusunu məhv et",
+     "Kəndin cənub kənarında tankəleyhinə raket komandası var. Raket buraxılanda tüstü pərdəsi qur!",
+     "Raket uçanda tüstü at və ya örtüyün arxasına keç — operator səni görməsə, raket yayınır. Qumbaraatanlı əsgərlərə də diqqət et."
+    ],
+    [
+     "Əks-hücum",
+     "Şimaldan gələn tankları və BTR-i məhv et",
+     "Düşmən əks-hücuma keçir! Şimaldan iki tank və BTR gəlir.",
+     "Kəndin evləri arasında mövqe tut və hədəfləri bir-bir vur."
+    ]
+   ],
+   "vic": [
+    "SSENARİ · TANK ƏMƏLİYYATI",
+    "Müdafiə xətti yarıldı!",
+    "T-72B səngər xəttini yardı, təpədəki tankları və kənddəki raket komandasını məhv etdi, düşmənin əks-hücumunu dəf etdi. Kənd azad edildi."
+   ]
+  },
+  "m2": {
+   "title": "Təchizat kolonu",
+   "brief": "Ssenari. Kəndə sursat və yanacaq aparan kolon Mil düzündən keçməlidir. Kəşfiyyat yol boyu pusqular, fermada tankəleyhinə raket komandası və təpənin arxasında düşmən tankları gördü. T-72B ilə kolonu müşayiət et: pusquları vaxtında susdur və kolonu kəndin girişinə çatdır.",
+   "fail": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+   "s": [
+    [
+     "Yola çıxış",
+     "Kolonu kanala qədər müşayiət et",
+     "«Polad», kolon hazırdır. Onun qabağında get və yolu təmizlə.",
+     "Kolon düşməni görəndə dayanır — təhlükəni aradan qaldır. Kolondan çox uzaqlaşma."
+    ],
+    [
+     "Ferma",
+     "Fermadakı raket qurğusunu və tankı məhv et",
+     "Fermadan raket buraxıldı! Orada tank da var.",
+     "Ferma yoldan qərbdədir. Binaların arxasından yaxınlaş."
+    ],
+    [
+     "Köhnə səngərlər",
+     "Kolonu köhnə səngər xəttindən keçir",
+     "Yol açıqdır. Kolon kanalı keçir — köhnə səngərlərdə pusqu ola bilər.",
+     ""
+    ],
+    [
+     "Tank hücumu",
+     "Təpədən enən iki tankı məhv et",
+     "Təpədən iki düşmən tankı enir! Kolon dayandı.",
+     "Tanklarla kolonun arasına keç. Yandan vurmağa çalış."
+    ],
+    [
+     "Kəndə çatdır",
+     "Kolonu kəndin girişinə çatdır",
+     "Son hissə — kəndin kənarında qumbaraatanlar və raket qurğusu var.",
+     ""
+    ]
+   ],
+   "vic": [
+    "SSENARİ · TANK ƏMƏLİYYATI",
+    "Kolon çatdı!",
+    "T-72B kolonu bütün yol boyu müşayiət etdi: pusqular susduruldu, fermadakı və təpədən enən tanklar məhv edildi. Sursat və yanacaq kəndə çatdı."
+   ]
+  },
+  "m3": {
+   "title": "Səhər hücumu",
+   "brief": "Ssenari. Düşmən şimal təpəsində toplar, onun arxasında isə «Qrad» batareyası yerləşdirib və kəndi atəşə tutur. Səhər dumanında hücuma keç: təpədəki topları susdur, «Qrad»ları məhv et və düşmənin tank əks-hücumunu dəf et. Diqqət: toplar sağ qaldıqca mövqeyin atəş altında olacaq — dayanma.",
+   "fail": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et.",
+   "s": [
+    [
+     "Hücum xətti",
+     "Kəndin şimalındakı hücum xəttinə çat",
+     "«Polad», hücum vaxtıdır. Kəndin şimal kənarına çıx.",
+     ""
+    ],
+    [
+     "Toplar",
+     "Təpənin şərqindəki iki topu məhv et",
+     "Toplar bizi görür — mövqeyimiz atəş altındadır! Onları tez susdur.",
+     "Mərmilər düşəndə dayanma — hərəkətdə ol. Toplar təpənin şərq hissəsindədir."
+    ],
+    [
+     "«Qrad» batareyası",
+     "Təpənin arxasındakı üç «Qrad»ı və raket qurğusunu məhv et",
+     "«Qrad»lar yaylım atəşinə hazırlaşır! Keçiddə raket qurğusu var.",
+     "Keçiddəki raket qurğusunu uzaqdan fuqas mərmisi ilə vur."
+    ],
+    [
+     "Tank əks-hücumu",
+     "Şimal-qərbdən gələn tankları və BTR-i məhv et",
+     "Şimal-qərbdən düşmən tankları gəlir! Təpəni saxla.",
+     "Təpənin zirvəsindən vur — qoy yalnız qüllən görünsün."
+    ]
+   ],
+   "vic": [
+    "SSENARİ · TANK ƏMƏLİYYATI",
+    "Təpə alındı!",
+    "Toplar və «Qrad» batareyası məhv edildi, düşmənin tank əks-hücumu dəf edildi. Kənd artıq atəş altında deyil."
+   ]
+  }
+ },
+ "__hcLD": null,
+ "__DRL": {
+  "helpD": "W/A/S/D — orbiti sür · siçan — kameranı yönəlt · sol düymə — MAM-L at · sağ düymə / Space — hədəfi kilidlə · V / təkər — böyütmə · T — EO / İQ · C — TB2 görünüşü · R — reklamla silahlan",
+  "helpT": "Sol joystik — orbiti sür · sağ tərəfi sürüşdür — kameranı yönəlt · atəş — MAM-L · ⌖ — hədəfi kilidlə · ×1/×3/×7 — böyütmə · EO/İQ — kamera rejimi",
+  "hHelpD": "Siçan və ya W/A/S/D — Haropu idarə et · sol düymə / Space — HÜCUM (hədəfə şığı) · T — EO / İQ",
+  "hHelpT": "Sağ tərəfi sürüşdür və ya sol joystik — Haropu idarə et · HÜCUM — hədəfə şığı · EO/İQ — kamera rejimi",
+  "zN": [
+   "×1",
+   "×3",
+   "×7"
+  ],
+  "zoomLbl": "Böyütmə",
+  "irLbl": "Kamera rejimi",
+  "lkLbl": "Hədəfi kilidlə",
+  "lkShort": "KİLİD",
+  "camLbl": "TB2 görünüşü",
+  "adLbl": "Reklamla silahlan",
+  "irS": "İQ",
+  "irOn": "İQ (istilik) kamerası",
+  "irSub": "isti hədəflər ağ görünür",
+  "eoOn": "EO (gündüz) kamerası",
+  "eoSub": "rəngli görüntü",
+  "camExt": "TB2 görünüşü",
+  "camSens": "Kamera görünüşü",
+  "lkOn": "Hədəf izlənir",
+  "lkObj": "obyekt",
+  "lkOff": "İzləmə dayandırıldı",
+  "lkPt": "Nöqtə izlənir",
+  "lkPtSub": "obyekt tapılmadı — nişangahı hədəfə yaxınlaşdır",
+  "lkLost": "Hədəf itirildi",
+  "rearmGo": "MAM-L-lər bitdi — yenidən silahlanma başladı. Reklama baxsan, dərhal silahlanarsan.",
+  "rearmDone": "Yenidən silahlanma tamamlandı",
+  "noMam": "MAM-L yoxdur — silahlanmaya %s s qalıb",
+  "noMam0": "MAM-L yoxdur",
+  "tooFar": "Hədəf çox uzaqdır — orbiti yaxınlaşdır",
+  "away": "MAM-L buraxıldı — nişangahı hədəfdə saxla",
+  "dBan": "TB2 VURULDU",
+  "hBan": "HAROP İTİRİLDİ",
+  "dSam": "Zenit raketi PUA-nı vurdu",
+  "deathEb": "Bayraktar TB2 itirildi",
+  "tips": [
+   "Qırmızı dairə Osa kompleksinin təsir zonasıdır. Hədəfi dairənin xaricindən vur.",
+   "Radar kilidi xəbərdarlığı görünəndə orbiti dərhal uzaqlaşdır — kilid tamamlanmasa, raket buraxılmır.",
+   "Osa raketi radio ilə idarə olunur: raket yoldaykən kompleksi məhv etsən, raket yolunu itirir.",
+   "Hərəkət edən hədəfi kilidlə — MAM-L onu özü izləyəcək.",
+   "Gecə İQ kamerasına keç: isti maşınlar və insanlar ağ görünür."
+  ],
+  "stN": {
+   "osa": "Osa ZRK",
+   "s300r": "S-300 radarı",
+   "s300l": "S-300 buraxıcısı",
+   "depot": "Sursat anbarı"
+  },
+  "stKill": "%s məhv edildi",
+  "samB": "RAKET BURAXILDI!",
+  "samS": "Zenit raketi gəlir — qırmızı dairədən çıx!",
+  "samW": "RAKET!",
+  "samHint": "Osa raketi gəlir! Orbiti kompleksdən uzaqlaşdır (sol joystik / W-A-S-D) və ya kompleksi məhv et — raket idarəni itirəcək.",
+  "lost": "SİQNAL YOXDUR",
+  "hLow": "HÜNDÜRLÜK AZDIR",
+  "hBnd": "SAHƏNİN SƏRHƏDİ",
+  "rwr": "RADAR KİLİDİ",
+  "alt": "HÜND",
+  "hdg": "KURS",
+  "spd": "SÜRƏT",
+  "kmh": "km/s",
+  "fuel": "YANACAQ",
+  "slant": "MƏS",
+  "trk": "İZLƏMƏ: OBYEKT",
+  "ptk": "İZLƏMƏ: NÖQTƏ",
+  "lzr": "LAZER ●",
+  "lzrOff": "LAZER ○",
+  "rearm": "SİLAHLANMA",
+  "hDive": "HÜCUM!",
+  "hDiveSub": "Harop hədəfə şığıyır — nişangahı hədəfdə saxla",
+  "hDiveShort": "HÜCUM",
+  "hDiveOn": "HÜCUM",
+  "hCruise": "PATRUL",
+  "hLeft": "Qalan",
+  "hNext": "Növbəti Harop buraxıldı",
+  "hEarly": "Əvvəlcə hündürlük götür",
+  "hFuel": "Yanacaq azalır — hədəfi tap!",
+  "hFuel0": "Yanacaq bitdi",
+  "hNone": "Bütün Haroplar sərf olundu — hədəflər məhv edilmədi.",
+  "time": "vaxt",
+  "icLead": "ön mövqelərə qədər",
+  "icLeft": "qalan hədəf",
+  "spotHold": "Hədəf müşahidə olunur",
+  "spotZoom": "böyüt (×3)",
+  "opsName": "PUA əməliyyatı",
+  "opsDone": "tamamlandı ✓",
+  "opsNew": "yeni"
+ },
+ "__btDL": {
+  "x": 0,
+  "z": 0
+ },
+ "__BTL": {
+  "helpD": "W/S — irəli/geri · A/D — sükan · siçan — qüllə və nişan · sol düymə — 30 mm top (basılı saxla) · sağ düymə — PKTM · Q / 1 / 2 — lent (BT/OFZ) · Shift / V — nişangah · F — tüstü",
+  "helpT": "Sol joystik — sür və sükan · sağ tərəf — qüllə və nişan · atəş — 30 mm top (basılı saxla) · PKT — pulemyot · BT/OFZ — lent · ◎ — nişangah · ☁ — tüstü",
+  "noAmmo": "Top mərmiləri bitdi — toplanma məntəqəsinə qayıt, orada sursat doldurulur",
+  "noAP": "BT lenti bitdi — OFZ lentinə keçilir",
+  "noHE": "OFZ lenti bitdi — BT lentinə keçilir",
+  "apName": "Zirehdələn mərmilər — BT",
+  "apSub": "BTR-lərə və maşınlara qarşı",
+  "heName": "Qəlpəli-fuqas mərmilər — OFZ",
+  "heSub": "piyadaya və mövqelərə qarşı",
+  "apShort": "BT",
+  "heShort": "OFZ",
+  "smShort": "TÜSTÜ",
+  "mgName": "PKTM pulemyotu",
+  "ammoLbl": "Lent",
+  "zoomLbl": "Nişangah",
+  "repLbl": "Təmir",
+  "noMg": "PKTM patronları bitdi",
+  "noSmoke": "Tüstü qumbaraları bitdi — toplanma məntəqəsində doldurulur",
+  "smoke": "Tüstü pərdəsi",
+  "svc": "Texniki xidmət",
+  "svcSub": "təmir və sursat doldurulur",
+  "dmg50": "BTR zədələnib",
+  "dmg25": "«Şahin», BTR-in vəziyyəti ağırdır! Toplanma məntəqəsinə qayıt — orada təmir edəcəyik.",
+  "dAtgm": "BTR raketlə vuruldu",
+  "dShell": "BTR mərmi ilə vuruldu",
+  "dRpg": "BTR qumbaraatanla vuruldu",
+  "dGen": "BTR sıradan çıxdı",
+  "dBan": "BTR VURULDU",
+  "deathEb": "BTR-82A itirildi",
+  "tips": [
+   "BTR-in zirehi tankınkı kimi deyil: qumbaraatanlardan və raketlərdən uzaq dur, tez-tez yerini dəyiş.",
+   "Raket buraxılanda dərhal tüstü pərdəsi qur və ya örtüyün arxasına keç.",
+   "Suda BTR yavaş üzür — çayı düşmənin görmədiyi yerdən keç.",
+   "Desant döyüşəndə onu topla dəstəklə: əvvəlcə pulemyot yuvalarını və qumbaraatanları susdur.",
+   "Piyadaya qarşı OFZ, maşınlara və BTR-lərə qarşı BT mərmisi daha təsirlidir."
+  ],
+  "atName": "Tankəleyhinə raket qurğusu",
+  "atKill": "Raket qurğusu məhv edildi",
+  "atCrew": "Raket komandası zərərsizləşdirildi",
+  "atgmBan": "RAKET BURAXILDI!",
+  "atgmSubT": "Tüstü at — ☁ düyməsi",
+  "atgmSubD": "Tüstü at — F düyməsi",
+  "atgmHint": "Tankəleyhinə idarəolunan raket! Operator raketi hədəfə yönəldir — tüstü pərdəsi qur və ya örtüyün arxasına keç.",
+  "rpgHint": "Qumbaraatanlı əsgərlər! Onları uzaqdan OFZ mərmisi və ya PKTM ilə vur.",
+  "artyHint": "Artilleriya atəşi! Bir yerdə dayanma — hərəkətdə ol.",
+  "hitFront": "Ön zireh",
+  "hitFrontSub": "yandan vur",
+  "spd": "SÜR",
+  "kmh": "km/s",
+  "clock": "saat",
+  "wAtgm": "RAKET!",
+  "wBound": "ƏMƏLİYYAT ZONASININ SƏRHƏDİ",
+  "wCrit": "ZİREH KRİTİKDİR — MƏNTƏQƏYƏ QAYIT",
+  "wCrit2": "ZİREH KRİTİKDİR",
+  "repDone": "BTR təmir olundu",
+  "opsName": "BTR əməliyyatı",
+  "opsDone": "tamamlandı ✓",
+  "opsNew": "yeni",
+  "swim": "SUDA",
+  "swimHint": "BTR üzür! Suda yavaş gedir — sahilə doğru sür və sahildən çıxanda dayanma.",
+  "tankImm": "Tank zirehi",
+  "tankImmSub": "30 mm-lik top onu deşmir",
+  "sqShort": "DƏSTƏ",
+  "sqLost": "Desant ağır itki verdi — tapşırıq uğursuz oldu.",
+  "sqDown": "%s yaralandı! Döyüşdən sonra onu BTR-ə aparacağıq.",
+  "drRadio": "Desant düşdü! Onları topla dəstəklə.",
+  "drStop": "Dayan — desant düşsün",
+  "brdGo": "Dəstə BTR-ə qayıdır — yerində dayan.",
+  "brdWnd": "Yaralıları da götürürük — onları BTR-ə daşıyırlar.",
+  "brdT": "BTR-də",
+  "brdIn": "Desant minir",
+  "brdDone": "Dəstə BTR-dədir. Hərəkət edə bilərsən.",
+  "brdDoneW": "Dəstə və yaralılar BTR-dədir. Hərəkət edə bilərsən.",
+  "ldStart": "BTR dayandı! Yaralıları tez gətirin!",
+  "ldHint": "Yerində dayan — yaralılar BTR-ə minir. Yaxınlaşan düşməni topla vur.",
+  "ldWave": "Düşmən kəndə hücum edir — yaralıları qoru!",
+  "ldT": "Yaralılar BTR-də",
+  "ldIn": "Yaralılar minir",
+  "ldWait": "Yaralılar gözləyir — BTR-i dayandır",
+  "ldDoneB": "HAMI BTR-DƏDİR",
+  "ldDoneS": "hospitala tələs",
+  "time": "vaxt",
+  "icLead": "keçidə qədər",
+  "icLeft": "qalan hədəf"
+ },
+ "__BTT": {
+  "name": "Tərtərçay",
+  "opTitle": "Çay keçidi",
+  "date": "Ssenari",
+  "page": "Tarix vərəqi",
+  "truck": "Yük maşını",
+  "spSub": "SSENARİ · BTR-82A",
+  "spOcc": "<div><small>Texnika</small>BTR-82A</div><div class=\"lib\"><small>Silahlar</small>2A72 · PKTM</div>",
+  "facts": [
+   "BTR-82A səkkiz təkərli zirehli transportyordur. Qülləsində 30 mm-lik 2A72 avtomatik topu və 7,62 mm-lik PKTM pulemyotu var.",
+   "BTR-82A üzə bilir: suda onu su-reaktiv hərəkətverici irəli aparır.",
+   "Azərbaycan Ordusu BTR-82A zirehli transportyorlarından istifadə edir.",
+   "Tərtərçay Kür çayının sol qoludur; uzunluğu 184 km-dir."
+  ],
+  "lm": [
+   [
+    "Toplanma məntəqəsi",
+    "Motoatıcı bölüyün toplanma məntəqəsi. BTR burada dayananda təmir olunur, sursat və tüstü qumbaraları doldurulur."
+   ],
+   [
+    "Dağılmış körpü",
+    "Ssenari: düşmən geri çəkilərkən körpünü partladıb. Tank çayı keçə bilmir, amma BTR-82A üzərək o biri sahilə çıxa bilər."
+   ],
+   [
+    "Tərtərçay",
+    "Tərtərçay Kür çayının sol qoludur. Uzunluğu 184 km-dir, Kəlbəcər, Tərtər və Bərdə rayonlarından keçir. Çayın üzərində 1976-cı ildə tikilmiş Sərsəng su anbarı var."
+   ],
+   [
+    "Sahil kəndi",
+    "Çayın şimal sahilindəki kənd: daş hasarlar, bağlar və dar küçələr."
+   ],
+   [
+    "Səhra hospitalı",
+    "Yaralılara ilk yardım burada göstərilir, sonra onlar arxadakı hospitallara aparılır."
+   ]
+  ],
+  "m1": {
+   "brief": "Ssenari. Düşmən geri çəkilərkən Tərtərçay üzərindəki körpünü partladıb, çayın şimal sahilində isə keçid məntəqəsi və təpədə müşahidə postu qurub. BTR-82A ilə çayı üzərək keç, keçid məntəqəsini və BTR-i məhv et, sonra desantı təpənin ətəyinə çatdır və postun alınmasında onu topla dəstəklə. Dəstəni geri götür və düşmənin əks-hücumunu dəf et. Toplanma məntəqəsində BTR təmir olunur və sursat doldurulur.",
+   "s": [
+    [
+     "Çayı keç",
+     "Çayı üzərək keç və şimal sahilinə çıx",
+     "«Şahin», bura «Qərargah». Körpü partladılıb — çayı üzərək keç. Keçid məntəqəsi görməsin deyə qərbdən keç.",
+     "BTR-82A üzə bilir: çaya gir, suda yavaş gedir. Sahildən çıxanda dayanma."
+    ],
+    [
+     "Keçid məntəqəsi",
+     "Körpünün şimal ucundakı məntəqəni təmizlə və BTR-i məhv et",
+     "Şimal sahilindəyik. Keçid məntəqəsi şərqdədir: səngərlər və BTR. Diqqətli ol!",
+     "Piyadaya qarşı OFZ və PKTM, BTR-ə qarşı BT mərmisi işlət. Atəşi basılı saxla — top növbə ilə vurur."
+    ],
+    [
+     "Desant",
+     "Desantı təpənin ətəyinə çatdır",
+     "Məntəqə susduruldu. İndi desantı təpənin ətəyinə apar — postu onlar alacaq.",
+     "Sarı tüstü ilə işarələnmiş yerdə dayan — dəstə BTR-dən düşəcək."
+    ],
+    [
+     "Müşahidə postu",
+     "Desanta təpədəki postu almağa kömək et",
+     "Desant hücuma keçdi! Onları topla dəstəklə — əvvəlcə pulemyotu və qumbaraatanları susdur.",
+     "Bütün dəstə yaralansa, tapşırıq uğursuz olacaq. Təpədə tankəleyhinə raket də var — tüstüdən istifadə et."
+    ],
+    [
+     "Dəstəni götür",
+     "Dəstəyə yaxınlaş və dayan — desant BTR-ə minsin",
+     "Post alındı! Dəstəni götür — əks-hücum gözlənilir.",
+     ""
+    ],
+    [
+     "Əks-hücum",
+     "Şimaldan gələn BTR-ləri və yük maşınını məhv et",
+     "Düşmən əks-hücuma keçir! Şimaldan iki BTR və desantlı yük maşını gəlir.",
+     "BTR-ləri BT mərmisi ilə yandan vur. Onların desantını OFZ ilə dağıt."
+    ]
+   ],
+   "vic": [
+    "SSENARİ · BTR ƏMƏLİYYATI",
+    "Çay keçildi!",
+    "BTR-82A çayı üzərək keçdi və keçid məntəqəsini susdurdu, desant müşahidə postunu aldı, düşmənin əks-hücumu dəf edildi."
+   ]
+  },
+  "m2": {
+   "title": "Təxliyə",
+   "brief": "Ssenari. Kəşfiyyat qrupumuz çayın şimal sahilindəki kənddə mühasirədədir, aralarında yaralılar var. Körpü dağılıb, kəndə yalnız çayı üzərək çatmaq olar. BTR-82A ilə kəndə tələs, yaralıları götür və onları cənub sahilindəki səhra hospitalına çatdır. Diqqət: vaxt azdır.",
+   "fail0": "Vaxtında çatmadın — kəşfiyyat qrupu mövqeyi saxlaya bilmədi.",
+   "fail2": "Yaralılar vaxtında hospitala çatdırılmadı. Yenidən cəhd et.",
+   "s": [
+    [
+     "Kəndə tələs",
+     "Çayı keç və kəndin mərkəzinə çat",
+     "«Şahin», kəşfiyyat qrupu kömək istəyir! Kəndə tələs — çayı qərbdən keç.",
+     "Kənddə yaşıl tüstü ilə işarələnmiş yerdə dayan."
+    ],
+    [
+     "Yaralılar",
+     "Yerində dayan — yaralılar BTR-ə minsin",
+     "Biz buradayıq! Yaralıları çıxarırıq — bizi örtün!",
+     ""
+    ],
+    [
+     "Səhra hospitalı",
+     "Yaralıları cənub sahilindəki hospitala çatdır",
+     "Hamı BTR-dədir! Hospitala tələs — yaralıların vəziyyəti ağırdır.",
+     "Körpünün yanında raket qurğusu var — çayı ondan uzaqda keç."
+    ]
+   ],
+   "vic": [
+    "SSENARİ · BTR ƏMƏLİYYATI",
+    "Yaralılar xilas edildi!",
+    "BTR-82A mühasirədəki kəndə çatdı, yaralıları düşmən atəşi altında götürdü və onları vaxtında səhra hospitalına çatdırdı."
+   ]
+  },
+  "m3": {
+   "title": "Pusqu",
+   "brief": "Ssenari. Kəşfiyyatın məlumatına görə, səhər tezdən düşmənin təchizat kolonu — BTR-in müşayiəti ilə yük maşınları — şimal sahilindəki yolla cəbhəyə gedəcək. Çayı şərqdən keç, yolun yanında pusqu qur və kolonu keçidə çatmamış məhv et. Sonra desantı meşəliyə apar: orada düşmənin top batareyası var.",
+   "fail": "Kolon keçidə çatdı — düşmən təchizatı cəbhəyə çatdırdı.",
+   "s": [
+    [
+     "Pusqu mövqeyi",
+     "Çayı keç və yolun yanındakı mövqeyə çat",
+     "«Şahin», kolon yola çıxıb. Çayı keç və yolun yanında mövqe tut.",
+     "Mövqe yolun cənubundadır — ağacların arxasında gizlən."
+    ],
+    [
+     "Kolon",
+     "Kolonu keçidə çatmamış məhv et",
+     "Kolon gəlir! Əvvəlcə müşayiət BTR-ini vur, sonra yük maşınlarını.",
+     "Yük maşınlarına OFZ, BTR-ə BT mərmisi. Kolon keçidə çatsa, tapşırıq uğursuz olacaq."
+    ],
+    [
+     "Desant",
+     "Desantı meşəliyin cənubuna çatdır",
+     "Kolon məhv edildi! İndi top batareyasıdır — desantı meşəliyə apar.",
+     "Sarı tüstü ilə işarələnmiş yerdə dayan."
+    ],
+    [
+     "Top batareyası",
+     "Meşəlikdəki topları və raket qurğusunu məhv et",
+     "Desant hücumdadır! Topları susdur — onlar bizim mövqeləri atəşə tutur.",
+     "Toplar ağacların arasındadır. Raket buraxılsa, tüstü at."
+    ],
+    [
+     "Dəstəni götür",
+     "Dəstəyə yaxınlaş və dayan — desant BTR-ə minsin",
+     "Batareya məhv edildi! Dəstəni götür.",
+     ""
+    ],
+    [
+     "Geri qayıt",
+     "Çayı keç və cənub sahilinə qayıt",
+     "Hamı BTR-dədir. Çayı keç və öz sahilimizə qayıt — çayın yanında raket qurğusu ola bilər.",
+     ""
+    ]
+   ],
+   "vic": [
+    "SSENARİ · BTR ƏMƏLİYYATI",
+    "Pusqu uğurlu oldu!",
+    "Təchizat kolonu keçidə çatmamış məhv edildi, desant top batareyasını susdurdu və BTR-82A öz sahilinə qayıtdı."
+   ]
+  }
+ }
+}

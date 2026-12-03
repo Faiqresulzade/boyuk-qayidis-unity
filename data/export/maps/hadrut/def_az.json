@@ -1,0 +1,825 @@
+{
+ "id": "hadrut",
+ "name": "Hadrut",
+ "order": 6,
+ "date": "9 oktyabr 2020",
+ "day": 13,
+ "coords": "39.52°N 47.03°E",
+ "occupied": "2 oktyabr 1992",
+ "liberated": "9 oktyabr 2020",
+ "seed": 1009,
+ "drones": 1,
+ "rpg": 2,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": 4,
+   "z": -130,
+   "yaw": -0.3,
+   "group": 3,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 45,
+  "wrecks": 5,
+  "burning": 0.6,
+  "ruinFires": 2,
+  "rubble": 30,
+  "burnt": 0.12,
+  "intensity": 0.65
+ },
+ "world": {
+  "minX": -150,
+  "maxX": 150,
+  "minZ": -150,
+  "maxZ": 185
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -190,
+   "x1": 190,
+   "z0": -190,
+   "z1": 190
+  },
+  "height": {
+   "$fn": "m9"
+  },
+  "palette": {
+   "grassA": "#4f6234",
+   "grassB": "#5d6a37",
+   "grassC": "#3e5530",
+   "rockSlope": 0.9
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "PS"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "mese",
+   "name": "Hadrut meşələri",
+   "x": -60,
+   "z": 100,
+   "r": 26,
+   "h": 8,
+   "text": "Hadrut ətrafı sıx meşəli dağlardır. Bu yamaclarda ağaclar həm sığınacaqdır, həm də təhlükə — düşmən də onlardan istifadə edir."
+  },
+  {
+   "id": "azix",
+   "name": "Azıx mağarası",
+   "x": 44.8,
+   "z": 21,
+   "r": 16,
+   "h": 9,
+   "text": "Xocavənd rayonundakı Azıx mağarası Avrasiyanın ən qədim insan məskənlərindən biridir. 1960-cı ildə aşkarlanıb; 1968-ci ildə burada qədim insanın çənə sümüyü — «azıxantrop» tapılıb."
+  },
+  {
+   "id": "giris",
+   "name": "Hadrutun cənub girişi",
+   "x": -3.7542,
+   "z": 8,
+   "r": 16,
+   "h": 7,
+   "text": "Vadi boyunca uzanan yol qəsəbəni cənub kəndləri ilə birləşdirir."
+  },
+  {
+   "id": "hadrut",
+   "name": "Hadrut qəsəbəsi",
+   "x": -12,
+   "z": -45,
+   "r": 26,
+   "h": 12,
+   "text": "Xocavənd rayonunun dağlar arasındakı qəsəbəsi. Cənubdan Şuşaya və Xankəndiyə gedən yollar üzərində yerləşdiyi üçün strateji əhəmiyyət daşıyırdı. 9 oktyabr 2020-ci ildə azad edildi."
+  }
+ ],
+ "brief": "Müharibənin 13-cü günü. Hadrut dağların arasında, sıx meşələrin əhatəsindədir. Bölmələr cənub-qərb yamacından meşə ilə irəliləyir: əvvəlcə aşırımdakı dayaq məntəqəsini götür, meşədə qalmış yaralı döyüşçünü xilas et, Azıx mağarası ətrafındakı mövqeləri təmizlə, qəsəbəni atəşə tutan haubitsanı susdur və mərkəzə bayraq sanc. Xəritə rayonun məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Hadrut Xocavənd rayonunun dağlar arasında yerləşən qəsəbəsidir; 9 oktyabr 2020-ci ildə azad edildi.",
+  "Hadrut cənub bölgələrini Şuşa və Xankəndi ilə birləşdirən yollar üzərində yerləşdiyi üçün strateji əhəmiyyət daşıyırdı.",
+  "Xocavənd rayonundakı Azıx mağarası Avrasiyanın ən qədim insan məskənlərindən biridir."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": -70,
+    "z": 128,
+    "text": "Hadrut müharibənin 13-cü günündə — 9 oktyabr 2020-ci ildə azad edildi."
+   },
+   {
+    "x": 30,
+    "z": 60,
+    "text": "Azıx mağarası 1960-cı ildə aşkarlanıb."
+   },
+   {
+    "x": 40,
+    "z": 5,
+    "text": "1968-ci ildə Azıx mağarasında qədim insanın çənə sümüyü tapıldı; elmdə «azıxantrop» adlanır."
+   },
+   {
+    "x": -40,
+    "z": -20,
+    "text": "Azıx mağarasının ən aşağı təbəqələrinin yaşı alimlərin hesablamalarına görə 700 min ildən çoxdur."
+   },
+   {
+    "x": 20,
+    "z": -95,
+    "text": "Hadrut uğrunda döyüşlər dağlıq ərazidə gedirdi; bölmələr meşəli yamaclarla irəliləyirdi."
+   }
+  ]
+ },
+ "start": {
+  "x": -23,
+  "z": 178,
+  "yaw": 0.2316
+ },
+ "stages": [
+  {
+   "id": "mese",
+   "title": "Meşəli aşırım",
+   "obj": "Meşədəki düşmən dayaq məntəqəsini təmizlə",
+   "group": 1,
+   "zone": [
+    -48,
+    72
+   ],
+   "flagAt": [
+    -44,
+    76
+   ],
+   "cp": [
+    -42,
+    84,
+    -0.4
+   ],
+   "hint": "Meşədə ağacların arxası ilə irəlilə. Çömbəlsən səni gec görərlər."
+  },
+  {
+   "id": "yarali",
+   "title": "Yaralı döyüşçü",
+   "obj": "Meşədəki yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+   "type": "rescue",
+   "at": {
+    "x": -22,
+    "z": 52,
+    "yaw": 0.6
+   },
+   "group": 9,
+   "waves": [
+    4
+   ],
+   "waveFrom": {
+    "x": -2,
+    "z": 6,
+    "spread": 7,
+    "depth": 8
+   },
+   "cp": [
+    -26,
+    60,
+    0
+   ],
+   "radio": "Kəşfiyyat qrupundan bir döyüşçü yaralanıb, meşədə qalıb. Onu tap!",
+   "done": "Yaralı döyüşçü təhlükəsiz yerə çatdırıldı."
+  },
+  {
+   "id": "azix",
+   "title": "Azıx mağarası",
+   "obj": "Mağaranın önündəki mövqeləri təmizlə",
+   "group": 2,
+   "zone": [
+    40.8,
+    21
+   ],
+   "flagAt": [
+    36.8,
+    29
+   ],
+   "cp": [
+    32,
+    38,
+    -1.4
+   ],
+   "hint": "Mağaranın üstündəki qayada snayper var."
+  },
+  {
+   "id": "giris",
+   "title": "Qəsəbənin girişi",
+   "obj": "Hadrutun cənub girişini aç",
+   "group": 3,
+   "zone": [
+    -3.7542,
+    8
+   ],
+   "flagAt": [
+    2.2458,
+    14
+   ],
+   "cp": [
+    -1.915,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "top",
+   "title": "Haubitsa mövqeyi",
+   "obj": "Qəsəbəni atəşə tutan haubitsanı məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1"
+   ],
+   "timer": 210,
+   "cp": [
+    -9.5623,
+    -30,
+    0
+   ],
+   "hint": "Haubitsanın yanında [F] basıb saxla — partlayıcı qoy. Qumbaraatan və PUA da işə yarayır. Qırmızı dairə — mərmi düşəcək yer!",
+   "radio": "Düşmən haubitsası mövqelərimizi atəşə tutur. Onu tez susdur!",
+   "failText": "Haubitsa susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "merkez",
+   "title": "Hadrut mərkəzi",
+   "obj": "Qəsəbənin mərkəzini təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": -12,
+    "z": -45
+   },
+   "group": 4,
+   "zone": [
+    -12,
+    -45
+   ],
+   "cp": [
+    -8,
+    -25,
+    0
+   ],
+   "raisedBanner": [
+    "HADRUT AZADDIR",
+    "9 oktyabr 2020 · müharibənin 13-cü günü"
+   ]
+  }
+ ],
+ "tod": [
+  9,
+  9,
+  9,
+  11,
+  11,
+  11,
+  8
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": -10,
+  "r": 120,
+  "h": 90,
+  "look": [
+   -5,
+   30,
+   -20
+  ]
+ },
+ "victory": {
+  "eyebrow": "9 OKTYABR 2020",
+  "title": "Hadrut azad edildi!",
+  "text": "Dağlar arasındakı Hadrutun azad edilməsi cənub istiqamətindən Şuşaya gedən yolda mühüm addım oldu."
+ },
+ "missions": [
+  {
+   "id": "duman",
+   "title": "Dumanlı meşə",
+   "scenario": true,
+   "brief": "Ssenari. Dumanlı payız səhəri. Kəşfiyyat qrupu meşədəki aşırıma çıxır: düşmən mövqelərini müəyyənləşdir, meşədə qalmış yaralı döyüşçünü xilas et, Azıx mağarası ətrafındakı mövqeləri təmizlə, sonra qəsəbədən yan keçib şimaldakı iki haubitsanı vaxtında susdur.",
+   "start": {
+    "x": -23,
+    "z": 178,
+    "yaw": 0.2316
+   },
+   "stages": [
+    {
+     "id": "asirim",
+     "title": "Aşırımdan kəşfiyyat",
+     "obj": "Meşədəki düzəngahda [F] basıb saxla — vadini durbinlə müşahidə et",
+     "type": "recon",
+     "at": {
+      "x": -44,
+      "z": 66
+     },
+     "reveal": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "revealFor": 150,
+     "cp": [
+      -42,
+      76,
+      0
+     ],
+     "hint": "Duman həm səni, həm düşməni gizlədir. Aşırıma qədər meşənin içi ilə get.",
+     "radio": "Aşırıma çıx və vadini müşahidə et. Haubitsaların yerini müəyyənləşdir."
+    },
+    {
+     "id": "yarali",
+     "title": "Yaralı döyüşçü",
+     "obj": "Meşədəki yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+     "type": "rescue",
+     "at": {
+      "x": -22,
+      "z": 52,
+      "yaw": 0.6
+     },
+     "group": 9,
+     "waves": [
+      4
+     ],
+     "waveFrom": {
+      "x": -2,
+      "z": 6,
+      "spread": 7,
+      "depth": 8
+     },
+     "cp": [
+      -26,
+      60,
+      0
+     ],
+     "radio": "Kəşfiyyatçılardan biri yaralanıb, aşırımın aşağısında qalıb. Ona çat!",
+     "done": "Yaralı döyüşçü təhlükəsiz yerə çatdırıldı."
+    },
+    {
+     "id": "azix",
+     "title": "Azıx mağarası",
+     "obj": "Mağaranın önündəki mövqeləri təmizlə",
+     "group": 2,
+     "zone": [
+      40.8,
+      21
+     ],
+     "flagAt": [
+      36.8,
+      29
+     ],
+     "cp": [
+      32,
+      38,
+      3.1416
+     ],
+     "hint": "Mağaranın üstündəki qayada snayper var."
+    },
+    {
+     "id": "haubitsa",
+     "title": "Haubitsalar",
+     "obj": "Qəsəbənin şimalındakı iki haubitsanı məhv et",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2"
+     ],
+     "timer": 330,
+     "drone": 1,
+     "cp": [
+      32,
+      38,
+      3.1416
+     ],
+     "hint": "Qəsəbədən şərq yamacı ilə yan keç. Haubitsanın yanında [F] — partlayıcı; PUA (B) və qumbaraatan da olar.",
+     "radio": "Düşmən haubitsaları mövqelərimizi atəşə tutmağa hazırlaşır. Onları tez susdur!",
+     "failText": "Haubitsalar atəş açdı — bölmə ağır itki verdi. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "v9"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 4,
+     "z": -130,
+     "yaw": -0.3,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": -26,
+     "z": -127,
+     "yaw": 0.2,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    9,
+    9,
+    9,
+    9,
+    5
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · HADRUT",
+    "title": "Haubitsalar susduruldu!",
+    "text": "Dumanlı meşədə kəşfiyyat qrupu tapşırığı yerinə yetirdi: yaralı döyüşçü xilas edildi, qəsəbəni atəşə tutan haubitsalar məhv edildi."
+   }
+  },
+  {
+   "id": "vadi",
+   "title": "Vadi yolu",
+   "scenario": true,
+   "brief": "Ssenari. Hadrut uğrunda döyüş gedir. Sursat və tibbi yardım daşıyan kolon vadinin yolu ilə qəsəbəyə irəliləyir. Meşəli yamaclarda pusqular var, Azıx mağarasının önündəki mövqelər yolu yandan atəşə tutur. Kolonu müşayiət et: o, yaxında düşmən olanda dayanır və səni gözləyir. Kolonu qəsəbəyə çatdır və boşaldılana qədər mərkəzi saxla.",
+   "start": {
+    "x": 16,
+    "z": 176,
+    "yaw": 0.2783
+   },
+   "stages": [
+    {
+     "id": "kolon1",
+     "title": "Meşəli vadi",
+     "obj": "Kolonu mağaranın yaxınlığına qədər müşayiət et",
+     "type": "escort",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      14,
+      168,
+      3.1416
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        5.63,
+        158
+       ],
+       [
+        6.15,
+        150
+       ],
+       [
+        6.55,
+        142
+       ],
+       [
+        6.82,
+        134
+       ],
+       [
+        6.97,
+        126
+       ],
+       [
+        6.99,
+        118
+       ],
+       [
+        6.88,
+        110
+       ],
+       [
+        6.64,
+        102
+       ],
+       [
+        6.28,
+        94
+       ],
+       [
+        5.79,
+        86
+       ],
+       [
+        5.19,
+        78
+       ],
+       [
+        4.47,
+        70
+       ],
+       [
+        3.66,
+        62
+       ],
+       [
+        2.75,
+        54
+       ],
+       [
+        1.76,
+        46
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "hint": "Pusqu meşənin içindədir — ağacların arxasına diqqət et. Kolondan 85 m-dən çox uzaqlaşma.",
+     "radio": "Kolon vadiyə girir. Yamaclara diqqət — düşmən meşədə gizlənib!"
+    },
+    {
+     "id": "azix",
+     "title": "Azıx mağarası",
+     "obj": "Yolu atəşə tutan mağara mövqelərini təmizlə",
+     "group": 2,
+     "zone": [
+      40.8,
+      21
+     ],
+     "flagAt": [
+      36.8,
+      29
+     ],
+     "cp": [
+      32,
+      38,
+      -1.4
+     ],
+     "hint": "Mağaranın üstündəki qayada snayper var. Yolun kənarındakı ağacların arxası ilə yaxınlaş.",
+     "radio": "Mağaranın önündən kolonu atəşə tuturlar. Kolon dayandı — mövqeləri susdur!"
+    },
+    {
+     "id": "kolon2",
+     "title": "Qəsəbənin girişi",
+     "obj": "Kolonu qəsəbənin mərkəzinə çatdır",
+     "type": "escort",
+     "groups": [
+      8
+     ],
+     "cp": [
+      7.5623,
+      30,
+      3.1416
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        1.76,
+        46
+       ],
+       [
+        0.75,
+        38.4
+       ],
+       [
+        -0.31,
+        30.9
+       ],
+       [
+        -1.42,
+        23.3
+       ],
+       [
+        -2.56,
+        15.8
+       ],
+       [
+        -3.72,
+        8.2
+       ],
+       [
+        -4.9,
+        0.7
+       ],
+       [
+        -6.07,
+        -6.9
+       ],
+       [
+        -7.24,
+        -14.4
+       ],
+       [
+        -8.39,
+        -22
+       ]
+      ],
+      "speed": 3.8
+     },
+     "radio": "Yol açıqdır. Kolon qəsəbəyə girir — girişdə mövqelər var!"
+    },
+    {
+     "id": "merkez",
+     "title": "Hadrut mərkəzi",
+     "obj": "Mərkəzi təmizlə",
+     "type": "hold",
+     "group": 4,
+     "zone": [
+      -12,
+      -45
+     ],
+     "r": 22,
+     "time": 90,
+     "cp": [
+      -8,
+      -25,
+      0
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -16.8813,
+        "z": -110,
+        "spread": 8
+       },
+       {
+        "x": -50,
+        "z": -70,
+        "spread": 6
+       },
+       {
+        "x": 30,
+        "z": -76,
+        "spread": 6
+       }
+      ],
+      "n": [
+       3,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "holdObj": "Kolon boşaldılır — mərkəzi saxla",
+     "holdBanner": "MƏRKƏZİ SAXLA",
+     "heldBanner": "KOLON BOŞALDILDI",
+     "holdHint": "Düşmən şimaldan və yamaclardan gələcək. Evlərin arasında mövqe tut."
+    }
+   ],
+   "spawns": {
+    "$fn": "z9"
+   },
+   "vehicles": [],
+   "tod": [
+    9,
+    9,
+    11,
+    11
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · HADRUT",
+    "title": "Kolon qəsəbəyə çatdı!",
+    "text": "Vadidəki pusqular aradan qaldırıldı, mağara mövqeləri susduruldu — sursat və tibbi yardım Hadruta çatdırıldı."
+   }
+  },
+  {
+   "id": "magara",
+   "title": "Mağara yüksəkliyi",
+   "scenario": true,
+   "brief": "Ssenari. Səhər. Meşədəki aşırımdan vadini müşahidə et, Azıx mağarasının önündəki yüksəkliyi götür və düşmənin əks-hücumlarına qarşı saxla — oradan qəsəbəyə gedən yol nəzarətdədir. Sonra qəsəbədən yan keçib şimaldakı haubitsanı vaxtında susdur.",
+   "start": {
+    "x": -23,
+    "z": 178,
+    "yaw": 0.2316
+   },
+   "stages": [
+    {
+     "id": "asirim",
+     "title": "Aşırımdan kəşfiyyat",
+     "obj": "Düzəngahda [F] basıb saxla — vadini durbinlə müşahidə et",
+     "type": "recon",
+     "at": {
+      "x": -44,
+      "z": 66
+     },
+     "reveal": [
+      2,
+      5
+     ],
+     "revealFor": 150,
+     "cp": [
+      -42,
+      76,
+      0
+     ],
+     "radio": "Aşırıma çıx və mağaranın ətrafını müşahidə et."
+    },
+    {
+     "id": "azix",
+     "title": "Mağara yüksəkliyi",
+     "obj": "Mağaranın önündəki mövqeləri təmizlə",
+     "type": "hold",
+     "group": 2,
+     "zone": [
+      40.8,
+      21
+     ],
+     "r": 20,
+     "time": 100,
+     "cp": [
+      32,
+      38,
+      -1.4
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -8.6836,
+        "z": -24,
+        "spread": 6
+       },
+       {
+        "x": 16.049,
+        "z": 90,
+        "spread": 8
+       },
+       {
+        "x": 10,
+        "z": 0,
+        "spread": 6
+       }
+      ],
+      "n": [
+       3,
+       4,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "hint": "Mağaranın üstündəki qayada snayper var.",
+     "holdObj": "Mağara yüksəkliyini saxla",
+     "holdBanner": "YÜKSƏKLİYİ SAXLA",
+     "heldBanner": "YÜKSƏKLİK SAXLANILDI",
+     "holdHint": "Düşmən qəsəbədən və vadidən gələcək. Qayaların arxasında qal."
+    },
+    {
+     "id": "haubitsa",
+     "title": "Haubitsa",
+     "obj": "Qəsəbənin şimalındakı haubitsanı məhv et",
+     "type": "destroy",
+     "targets": [
+      "top1"
+     ],
+     "timer": 240,
+     "drone": 1,
+     "cp": [
+      32,
+      38,
+      3.1416
+     ],
+     "hint": "Qəsəbədən şərq yamacı ilə yan keç. Haubitsanın yanında [F] — partlayıcı; PUA (B) və qumbaraatan da olar.",
+     "radio": "Haubitsa mağara yüksəkliyini atəşə tutmağa hazırlaşır. Onu tez susdur!",
+     "failText": "Haubitsa atəş açdı — mövqe dağıdıldı. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "T9"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 4,
+     "z": -130,
+     "yaw": -0.3,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    9,
+    11,
+    11
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · HADRUT",
+    "title": "Yüksəklik saxlanıldı!",
+    "text": "Mağara yüksəkliyi əks-hücumlara qarşı saxlanıldı, qəsəbəni atəşə tutan haubitsa susduruldu."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "b9"
+ }
+}

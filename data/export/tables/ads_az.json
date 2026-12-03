@@ -1,0 +1,48 @@
+{
+ "IH": {
+  "revive": 5,
+  "endless": 1000000000,
+  "drone": 1,
+  "double": 1,
+  "supply": 1,
+  "heli": 2,
+  "tank": 2,
+  "btr": 2,
+  "uav": 3,
+  "squad": 1000000000,
+  "coins": 1000000000,
+  "brrev": 1000000000,
+  "crate": 1000000000
+ },
+ "__AD_TX": {
+  "drone": [
+   "PUA zərbəsi qalmayıb",
+   "Əlavə PUA zərbəsi",
+   "Qısa reklama bax — bu missiyada <b>+1 PUA zərbəsi</b> qazan. Reklamı sona qədər izləsən, zərbə dərhal əlavə olunur."
+  ],
+  "heli": [
+   "Təcili təmir",
+   "Helikopteri dərhal təmir et",
+   "Qısa reklama bax — Mi-35M <b>tam təmir olunsun və sursatı doldurulsun</b>. Bazaya qayıtmağa ehtiyac qalmır."
+  ],
+  "tank": [
+   "Səhra təmiri",
+   "Tankı dərhal təmir et",
+   "Qısa reklama bax — T-72B <b>tam təmir olunsun və sursatı doldurulsun</b>. Toplanma məntəqəsinə qayıtmağa ehtiyac qalmır."
+  ],
+  "uav": [
+   "Yenidən silahlanma",
+   "MAM-L-ləri dərhal doldur",
+   "Qısa reklama bax — TB2-yə <b>4 MAM-L dərhal yüklənsin</b>. Silahlanmanı gözləməyə ehtiyac qalmır."
+  ],
+  "btr": [
+   "Səhra təmiri",
+   "BTR-i dərhal təmir et",
+   "Qısa reklama bax — BTR-82A <b>tam təmir olunsun və sursatı doldurulsun</b>. Toplanma məntəqəsinə qayıtmağa ehtiyac qalmır."
+  ]
+ },
+ "__AD_LBL": {
+  "b-v-double": "Reklama bax — xalı 2 qat et",
+  "brief-ad": "Reklama bax — əlavə təchizat"
+ }
+}

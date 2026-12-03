@@ -1,0 +1,1265 @@
+{
+ "id": "zr",
+ "name": "Zirehli texnika",
+ "special": true,
+ "tank": true,
+ "order": 104,
+ "opTitle": "Polad sipər",
+ "spSub": "SSENARİ · T-72B TANKI",
+ "spOcc": "<div><small>Tank</small>T-72B</div><div class=\"lib\"><small>Silahlar</small>2A46M · PKT · «Tuça»</div>",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "39.75°N 47.45°E",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2301,
+ "drones": 0,
+ "rpg": 0,
+ "missions": [
+  {
+   "id": "desant",
+   "title": "Desant",
+   "scenario": true,
+   "vk": "bmp3",
+   "apc": true,
+   "brief": "BMP-3 piyada döyüş maşını, arxada 6 nəfərlik desant. Kanalın şimalındakı səngər xəttini yar, dəstəni təpənin ətəyində düşür, təpəni birlikdə alın, sonra silsilədəki düşmən toplarını məhv et. 100 mm top — atəş nöqtələrinə və toplara, 30 mm — piyadaya və BTR-ə.",
+   "start": {
+    "x": 8.8601,
+    "z": 276,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "senger",
+     "group": 1,
+     "zone": [
+      -122,
+      46
+     ],
+     "targets": [
+      "tb1"
+     ],
+     "cp": [
+      8.8601,
+      276,
+      0
+     ],
+     "title": "Səngər xətti",
+     "obj": "Kanalın şimalındakı səngəri və BTR-i məhv et",
+     "radio": "«Şimşək», qarşıda düşmən səngəri və BTR. 30 mm ilə piyadanı, 100 mm ilə atəş nöqtələrini vur.",
+     "hint": "BMP-3 tırtıllıdır: A/D ilə yerində dönə bilir. Q — 30 mm ↔ 100 mm."
+    },
+    {
+     "id": "dusur",
+     "bt": "drop",
+     "at": {
+      "x": -118,
+      "z": 8
+     },
+     "r": 14,
+     "post": {
+      "x": -150,
+      "z": -60
+     },
+     "pts": [
+      [
+       -134.6315,
+       -32.8847
+      ],
+      [
+       -141.0137,
+       -28.061
+      ],
+      [
+       -148.3822,
+       -31.1764
+      ],
+      [
+       -149.3685,
+       -39.1153
+      ],
+      [
+       -142.9863,
+       -43.939
+      ],
+      [
+       -135.6178,
+       -40.8236
+      ]
+     ],
+     "cp": [
+      -3.4784,
+      101.0502,
+      0
+     ],
+     "title": "Desant",
+     "obj": "Dəstəni təpənin ətəyində düşür — işarədə dayan",
+     "radio": "Təpənin ətəyinə sür və dayan — dəstə düşəcək. Təpədə raket qurğusu var, tüstünü hazır saxla."
+    },
+    {
+     "id": "tepe",
+     "group": 2,
+     "zone": [
+      -150,
+      -60
+     ],
+     "targets": [
+      "zat2"
+     ],
+     "cp": [
+      -108,
+      38,
+      0
+     ],
+     "title": "Təpə",
+     "obj": "Dəstə ilə təpəni təmizlə, raket qurğusunu məhv et",
+     "radio": "Dəstə hücuma keçdi! Onları topla dəstəklə."
+    },
+    {
+     "id": "min",
+     "bt": "board",
+     "cp": [
+      -108,
+      38,
+      0
+     ],
+     "title": "Geri min",
+     "obj": "Dəstəni BMP-yə götür",
+     "radio": "Təpə bizimdir. Dəstə BMP-yə qayıdır — yerində dayan."
+    },
+    {
+     "id": "toplar",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2",
+      "bb1"
+     ],
+     "group": 5,
+     "arty": 1,
+     "timer": 320,
+     "failText": "Düşmən topları mövqeni dəyişdi — tapşırıq uğursuz oldu.",
+     "cp": [
+      -110,
+      -30,
+      0
+     ],
+     "title": "Toplar",
+     "obj": "Silsilədəki iki topu və BTR-i məhv et",
+     "radio": "Düşmən topları bizi atəşə tutur! Silsiləyə tələs — topları 100 mm ilə vur."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "tk": {
+    "B": {
+     "x": -29.4741,
+     "z": 268
+    },
+    "SP": {
+     "x": -9.4741,
+     "z": 256,
+     "r": 24
+    },
+    "AT": [
+     {
+      "k": "zat2",
+      "x": -144,
+      "z": -40,
+      "yaw": -2.7367,
+      "group": 2,
+      "stage": 1,
+      "range": 220
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "key": "tb1",
+     "type": "btr",
+     "x": -92,
+     "z": 38,
+     "yaw": 3.1416,
+     "group": 1,
+     "target": true
+    },
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 96,
+     "z": -238,
+     "yaw": 3.0061,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": 124,
+     "z": -232,
+     "yaw": 2.6877,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "bb1",
+     "type": "btr",
+     "x": 110,
+     "z": -218,
+     "yaw": 2.1972,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    8,
+    8,
+    10,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "Desant uğurlu oldu",
+    "title": "Desant",
+    "text": "Səngər yarıldı, təpə alındı, düşmən topları susduruldu. BMP-3 və dəstə geri qayıdır."
+   }
+  },
+  {
+   "id": "basqin",
+   "title": "İldırım basqını",
+   "scenario": true,
+   "vk": "cobra",
+   "apc": true,
+   "brief": "Kobra 4×4 — sürətli, çevik 4×4 zirehli maşın: 12,7 mm pulemyot və 40 mm avtomatik qumbaraatan. Düşmən kəndi tərk edir — yük kolonu şimala, silsiləyə tərəf qaçır. Kolonu silsiləyə çatmamış məhv et və bazaya qayıt. Kobra-nın zirehi nazikdir: dayanma, sür və atəş aç.",
+   "start": {
+    "x": 8.8601,
+    "z": 276,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "cixis",
+     "type": "reach",
+     "at": {
+      "x": 30.5216,
+      "z": 115.0502
+     },
+     "r": 18,
+     "cp": [
+      8.8601,
+      276,
+      0
+     ],
+     "title": "Çıxış xətti",
+     "obj": "Kanal keçidinə çıx",
+     "radio": "«Qartal», kəşfiyyat xəbər verir: düşmən kolonu kənddən çıxmağa hazırlaşır. Keçidə çıx.",
+     "hint": "Kobra təkərlidir və sürətlidir — yolda 100 km/s-dan çox gedir."
+    },
+    {
+     "id": "kolon",
+     "type": "destroy",
+     "targets": [
+      "k1",
+      "k2",
+      "k3",
+      "kb"
+     ],
+     "group": 6,
+     "timer": 120,
+     "failText": "Kolon silsiləni keçdi — tapşırıq uğursuz oldu.",
+     "cp": [
+      30.5216,
+      115.0502,
+      0
+     ],
+     "title": "Kolon",
+     "obj": "Kolonu silsiləyə çatmamış məhv et",
+     "radio": "Kolon yola düşdü! Üç yük maşını və BTR. Yol boyu qumbaraatanlılar var — dayanma!",
+     "hint": "Yük maşınlarına 12,7 mm kifayətdir. BTR-ə və örtük arxasındakı piyadaya — 40 mm qumbaraatan (Q)."
+    },
+    {
+     "id": "manee",
+     "type": "destroy",
+     "targets": [
+      "cb1"
+     ],
+     "group": 7,
+     "cp": [
+      -19.7707,
+      -120,
+      3.1416
+     ],
+     "title": "Geri yol",
+     "obj": "Keçiddəki maneəni dağıt: BTR-i məhv et",
+     "radio": "Diqqət! Düşmən keçidi bağlayıb — BTR və qumbaraatanlılar. Yolu aç!"
+    },
+    {
+     "id": "baza",
+     "type": "reach",
+     "at": {
+      "x": -29.4741,
+      "z": 268
+     },
+     "r": 30,
+     "cp": [
+      26.5216,
+      147.0502,
+      3.1416
+     ],
+     "title": "Bazaya",
+     "obj": "Toplanma məntəqəsinə qayıt",
+     "radio": "Yol açıqdır. Bazaya qayıt, «Qartal»."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "tk": {
+    "B": {
+     "$ref": "$.missions[0].tk.B"
+    },
+    "SP": {
+     "$ref": "$.missions[0].tk.SP"
+    },
+    "AT": [
+     {
+      "k": "zat4",
+      "x": 13.2149,
+      "z": -150,
+      "yaw": 1.5708,
+      "group": 6,
+      "stage": 1,
+      "range": 220
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "key": "kb",
+     "type": "btr",
+     "x": -20.0574,
+     "z": -112,
+     "yaw": 3.1416,
+     "group": 6,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 4.6,
+     "path": [
+      [
+       -20.0574,
+       -112
+      ],
+      [
+       -19.5289,
+       -124
+      ],
+      [
+       -18.4731,
+       -136
+      ],
+      [
+       -17.0468,
+       -148
+      ],
+      [
+       -15.4221,
+       -160
+      ],
+      [
+       -13.7743,
+       -172
+      ],
+      [
+       -12.2703,
+       -184
+      ],
+      [
+       -11.0575,
+       -196
+      ],
+      [
+       -10.2538,
+       -208
+      ],
+      [
+       -9.9395,
+       -220
+      ],
+      [
+       -10.1525,
+       -232
+      ],
+      [
+       -10.8852,
+       -244
+      ],
+      [
+       -12.0852,
+       -256
+      ],
+      [
+       -13.6583,
+       -268
+      ],
+      [
+       -15.4754,
+       -280
+      ],
+      [
+       -17.3801,
+       -292
+      ],
+      [
+       -18.6135,
+       -300
+      ]
+     ]
+    },
+    {
+     "key": "k1",
+     "type": "truck",
+     "name": "Yük maşını",
+     "x": -19.3856,
+     "z": -126,
+     "yaw": 3.1416,
+     "group": 6,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 4.6,
+     "path": [
+      [
+       -19.3856,
+       -126
+      ],
+      [
+       -18.2566,
+       -138
+      ],
+      [
+       -16.7851,
+       -150
+      ],
+      [
+       -15.1444,
+       -162
+      ],
+      [
+       -13.5094,
+       -174
+      ],
+      [
+       -12.0444,
+       -186
+      ],
+      [
+       -10.8925,
+       -198
+      ],
+      [
+       -10.1658,
+       -210
+      ],
+      [
+       -9.938,
+       -222
+      ],
+      [
+       -10.2394,
+       -234
+      ],
+      [
+       -11.0548,
+       -246
+      ],
+      [
+       -12.3245,
+       -258
+      ],
+      [
+       -13.9482,
+       -270
+      ],
+      [
+       -15.7913,
+       -282
+      ],
+      [
+       -17.6941,
+       -294
+      ],
+      [
+       -18.6135,
+       -300
+      ]
+     ]
+    },
+    {
+     "key": "k2",
+     "type": "truck",
+     "name": "Yük maşını",
+     "x": -18.0305,
+     "z": -140,
+     "yaw": 3.1416,
+     "group": 6,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 4.6,
+     "path": [
+      [
+       -18.0305,
+       -140
+      ],
+      [
+       -16.5186,
+       -152
+      ],
+      [
+       -14.8669,
+       -164
+      ],
+      [
+       -13.2492,
+       -176
+      ],
+      [
+       -11.8272,
+       -188
+      ],
+      [
+       -10.7394,
+       -200
+      ],
+      [
+       -10.0919,
+       -212
+      ],
+      [
+       -9.9514,
+       -224
+      ],
+      [
+       -10.3407,
+       -236
+      ],
+      [
+       -11.2371,
+       -248
+      ],
+      [
+       -12.5738,
+       -260
+      ],
+      [
+       -14.2442,
+       -272
+      ],
+      [
+       -16.1089,
+       -284
+      ],
+      [
+       -18.0049,
+       -296
+      ],
+      [
+       -18.6135,
+       -300
+      ]
+     ]
+    },
+    {
+     "key": "k3",
+     "type": "truck",
+     "name": "Yük maşını",
+     "x": -16.2483,
+     "z": -154,
+     "yaw": 3.1416,
+     "group": 6,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 4.6,
+     "path": [
+      [
+       -16.2483,
+       -154
+      ],
+      [
+       -14.5903,
+       -166
+      ],
+      [
+       -12.9945,
+       -178
+      ],
+      [
+       -11.6194,
+       -190
+      ],
+      [
+       -10.5986,
+       -202
+      ],
+      [
+       -10.032,
+       -214
+      ],
+      [
+       -9.9795,
+       -226
+      ],
+      [
+       -10.4562,
+       -238
+      ],
+      [
+       -11.4317,
+       -250
+      ],
+      [
+       -12.8324,
+       -262
+      ],
+      [
+       -14.5457,
+       -274
+      ],
+      [
+       -16.4274,
+       -286
+      ],
+      [
+       -18.3116,
+       -298
+      ],
+      [
+       -18.6135,
+       -300
+      ]
+     ]
+    },
+    {
+     "key": "cb1",
+     "type": "btr",
+     "x": 34.5216,
+     "z": 103.0502,
+     "yaw": 0,
+     "group": 7,
+     "target": true,
+     "stage": 2
+    }
+   ],
+   "tod": [
+    10,
+    10,
+    12,
+    12
+   ],
+   "victory": {
+    "eyebrow": "Basqın uğurlu oldu",
+    "title": "İldırım basqını",
+    "text": "Düşmən kolonu silsiləyə çatmadı, keçiddəki maneə dağıdıldı. Kobra ekipajı bazaya qayıtdı."
+   }
+  },
+  {
+   "id": "fuqas",
+   "title": "Minalanmış yol",
+   "scenario": true,
+   "vk": "mrap",
+   "apc": true,
+   "brief": "MRAP — minaya davamlı, V-gövdəli zirehli maşın. Kəndə gedən yol fuqaslarla minalanıb. Fuqasları uzaqdan 12,7 mm ilə partlat, yük kolonunu müşayiət et və kənddəki pusqunu dağıt. Fuqasın üstündən keçsən, MRAP partlayışa davam gətirər, amma ağır zədələnər.",
+   "start": {
+    "x": 8.8601,
+    "z": 276,
+    "yaw": 0
+   },
+   "stages": [
+    {
+     "id": "yol1",
+     "zr": "ied",
+     "ied": [
+      236,
+      212,
+      190,
+      170
+     ],
+     "at": {
+      "x": 26.5216,
+      "z": 117.0502
+     },
+     "r": 16,
+     "group": 4,
+     "cp": [
+      8.8601,
+      276,
+      0
+     ],
+     "title": "Yolu təmizlə",
+     "obj": "Yoldakı fuqasları partlat və kanalı keç",
+     "radio": "«Sipər», yol boyu fuqaslar var — yolun üstündə torpaq təpəcikləri. Uzaqdan vur, üstündən keçmə! Fermada snayperlər ola bilər.",
+     "hint": "Fuqası 12,7 mm ilə vur — partlayacaq. MDZ lenti (Q) daha etibarlıdır."
+    },
+    {
+     "id": "kolon",
+     "type": "escort",
+     "groups": [
+      6
+     ],
+     "convoy": {
+      "types": [
+       "truck",
+       "truck",
+       "truck"
+      ],
+      "speed": 5,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        21.234,
+        152
+       ],
+       [
+        24.3987,
+        140
+       ],
+       [
+        27.183,
+        128
+       ],
+       [
+        29.4072,
+        116
+       ],
+       [
+        30.9151,
+        104
+       ],
+       [
+        31.5837,
+        92
+       ],
+       [
+        31.3316,
+        80
+       ],
+       [
+        30.1243,
+        68
+       ],
+       [
+        27.9769,
+        56
+       ],
+       [
+        24.9543,
+        44
+       ],
+       [
+        21.1668,
+        32
+       ],
+       [
+        16.765,
+        20
+       ],
+       [
+        11.9308,
+        8
+       ]
+      ]
+     },
+     "waitR": 130,
+     "stopR": 62,
+     "failText": "Kolon məhv edildi — tapşırıq uğursuz oldu.",
+     "cp": [
+      26.5216,
+      117.0502,
+      0
+     ],
+     "title": "Kolon",
+     "obj": "Yük kolonunu səngər xəttindən keçir",
+     "radio": "Yol təmizdir. Kolon hərəkətə başladı — səngərdəki qumbaraatanlıları susdur!"
+    },
+    {
+     "id": "yol2",
+     "zr": "ied",
+     "ied": [
+      -6,
+      -30,
+      -52,
+      -76,
+      -98
+     ],
+     "at": {
+      "x": -19.868,
+      "z": -118
+     },
+     "r": 16,
+     "group": 7,
+     "cp": [
+      15.192,
+      16,
+      0
+     ],
+     "title": "Kəndə yol",
+     "obj": "Kəndə gedən yolu fuqaslardan təmizlə",
+     "radio": "Kəndə qədər yol yenə minalanıb. Diqqətli ol — yol kənarında pusqu var."
+    },
+    {
+     "id": "pusqu",
+     "type": "destroy",
+     "targets": [
+      "zat3",
+      "mb1"
+     ],
+     "group": 8,
+     "cp": [
+      -19.868,
+      -118,
+      0
+     ],
+     "title": "Pusqu",
+     "obj": "Kənddəki raket qurğusunu və BTR-i məhv et",
+     "radio": "Kənddən raket qurğusu yolu nişan alıb. Tüstü at və onu susdur!"
+    }
+   ],
+   "spawns": {
+    "$fn": "sp4"
+   },
+   "tk": {
+    "B": {
+     "$ref": "$.missions[0].tk.B"
+    },
+    "SP": {
+     "$ref": "$.missions[0].tk.SP"
+    },
+    "AT": [
+     {
+      "k": "zat3",
+      "x": 50,
+      "z": -128,
+      "yaw": 1.9377,
+      "group": 8,
+      "stage": 3,
+      "range": 240
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "key": "mb1",
+     "type": "btr",
+     "x": 90,
+     "z": -138,
+     "yaw": 1.9377,
+     "group": 8,
+     "target": true
+    }
+   ],
+   "tod": [
+    7,
+    7,
+    11,
+    11
+   ],
+   "victory": {
+    "eyebrow": "Yol açıqdır",
+    "title": "Minalanmış yol",
+    "text": "Fuqaslar zərərsizləşdirildi, kolon təhlükəsiz keçdi, kənddəki pusqu dağıdıldı."
+   }
+  }
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "a1",
+   "type": "tank",
+   "x": -26.0433,
+   "z": -170,
+   "yaw": 3.1416,
+   "group": 1,
+   "target": true,
+   "stage": 1,
+   "once": 1,
+   "path": [
+    [
+     -26.0433,
+     -170
+    ],
+    [
+     -50.0846,
+     -110
+    ],
+    [
+     -40,
+     -34
+    ],
+    [
+     -34,
+     24
+    ]
+   ]
+  },
+  {
+   "key": "a2",
+   "type": "tank",
+   "x": 0.3806,
+   "z": -190,
+   "yaw": 3.1416,
+   "group": 1,
+   "target": true,
+   "stage": 1,
+   "once": 1,
+   "path": [
+    [
+     0.3806,
+     -190
+    ],
+    [
+     4.2293,
+     -120
+    ],
+    [
+     42,
+     -34
+    ],
+    [
+     48,
+     22
+    ]
+   ]
+  },
+  {
+   "key": "a3",
+   "type": "tank",
+   "x": -10.1658,
+   "z": -210,
+   "yaw": 3.1416,
+   "group": 1,
+   "target": true,
+   "stage": 1,
+   "once": 1,
+   "path": [
+    [
+     -10.1658,
+     -210
+    ],
+    [
+     -16.7851,
+     -150
+    ],
+    [
+     -16.202,
+     -70
+    ],
+    [
+     14.097,
+     6
+    ]
+   ]
+  },
+  {
+   "key": "ab1",
+   "type": "btr",
+   "x": -55.4221,
+   "z": -160,
+   "yaw": 3.1416,
+   "group": 1,
+   "target": true,
+   "stage": 1,
+   "once": 1,
+   "path": [
+    [
+     -55.4221,
+     -160
+    ],
+    [
+     -70,
+     -110
+    ],
+    [
+     -84,
+     -20
+    ],
+    [
+     -96,
+     26
+    ]
+   ]
+  },
+  {
+   "key": "d1",
+   "type": "tank",
+   "x": -128,
+   "z": -28,
+   "yaw": -2.079,
+   "group": 2,
+   "target": true
+  },
+  {
+   "key": "d2",
+   "type": "tank",
+   "x": -170,
+   "z": -40,
+   "yaw": -2.0344,
+   "group": 2,
+   "target": true
+  },
+  {
+   "key": "vb1",
+   "type": "btr",
+   "x": 96,
+   "z": -120,
+   "yaw": 2.3145,
+   "group": 3,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 50,
+  "wrecks": 4,
+  "burning": 0.5,
+  "ruinFires": 3,
+  "rubble": 30,
+  "burnt": 0.12,
+  "intensity": 0.6
+ },
+ "backdrop": {
+  "y": -6,
+  "k": 0.5
+ },
+ "world": {
+  "minX": -320,
+  "maxX": 320,
+  "minZ": -320,
+  "maxZ": 320
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -640,
+   "x1": 640,
+   "z0": -640,
+   "z1": 640
+  },
+  "hbounds": {
+   "x0": -360,
+   "x1": 360,
+   "z0": -360,
+   "z1": 360
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#77784a",
+   "grassB": "#867f52",
+   "grassC": "#66703f",
+   "rockSlope": 0.8,
+   "rockA": "#86807a",
+   "rockB": "#66615c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "toplanma",
+   "name": "Toplanma məntəqəsi",
+   "x": -29.4741,
+   "z": 268,
+   "r": 46,
+   "h": 10,
+   "text": "Tank bölüyünün toplanma məntəqəsi. Tank burada dayananda təmir olunur, sursat və tüstü qumbaraları doldurulur."
+  },
+  {
+   "id": "kanal",
+   "name": "Suvarma kanalı",
+   "x": 26.5216,
+   "z": 131.0502,
+   "r": 22,
+   "h": 8,
+   "text": "Kür–Araz ovalığında əkinçilik suvarmaya əsaslanır; düzənliyi çoxlu suvarma kanalları kəsir. Tank dayaz kanalı keçə bilir, amma yoldakı keçid daha rahatdır."
+  },
+  {
+   "id": "kend",
+   "name": "Düzən kəndi",
+   "x": 84,
+   "z": -150,
+   "r": 52,
+   "h": 12,
+   "text": "Düzənlikdəki kənd: kərpic evlər, bağlar və pambıq sahələri. Kəndin evləri tank üçün yaxşı örtükdür."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": []
+ },
+ "brief": "T-90S tank bölüyü. Düşmən zirehli texnikası kanal xəttinə əks-hücuma keçib. Keçiddə mövqe tut, hücum edən tankları məhv et, təpədə basdırılmış tankları və kənddəki raket qurğusunu susdur.",
+ "facts": [
+  "T-72 üç nəfərlik ekipajı olan əsas döyüş tankıdır: komandir, nişançı-operator və mexanik-sürücü. Yükləyicinin işini avtomatik yükləmə mexanizmi görür.",
+  "T-72-nin 125 mm-lik hamar lüləli topu zirehdələn, kumulyativ və qəlpəli-fuqas mərmilərlə atəş açır.",
+  "«Kontakt-1» reaktiv zireh blokları kumulyativ mərmi və raketlərin zərbəsini xeyli zəiflədir.",
+  "Mil düzü Kür və Araz çayları arasındakı Kür–Araz ovalığının bir hissəsidir."
+ ],
+ "start": {
+  "x": 0.3911,
+  "z": 300,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "xett",
+   "type": "reach",
+   "at": {
+    "x": 26.5216,
+    "z": 141.0502
+   },
+   "r": 18,
+   "cp": [
+    0.3911,
+    300,
+    0
+   ],
+   "title": "Atəş xəttinə çıx",
+   "obj": "Kanal keçidində mövqe tut",
+   "radio": "«Polad», düşmən tankları şimaldan yaxınlaşır. Kanal keçidində mövqe tut.",
+   "hint": "T-90S: Kontakt-5 reaktiv zirehi və «Ştora» qoruyucu sistemi — T-72B-dən daha davamlıdır."
+  },
+  {
+   "id": "hucum",
+   "type": "destroy",
+   "targets": [
+    "a1",
+    "a2",
+    "a3",
+    "ab1"
+   ],
+   "group": 1,
+   "cp": [
+    30.5216,
+    143.0502,
+    0
+   ],
+   "title": "Əks-hücum",
+   "obj": "Hücum edən tankları və BTR-i məhv et",
+   "radio": "Üç tank və bir BTR gəlir! Əvvəlcə tankları zirehdələn mərmi ilə vur.",
+   "hint": "Q — mərmi növü: tanka zirehdələn, piyadaya və BTR-ə qəlpəli-fuqas."
+  },
+  {
+   "id": "tepe",
+   "type": "destroy",
+   "targets": [
+    "d1",
+    "d2"
+   ],
+   "group": 2,
+   "cp": [
+    29.7701,
+    40,
+    0
+   ],
+   "title": "Təpədəki tanklar",
+   "obj": "Təpədə basdırılmış iki tankı məhv et",
+   "radio": "Təpədə iki tank səngərə basdırılıb — yalnız qüllələri görünür. Qülləni nişan al."
+  },
+  {
+   "id": "kend",
+   "group": 3,
+   "zone": [
+    84,
+    -150
+   ],
+   "targets": [
+    "zat1",
+    "vb1"
+   ],
+   "cp": [
+    -1.6165,
+    -40,
+    0
+   ],
+   "title": "Kənd",
+   "obj": "Kəndi təmizlə: raket qurğusunu və BTR-i məhv et",
+   "radio": "Kənddə tankəleyhinə raket qurğusu var. Raket buraxılanda tüstü at!"
+  }
+ ],
+ "tod": [
+  6,
+  6,
+  7,
+  7
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": 10.5259,
+  "z": 148,
+  "r": 170,
+  "h": 70,
+  "look": [
+   0,
+   6,
+   60
+  ]
+ },
+ "victory": {
+  "eyebrow": "Əks-hücum dəf edildi",
+  "title": "Polad sipər",
+  "text": "Düşmənin zirehli kolonu məhv edildi, təpə və kənd azad olundu. T-90S bölüyü mövqeni saxladı."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ },
+ "tk": {
+  "B": {
+   "$ref": "$.missions[0].tk.B"
+  },
+  "SP": {
+   "$ref": "$.missions[0].tk.SP"
+  },
+  "AT": [
+   {
+    "k": "zat1",
+    "x": 70,
+    "z": -110,
+    "yaw": 3.1416,
+    "group": 3,
+    "stage": 3,
+    "range": 250
+   }
+  ]
+ },
+ "zr": true,
+ "vk": "t90",
+ "vks": {
+  "main": "t90",
+  "desant": "bmp3",
+  "basqin": "cobra",
+  "fuqas": "mrap"
+ }
+}

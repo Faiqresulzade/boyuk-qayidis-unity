@@ -1,0 +1,705 @@
+{
+ "id": "talis",
+ "name": "Talış",
+ "order": 3,
+ "date": "3 oktyabr 2020",
+ "day": 7,
+ "coords": "40.38°N 46.74°E",
+ "occupied": "aprel 1994",
+ "liberated": "3 oktyabr 2020",
+ "seed": 1003,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": 34,
+   "z": -122,
+   "yaw": 3.3416,
+   "group": 5,
+   "target": true
+  },
+  {
+   "key": "top2",
+   "type": "artillery",
+   "x": 48,
+   "z": -126,
+   "yaw": 3.0416,
+   "group": 5,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 70,
+  "wrecks": 4,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "rubble": 35,
+  "burnt": 0.15,
+  "intensity": 0.7
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -165,
+  "maxZ": 190
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -220,
+   "x1": 220,
+   "z0": -220,
+   "z1": 230
+  },
+  "height": {
+   "$fn": "CF"
+  },
+  "palette": {
+   "grassA": "#626437",
+   "grassB": "#73703c",
+   "grassC": "#566034",
+   "rockSlope": 0.85
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "kend",
+   "name": "Talış kəndi",
+   "x": 0,
+   "z": -32,
+   "r": 26,
+   "h": 12,
+   "text": "Tərtər rayonunun Talış kəndi strateji yüksəkliklərlə əhatələnib. Dağlar təbii istehkam rolunu oynayırdı. Kənd 3 oktyabr 2020-ci ildə azad edildi."
+  },
+  {
+   "id": "yuksek",
+   "name": "Qərb yüksəkliyi",
+   "x": -112,
+   "z": 4,
+   "r": 22,
+   "h": 9,
+   "text": "28 sentyabr 2020-ci ildə — müharibənin 2-ci günü Talış kəndi ətrafındakı əlverişli yüksəkliklər düşməndən təmizləndi."
+  },
+  {
+   "id": "bag",
+   "name": "Üzüm bağları",
+   "x": -32,
+   "z": 92,
+   "r": 26,
+   "h": 6,
+   "text": "Dağın ətəyində bulaqlar, təxminən 100 hektar keçmiş üzüm bağı və ərik bağı var."
+  },
+  {
+   "id": "qala",
+   "name": "Qala xarabalığı",
+   "x": 112,
+   "z": -50,
+   "r": 20,
+   "h": 11,
+   "text": "Talış ərazisində XIII–XIV əsrlərə aid qala xarabalıqları var."
+  },
+  {
+   "id": "urek",
+   "name": "Urek məbədi",
+   "x": -64,
+   "z": -90,
+   "r": 14,
+   "h": 10,
+   "text": "Urek məbədi XII əsrə aid Qafqaz Albaniyası abidəsidir."
+  }
+ ],
+ "brief": "Müharibənin 7-ci günü. Talış dağların əhatəsindədir — düşmən burada bir neçə müdafiə xətti qurub və hücumu cənubdakı yoldan gözləyir. Qərbdəki dərə ilə gözlənilməz istiqamətdən gir: qərb yüksəkliyini götür, üzüm bağlarındakı səngər xəttini yandan yar, qala xarabalığındakı snayperi zərərsizləşdir, kəndi atəşə tutan artilleriyanı susdur və mərkəzə bayraq sanc. Xəritə kəndin məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Talış kəndi 3 oktyabr 2020-ci ildə — müharibənin 7-ci günü azad edildi.",
+  "Talış strateji yüksəkliklərlə əhatələnib: dağlar təbii istehkam idi, düşmən burada bir neçə müdafiə xətti qurmuşdu. Hücum düşmənin gözləmədiyi istiqamətlərdən aparıldı.",
+  "Kəndin ərazisində XII əsrə aid Urek məbədi və XIII–XIV əsrlərə aid qala xarabalıqları var."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": -150,
+    "z": 120,
+    "text": "Talış 1992-ci ildə geri alınmış, lakin 1994-cü ilin aprelində yenidən işğal edilmişdi."
+   },
+   {
+    "x": -96,
+    "z": 40,
+    "text": "2016-cı ilin aprel döyüşlərində Talış ətrafındakı yüksəkliklər təmizlənmişdi."
+   },
+   {
+    "x": 60,
+    "z": 100,
+    "text": "28 sentyabr 2020-ci ildə kəndin ətrafındakı əlverişli yüksəkliklər azad edildi; 3 oktyabrda kənd özü azad olundu."
+   },
+   {
+    "x": 80,
+    "z": -10,
+    "text": "3 oktyabr 2021-ci ildə — azadlığın ildönümündə Talışda Azərbaycan bayrağı ucaldıldı."
+   },
+   {
+    "x": -30,
+    "z": -100,
+    "text": "2023-cü il martın 16-da Talışa ilk 20 ailə qayıtdı."
+   }
+  ]
+ },
+ "start": {
+  "x": -140,
+  "z": 176,
+  "yaw": -0.1614
+ },
+ "stages": [
+  {
+   "id": "yuksek",
+   "title": "Qərb yüksəkliyi",
+   "obj": "Dərə ilə yaxınlaş, qərb yüksəkliyindəki mövqeləri təmizlə",
+   "group": 1,
+   "zone": [
+    -112,
+    4
+   ],
+   "flagAt": [
+    -108,
+    8
+   ],
+   "cp": [
+    -109,
+    7,
+    -1.9529
+   ],
+   "hint": "Düşmən hücumu cənubdakı yoldan gözləyir. Qərbdəki dərənin içi ilə get — səni gec görəcəklər.",
+   "radio": "Əsas yol minalanıb və atəş altındadır. Dərə ilə — gözlənilməz istiqamətdən gir!"
+  },
+  {
+   "id": "bag",
+   "title": "Üzüm bağları",
+   "obj": "Bağlardakı səngər xəttini yandan yar",
+   "group": 2,
+   "zone": [
+    -2,
+    50
+   ],
+   "flagAt": [
+    -8,
+    44
+   ],
+   "cp": [
+    -32,
+    46,
+    1.5708
+   ],
+   "hint": "Səngər cənuba — yola baxır. Qərbdən, xəttin boyunca hücum et; pulemyotu qumbara ilə susdur."
+  },
+  {
+   "id": "qala",
+   "title": "Qala xarabalığı",
+   "obj": "Təpədəki qala xarabalığını təmizlə",
+   "group": 3,
+   "zone": [
+    112,
+    -50
+   ],
+   "flagAt": [
+    104,
+    -40
+   ],
+   "cp": [
+    96,
+    -36,
+    -1.9708
+   ],
+   "hint": "Qalanın içində snayper var. Uçuq divarların arxası ilə yuxarı qalx."
+  },
+  {
+   "id": "top",
+   "title": "Artilleriya mövqeyi",
+   "obj": "Kəndin şimalındakı iki topu məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1",
+    "top2"
+   ],
+   "timer": 240,
+   "cp": [
+    96,
+    -36,
+    3.1416
+   ],
+   "hint": "Topların yanında [F] — partlayıcı. PUA zərbəsi (B) və qumbaraatan da olar. Qırmızı dairə — mərmi düşəcək yer!",
+   "radio": "Şimal yamacındakı düşmən topları mövqelərimizi atəşə tutur. Tez susdur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "merkez",
+   "title": "Talış mərkəzi",
+   "obj": "Kəndin mərkəzini təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 0,
+    "z": -32
+   },
+   "group": 4,
+   "zone": [
+    0,
+    -32
+   ],
+   "cp": [
+    9,
+    -50,
+    0
+   ],
+   "raisedBanner": [
+    "TALIŞ AZADDIR",
+    "3 oktyabr 2020 · müharibənin 7-ci günü"
+   ]
+  }
+ ],
+ "tod": [
+  4,
+  5,
+  6,
+  7,
+  8,
+  8
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 0,
+  "r": 150,
+  "h": 85,
+  "look": [
+   0,
+   30,
+   -30
+  ]
+ },
+ "victory": {
+  "eyebrow": "3 OKTYABR 2020",
+  "title": "Talış azad edildi!",
+  "text": "Strateji yüksəkliklərlə əhatələnmiş Talış kəndi müharibənin 7-ci günü azad edildi. Hücum düşmənin gözləmədiyi istiqamətdən aparıldı."
+ },
+ "missions": [
+  {
+   "id": "kolon",
+   "title": "Cənub yolu",
+   "scenario": true,
+   "brief": "Ssenari. Talış uğrunda döyüş gedir. Sursat və tibbi yardım daşıyan kolon cənub yolu ilə kəndə irəliləyir — düşmənin qalıqları yolun iki tərəfində pusqu qurub. Əvvəlcə yolu şərq təpəsindən müşahidə et, sonra kolonu müşayiət et: o, yaxında düşmən olanda dayanır və səni gözləyir. Bağlardakı səngər xəttini yar, kolonu kəndə çatdır və boşaldılana qədər mərkəzi saxla.",
+   "start": {
+    "x": 10,
+    "z": 182,
+    "yaw": -1.0175
+   },
+   "stages": [
+    {
+     "id": "tepe",
+     "title": "Şərq təpəsi",
+     "obj": "Təpədə [F] basıb saxla — yolun ətrafını durbinlə müşahidə et",
+     "type": "recon",
+     "at": {
+      "x": 78,
+      "z": 140
+     },
+     "reveal": [
+      6,
+      7,
+      2
+     ],
+     "revealFor": 150,
+     "cp": [
+      12,
+      176,
+      -1.0714
+     ],
+     "hint": "Kolon sənin işarənlə hərəkət edəcək. Əvvəlcə yolun ətrafındakı pusquları müəyyənləşdir.",
+     "radio": "Kolon hazırdır. Şərq təpəsindən yolu yoxla — pusqu ola bilər."
+    },
+    {
+     "id": "kolon1",
+     "title": "Kolon yolda",
+     "obj": "Kolonu üzüm bağlarına qədər müşayiət et",
+     "type": "escort",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      12,
+      170,
+      3.1416
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        -2.22,
+        176
+       ],
+       [
+        -1.35,
+        168.5
+       ],
+       [
+        -0.46,
+        160.9
+       ],
+       [
+        0.44,
+        153.4
+       ],
+       [
+        1.34,
+        145.8
+       ],
+       [
+        2.2,
+        138.3
+       ],
+       [
+        3.01,
+        130.8
+       ],
+       [
+        3.76,
+        123.2
+       ],
+       [
+        4.42,
+        115.7
+       ],
+       [
+        4.98,
+        108.2
+       ],
+       [
+        5.42,
+        100.6
+       ],
+       [
+        5.75,
+        93.1
+       ],
+       [
+        5.94,
+        85.5
+       ],
+       [
+        6,
+        78
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "hint": "Kolon pusqunun yanında dayanır — atıcıları zərərsizləşdir. Kolondan 85 m-dən çox uzaqlaşma.",
+     "radio": "Kolon hərəkətə başlayır. Yolun iki tərəfinə diqqət!"
+    },
+    {
+     "id": "bag",
+     "title": "Səngər xətti",
+     "obj": "Yolu bağlayan səngər xəttini təmizlə",
+     "group": 2,
+     "zone": [
+      -2,
+      50
+     ],
+     "flagAt": [
+      -12,
+      46
+     ],
+     "cp": [
+      16,
+      84,
+      3.1416
+     ],
+     "hint": "Kolon səngərin önündə dayandı. Pulemyotu qumbara ilə susdur — yolu aç.",
+     "radio": "Səngər xətti yolu bağlayır. Kolon keçə bilmir!"
+    },
+    {
+     "id": "kolon2",
+     "title": "Kəndə giriş",
+     "obj": "Kolonu kəndin kənarına çatdır",
+     "type": "escort",
+     "groups": [
+      8
+     ],
+     "cp": [
+      12,
+      60,
+      3.1416
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        6,
+        78
+       ],
+       [
+        5.92,
+        70.2
+       ],
+       [
+        5.69,
+        62.4
+       ],
+       [
+        5.33,
+        54.7
+       ],
+       [
+        4.84,
+        46.9
+       ],
+       [
+        4.23,
+        39.1
+       ],
+       [
+        3.52,
+        31.3
+       ],
+       [
+        2.72,
+        23.6
+       ],
+       [
+        1.86,
+        15.8
+       ],
+       [
+        0.96,
+        8
+       ]
+      ],
+      "speed": 4
+     },
+     "radio": "Yol açıqdır. Kolon kəndə girir — evlərin arasına diqqət!"
+    },
+    {
+     "id": "merkez",
+     "title": "Kəndin mərkəzi",
+     "obj": "Mərkəzi təmizlə",
+     "type": "hold",
+     "group": 4,
+     "zone": [
+      0,
+      -32
+     ],
+     "r": 22,
+     "time": 75,
+     "cp": [
+      9,
+      -50,
+      0
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": 2,
+        "z": -64,
+        "spread": 6
+       },
+       {
+        "x": 76,
+        "z": -26,
+        "spread": 8
+       },
+       {
+        "x": -74,
+        "z": -44,
+        "spread": 8
+       }
+      ],
+      "n": [
+       3,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "holdObj": "Kolon boşaldılır — mərkəzi saxla",
+     "holdBanner": "MƏRKƏZİ SAXLA",
+     "heldBanner": "KOLON BOŞALDILDI",
+     "holdHint": "Mərkəz bizimdir. Kolon boşaldılana qədər düşmən əks-hücumunu dəf et."
+    }
+   ],
+   "spawns": {
+    "$fn": "HF"
+   },
+   "vehicles": [],
+   "tod": [
+    8,
+    8,
+    8,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · TALIŞ",
+    "title": "Kolon kəndə çatdı!",
+    "text": "Pusqular aradan qaldırıldı, səngər xətti yarıldı — sursat və tibbi yardım kəndə çatdırıldı."
+   }
+  },
+  {
+   "id": "gece",
+   "title": "Gecə basqını",
+   "scenario": true,
+   "brief": "Ssenari. Hücumdan əvvəlki gecə. Kəşfiyyat-təxribat qrupu qərb dərəsi ilə kəndin arxasına keçir. Urek məbədinin yanındakı postu səssiz götür, kəndin şimal küçəsindəki sursat anbarını partlat. Partlayış topçuları oyadacaq — toplar atəşə başlamazdan əvvəl onları susdur və dərəyə geri çəkil. Bu missiyada avtomatın lüləsində səsboğucu var.",
+   "start": {
+    "x": -140,
+    "z": -4,
+    "yaw": -0.7237
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "post",
+     "title": "Məbədin yanındakı post",
+     "obj": "Urek məbədinin yanındakı postu səssiz götür",
+     "group": 1,
+     "zone": [
+      -62,
+      -82
+     ],
+     "flagAt": [
+      -74,
+      -72
+     ],
+     "cp": [
+      -86,
+      -60,
+      -0.6327
+     ],
+     "hint": "Gecədir — düşmən səni gec görür. Çömbəl, səsboğuculu avtomatla bir-bir zərərsizləşdir.",
+     "radio": "Post üç nəfərdir. Səs-küy salma — anbara qədər aşkar olunmamalısan."
+    },
+    {
+     "id": "anbar",
+     "title": "Sursat anbarı",
+     "obj": "Kəndin şimal küçəsindəki anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -38,
+      "z": -62
+     },
+     "atYaw": 0.3,
+     "group": 2,
+     "alarm": {
+      "group": 3,
+      "hint": "Həyəcan! Kənddən əlavə qüvvə gəlir."
+     },
+     "fuse": 8,
+     "cp": [
+      -74,
+      -72,
+      -1.8417
+     ],
+     "hint": "Anbarın yanında [F] basıb saxla. Keşikçilərin arxası ilə get; aşkar olunsan, mərkəzdən kömək gələcək.",
+     "radio": "Anbar məbədin şərqində, evlərin arasındadır. Partlayıcını qoy və uzaqlaş."
+    },
+    {
+     "id": "top",
+     "title": "Toplar",
+     "obj": "Oyanan topçular atəş açmazdan əvvəl iki topu məhv et",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2"
+     ],
+     "timer": 170,
+     "cp": [
+      -34,
+      -66,
+      -0.923
+     ],
+     "hint": "Toplar şimal yamacındadır. Qumbaraatanla uzaqdan vur və ya yanına çatıb [F] — partlayıcı qoy.",
+     "radio": "Topçular silah başına qaçır! Toplar atəş açmamalıdır.",
+     "failText": "Toplar atəş açdı — bölmə ağır itki verdi. Yenidən cəhd et."
+    },
+    {
+     "id": "cekil",
+     "title": "Geri çəkil",
+     "obj": "Qərb dərəsinə geri çəkil",
+     "type": "reach",
+     "at": {
+      "x": -138,
+      "z": 22
+     },
+     "r": 8,
+     "cp": [
+      -86,
+      -60,
+      2.5133
+     ],
+     "radio": "Tapşırıq yerinə yetirildi. Dərəyə çəkil — səni orada gözləyirik."
+    }
+   ],
+   "spawns": {
+    "$fn": "NF"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 34,
+     "z": -122,
+     "yaw": 3.3416,
+     "group": 4,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": 48,
+     "z": -126,
+     "yaw": 3.0416,
+     "group": 4,
+     "target": true
+    }
+   ],
+   "drones": 0,
+   "rpg": 4,
+   "tod": [
+    14,
+    14,
+    14,
+    15
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · TALIŞ",
+    "title": "Gecə basqını uğurlu oldu!",
+    "text": "Sursat anbarı və düşmən topları məhv edildi — səhər hücumu artilleriya atəşi olmadan başlayacaq."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "BF"
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "note": "Keys written by the release game (2.9.16) after a fresh start, all of Murovdag and Mercanli main. Other keys exist in code paths not hit here: see save/keys_static.json.",
+ "results": {
+  "murovdag:main": "cinematic",
+  "murovdag:yargan": "cinematic",
+  "murovdag:eks": "cinematic",
+  "mercanli:main": "cinematic",
+  "murovdag:endless": "timeout"
+ },
+ "keys": {
+  "bq_mseen": {
+   "type": "object",
+   "fields": [
+    "murovdag:main",
+    "murovdag:yargan",
+    "murovdag:eks",
+    "mercanli:main",
+    "murovdag:endless"
+   ],
+   "example": "{\"murovdag:main\":1,\"murovdag:yargan\":1,\"murovdag:eks\":1,\"mercanli:main\":1,\"murovdag:endless\":1}"
+  },
+  "bq_lb": {
+   "type": "object",
+   "fields": [
+    "mt",
+    "kt",
+    "day",
+    "md",
+    "kd"
+   ],
+   "example": "{\"mt\":0,\"kt\":286,\"day\":\"2026-12-03\",\"md\":0,\"kd\":286}"
+  },
+  "bq_bag": {
+   "type": "object",
+   "fields": [
+    "v",
+    "owned",
+    "on",
+    "gear"
+   ],
+   "example": "{\"v\":2,\"owned\":{},\"on\":{\"rifle\":{},\"pistol\":{}},\"gear\":{\"helmet\":1,\"vest\":1,\"pack\":1}}"
+  },
+  "bq_ctl": {
+   "type": "object",
+   "fields": [
+    "n"
+   ],
+   "example": "{\"n\":5}"
+  },
+  "bq_rank": {
+   "type": "object",
+   "fields": [
+    "xp",
+    "v"
+   ],
+   "example": "{\"xp\":0,\"v\":2}"
+  },
+  "bq_hseen": {
+   "type": "object",
+   "fields": [
+    "h1q7ia4h",
+    "h8xmhar",
+    "h8icad",
+    "hhjc89f",
+    "h72sbnm",
+    "h1rf2o2i",
+    "hdro1fm",
+    "h1hm1jjr",
+    "h1n82lmg",
+    "h1uq3i1h"
+   ],
+   "example": "{\"h1q7ia4h\":\"mx7ybgpj\",\"h8xmhar\":\"mx7ybgpj\",\"h8icad\":\"mx7yc17w\",\"hhjc89f\":\"mx7yc17w\",\"h72sbnm\":\"mx7yc17w\",\"h1rf2o2i\":\"mx7ycqgd\",\"hdro1fm\":\"mx7ydc3r\",\"h1hm1jjr\":\"mx7ydc3r\",\"h1n82lmg\":\"mx7ydc3r\",\"h1uq3i1h\":\"mx7ydwi5\"}"
+  },
+  "bq_shop": {
+   "type": "object",
+   "fields": [
+    "v",
+    "c",
+    "own",
+    "eq",
+    "pi",
+    "up",
+    "adT",
+    "init"
+   ],
+   "example": "{\"v\":1,\"c\":766,\"own\":{},\"eq\":[],\"pi\":null,\"up\":{},\"adT\":0,\"init\":1796326328073}"
+  },
+  "bq_squad_hint2": {
+   "type": "number",
+   "fields": null,
+   "example": "1"
+  },
+  "bq_settings": {
+   "type": "object",
+   "fields": [
+    "quality",
+    "v",
+    "marks"
+   ],
+   "example": "{\"quality\":\"low\",\"v\":9,\"marks\":false}"
+  },
+  "bq_ev1": {
+   "type": "object",
+   "fields": [
+    "mission",
+    "kill",
+    "quit",
+    "open",
+    "m3"
+   ],
+   "example": "{\"mission\":1,\"kill\":1,\"quit\":1,\"open\":1,\"m3\":1}"
+  },
+  "firebase:previous_websocket_failure": {
+   "type": "boolean",
+   "fields": null,
+   "example": "true"
+  },
+  "bq_done": {
+   "type": "object",
+   "fields": [
+    "murovdag",
+    "murovdag:yargan",
+    "murovdag:eks",
+    "mercanli"
+   ],
+   "example": "{\"murovdag\":true,\"murovdag:yargan\":true,\"murovdag:eks\":true,\"mercanli\":true}"
+  },
+  "bq_sk": {
+   "type": "object",
+   "fields": [
+    "v",
+    "own",
+    "sel",
+    "hs",
+    "ks15"
+   ],
+   "example": "{\"v\":1,\"own\":{\"fire\":1},\"sel\":\"none\",\"hs\":0,\"ks15\":1}"
+  },
+  "bq_dy": {
+   "type": "object",
+   "fields": [
+    "v",
+    "streak",
+    "got"
+   ],
+   "example": "{\"v\":1,\"streak\":1,\"got\":\"2026-12-03\"}"
+  },
+  "bq_tut": {
+   "type": "number",
+   "fields": null,
+   "example": "1"
+  },
+  "bq_wall": {
+   "type": "object",
+   "fields": [
+    "wk",
+    "name",
+    "sent",
+    "lwk",
+    "list",
+    "lt",
+    "used"
+   ],
+   "example": "{\"wk\":\"\",\"name\":\"\",\"sent\":0,\"lwk\":\"2026-W49\",\"list\":[],\"lt\":1796326336980,\"used\":{}}"
+  },
+  "bq_ax": {
+   "type": "object",
+   "fields": [
+    "v",
+    "i",
+    "s",
+    "ad",
+    "ld",
+    "m",
+    "w",
+    "l",
+    "q",
+    "ads",
+    "dth"
+   ],
+   "example": "{\"v\":1,\"i\":1796326328073,\"s\":1,\"ad\":{\"20261203\":1},\"ld\":\"20261203\",\"m\":5,\"w\":0,\"l\":0,\"q\":5,\"ads\":0,\"dth\":0}"
+  }
+ }
+}

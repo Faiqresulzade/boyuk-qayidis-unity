@@ -1,0 +1,728 @@
+{
+ "mapId": "ter",
+ "mid": "pusqu",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 15,
+ "rain": 0,
+ "start": {
+  "x": 207,
+  "z": 114,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "movqe",
+   "type": "reach",
+   "at": {
+    "x": 228,
+    "z": -36
+   },
+   "r": 18,
+   "cp": [
+    228,
+    -36,
+    0
+   ],
+   "title": "Pusqu mövqeyi",
+   "obj": "Çayı keç və yolun yanındakı mövqeyə çat",
+   "radio": "«Şahin», kolon yola çıxıb. Çayı keç və yolun yanında mövqe tut.",
+   "hint": "Mövqe yolun cənubundadır — ağacların arxasında gizlən."
+  },
+  {
+   "id": "kolon",
+   "bt": "intercept",
+   "targets": [
+    "cv1",
+    "cv2",
+    "cv3",
+    "cv4"
+   ],
+   "end": {
+    "x": 20,
+    "z": -49.0453
+   },
+   "failText": "Kolon keçidə çatdı — düşmən təchizatı cəbhəyə çatdırdı.",
+   "cp": [
+    8,
+    -138,
+    3.1416
+   ],
+   "title": "Kolon",
+   "obj": "Kolonu keçidə çatmamış məhv et",
+   "radio": "Kolon gəlir! Əvvəlcə müşayiət BTR-ini vur, sonra yük maşınlarını.",
+   "hint": "Yük maşınlarına OFZ, BTR-ə BT mərmisi. Kolon keçidə çatsa, tapşırıq uğursuz olacaq."
+  },
+  {
+   "id": "desant",
+   "bt": "drop",
+   "at": {
+    "x": -12,
+    "z": -168
+   },
+   "r": 14,
+   "post": {
+    "x": -34,
+    "z": -222
+   },
+   "pts": [
+    [
+     -22.4736,
+     -193.6635
+    ],
+    [
+     -27.2603,
+     -190.0458
+    ],
+    [
+     -32.7867,
+     -192.3823
+    ],
+    [
+     -33.5264,
+     -198.3365
+    ],
+    [
+     -28.7397,
+     -201.9542
+    ],
+    [
+     -23.2133,
+     -199.6177
+    ]
+   ],
+   "cp": [
+    8,
+    -138,
+    3.1416
+   ],
+   "title": "Desant",
+   "obj": "Desantı meşəliyin cənubuna çatdır",
+   "radio": "Kolon məhv edildi! İndi top batareyasıdır — desantı meşəliyə apar.",
+   "hint": "Sarı tüstü ilə işarələnmiş yerdə dayan."
+  },
+  {
+   "id": "batareya",
+   "group": 9,
+   "zone": [
+    -34,
+    -222
+   ],
+   "targets": [
+    "gn1",
+    "gn2",
+    "at3"
+   ],
+   "cp": [
+    8,
+    -138,
+    3.1416
+   ],
+   "title": "Top batareyası",
+   "obj": "Meşəlikdəki topları və raket qurğusunu məhv et",
+   "radio": "Desant hücumdadır! Topları susdur — onlar bizim mövqeləri atəşə tutur.",
+   "hint": "Toplar ağacların arasındadır. Raket buraxılsa, tüstü at."
+  },
+  {
+   "id": "geri",
+   "bt": "board",
+   "cp": [
+    8,
+    -138,
+    3.1416
+   ],
+   "title": "Dəstəni götür",
+   "obj": "Dəstəyə yaxınlaş və dayan — desant BTR-ə minsin",
+   "radio": "Batareya məhv edildi! Dəstəni götür."
+  },
+  {
+   "id": "qayit",
+   "type": "reach",
+   "at": {
+    "x": 60,
+    "z": 75.6839
+   },
+   "r": 24,
+   "cp": [
+    8,
+    -138,
+    3.1416
+   ],
+   "title": "Geri qayıt",
+   "obj": "Çayı keç və cənub sahilinə qayıt",
+   "radio": "Hamı BTR-dədir. Çayı keç və öz sahilimizə qayıt — çayın yanında raket qurğusu ola bilər."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 228,
+   "z": -36
+  },
+  {
+   "x": 272,
+   "z": -70.564
+  },
+  {
+   "x": -12,
+   "z": -168
+  },
+  {
+   "x": -34,
+   "z": -222
+  },
+  null,
+  {
+   "x": 60,
+   "z": 75.6839
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · BTR ƏMƏLİYYATI",
+  "title": "Pusqu uğurlu oldu!",
+  "text": "Təchizat kolonu keçidə çatmamış məhv edildi, desant top batareyasını susdurdu və BTR-82A öz sahilinə qayıtdı."
+ },
+ "units": [
+  {
+   "group": 9,
+   "total": 8,
+   "cx": -28.9595,
+   "cz": -203.276,
+   "r": 23.7659,
+   "spawned": false,
+   "list": [
+    {
+     "group": 9,
+     "x": -22.488,
+     "z": -194.6006,
+     "yaw": -3.0211
+    },
+    {
+     "group": 9,
+     "x": -29.5555,
+     "z": -194.3429,
+     "yaw": -2.941,
+     "role": "mg"
+    },
+    {
+     "group": 9,
+     "x": -36.4029,
+     "z": -191.6885,
+     "yaw": -2.8579
+    },
+    {
+     "group": 9,
+     "x": -41.4301,
+     "z": -191.1755,
+     "yaw": -2.8015
+    },
+    {
+     "group": 9,
+     "x": -40,
+     "z": -220,
+     "yaw": -2.7547
+    },
+    {
+     "group": 9,
+     "x": -22,
+     "z": -226,
+     "yaw": -2.7547,
+     "at": 1
+    },
+    {
+     "group": 9,
+     "x": -17.8,
+     "z": -204.4,
+     "yaw": -2.7547
+    },
+    {
+     "group": 9,
+     "x": -22,
+     "z": -204,
+     "yaw": -2.7547
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 10,
+   "total": 4,
+   "cx": 81.55,
+   "cz": -14.2653,
+   "r": 28.8988,
+   "spawned": true,
+   "list": [
+    {
+     "group": 10,
+     "x": 54,
+     "z": -5.5395,
+     "yaw": 3.1416,
+     "at": 1
+    },
+    {
+     "group": 10,
+     "x": 72,
+     "z": -12.0398,
+     "yaw": 3.1416
+    },
+    {
+     "group": 10,
+     "x": 102.2,
+     "z": -19.9409,
+     "yaw": 3.1416
+    },
+    {
+     "group": 10,
+     "x": 98,
+     "z": -19.5409,
+     "yaw": 3.1416
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [
+  {
+   "id": 24,
+   "group": 10,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 1,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 54,
+    "z": -5.5395,
+    "yaw": 3.1416
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.4697,
+    "react": 1.1956,
+    "patience": 1.0247
+   },
+   "pos": {
+    "x": 54,
+    "y": 3.3647,
+    "z": -5.5395
+   },
+   "yaw": 3.1416,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 25,
+   "group": 10,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 72,
+    "z": -12.0398,
+    "yaw": 3.1416
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.3315,
+    "react": 1.1976,
+    "patience": 0.9278
+   },
+   "pos": {
+    "x": 72,
+    "y": 3.3463,
+    "z": -12.0398
+   },
+   "yaw": 3.1416,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 26,
+   "group": 10,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 102.2,
+    "z": -19.9409,
+    "yaw": 3.1416
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.7833,
+    "react": 1.0594,
+    "patience": 0.9646
+   },
+   "pos": {
+    "x": 102.2,
+    "y": 3.2273,
+    "z": -19.9409
+   },
+   "yaw": 3.1416,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 27,
+   "group": 10,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 98,
+    "z": -19.5409,
+    "yaw": 3.1416
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.7501,
+    "react": 1.1984,
+    "patience": 1.2894
+   },
+   "pos": {
+    "x": 98,
+    "y": 3.2164,
+    "z": -19.5409
+   },
+   "yaw": 3.1416,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  }
+ ],
+ "crates": [],
+ "items": [],
+ "flags": [],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 207,
+  "z": 114,
+  "yaw": 0
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [],
+ "lootMarks": [],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.6,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "cv1",
+  "cv2",
+  "cv3",
+  "cv4",
+  "gn1",
+  "gn2",
+  "at3",
+  "at4"
+ ],
+ "vehicles": [
+  {
+   "id": "v31",
+   "type": "btr",
+   "group": 8,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 272,
+    "y": 4.9339,
+    "z": -70.564
+   },
+   "yaw": 1.5707963267948966,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.0840891082989845,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 3,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 9.500453682547043,
+   "adjust": 0
+  },
+  {
+   "id": "v32",
+   "type": "truck",
+   "group": 8,
+   "name": "Yük maşını",
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": 286,
+    "y": 5.1651,
+    "z": -74.822
+   },
+   "yaw": 1.5707963267948966,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.6899035086885528,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 8.310744137480327,
+   "adjust": 0,
+   "engine": null
+  },
+  {
+   "id": "v33",
+   "type": "truck",
+   "group": 8,
+   "name": "Yük maşını",
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": 300,
+    "y": 5.3639,
+    "z": -78.28
+   },
+   "yaw": 1.5707963267948966,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.193876009162751,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 14.323866424983908,
+   "adjust": 0,
+   "engine": null
+  },
+  {
+   "id": "v34",
+   "type": "truck",
+   "group": 8,
+   "name": "Yük maşını",
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": 314,
+    "y": 5.5455,
+    "z": -80.5868
+   },
+   "yaw": 1.5707963267948966,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.646360045932826,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 10.088937940382658,
+   "adjust": 0,
+   "engine": null
+  },
+  {
+   "id": "v35",
+   "type": "artillery",
+   "group": 9,
+   "name": "Haubitsa",
+   "maxHp": 600,
+   "hp": 600,
+   "pos": {
+    "x": -40,
+    "y": 6.1778,
+    "z": -226
+   },
+   "yaw": -2.952393631489825,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.6148109381343243,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 14.820505471014805,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.2,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v36",
+   "type": "artillery",
+   "group": 9,
+   "name": "Haubitsa",
+   "maxHp": 600,
+   "hp": 600,
+   "pos": {
+    "x": -24,
+    "y": 6.4792,
+    "z": -232
+   },
+   "yaw": -2.952393631489825,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.791872615508594,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 11.400034304207965,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.2,
+   "canSee": false,
+   "soundSeq": 0
+  }
+ ],
+ "air": [],
+ "squad": null,
+ "player": {
+  "pos": {
+   "x": 207,
+   "y": 4.6942,
+   "z": 114
+  },
+  "yaw": 0,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

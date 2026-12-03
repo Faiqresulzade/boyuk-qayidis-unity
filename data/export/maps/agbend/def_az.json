@@ -1,0 +1,323 @@
+{
+ "id": "agbend",
+ "name": "Ağbənd",
+ "order": 12,
+ "date": "22 oktyabr 2020",
+ "day": 26,
+ "coords": "38.90°N 46.57°E",
+ "occupied": "oktyabr 1993",
+ "liberated": "22 oktyabr 2020",
+ "seed": 2210,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": -26,
+   "z": 73.3761,
+   "yaw": 1.5708,
+   "group": 4,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 45,
+  "wrecks": 3,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "hedgehogs": 4,
+  "rubble": 35,
+  "burnt": 0.12,
+  "intensity": 0.65
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -80,
+  "maxZ": 104
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -200,
+   "z1": 240
+  },
+  "height": {
+   "$fn": "EN"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#6f6c40",
+   "grassB": "#7c7444",
+   "grassC": "#626238",
+   "rockSlope": 0.55,
+   "rockA": "#8a8176",
+   "rockB": "#6e675e"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "zastava",
+   "name": "Ağbənd sərhəd zastavası",
+   "x": -128,
+   "z": 72,
+   "r": 24,
+   "h": 13,
+   "text": "2020-ci il oktyabrın 22-də Azərbaycan əsgərləri zastavanı azad edib üzərində Azərbaycan bayrağını qaldırdılar. Bununla İranla dövlət sərhədi tam nəzarətə götürüldü."
+  },
+  {
+   "id": "qesebe",
+   "name": "Ağbənd qəsəbəsi",
+   "x": 26,
+   "z": 36,
+   "r": 26,
+   "h": 11,
+   "text": "Prezidentin 22 oktyabr 2020-ci il elanında Ağbənd qəsəbə kimi adlandırılır. Həmin gün Zəngilan rayonunun 13 kəndi də azad edildi."
+  },
+  {
+   "id": "stansiya",
+   "name": "Ağbənd stansiyası",
+   "x": -44,
+   "z": 71.3761,
+   "r": 18,
+   "h": 8,
+   "text": "Sovet dövründə Horadiz–Mincivan–Culfa dəmir yolu Ağbəndin yanından keçərək Mehri üzərindən Naxçıvana uzanırdı; xətt 1990-cı illərin əvvəlində fəaliyyətini dayandırdı."
+  },
+  {
+   "id": "araz",
+   "name": "Araz çayı",
+   "x": 60,
+   "z": 98,
+   "r": 24,
+   "h": 6,
+   "text": "Ağbənd Arazın sahilində, Azərbaycan, Ermənistan və İran sərhədlərinin qovuşduğu həssas nöqtəyə yaxın yerləşir. Çayın o tayı İran ərazisidir."
+  },
+  {
+   "id": "qaya",
+   "name": "Qayalar",
+   "x": 112,
+   "z": -40.3195,
+   "r": 16,
+   "h": 8,
+   "text": "Ağbənd sıldırım qayalıq yamacların altında, Araz sahilindəki dar terrasda yerləşir."
+  }
+ ],
+ "brief": "Müharibənin 26-cı günü. Bölmələr Araz boyunca qərbə — sərhədin son nəzarətsiz hissəsinə irəliləyir. Qayadakı müşahidə rəfini götür, oradan terrasla irəliləyən dəstəni qoru, Ağbənd qəsəbəsini və stansiyanın xarabalığını təmizlə, dərə daralan yerdəki sərhəd zastavasında bayraq qaldır. Xəritə ərazinin xarakterik yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Ağbənd qəsəbəsi 2020-ci il oktyabrın 22-də, Vətən müharibəsinin 26-cı günü işğaldan azad edildi.",
+  "«Ağbənd qəsəbəsinin azad edilməsi ilə Azərbaycan və İran İslam Respublikası dövlət sərhədinin tam nəzarətə götürülməsi təmin olundu» — Prezident İlham Əliyev, 22 oktyabr 2020.",
+  "İşğal dövründə İranla dövlət sərhədinin 132 kilometrlik hissəsi nəzarətsiz qalmışdı."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 150,
+    "z": 90,
+    "text": "Ağbənd Azərbaycan, Ermənistan və İran sərhədlərinin qovuşduğu yerə yaxın yerləşir."
+   },
+   {
+    "x": 70,
+    "z": 0,
+    "text": "Ağbənd 1993-cü ilin oktyabrında işğal edilmişdi; işğaldan əvvəl sakinlər əsasən heyvandarlıq və əkinçiliklə məşğul olurdu."
+   },
+   {
+    "x": -10,
+    "z": 92,
+    "text": "22 oktyabr 2020-ci ildə Ağbənd sərhəd zastavasında Azərbaycan bayrağı qaldırıldı."
+   },
+   {
+    "x": -90,
+    "z": 40,
+    "text": "Müharibədən sonra 110 kilometrlik Horadiz–Ağbənd dəmir yolu çəkilir və Ağbənddə başa çatır; xəttin ən uzun tuneli (1071 m) ölkənin ən uzun dəmir yolu tunelidir."
+   },
+   {
+    "x": -150,
+    "z": 90,
+    "text": "Araz üzərində İranla əlaqə yaradacaq 216 metrlik Ağbənd–Kəlalə avtomobil körpüsü tikilir."
+   }
+  ]
+ },
+ "start": {
+  "x": 156,
+  "z": 48,
+  "yaw": 0.4622
+ },
+ "stages": [
+  {
+   "id": "qaya",
+   "title": "Müşahidə rəfi",
+   "obj": "Qayadakı müşahidə rəfini götür",
+   "group": 1,
+   "zone": [
+    112,
+    -40.3195
+   ],
+   "flagAt": [
+    120,
+    -36.3195
+   ],
+   "cp": [
+    128,
+    -28.3195,
+    2.1334
+   ],
+   "hint": "Şərq tərəfdə yamac yumşaqdır — oradan yuxarı qalx. Rəfdəkilər yolu görür, sən onların arxasından gəl.",
+   "radio": "Qayadakı post terras yolunu görür. Dəstə keçməzdən əvvəl onu götür!"
+  },
+  {
+   "id": "terras",
+   "title": "Terras yolu",
+   "obj": "Rəfdən terrasla irəliləyən dəstəni qoru",
+   "type": "overwatch",
+   "groups": [
+    6,
+    7
+   ],
+   "cp": [
+    110,
+    -34.3195,
+    2.6063
+   ],
+   "squad": {
+    "n": 4,
+    "path": [
+     [
+      156,
+      52.108
+     ],
+     [
+      134,
+      54.2269
+     ],
+     [
+      112,
+      55.9216
+     ],
+     [
+      94,
+      56.7629
+     ],
+     [
+      80,
+      56.9979
+     ]
+    ],
+    "speed": 2.2,
+    "hp": 100
+   },
+   "hint": "Dəstə atəş altında yerə yatır. Evlərdəki və tökmənin arxasındakı atıcıları yuxarıdan vur.",
+   "radio": "Dəstə terrasla qərbə gedir. Qəsəbənin şərq evlərinə diqqət!"
+  },
+  {
+   "id": "kend",
+   "title": "Ağbənd qəsəbəsi",
+   "obj": "Qəsəbəni təmizlə",
+   "group": 3,
+   "zone": [
+    26,
+    36
+   ],
+   "flagAt": [
+    36,
+    28
+   ],
+   "cp": [
+    56,
+    42,
+    -1.5708
+   ],
+   "hint": "Evlərin arasında yaxın döyüş — qumbaradan istifadə et."
+  },
+  {
+   "id": "stansiya",
+   "title": "Stansiyanın xarabalığı",
+   "obj": "Stansiyadakı mövqeləri və BTR-i məhv et",
+   "group": 4,
+   "targets": [
+    "btr1"
+   ],
+   "zone": [
+    -44,
+    71.3761
+   ],
+   "flagAt": [
+    -38,
+    57.3761
+   ],
+   "cp": [
+    -18,
+    55.3761,
+    -1.5708
+   ],
+   "hint": "BTR-i qumbaraatanla (3) vur. Tökmə yaxşı örtükdür."
+  },
+  {
+   "id": "zastava",
+   "title": "Sərhəd zastavası",
+   "obj": "Zastavanı təmizlə və bayrağı qaldır",
+   "type": "raise",
+   "flag": {
+    "x": -122,
+    "z": 74
+   },
+   "group": 5,
+   "zone": [
+    -128,
+    72
+   ],
+   "cp": [
+    -98,
+    62,
+    -1.5708
+   ],
+   "hint": "Zastavanın qülləsində snayper var. Qapı şərq divarındadır.",
+   "radio": "Zastava sərhədin son nöqtəsidir. Bayrağı qaldır — sərhəd tam bizim nəzarətimizdədir!",
+   "raisedBanner": [
+    "AĞBƏND ZASTAVASINDA BAYRAĞIMIZ",
+    "22 oktyabr 2020 · müharibənin 26-cı günü"
+   ]
+  }
+ ],
+ "tod": [
+  8,
+  8,
+  10,
+  10,
+  12
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 30,
+  "r": 160,
+  "h": 70,
+  "look": [
+   -20,
+   18,
+   40
+  ]
+ },
+ "victory": {
+  "eyebrow": "22 OKTYABR 2020",
+  "title": "Ağbənd azad edildi!",
+  "text": "Ağbənd sərhəd zastavasında Azərbaycan bayrağı qaldırıldı. Ağbəndin azad edilməsi ilə İranla dövlət sərhədi tam nəzarətə götürüldü."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "CN"
+ }
+}

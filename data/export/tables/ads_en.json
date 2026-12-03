@@ -1,0 +1,48 @@
+{
+ "IH": {
+  "revive": 5,
+  "endless": 1000000000,
+  "drone": 1,
+  "double": 1,
+  "supply": 1,
+  "heli": 2,
+  "tank": 2,
+  "btr": 2,
+  "uav": 3,
+  "squad": 1000000000,
+  "coins": 1000000000,
+  "brrev": 1000000000,
+  "crate": 1000000000
+ },
+ "__AD_TX": {
+  "drone": [
+   "No UAV strikes left",
+   "Extra UAV strike",
+   "Watch a short ad to earn <b>+1 UAV strike</b> in this mission. If you watch the ad to the end, the strike is added immediately."
+  ],
+  "heli": [
+   "Field repair",
+   "Repair the helicopter now",
+   "Watch a short ad to <b>fully repair and rearm</b> the Mi-35M. No need to fly back to base."
+  ],
+  "tank": [
+   "Field repair",
+   "Repair the tank now",
+   "Watch a short ad to <b>fully repair and rearm</b> the T-72B. No need to drive back to the assembly area."
+  ],
+  "uav": [
+   "Rearm",
+   "Load the MAM-Ls now",
+   "Watch a short ad to <b>load 4 MAM-Ls on the TB2 at once</b>. No need to wait for rearming."
+  ],
+  "btr": [
+   "Field repair",
+   "Repair the BTR now",
+   "Watch a short ad to <b>fully repair and rearm</b> the BTR-82A. No need to drive back to the assembly area."
+  ]
+ },
+ "__AD_LBL": {
+  "b-v-double": "Watch an ad — double your score",
+  "brief-ad": "Watch an ad — extra supplies"
+ }
+}

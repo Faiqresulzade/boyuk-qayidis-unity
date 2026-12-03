@@ -1,0 +1,36 @@
+{
+ "yg": {
+  "easy": {
+   "name": "Easy",
+   "acc": 0.56,
+   "dmg": 6.5,
+   "react": 1.25,
+   "detect": 1.3,
+   "hp": 120,
+   "atk": 3
+  },
+  "normal": {
+   "name": "Normal",
+   "acc": 0.88,
+   "dmg": 9,
+   "react": 0.88,
+   "detect": 0.95,
+   "hp": 100,
+   "atk": 4
+  },
+  "hard": {
+   "name": "Hard",
+   "acc": 1.45,
+   "dmg": 16,
+   "react": 0.55,
+   "detect": 0.7,
+   "hp": 80,
+   "atk": 5
+  }
+ },
+ "__NB": {
+  "lv": 0,
+  "C": {}
+ },
+ "__LVE": {}
+}

@@ -1,0 +1,1009 @@
+{
+ "id": "r8",
+ "inf": true,
+ "infK": 8,
+ "infBiome": "mtn",
+ "infDistrict": "kelbecer",
+ "heavy": false,
+ "name": "Yenipalıd",
+ "opTitle": "Əməliyyat «Yaşıl sərhəd»",
+ "order": 1008,
+ "date": "Kəlbəcər rayonu",
+ "day": 0,
+ "coords": "40.07°N 46.04°E",
+ "occupied": "—",
+ "liberated": "ərazi təmizləndi",
+ "seed": 3104,
+ "drones": 1,
+ "rpg": 3,
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 26,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 30,
+  "k": 1.5
+ },
+ "world": {
+  "minX": -262,
+  "maxX": 262,
+  "minZ": -262,
+  "maxZ": 262
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -600,
+   "x1": 600,
+   "z0": -600,
+   "z1": 600
+  },
+  "hbounds": {
+   "x0": -310,
+   "x1": 310,
+   "z0": -310,
+   "z1": 310
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "isWater": null,
+  "palette": {
+   "grassA": "#55683a",
+   "grassB": "#617040",
+   "grassC": "#4a5e34",
+   "rockSlope": 0.62,
+   "rockA": "#8a857c",
+   "rockB": "#66625b"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "v1",
+   "name": "Yenipalıd",
+   "x": 11.6204,
+   "z": -43.3908,
+   "r": 50,
+   "h": 12,
+   "text": "Kəlbəcər rayonunda kənd. Evlərin çoxu uçulub, küçələrdə köhnə maşınlar qalıb."
+  },
+  {
+   "id": "h2",
+   "name": "Çayqışlaq",
+   "x": -35.2241,
+   "z": 126.868,
+   "r": 32,
+   "h": 10,
+   "text": "Yolun üstündə kiçik kənd."
+  },
+  {
+   "id": "ht",
+   "name": "1892 yüksəkliyi",
+   "x": -48.6202,
+   "z": 193.5716,
+   "r": 24,
+   "h": 12,
+   "text": "Ətrafa baxan yüksəklik: buradan yol və hər iki kənd görünür."
+  },
+  {
+   "id": "op",
+   "name": "Sıldırım qayası",
+   "x": -160.2042,
+   "z": -69.6719,
+   "r": 20,
+   "h": 12,
+   "text": "Kəndə baxan sıldırım qaya."
+  },
+  {
+   "id": "dp",
+   "name": "Köhnə anbar",
+   "x": 139.2423,
+   "z": -0.0382,
+   "r": 16,
+   "h": 9,
+   "text": "Tərk edilmiş anbar binaları."
+  },
+  {
+   "id": "fm",
+   "name": "Yuxarı Yallı ferması",
+   "x": 142.2501,
+   "z": -130.1661,
+   "r": 22,
+   "h": 9,
+   "text": "Uçulmuş ferma və bağ."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "P": {
+  "B": {
+   "x": -77.6665,
+   "z": -215
+  },
+  "V1": {
+   "x": 11.6204,
+   "z": -43.3908
+  },
+  "H2": {
+   "x": -35.2241,
+   "z": 126.868
+  },
+  "HT": {
+   "x": -48.6202,
+   "z": 193.5716
+  },
+  "DP": {
+   "x": 139.2423,
+   "z": -0.0382
+  },
+  "AR": {
+   "x": 173.2751,
+   "z": 140.9161
+  },
+  "OP": {
+   "x": -160.2042,
+   "z": -69.6719
+  },
+  "FM": {
+   "x": 142.2501,
+   "z": -130.1661
+  },
+  "LZ": {
+   "x": 53.5396,
+   "z": -196
+  },
+  "A1": {
+   "x": -77.6665,
+   "z": -150
+  },
+  "A2": {
+   "x": 11.6204,
+   "z": -150
+  },
+  "A3": {
+   "x": 11.6204,
+   "z": -91.3908
+  },
+  "BR": {
+   "x": -11.8019,
+   "z": 46.7776
+  }
+ },
+ "C": {
+  "B": {
+   "u": -215,
+   "v": -77.6665
+  },
+  "V1": {
+   "u": -43.3908,
+   "v": 11.6204
+  },
+  "H2": {
+   "u": 126.868,
+   "v": -35.2241
+  },
+  "HT": {
+   "u": 193.5716,
+   "v": -48.6202
+  },
+  "DP": {
+   "u": -0.0382,
+   "v": 139.2423
+  },
+  "AR": {
+   "u": 140.9161,
+   "v": 173.2751
+  },
+  "OP": {
+   "u": -69.6719,
+   "v": -160.2042
+  },
+  "FM": {
+   "u": -130.1661,
+   "v": 142.2501
+  },
+  "LZ": {
+   "u": -196,
+   "v": 53.5396
+  },
+  "A1": {
+   "u": -150,
+   "v": -77.6665
+  },
+  "A2": {
+   "u": -150,
+   "v": 11.6204
+  },
+  "A3": {
+   "u": -91.3908,
+   "v": 11.6204
+  },
+  "RU": 58,
+  "ruA": 16.3136,
+  "ruB": 6.3305,
+  "ruP": 4.8436,
+  "BRv": -11.8019,
+  "BR": {
+   "u": 46.7776,
+   "v": -11.8019
+  }
+ },
+ "W": {
+  "$fn": "W"
+ },
+ "HV": [
+  {
+   "x": 14.1826,
+   "z": -40.2652
+  },
+  {
+   "x": 6.653,
+   "z": -38.7929
+  },
+  {
+   "x": 10.9545,
+   "z": -49.5587
+  }
+ ],
+ "NEST": {
+  "x": -156.2042,
+  "z": -65.6719
+ },
+ "G1": {
+  "x": 170.2751,
+  "z": 133.9161
+ },
+ "G2": {
+  "x": 177.2751,
+  "z": 148.9161
+ },
+ "GR": {
+  "x": 189.2751,
+  "z": 142.9161
+ },
+ "RD": [
+  [
+   [
+    -77.6665,
+    -215
+   ],
+   [
+    -77.6665,
+    -150
+   ],
+   [
+    11.6204,
+    -150
+   ],
+   [
+    11.6204,
+    -91.3908
+   ],
+   [
+    11.6204,
+    -43.3908
+   ],
+   [
+    -11.8019,
+    30.7776
+   ],
+   [
+    -11.8019,
+    62.7776
+   ],
+   [
+    -35.2241,
+    126.868
+   ],
+   [
+    -34.0341,
+    169.5716
+   ]
+  ],
+  [
+   [
+    11.6204,
+    -43.3908
+   ],
+   [
+    75.4313,
+    -13.7145
+   ],
+   [
+    139.2423,
+    -0.0382
+   ]
+  ],
+  [
+   [
+    -35.2241,
+    126.868
+   ],
+   [
+    79.0255,
+    133.892
+   ],
+   [
+    165.2751,
+    130.9161
+   ]
+  ],
+  [
+   [
+    150,
+    255
+   ],
+   [
+    120,
+    200
+   ],
+   [
+    110,
+    150
+   ],
+   [
+    80,
+    110
+   ],
+   [
+    -15.2241,
+    120.868
+   ]
+  ],
+  [
+   [
+    142.2501,
+    -130.1661
+   ],
+   [
+    89.8949,
+    -163.083
+   ],
+   [
+    53.5396,
+    -196
+   ]
+  ]
+ ],
+ "EB": {
+  "x": 150,
+  "z": 255
+ },
+ "names": {
+  "V1n": "Yenipalıd",
+  "H2n": "Çayqışlaq",
+  "HTn": "1892 yüksəkliyi",
+  "FMn": "Yuxarı Yallı ferması",
+  "OPx": "Sıldırım qayası",
+  "RVn": "Tərtər",
+  "dn": "Kəlbəcər",
+  "opT": "Əməliyyat «Yaşıl sərhəd»",
+  "ops": [
+   "Yaşıl sərhəd",
+   "Green Line"
+  ]
+ },
+ "T": {
+  "$fn": "__iT"
+ },
+ "spSub": "MÜHARİBƏDƏN SONRA · KƏLBƏCƏR RAYONU<span class=\"wide-only\"> · 40.07°N 46.04°E</span>",
+ "spOcc": "<div><small>Rayon</small>Kəlbəcər</div><div class=\"lib\"><small>Əməliyyat</small>Yaşıl sərhəd</div>",
+ "missions": [
+  {
+   "id": "s1mina",
+   "title": "Təhlükəsiz keçid",
+   "scenario": true,
+   "brief": "Ssenari. İstehkamçı tapşırığı. Mühəndis kolonu Yenipalıd kəndinə getməlidir, amma yol minalanıb. Metal detektorla iki zolağı təmizlə: detektor minaya yaxınlaşdıqca tez-tez səs verir, mina 1,5 metrdən görünür — yanında [F] saxla. Yavaş hərəkət et. Sonra yol kənarındakı pusqunu təmizlə və kolonu kəndə qədər müşayiət et.",
+   "start": {
+    "x": -77.6665,
+    "z": -215,
+    "yaw": -3.1416
+   },
+   "stages": [
+    {
+     "id": "zolaq1",
+     "xt": "demine",
+     "type": "minefield",
+     "title": "Zolaq 1",
+     "obj": "Yoldakı minaları detektorla tap və zərərsizləşdir",
+     "zone": {
+      "x0": -81.6665,
+      "x1": -73.6665,
+      "z0": -207,
+      "z1": -158
+     },
+     "axis": "x",
+     "exit": {
+      "x": -77.6665,
+      "z": -153,
+      "r": 4
+     },
+     "mines": 20,
+     "n": 8,
+     "cp": [
+      -77.6665,
+      -215,
+      -3.1416
+     ],
+     "hint": "Detektor səsi tezləşirsə — mina yaxındadır. Yavaş yeri, mina görünəndə yanında [F] saxla.",
+     "radio": "Yol minalanıb. Zolağı təmizlə, mühəndis kolonu gözləyir.",
+     "done": "İşğaldan azad edilən ərazilər minalarla ağır çirklənib; minatəmizləməni ANAMA aparır."
+    },
+    {
+     "id": "zolaq2",
+     "xt": "demine",
+     "type": "minefield",
+     "title": "Zolaq 2",
+     "obj": "Yolun növbəti hissəsini minalardan təmizlə",
+     "zone": {
+      "x0": -71.6665,
+      "x1": 5.6204,
+      "z0": -154,
+      "z1": -146
+     },
+     "exit": {
+      "x": 10.6204,
+      "z": -150,
+      "r": 4
+     },
+     "mines": 20,
+     "n": 9,
+     "cp": [
+      -77.6665,
+      -158,
+      -2.4981
+     ],
+     "radio": "Döngədən sonra da minalar var. Diqqətli ol — tələ minaları ola bilər."
+    },
+    {
+     "id": "pusqu",
+     "title": "Pusqu",
+     "obj": "Yol kənarından atəş açanları zərərsizləşdir",
+     "group": 2,
+     "zone": [
+      33.6204,
+      -130
+     ],
+     "cp": [
+      5.6204,
+      -150,
+      -2.191
+     ],
+     "radio": "Yolun kənarından atəş açırlar! Onları sustur."
+    },
+    {
+     "id": "kolon",
+     "type": "escort",
+     "title": "Mühəndis kolonu",
+     "obj": "Kolonu Yenipalıd kəndinə qədər müşayiət et",
+     "groups": [
+      6
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        -77.6665,
+        -215
+       ],
+       [
+        -77.6665,
+        -202
+       ],
+       [
+        -77.6665,
+        -189
+       ],
+       [
+        -77.6665,
+        -176
+       ],
+       [
+        -77.6665,
+        -163
+       ],
+       [
+        -77.6665,
+        -150
+       ],
+       [
+        -62.7853,
+        -150
+       ],
+       [
+        -47.9042,
+        -150
+       ],
+       [
+        -33.023,
+        -150
+       ],
+       [
+        -18.1419,
+        -150
+       ],
+       [
+        -3.2607,
+        -150
+       ],
+       [
+        11.6204,
+        -150
+       ],
+       [
+        11.6204,
+        -135.3477
+       ],
+       [
+        11.6204,
+        -120.6954
+       ],
+       [
+        11.6204,
+        -106.0431
+       ],
+       [
+        11.6204,
+        -91.3908
+       ],
+       [
+        11.6204,
+        -75.3908
+       ],
+       [
+        11.6204,
+        -59.3908
+       ],
+       [
+        11.6204,
+        -43.3908
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "cp": [
+      11.6204,
+      -150,
+      -3.1416
+     ],
+     "hint": "Kolon pusqu yaxınlığında dayanır — atıcıları zərərsizləşdir.",
+     "radio": "Yol təmizdir! Kolon yola çıxır."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    6,
+    6,
+    7,
+    7
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "xt": true,
+   "xtW": null,
+   "xtSq": 0,
+   "air": {
+    "drone": false,
+    "heli": false
+   },
+   "card": [
+    "Minatəmizləmə",
+    "mine"
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · İSTEHKAMÇI",
+    "title": "Keçid təhlükəsizdir!",
+    "text": "Yol minalardan təmizləndi, mühəndis kolonu Yenipalıd kəndinə itkisiz çatdı."
+   }
+  },
+  {
+   "id": "s2xilas",
+   "title": "Yaralı kəşfiyyatçı",
+   "scenario": true,
+   "brief": "Ssenari. Xilasetmə. Kəşfiyyatçımız Yuxarı Yallı fermasının yanında yaralanıb və kömək istəyir. Fermanı təmizlə, yaralıya çat və ilk yardım göstər ([F] saxla). Sonra onu pusqulardan qoruyaraq vertolyot meydançasına apar və vertolyot gələnə qədər meydançanı saxla.",
+   "start": {
+    "x": 45.5093,
+    "z": -201.9594,
+    "yaw": -2.2092
+   },
+   "stages": [
+    {
+     "id": "ferma",
+     "title": "Yuxarı Yallı ferması",
+     "obj": "Fermanı düşməndən təmizlə",
+     "group": 1,
+     "zone": [
+      142.2501,
+      -130.1661
+     ],
+     "cp": [
+      102.0988,
+      -159.9632,
+      -2.2092
+     ],
+     "hint": "Ferma divarlarla əhatələnib — maşının arxası ilə yaxınlaş.",
+     "radio": "Kəşfiyyatçımız fermanın yanında yaralanıb. Əvvəlcə fermanı təmizlə — yaralını vurmasınlar!"
+    },
+    {
+     "id": "yarali",
+     "type": "rescue",
+     "title": "Yaralı kəşfiyyatçı",
+     "obj": "Yaralıya çat və ilk yardım göstər",
+     "at": {
+      "x": 141.9728,
+      "z": -118.1693,
+      "yaw": 0.6
+     },
+     "group": 2,
+     "waves": [
+      3,
+      3
+     ],
+     "waveFrom": {
+      "x": 140.1704,
+      "z": -40.1901,
+      "spread": 16,
+      "depth": 8
+     },
+     "cp": [
+      134.2199,
+      -136.1255,
+      -2.734
+     ],
+     "waveHint": "Düşmən yaralını aparmağa imkan vermir — əks-hücum! Mövqe tut.",
+     "radio": "Yaralının yanında [F] saxla — qanaxmanı dayandır."
+    },
+    {
+     "id": "evak",
+     "xt": "evac",
+     "type": "overwatch",
+     "title": "Meydançaya apar",
+     "obj": "Yaralını vertolyot meydançasına apar",
+     "groups": [
+      3,
+      4
+     ],
+     "stopR": 60,
+     "squad": {
+      "path": [
+       [
+        141.9728,
+        -118.1693
+       ],
+       [
+        142.2501,
+        -130.1661
+       ],
+       [
+        133.5243,
+        -135.6523
+       ],
+       [
+        124.7984,
+        -141.1384
+       ],
+       [
+        116.0725,
+        -146.6246
+       ],
+       [
+        107.3466,
+        -152.1107
+       ],
+       [
+        98.6207,
+        -157.5969
+       ],
+       [
+        89.8949,
+        -163.083
+       ],
+       [
+        82.6238,
+        -169.6664
+       ],
+       [
+        75.3527,
+        -176.2498
+       ],
+       [
+        68.0817,
+        -182.8332
+       ],
+       [
+        60.8106,
+        -189.4166
+       ],
+       [
+        53.5396,
+        -196
+       ]
+      ],
+      "n": 1,
+      "speed": 1.7,
+      "hp": 100,
+      "limp": 1
+     },
+     "cp": [
+      141.9728,
+      -118.1693,
+      0.8491
+     ],
+     "failText": "Yaralı həlak oldu — tapşırıq uğursuz oldu.",
+     "hint": "Yaralı atəş altında yerə yatır. Pusquları ondan əvvəl təmizlə.",
+     "radio": "Yaralı ayağa qalxdı, amma yavaş gedir. Ondan uzaqlaşma!"
+    },
+    {
+     "id": "lz",
+     "type": "defend",
+     "title": "Vertolyot meydançası",
+     "obj": "Vertolyot gələnə qədər meydançanı saxla",
+     "target": {
+      "x": 53.5396,
+      "z": -196
+     },
+     "group": 5,
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": 145.8877,
+      "z": -127.4666,
+      "spread": 22,
+      "depth": 10
+     },
+     "cp": [
+      45.5093,
+      -201.9594,
+      -2.2092
+     ],
+     "hint": "Vertolyot yoldadır. Meydançanı saxla.",
+     "radio": "Vertolyot 3 dəqiqəyə burada olacaq. Meydançanı saxla!"
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    8,
+    8,
+    7,
+    7
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "xt": true,
+   "xtW": null,
+   "xtSq": 0,
+   "air": {
+    "drone": false,
+    "heli": false
+   },
+   "card": [
+    "Yaralının xilası",
+    "cross"
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · XİLAS",
+    "title": "Yaralı təxliyə edildi!",
+    "text": "Kəşfiyyatçı vertolyotla hospitala çatdırıldı. Heç kəs geridə qalmadı."
+   }
+  }
+ ],
+ "infSides": [
+  "mina",
+  "xilas"
+ ],
+ "start": {
+  "x": -77.6665,
+  "z": -215,
+  "yaw": -2.6618
+ },
+ "stages": [
+  {
+   "id": "kend",
+   "title": "Yenipalıd",
+   "obj": "Yenipalıd kəndini təmizlə",
+   "group": 1,
+   "zone": [
+    11.6204,
+    -43.3908
+   ],
+   "cp": [
+    11.6204,
+    -83.3908,
+    -3.1416
+   ],
+   "hint": "Kənddə küçələr dardır — künclərdən ehtiyatla çıx.",
+   "radio": "Yenipalıd kəndində düşmən var. Kəndi təmizlə.",
+   "flagAt": [
+    17.6204,
+    -35.3908
+   ]
+  },
+  {
+   "id": "saxla",
+   "title": "Yol ayrıcı",
+   "obj": "Yol ayrıcını al və saxla",
+   "type": "hold",
+   "group": 2,
+   "zone": [
+    -30.4491,
+    109.5129
+   ],
+   "r": 24,
+   "time": 100,
+   "cp": [
+    -28.3269,
+    101.7995,
+    2.8731
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -99.0384,
+      "z": 189.1716,
+      "spread": 8
+     },
+     {
+      "x": -55.6506,
+      "z": 201.1092,
+      "spread": 8
+     },
+     {
+      "x": -12.2629,
+      "z": 213.0468,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     4,
+     5
+    ],
+    "every": 22,
+    "mg": true
+   },
+   "holdObj": "Yol ayrıcını saxla",
+   "holdBanner": "YOL AYRICINI SAXLA",
+   "heldBanner": "ƏKS-HÜCUM DƏF EDİLDİ",
+   "holdHint": "Düşmən mövqeni geri almağa çalışacaq — bir neçə tərəfdən. Sığınacaqda qal.",
+   "radio": "Yol ayrıcı düşmənin əlindədir — onu al və saxla."
+  },
+  {
+   "id": "top",
+   "title": "Top mövqeyi",
+   "obj": "Yayladakı topları məhv et",
+   "type": "destroy",
+   "targets": [
+    "g1",
+    "g2"
+   ],
+   "timer": 260,
+   "drone": 1,
+   "group": 3,
+   "cp": [
+    113.4109,
+    136.8826,
+    -1.6381
+   ],
+   "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir. Qırmızı dairə mərmilərin düşəcəyi yerdir!",
+   "radio": "Yayladakı toplar yolu atəşə tutur. Tez sustur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "yuksek",
+   "title": "1892 yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": -48.6202,
+    "z": 193.5716
+   },
+   "group": 4,
+   "zone": [
+    -48.6202,
+    193.5716
+   ],
+   "cp": [
+    -42.7133,
+    164.1589,
+    2.9434
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at; daşın üstündəki atıcıya diqqət.",
+   "radio": "1892 yüksəkliyi bütün vadiyə nəzarət edir. Onu almadan yol açılmayacaq.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Kəlbəcər · 1892 yüksəkliyi"
+   ]
+  }
+ ],
+ "spawns": {
+  "$fn": ""
+ },
+ "vehicles": [
+  {
+   "key": "g1",
+   "type": "artillery",
+   "x": 170.2751,
+   "z": 133.9161,
+   "yaw": 0.6178,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "g2",
+   "type": "artillery",
+   "x": 177.2751,
+   "z": 148.9161,
+   "yaw": 0.6111,
+   "group": 3,
+   "target": true
+  }
+ ],
+ "tod": [
+  3,
+  4,
+  5,
+  6
+ ],
+ "menuTod": 3,
+ "brief": "Ssenari. Kəlbəcər rayonu, Yenipalıd kəndi. Kəşfiyyatın məlumatına görə, düşmənin diversiya-kəşfiyyat qrupu kəndin xarabalıqlarında və 1892 yüksəkliyində mövqe qurub. Yenipalıd kəndini təmizlə, sonra yol ayrıcını al və saxla, yayladakı topları sustur və 1892 yüksəkliyinə bayraq sanc.",
+ "menuCam": {
+  "x": -33.023,
+  "z": -129.1954,
+  "r": 170,
+  "h": 110,
+  "look": [
+   11.6204,
+   10,
+   -43.3908
+  ]
+ },
+ "victory": {
+  "eyebrow": "MÜHARİBƏDƏN SONRA · KƏLBƏCƏR",
+  "title": "1892 yüksəkliyi bizimdir!",
+  "text": "Yenipalıd kəndi təmizləndi, 1892 yüksəkliyinə bayraq sancıldı. Əməliyyat «Yaşıl sərhəd» başa çatdı. Bu missiya oyun ssenarisidir."
+ },
+ "facts": [
+  "Kəlbəcər rayonunun ərazisinin böyük hissəsi dağlıqdır.",
+  "Yaralını təxliyə etməzdən əvvəl qanaxmanı dayandırmaq lazımdır.",
+  "Kəlbəcər rayonu 25 noyabr 2020-ci ildə Azərbaycana qaytarıldı."
+ ]
+}

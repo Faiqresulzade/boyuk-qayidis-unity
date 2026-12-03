@@ -22,14 +22,14 @@ Hamısı Faiqin cavablarıdır (3 dekabr 2026, çat sessiyası). Yeni qərar ola
 ## Repo
 | # | Qərar |
 |---|---|
-| Q9 | Unity layihəsi **yeni private repoda**: `Faiqresulzade/boyuk-qayidis-unity`. Ağır fayllar Git LFS ilə (Karantin kimi). |
+| Q9 | Unity layihəsi **yeni repoda** (görünürlük: Q29 — public qalır): `Faiqresulzade/boyuk-qayidis-unity`. Ağır fayllar Git LFS ilə (Karantin kimi). |
 | Q10 | Köhnə repo `Faiqresulzade/boyuk-qayidis` istinad (reference) kimi qalır: köhnə oyunun kodu, data, testlər, keystore oradadır. |
 
 ## Qrafika və cihazlar
 | # | Qərar |
 |---|---|
 | Q11 | Xəritələrin planı **indikinin eynisi (1:1)**: eyni relyef, yollar, evlərin yerləri, düşmən mövqeləri, tapşırıq nöqtələri. Yalnız qrafika yaxşılaşır. |
-| Q12 | Ən zəif hədəf: **Android 7+, 2 GB RAM**. Keyfiyyət səviyyələri: güclü telefonda Ultra, zəif telefonda Low. (Diqqət: Unity 6-nın minimum Android API-si Faz 2-də yoxlanmalıdır — bax ARXITEKTURA.md §2.) |
+| Q12 | Ən zəif hədəf: **Android 7+, 2 GB RAM** (minimum versiya Q27 ilə dəqiqləşdi: Android 7.1, API 25). Keyfiyyət səviyyələri: güclü telefonda Ultra, zəif telefonda Low. (Diqqət: Unity 6-nın minimum Android API-si Faz 2-də yoxlanmalıdır — bax ARXITEKTURA.md §2.) |
 | Q13 | Yükləmə həcmi **vacib deyil**, hər şey birlikdə yüklənir. Texniki olaraq Play-in 200 MB baza limitinə görə install-time asset pack-lər istifadə olunur — oyunçu üçün fərq yoxdur. |
 | Q14 | İşıq: **bir neçə hazır vaxt** (səhər/gün/axşam/gecə və s., köhnə oyunun 16 `dc` presetinə uyğun), bişmiş (baked) işıq. Tam dinamik gecə-gündüz yoxdur. |
 | Q15 | UI: **eyni funksiyalar, yeni dizayn** — bütün ekranlar və düymələr qalır, amma yeni qrafikaya uyğun real stil. |
@@ -51,5 +51,16 @@ Hamısı Faiqin cavablarıdır (3 dekabr 2026, çat sessiyası). Yeni qərar ola
 ## Karantinlə əlaqə
 | # | Qərar |
 |---|---|
-| Q22 | Karantin (`Faiqresulzade/Baku-quarantine`) ilə **ortaq kod paketi** olacaq (silah sistemi, idarəetmə, keyfiyyət səviyyələri, kamera, animasiya, audio, UI dəsti, reklam/analitika qatı). Onlayn qatı ortaq deyil (Karantin Netcode + UGS, bu oyun Firebase RTDB). |
-| Q23 | Prioritet: **Karantin əvvəl**. "Başla" deyiləndə Böyük Qayıdış-da əvvəl **arxitektura + plan** hazırlanır (bu repo), kodlama Karantinin cari mərhələsi bitəndən sonra başlayır. |
+| Q22 | ~~Karantin (`Faiqresulzade/Baku-quarantine`) ilə **ortaq kod paketi** olacaq (silah sistemi, idarəetmə, keyfiyyət səviyyələri, kamera, animasiya, audio, UI dəsti, reklam/analitika qatı). Onlayn qatı ortaq deyil (Karantin Netcode + UGS, bu oyun Firebase RTDB).~~ **Əvəz olundu: Q28.** |
+| Q23 | ~~Prioritet: **Karantin əvvəl**. "Başla" deyiləndə Böyük Qayıdış-da əvvəl **arxitektura + plan** hazırlanır (bu repo), kodlama Karantinin cari mərhələsi bitəndən sonra başlayır.~~ **Əvəz olundu: Q24.** |
+
+## 3 dekabr 2026, ikinci sessiya ("başla")
+| # | Qərar |
+|---|---|
+| Q24 | "Başla" — fazalarda **dayanmadan davam et**, mümkün qədər irəli get, hər fazanın sonunda hesabat ver. İşin çoxluğuna baxmayaraq **hər işə ciddi yanaş**. (Q23-ü əvəz edir: kodlama indi başlayır.) |
+| Q25 | Proqres köçürmə üçün köhnə oyuna "export" yeniləməsi (T1.10, 2.9.17, versionCode 97) **Unity hazır olmağa yaxın** hazırlanır — format sonra dəyişsə təkrar yeniləmə lazım olmasın. |
+| Q26 | Faza hesabatları **yalnız qısa xülasə**: nə edildi, problem var ya yox. Detallar repoda. |
+| Q27 | **Unity 6.3 LTS** (dekabr 2027-yə qədər dəstək), minimum **Android 7.1 (API 25)**. Android 7.0 telefonları Unity yeniləməsini almır, Play onları köhnə 2.9.16-da saxlayır. (Unity 6.0 Android 7.0-ı dəstəkləyirdi, amma dəstəyi oktyabr 2026-da bitib.) |
+| Q28 | Karantinlə **ortaq paket yoxdur** — iki oyunun kodu ayrı-ayrıdır (Q22-ni əvəz edir). Karantindən fikir/kod götürmək olar, amma asılılıq yoxdur; Karantin reposuna toxunulmur. |
+| Q29 | Repo **public qalır** (GitHub Actions public repoda limitsizdir). Keystore, parollar, secret-lər bu repoya heç vaxt yazılmır (onsuz da qayda idi). |
+| Q30 | CI secret-ləri (`UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`) Faiq **sonra** əlavə edəcək. CI faylları hazır olur, ilk kompilyasiya yoxlaması secret-lər gələndə. |

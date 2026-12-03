@@ -39,3 +39,9 @@ Thumbs.db
 # tools
 node_modules/
 __pycache__/
+
+# Faz 1 export: map geometry is rebuilt by tools/export (maps.js + geo.js), ~250 MB — not in git
+data/export/maps/*/geo.bin
+data/export/maps/*/geo.json
+data/export/maps/*/geo.glb
+data/export/maps/_log_*.json

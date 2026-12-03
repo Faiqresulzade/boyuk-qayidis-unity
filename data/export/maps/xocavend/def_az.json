@@ -1,0 +1,333 @@
+{
+ "id": "xocavend",
+ "name": "Xocavənd meşələri",
+ "order": 7,
+ "date": "15 oktyabr 2020",
+ "day": 19,
+ "coords": "39.57°N 47.05°E",
+ "occupied": "2 oktyabr 1992",
+ "liberated": "14–16 oktyabr 2020",
+ "seed": 1015,
+ "drones": 2,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": 86,
+   "z": -128,
+   "yaw": 2.5536,
+   "group": 5,
+   "target": true
+  },
+  {
+   "key": "top2",
+   "type": "artillery",
+   "x": 100,
+   "z": -132,
+   "yaw": 2.5536,
+   "group": 5,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 40,
+  "wrecks": 2,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "hedgehogs": 2,
+  "rubble": 30,
+  "burnt": 0.12,
+  "intensity": 0.65
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -165,
+  "maxZ": 175
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -230,
+   "z1": 240
+  },
+  "height": {
+   "$fn": "fN"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#5a6234",
+   "grassB": "#6b6a38",
+   "grassC": "#4a5530",
+   "rockSlope": 0.8
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "dudukcu",
+   "name": "Düdükçü kəndi",
+   "x": 44,
+   "z": -66,
+   "r": 26,
+   "h": 12,
+   "text": "Düdükçü 15 oktyabr 2020-ci ildə azad edilən kəndlərdən biridir. Bu dağ kəndləri təxminən 700–900 m hündürlükdə, yamacların terraslarında yerləşir."
+  },
+  {
+   "id": "turbe",
+   "name": "Rzaqulu bəy türbəsi",
+   "x": 112,
+   "z": -64,
+   "r": 16,
+   "h": 10,
+   "text": "Düdükçü kəndinin yaxınlığındakı Rzaqulu bəy türbəsi bu dağlıq bölgənin müsəlman xatirə memarlığı nümunəsidir."
+  },
+  {
+   "id": "bulaq",
+   "name": "Çiraquz bulağı",
+   "x": -96,
+   "z": -82,
+   "r": 14,
+   "h": 7,
+   "text": "Çiraquz kəndində qədim bulaq abidəsi var; onun yanında XII–XIII əsrlərə aid oyma daş qorunub. Dağ kəndlərində bulaqlar həmişə həyatın mərkəzi olub."
+  },
+  {
+   "id": "deyirman",
+   "name": "Su dəyirmanı",
+   "x": 58,
+   "z": 39.8006,
+   "r": 14,
+   "h": 8,
+   "text": "Bulutan kəndindəki XIX əsrə aid su dəyirmanı dağ çayının gücü ilə işləyirdi — bu vadilərdə taxıl əsrlər boyu belə üyüdülüb."
+  },
+  {
+   "id": "korpu",
+   "name": "Köhnə daş körpü",
+   "x": -10,
+   "z": -8.577,
+   "r": 14,
+   "h": 8,
+   "text": "Bu dağ çaylarının üstündə köhnə daş körpülər salınıb — Hadrutun yaxınlığındakı Tağaser kəndində 1763-cü ildə tikilmiş daş körpü bu günə qədər qalır."
+  },
+  {
+   "id": "mese",
+   "name": "Palıd-vələs meşəsi",
+   "x": -40,
+   "z": 120,
+   "r": 28,
+   "h": 8,
+   "text": "Kiçik Qafqazın aşağı dağ meşə qurşağında palıd və vələs üstünlük təşkil edir. Şimala baxan yamaclar sıx meşəlik, cənuba baxanlar isə açıqdır."
+  }
+ ],
+ "brief": "Müharibənin 19-cu günü. Hadrut azad edilib, döyüşlər şimaldakı meşəli dağ kəndlərinə doğru genişlənir. Hücum yüksəklikdən yüksəkliyə gedir: əvvəlcə meşəli təpədəki postu götür, oradan vadiyə enən dəstəni qoru, köhnə daş körpünün başını təmizlə, şimal-şərq tirəsindəki artilleriyanı susdur və Düdükçü kəndində bayraq qaldır. Xəritə bölgənin xarakterik yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "15 oktyabr 2020 — Vətən müharibəsinin 19-cu günü. Prezident İlham Əliyev Xocavənd rayonunun Edişə, Düdükçü, Edilli və Çiraquz kəndlərinin işğaldan azad edildiyini elan etdi.",
+  "14 oktyabrda Bulutan, Məlikcanlı, Kəmərtük, Təkə və Tağaser, 16 oktyabrda isə Xırmancıq, Ağbulaq və Axullu kəndləri azad edildi.",
+  "Hadrut ətrafı sıldırım dağlarla əhatə olunmuş çanaq formalı vadidir: şimala baxan yamaclar sıx meşəlik, cənuba baxanlar açıqdır. Əsas hədəf yüksəkliklərə nəzarət idi."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": -150,
+    "z": 110,
+    "text": "Xocavənd rayonu 1992-ci il oktyabrın 2-də işğal olunmuşdu. Hadrut 9 oktyabr 2020-ci ildə azad edildi və döyüşlər şimaldakı meşəli dağ kəndlərinə doğru genişləndi."
+   },
+   {
+    "x": -20,
+    "z": 70,
+    "text": "Axullu işğaldan əvvəl azərbaycanlıların yaşadığı kənd idi — 1992-ci ilin yanvarında sakinlər doğma yurdlarını tərk etməyə məcbur oldular."
+   },
+   {
+    "x": 90,
+    "z": 40,
+    "text": "İşğaldan əvvəl Xocavənd rayonunun meşə fondu 22 428 hektar idi; işğal illərində 3 500 hektardan çox meşə məhv edildi."
+   },
+   {
+    "x": -60,
+    "z": -120,
+    "text": "Xocavənd rayonunda 7 şərq çinarı və 5 azat ağacı təbiət abidəsi kimi qorunur."
+   },
+   {
+    "x": 130,
+    "z": -20,
+    "text": "«İlk növbədə, ətraf dağlar götürüldü» — Prezident İlham Əliyev Hadrut ətrafındakı döyüşlər haqqında."
+   }
+  ]
+ },
+ "start": {
+  "x": -146,
+  "z": 156,
+  "yaw": -0.8577
+ },
+ "stages": [
+  {
+   "id": "tepe",
+   "title": "Meşəli təpə",
+   "obj": "Təpədəki düşmən postunu təmizlə",
+   "group": 1,
+   "zone": [
+    -72,
+    92
+   ],
+   "flagAt": [
+    -66,
+    98
+   ],
+   "cp": [
+    -80,
+    110,
+    -0.5333
+   ],
+   "hint": "Meşənin içi ilə yaxınlaş — ağaclar səni gizlədir. Çömbəlsən gec görərlər.",
+   "radio": "Hücum yüksəklikdən yüksəkliyə gedir. Əvvəlcə meşəli təpəni götürün!"
+  },
+  {
+   "id": "dere",
+   "title": "Vadiyə eniş",
+   "obj": "Təpədən vadiyə enən dəstəni qoru — çayın o tayındakı postları susdur",
+   "type": "overwatch",
+   "groups": [
+    6
+   ],
+   "cp": [
+    -68,
+    86,
+    -0.4636
+   ],
+   "squad": {
+    "n": 4,
+    "path": [
+     [
+      -62,
+      78
+     ],
+     [
+      -52,
+      52
+     ],
+     [
+      -38,
+      30
+     ],
+     [
+      -24,
+      16
+     ],
+     [
+      -10,
+      5.423
+     ]
+    ],
+    "speed": 2.2,
+    "hp": 100
+   },
+   "hint": "Postlar açıq yamacdadır — təpədən yaxşı görünür. Snayperin linzası parıldayır.",
+   "radio": "Dəstə körpüyə enir. Çayın o tayındakı postlar onu görür — susdur!"
+  },
+  {
+   "id": "korpu",
+   "title": "Köhnə daş körpü",
+   "obj": "Körpünü keç, şimal başındakı mövqeləri təmizlə",
+   "group": 2,
+   "zone": [
+    -10,
+    -26.577
+   ],
+   "flagAt": [
+    -2,
+    -30.577
+   ],
+   "cp": [
+    0,
+    -36.577,
+    -0.84
+   ],
+   "hint": "Körpü dar və açıqdır — tüstü qumbarası at (T). Çayı dayaz yerdən də keçmək olar."
+  },
+  {
+   "id": "artilleriya",
+   "title": "Artilleriya mövqeyi",
+   "obj": "Şimal-şərq tirəsindəki iki topu məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1",
+    "top2"
+   ],
+   "timer": 260,
+   "drone": 1,
+   "cp": [
+    0,
+    -36.577,
+    3.1416
+   ],
+   "hint": "PUA zərbəsi çağır (B) — kəşfiyyat dronları mövqeyi tapıb. Topun yanında [F] — partlayıcı.",
+   "radio": "Tirədəki toplar azad edilmiş mövqeləri atəşə tutur. Onları susdur!",
+   "failText": "Toplar mövqelərimizi dağıtdı. Yenidən cəhd et."
+  },
+  {
+   "id": "dudukcu",
+   "title": "Düdükçü",
+   "obj": "Kəndi təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 44,
+    "z": -66
+   },
+   "group": 3,
+   "zone": [
+    44,
+    -66
+   ],
+   "cp": [
+    38,
+    -46,
+    3.1416
+   ],
+   "raisedBanner": [
+    "DÜDÜKÇÜ AZADDIR",
+    "15 oktyabr 2020 · müharibənin 19-cu günü"
+   ]
+  }
+ ],
+ "tod": [
+  8,
+  8,
+  10,
+  10,
+  10
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 0,
+  "r": 160,
+  "h": 90,
+  "look": [
+   0,
+   30,
+   -10
+  ]
+ },
+ "victory": {
+  "eyebrow": "15 OKTYABR 2020",
+  "title": "Xocavənd kəndləri azad edildi!",
+  "text": "15 oktyabr 2020-ci ildə Xocavənd rayonunun Edişə, Düdükçü, Edilli və Çiraquz kəndləri azad edildi. Döyüşlər meşəli dağlarda yüksəklikdən yüksəkliyə davam etdi."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "bN"
+ }
+}

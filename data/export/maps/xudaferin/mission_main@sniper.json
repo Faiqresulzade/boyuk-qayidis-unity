@@ -1,0 +1,1119 @@
+{
+ "mapId": "xudaferin",
+ "variant": "sniper",
+ "diff": "normal",
+ "tod": 4,
+ "rain": 0.35,
+ "start": {
+  "x": 154,
+  "z": -161,
+  "yaw": 2.5317
+ },
+ "stages": [
+  {
+   "id": "silsile",
+   "title": "Silsilə",
+   "obj": "Tirədəki düşmən mövqelərini təmizlə",
+   "group": 1,
+   "zone": [
+    96,
+    -78
+   ],
+   "flagAt": [
+    92,
+    -72
+   ],
+   "cp": [
+    88,
+    -64,
+    2.942
+   ],
+   "hint": "Tirədə pulemyot var. Daşların arxası ilə yaxınlaş.",
+   "radio": "Silsiləni götürün — oradan Araz boyu yol görünür."
+  },
+  {
+   "id": "pusqu",
+   "title": "Kolona pusqu",
+   "obj": "Araz boyu yolla gedən düşmən kolonunu məhv et",
+   "type": "destroy",
+   "targets": [
+    "btr1",
+    "btr2"
+   ],
+   "timer": 200,
+   "drone": 1,
+   "cp": [
+    88,
+    -64,
+    3.1416
+   ],
+   "hint": "Kolon yol boyunca hərəkət edir. Yamacda mövqe tut, qumbaraatanla (3) və ya PUA zərbəsi (B) ilə vur.",
+   "radio": "Araz boyu yolla düşmən kolonu çəkilir. Pusqu qurun — keçməsin!",
+   "failText": "Kolon geri çəkildi. Yenidən cəhd et."
+  },
+  {
+   "id": "qala",
+   "title": "Qız qalası",
+   "obj": "Zirvədəki qalanı təmizlə",
+   "group": 3,
+   "zone": [
+    8,
+    -36
+   ],
+   "flagAt": [
+    18,
+    -28
+   ],
+   "cp": [
+    25,
+    -23,
+    2.2892
+   ],
+   "hint": "Qalanın qülləsində snayper var. Uçuq divarların kölgəsi ilə yaxınlaş."
+  },
+  {
+   "id": "bend",
+   "title": "Su qovşağı",
+   "obj": "Xudafərin bəndinin mühafizə postunu təmizlə",
+   "group": 5,
+   "zone": [
+    -146,
+    98.6248
+   ],
+   "flagAt": [
+    -140,
+    90.6248
+   ],
+   "cp": [
+    -136,
+    86.6248,
+    -1.3247
+   ],
+   "hint": "Bəndin üstündə də düşmən var.",
+   "radio": "Bəndi nəzarətə götürün — partlatmağa imkan verməyin!"
+  },
+  {
+   "id": "kend",
+   "title": "Xudafərin kəndi",
+   "obj": "Kəndin xarabalıqlarını təmizlə",
+   "group": 4,
+   "zone": [
+    -40,
+    72
+   ],
+   "flagAt": [
+    -32,
+    66
+   ],
+   "cp": [
+    -23,
+    70,
+    -2.3036
+   ]
+  },
+  {
+   "id": "korpu",
+   "title": "Xudafərin körpüsü",
+   "obj": "Körpünün başını təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 53.2,
+    "z": 144.798,
+    "y": 16
+   },
+   "group": 6,
+   "zone": [
+    52,
+    124.798
+   ],
+   "cp": [
+    46,
+    110.798,
+    3.1416
+   ],
+   "hint": "Bayraq körpünün göyərtəsindədir. Körpünün başında pulemyot var.",
+   "raisedBanner": [
+    "XUDAFƏRİN KÖRPÜSÜNDƏ BAYRAĞIMIZ",
+    "18 oktyabr 2020 · müharibənin 22-ci günü"
+   ]
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 96,
+   "z": -78
+  },
+  {
+   "x": 149.6885,
+   "z": 115.6174
+  },
+  {
+   "x": 8,
+   "z": -36
+  },
+  {
+   "x": -146,
+   "z": 98.6248
+  },
+  {
+   "x": -40,
+   "z": 72
+  },
+  {
+   "x": 52,
+   "z": 124.798
+  }
+ ],
+ "victory": {
+  "eyebrow": "18 OKTYABR 2020",
+  "title": "Xudafərin körpüsündə bayrağımız!",
+  "text": "Qədim Xudafərin körpüsünün üzərində Azərbaycan bayrağı qaldırıldı. Araz boyu irəliləyiş davam etdi — iki gün sonra Zəngilan azad edildi."
+ },
+ "units": [
+  {
+   "group": 1,
+   "total": 5,
+   "cx": 93.6038,
+   "cz": -76.0173,
+   "r": 13.6815,
+   "spawned": true,
+   "list": [
+    {
+     "group": 1,
+     "x": 86.8869,
+     "z": -85.5317,
+     "yaw": -0.7269
+    },
+    {
+     "group": 1,
+     "x": 93.0329,
+     "z": -83.0032,
+     "yaw": -0.6635,
+     "role": "mg"
+    },
+    {
+     "group": 1,
+     "x": 99.0647,
+     "z": -75.0524,
+     "yaw": -0.5687
+    },
+    {
+     "group": 1,
+     "x": 105.0345,
+     "z": -68.4991,
+     "yaw": -0.4869
+    },
+    {
+     "group": 1,
+     "x": 84,
+     "z": -68,
+     "patrol": [
+      [
+       84,
+       -68
+      ],
+      [
+       110,
+       -72
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 3,
+   "total": 6,
+   "cx": 10.801,
+   "cz": -27.0932,
+   "r": 15.6219,
+   "spawned": false,
+   "list": [
+    {
+     "group": 3,
+     "x": 2,
+     "z": -40,
+     "y": 72.3256,
+     "role": "sniper",
+     "yaw": -2.3086
+    },
+    {
+     "group": 3,
+     "x": 16.8713,
+     "z": -32.0405,
+     "yaw": -2.3487
+    },
+    {
+     "group": 3,
+     "x": 10.964,
+     "z": -29.0671,
+     "yaw": -2.289
+    },
+    {
+     "group": 3,
+     "x": 13.2848,
+     "z": -16.4675,
+     "yaw": -2.2116,
+     "role": "mg"
+    },
+    {
+     "group": 3,
+     "x": 7.6858,
+     "z": -12.9841,
+     "yaw": -2.1427
+    },
+    {
+     "group": 3,
+     "x": 14,
+     "z": -32,
+     "patrol": [
+      [
+       14,
+       -32
+      ],
+      [
+       2,
+       -42
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 5,
+   "total": 5,
+   "cx": -146.7373,
+   "cz": 106.5728,
+   "r": 28.2697,
+   "spawned": false,
+   "list": [
+    {
+     "group": 5,
+     "x": -147.4353,
+     "z": 89.7678,
+     "yaw": -1.0533
+    },
+    {
+     "group": 5,
+     "x": -145.898,
+     "z": 99.1081,
+     "yaw": -0.9681
+    },
+    {
+     "group": 5,
+     "x": -139.6032,
+     "z": 105.3617,
+     "yaw": -0.884
+    },
+    {
+     "group": 5,
+     "x": -135.25,
+     "z": 110.9081,
+     "yaw": -1.3247
+    },
+    {
+     "group": 5,
+     "x": -165.5,
+     "z": 127.7184,
+     "y": 18.5,
+     "yaw": 1.5708
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 4,
+   "total": 5,
+   "cx": -40.4414,
+   "cz": 69.3691,
+   "r": 18.3797,
+   "spawned": false,
+   "list": [
+    {
+     "group": 4,
+     "x": -44.8419,
+     "z": 85.1262,
+     "yaw": 1.3126
+    },
+    {
+     "group": 4,
+     "x": -45.8308,
+     "z": 75.3514,
+     "yaw": 1.4092,
+     "role": "mg"
+    },
+    {
+     "group": 4,
+     "x": -45.2363,
+     "z": 68.3558,
+     "yaw": 1.4814
+    },
+    {
+     "group": 4,
+     "x": -40.2983,
+     "z": 60.0123,
+     "yaw": 1.5707
+    },
+    {
+     "group": 4,
+     "x": -26,
+     "z": 58,
+     "patrol": [
+      [
+       -26,
+       58
+      ],
+      [
+       -56,
+       62
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 6,
+   "total": 6,
+   "cx": 54.7444,
+   "cz": 121.1861,
+   "r": 16.5391,
+   "spawned": false,
+   "list": [
+    {
+     "group": 6,
+     "x": 43.2499,
+     "z": 123.9443,
+     "yaw": 0.3998,
+     "role": "mg"
+    },
+    {
+     "group": 6,
+     "x": 48.1187,
+     "z": 117.7675,
+     "yaw": 0.4897
+    },
+    {
+     "group": 6,
+     "x": 57.3304,
+     "z": 121.9263,
+     "yaw": 0.5624
+    },
+    {
+     "group": 6,
+     "x": 57.7673,
+     "z": 111.8826,
+     "yaw": 0.6368
+    },
+    {
+     "group": 6,
+     "x": 52,
+     "z": 136.798,
+     "y": 16,
+     "yaw": 0
+    },
+    {
+     "group": 6,
+     "x": 70,
+     "z": 114.798,
+     "patrol": [
+      [
+       70,
+       114.798
+      ],
+      [
+       32,
+       114.798
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 0,
+   "total": 1,
+   "cx": 40,
+   "cz": 20,
+   "r": 0,
+   "spawned": false,
+   "list": [
+    {
+     "group": 0,
+     "x": 40,
+     "z": 20,
+     "patrol": [
+      [
+       40,
+       20
+      ],
+      [
+       -30,
+       0
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [
+  {
+   "id": 91,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 86.8869,
+    "z": -85.5317,
+    "yaw": -0.7269
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.1873,
+    "react": 0.9747,
+    "patience": 0.9381
+   },
+   "pos": {
+    "x": 86.8869,
+    "y": 74.646,
+    "z": -85.5317
+   },
+   "yaw": -1.2277,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 92,
+   "group": 1,
+   "role": "mg",
+   "role2": "hold",
+   "at": 0,
+   "static": true,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 93.0329,
+    "z": -83.0032,
+    "yaw": -0.6635
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.7846,
+    "react": 1.0795,
+    "patience": 1.2298
+   },
+   "pos": {
+    "x": 93.0329,
+    "y": 74.3196,
+    "z": -83.0032
+   },
+   "yaw": -1.3662,
+   "health": 130,
+   "grenades": 0,
+   "mag": 80,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 93,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 99.0647,
+    "z": -75.0524,
+    "yaw": -0.5687
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.9935,
+    "react": 1.1929,
+    "patience": 0.7553
+   },
+   "pos": {
+    "x": 99.0647,
+    "y": 71.4929,
+    "z": -75.0524
+   },
+   "yaw": 0.0394,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 94,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 105.0345,
+    "z": -68.4991,
+    "yaw": -0.4869
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.8192,
+    "react": 1.2096,
+    "patience": 1.0817
+   },
+   "pos": {
+    "x": 105.0345,
+    "y": 69.3209,
+    "z": -68.4991
+   },
+   "yaw": -0.5343,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 95,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 84,
+    "z": -68,
+    "yaw": 0
+   },
+   "patrol": [
+    [
+     84,
+     -68
+    ],
+    [
+     110,
+     -72
+    ]
+   ],
+   "wave": false,
+   "pers": {
+    "aggr": 0.6348,
+    "react": 1.1809,
+    "patience": 0.7381
+   },
+   "pos": {
+    "x": 84,
+    "y": 66.4884,
+    "z": -68
+   },
+   "yaw": 0.3594,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "patrol",
+   "allyAtk": false
+  }
+ ],
+ "crates": [
+  {
+   "x": 150.026,
+   "z": -161.9471,
+   "y": 74.2887,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 149.401,
+    "minY": 73.9887,
+    "minZ": -162.3221,
+    "maxX": 150.651,
+    "maxY": 74.9487,
+    "maxZ": -161.5721,
+    "cover": "low",
+    "id": 770,
+    "stamp": 4043858,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -166.201,
+   "z": 96.0481,
+   "y": 15.9506,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -166.826,
+    "minY": 15.6506,
+    "minZ": 95.6731,
+    "maxX": -165.576,
+    "maxY": 16.6106,
+    "maxZ": 96.4231,
+    "cover": "low",
+    "id": 771,
+    "stamp": 3932642,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -26.5807,
+   "z": 85.7822,
+   "y": 17.5563,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -27.2057,
+    "minY": 17.2563,
+    "minZ": 85.4072,
+    "maxX": -25.9557,
+    "maxY": 18.2163,
+    "maxZ": 86.1572,
+    "cover": "low",
+    "id": 772,
+    "stamp": 3945864,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 63.443,
+   "z": 131.0233,
+   "y": 15.1264,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 62.818,
+    "minY": 14.8264,
+    "minZ": 130.6483,
+    "maxX": 64.068,
+    "maxY": 15.7864,
+    "maxZ": 131.3983,
+    "cover": "low",
+    "id": 773,
+    "stamp": 4014241,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 140,
+   "y": 82.3086,
+   "z": -100,
+   "text": "Cəbrayıl rayonu 23 avqust 1993-cü ildə işğal edilmiş, rayon mərkəzi 4 oktyabr 2020-ci ildə azad edilmişdi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 60,
+   "y": 20.9871,
+   "z": 60,
+   "text": "Körpülərin tağları çay yatağındakı iri qayaların üzərində ucaldılıb.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -80,
+   "y": 28.5113,
+   "z": 20,
+   "text": "Xudafərin su qovşağı (bəndin hündürlüyü 64 m) 2010-cu ildə tikilib; 18 oktyabr 2020-ci ildə nəzarətə götürüldü.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -120,
+   "y": 65.0952,
+   "z": -60,
+   "text": "Əməliyyatda Dövlət Sərhəd Xidmətinin bölmələri də iştirak etdi: Araz boyu dövlət sərhədi bərpa olunurdu.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 100,
+   "y": 17.5659,
+   "z": 90,
+   "text": "Xudafərindən sonra — 20 oktyabrda Zəngilan, 22 oktyabrda Ağbənd azad edildi.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 4.0033,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {
+  "5": {
+   "flag": {
+    "group": {
+     "$skip": "yi"
+    },
+    "mesh": {
+     "$skip": "me"
+    },
+    "w": 3.6,
+    "h": 1.8,
+    "phase": 5.8581,
+    "update": {
+     "$fn": "update"
+    }
+   },
+   "x": 53.2,
+   "z": 144.798,
+   "y0": 17.5,
+   "y1": 29.2,
+   "base": 16
+  }
+ },
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 154,
+  "z": -161,
+  "yaw": 2.5317
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "btr1",
+  "btr2"
+ ],
+ "vehicles": [
+  {
+   "id": "v32",
+   "type": "btr",
+   "group": 2,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 149.6885,
+    "y": 17.8431,
+    "z": 115.6174
+   },
+   "yaw": 1.9708163267948995,
+   "tYaw": 0,
+   "once": false,
+   "pi": 0,
+   "speed": 0.8393140064540683,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.4928988519791098,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 2,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": false,
+   "salvoT": 10.304059195117645,
+   "adjust": 0,
+   "hitT": 0,
+   "thinkT": 0.2,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v33",
+   "type": "btr",
+   "group": 2,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 164.2076,
+    "y": 17.2457,
+    "z": 116.2348
+   },
+   "yaw": 1.5734368902101807,
+   "tYaw": 0,
+   "once": false,
+   "pi": 1,
+   "speed": 2.0747099053443385,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.884671177613124,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 2,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": false,
+   "salvoT": 12.847098867604666,
+   "adjust": 0,
+   "hitT": 0,
+   "thinkT": 0.2,
+   "canSee": false,
+   "soundSeq": 0
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 157.57110765859767,
+   "z": -161.92042929696157
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 154,
+   "y": 73.74,
+   "z": -161
+  },
+  "yaw": 2.531675750512726,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

@@ -1,0 +1,723 @@
+{
+ "id": "suqovusan",
+ "name": "Suqovuşan",
+ "order": 4,
+ "date": "3 oktyabr 2020",
+ "day": 7,
+ "coords": "40.33°N 46.75°E",
+ "occupied": "aprel 1994",
+ "liberated": "3 oktyabr 2020",
+ "seed": 1033,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": -21,
+   "z": -96,
+   "yaw": 2.8416,
+   "group": 5,
+   "target": true
+  },
+  {
+   "key": "top2",
+   "type": "artillery",
+   "x": -9,
+   "z": -99,
+   "yaw": 3.0416,
+   "group": 5,
+   "target": true
+  },
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": 120,
+   "z": -5.275,
+   "yaw": 1.5708,
+   "group": 5,
+   "path": [
+    [
+     130,
+     -4.4279
+    ],
+    [
+     60,
+     -6.6725
+    ],
+    [
+     -40,
+     -18.3087
+    ],
+    [
+     60,
+     -6.6725
+    ]
+   ],
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 70,
+  "wrecks": 5,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "rubble": 35,
+  "burnt": 0.15,
+  "intensity": 0.7
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -165,
+  "maxZ": 190
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -220,
+   "z1": 230
+  },
+  "height": {
+   "$fn": "qF"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#6c6c3c",
+   "grassB": "#7b7542",
+   "grassC": "#5d6638",
+   "rockSlope": 0.85
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "kend",
+   "name": "Suqovuşan kəndi",
+   "x": 40,
+   "z": -48,
+   "r": 26,
+   "h": 12,
+   "text": "Keçmiş Madagiz kəndi 3 oktyabr 2020-ci ildə azad edildi; elə həmin gün kəndin tarixi adı — Suqovuşan bərpa olundu."
+  },
+  {
+   "id": "anbar",
+   "name": "Suqovuşan su anbarı",
+   "x": -126,
+   "z": -3.0327,
+   "r": 30,
+   "h": 8,
+   "text": "Tərtərçay üzərindəki Suqovuşan su anbarı (5,86 mln m³) Sərsəng su anbarı ilə birlikdə 1976-cı ildə istifadəyə verilib."
+  },
+  {
+   "id": "ses",
+   "name": "Suqovuşan SES",
+   "x": -78,
+   "z": 0,
+   "r": 18,
+   "h": 13,
+   "text": "İşğal illərində dağıdılmış «Suqovuşan-1» və «Suqovuşan-2» su elektrik stansiyaları (7,8 MVt) azadlıqdan sonra bərpa edilir."
+  },
+  {
+   "id": "kanal",
+   "name": "Baş kanal",
+   "x": 100,
+   "z": 7.4848,
+   "r": 16,
+   "h": 6,
+   "text": "Su qovşağından başlayan baş kanal saniyədə 70 m³ su ötürür; 5,2 km sonra sağ və sol sahil kanallarına ayrılır. Azadlıqdan sonra 30 ildə ilk dəfə Tərtərə su gəldi."
+  },
+  {
+   "id": "yuksek",
+   "name": "Hakim yüksəklik",
+   "x": 54,
+   "z": 114,
+   "r": 22,
+   "h": 9,
+   "text": "2 oktyabr 2020-ci ildə Madagiz ətrafındakı hakim yüksəkliklər azad edildi. Düşmən bütün strateji yüksəklikləri tutub güclü istehkamlar qurmuşdu."
+  }
+ ],
+ "brief": "Müharibənin 7-ci günü. Düşmən Madagiz ətrafındakı hakim yüksəklikləri tutub, güclü istehkamlar qurub. Cənubdan — Tərtərçayın sağ sahilindən irəlilə: yüksəkliyi götür, kənddən çıxan kolonu və artilleriya batareyasını məhv et, körpünün başını təmizlə, su qovşağını — bəndi və SES-i nəzarətə al, sonra kəndin mərkəzinə bayraq sanc. Xəritə kəndin məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Suqovuşan (keçmiş Madagiz) 3 oktyabr 2020-ci ildə — müharibənin 7-ci günü azad edildi; elə həmin gün kəndin tarixi adı bərpa olundu.",
+  "Su qovşağının azad edilməsindən sonra 30 ildə ilk dəfə Tərtərə su gəldi — təxminən 30 min hektar torpaq suvarılır.",
+  "Suqovuşan çox böyük strateji əhəmiyyət daşıyırdı: düşmən bütün hakim yüksəklikləri tutub güclü istehkamlar qurmuşdu."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 130,
+    "z": 150,
+    "text": "29 sentyabr 2020-ci ildə kənddən çıxan düşmən kolonu və artilleriya batareyası məhv edildi."
+   },
+   {
+    "x": 20,
+    "z": 110,
+    "text": "2 oktyabrda Madagiz ətrafındakı hakim yüksəkliklər azad edildi; 3 oktyabrda kənddə bayrağımız qaldırıldı."
+   },
+   {
+    "x": -60,
+    "z": -30,
+    "text": "Suqovuşan su anbarı Tərtərçay üzərindədir; həcmi 5,86 milyon kubmetrdir."
+   },
+   {
+    "x": 110,
+    "z": -60,
+    "text": "Müqəddəs Yelisey monastırı (V əsr, Qafqaz Albaniyası) Suqovuşandan təxminən 5 km qərbdə, Tərtərçayın sahilindədir."
+   },
+   {
+    "x": -10,
+    "z": -40,
+    "text": "3 oktyabr 2021-ci ildə — azadlığın ildönümündə Suqovuşanda Azərbaycan bayrağı qaldırıldı."
+   }
+  ]
+ },
+ "start": {
+  "x": 153,
+  "z": 178,
+  "yaw": 0.9969
+ },
+ "stages": [
+  {
+   "id": "yuksek",
+   "title": "Hakim yüksəklik",
+   "obj": "Çayın cənubundakı yüksəklikdəki mövqeləri təmizlə",
+   "group": 1,
+   "zone": [
+    54,
+    114
+   ],
+   "flagAt": [
+    58,
+    118
+   ],
+   "cp": [
+    50,
+    108,
+    0.0862
+   ],
+   "hint": "Yüksəklikdə pulemyot var. Kolların və daşların arxası ilə yaxınlaş.",
+   "radio": "Kəndə baxan yüksəkliyi götürün — oradan bütün vadi görünür."
+  },
+  {
+   "id": "kolon",
+   "title": "Kolon və batareya",
+   "obj": "Kənddən çıxan BTR-i və artilleriya batareyasını məhv et",
+   "type": "destroy",
+   "targets": [
+    "btr1",
+    "top1",
+    "top2"
+   ],
+   "timer": 270,
+   "drone": 1,
+   "cp": [
+    50,
+    108,
+    3.1416
+   ],
+   "hint": "Yüksəklikdən hədəflər görünür. PUA zərbəsi çağır (B) — dron kamerasında hədəfi seç. Qalanını yaxından vur.",
+   "radio": "Kənddən düşmən kolonu çıxır, batareya mövqe tutur. PUA operatorları hazırdır!",
+   "failText": "Batareya atəş açdı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "korpu",
+   "title": "Körpünün başı",
+   "obj": "Körpünü keç, şimal başındakı mövqeləri təmizlə",
+   "group": 2,
+   "zone": [
+    40,
+    11.9596
+   ],
+   "flagAt": [
+    47,
+    15.9596
+   ],
+   "cp": [
+    46,
+    7.9596,
+    1.5034
+   ],
+   "hint": "Körpü açıq yerdir. Çayı dayaz yerdən də keçmək olar — amma suda yavaşlayırsan."
+  },
+  {
+   "id": "ses",
+   "title": "Su qovşağı",
+   "obj": "Bəndi və SES-i düşməndən təmizlə",
+   "group": 3,
+   "zone": [
+    -84,
+    4
+   ],
+   "flagAt": [
+    -68,
+    10
+   ],
+   "cp": [
+    -64,
+    -6,
+    -1.1845
+   ],
+   "hint": "SES binasının damında snayper var. Kanalın divarları sığınacaqdır.",
+   "radio": "Su qovşağını saxlamaq vacibdir — partlatmağa imkan vermə!"
+  },
+  {
+   "id": "merkez",
+   "title": "Suqovuşan mərkəzi",
+   "obj": "Kəndin mərkəzini təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 40,
+    "z": -48
+   },
+   "group": 4,
+   "zone": [
+    40,
+    -48
+   ],
+   "cp": [
+    32,
+    -30,
+    3.1416
+   ],
+   "raisedBanner": [
+    "SUQOVUŞAN AZADDIR",
+    "3 oktyabr 2020 · müharibənin 7-ci günü"
+   ]
+  }
+ ],
+ "tod": [
+  4,
+  5,
+  6,
+  8,
+  8,
+  8
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 0,
+  "r": 150,
+  "h": 80,
+  "look": [
+   0,
+   20,
+   -10
+  ]
+ },
+ "victory": {
+  "eyebrow": "3 OKTYABR 2020",
+  "title": "Suqovuşan azad edildi!",
+  "text": "Madagizdə bayrağımız qaldırıldı və kəndin tarixi adı — Suqovuşan bərpa olundu. Su qovşağı azad edildikdən sonra 30 ildə ilk dəfə Tərtərə su gəldi."
+ },
+ "missions": [
+  {
+   "id": "snayper",
+   "title": "Körpü üstündə snayper",
+   "scenario": true,
+   "brief": "Ssenari. Dan yeri. Kəşfiyyat dəstəsi Tərtərçayın körpüsünü keçib şimal sahilində mövqe tutmalıdır. Əvvəlcə cənubdakı hakim yüksəkliyi götür, sonra oradan PSO-1 optikalı avtomatla dəstəni qoru: körpünün başındakı və sahil evlərindəki pusqular onu atəşə tutacaq. Dəstə körpünü keçəndən sonra kəndin arxasındakı artilleriya batareyasını susdur.",
+   "start": {
+    "x": 153,
+    "z": 178,
+    "yaw": 0.9969
+   },
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "stages": [
+    {
+     "id": "yuksek",
+     "title": "Hakim yüksəklik",
+     "obj": "Yüksəklikdəki mövqeləri təmizlə — snayper mövqeyi lazımdır",
+     "group": 1,
+     "zone": [
+      54,
+      114
+     ],
+     "flagAt": [
+      58,
+      118
+     ],
+     "cp": [
+      50,
+      108,
+      0.1478
+     ],
+     "hint": "Avtomatında PSO-1 optikası var — nişan al (sağ düymə) və uzaqdan vur.",
+     "radio": "Kəşfiyyat dəstəsi körpüyə yaxınlaşır. Yüksəkliyi götür — oradan körpü ovuc içindədir."
+    },
+    {
+     "id": "kecid",
+     "title": "Körpüdən keçid",
+     "obj": "Yüksəklikdən kəşfiyyat dəstəsini körpünün o tayına qədər qoru",
+     "type": "overwatch",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      50,
+      100,
+      0.0997
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        112,
+        80
+       ],
+       [
+        88,
+        72
+       ],
+       [
+        64,
+        66
+       ],
+       [
+        40,
+        64
+       ],
+       [
+        40,
+        26
+       ]
+      ],
+      "speed": 2.2,
+      "hp": 100
+     },
+     "hint": "Dəstə atəş altında yerə yatır və gözləyir. Pusqudakıları optika ilə tap — qırmızı işarələr kömək edəcək.",
+     "radio": "Dəstə hərəkətə başladı. Körpünün başına diqqət — orada pulemyot var!"
+    },
+    {
+     "id": "batareya",
+     "title": "Batareya",
+     "obj": "Kəndin şimal-qərbindəki iki topu məhv et",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2"
+     ],
+     "timer": 270,
+     "drone": 1,
+     "cp": [
+      46,
+      7.9596,
+      0.4941
+     ],
+     "hint": "PUA zərbəsi (B) və ya qumbaraatan. Topun yanında [F] — partlayıcı.",
+     "radio": "Batareya körpünü atəşə tutmağa hazırlaşır. Onu susdur!",
+     "failText": "Batareya atəş açdı — körpü dağıdıldı. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "YF"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": -21,
+     "z": -96,
+     "yaw": 2.8416,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": -9,
+     "z": -99,
+     "yaw": 3.0416,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    6,
+    7,
+    8
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · SUQOVUŞAN",
+    "title": "Körpü bizimdir!",
+    "text": "Snayper dəstəyi ilə kəşfiyyat dəstəsi körpünü itkisiz keçdi, batareya susduruldu."
+   }
+  },
+  {
+   "id": "muhendis",
+   "title": "Mühəndis kolonu",
+   "scenario": true,
+   "brief": "Ssenari. Kənd uğrunda döyüş gedir. Mühəndis kolonu şimal sahilindəki yol ilə su qovşağına irəliləyir — düşmən bəndi partlatmamalıdır. Kolonu müşayiət et: o, yaxında düşmən olanda dayanır və səni gözləyir. Körpünün başındakı mövqeni təmizlə, su qovşağını al və mühəndislər bəndi minalardan təmizləyənə qədər mövqeni saxla.",
+   "start": {
+    "x": 138,
+    "z": -22,
+    "yaw": 1.8767
+   },
+   "stages": [
+    {
+     "id": "kolon1",
+     "title": "Sahil yolu",
+     "obj": "Kolonu körpünün yaxınlığına qədər müşayiət et",
+     "type": "escort",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      138,
+      -22,
+      -1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        132,
+        -4.28
+       ],
+       [
+        122.3,
+        -5.07
+       ],
+       [
+        112.6,
+        -5.91
+       ],
+       [
+        102.9,
+        -6.63
+       ],
+       [
+        93.1,
+        -7.1
+       ],
+       [
+        83.4,
+        -7.28
+       ],
+       [
+        73.7,
+        -7.16
+       ],
+       [
+        64,
+        -6.84
+       ]
+      ],
+      "speed": 4,
+      "gap": 13,
+      "hp": 100
+     },
+     "hint": "Pusqu evlərdə və kanalın o tayındadır. Kolondan 85 m-dən çox uzaqlaşma — səni gözləyir.",
+     "radio": "Mühəndislər yola çıxır. Kolonu qoru — bənd bizə lazımdır!"
+    },
+    {
+     "id": "korpu",
+     "title": "Körpünün başı",
+     "obj": "Yolu atəşə tutan körpü başını təmizlə",
+     "group": 2,
+     "zone": [
+      40,
+      11.9596
+     ],
+     "flagAt": [
+      47,
+      15.9596
+     ],
+     "cp": [
+      72,
+      -20,
+      2.3556
+     ],
+     "hint": "Mövqelər cənuba — körpüyə baxır. Şərqdən, onların yanından vur."
+    },
+    {
+     "id": "kolon2",
+     "title": "Kəndin yanından",
+     "obj": "Kolonu su qovşağına çatdır",
+     "type": "escort",
+     "groups": [
+      8
+     ],
+     "cp": [
+      60,
+      -20,
+      -1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        64,
+        -6.84
+       ],
+       [
+        54,
+        -6.42
+       ],
+       [
+        44,
+        -6.1
+       ],
+       [
+        34,
+        -6.05
+       ],
+       [
+        24,
+        -6.43
+       ],
+       [
+        14,
+        -7.33
+       ],
+       [
+        4,
+        -8.77
+       ],
+       [
+        -6,
+        -10.67
+       ],
+       [
+        -16,
+        -12.89
+       ],
+       [
+        -26,
+        -15.24
+       ],
+       [
+        -36,
+        -17.49
+       ],
+       [
+        -46,
+        -19.42
+       ],
+       [
+        -56,
+        -20.84
+       ]
+      ],
+      "speed": 4
+     },
+     "radio": "Kolon hərəkətə başladı. Kəndin qərb evlərinə diqqət!"
+    },
+    {
+     "id": "ses",
+     "title": "Su qovşağı",
+     "obj": "Bəndi və SES-i düşməndən təmizlə",
+     "group": 3,
+     "zone": [
+      -84,
+      4
+     ],
+     "flagAt": [
+      -68,
+      10
+     ],
+     "cp": [
+      -64,
+      -6,
+      1.5708
+     ],
+     "hint": "SES binasının damında snayper var. Kanalın divarları sığınacaqdır."
+    },
+    {
+     "id": "bend",
+     "title": "Mühəndislər işləyir",
+     "obj": "Mövqeni saxla",
+     "type": "hold",
+     "group": 10,
+     "zone": [
+      -72,
+      -8
+     ],
+     "r": 24,
+     "time": 90,
+     "cp": [
+      -68,
+      -10,
+      0
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -24,
+        "z": -62,
+        "spread": 8
+       },
+       {
+        "x": -60,
+        "z": -70,
+        "spread": 8
+       },
+       {
+        "x": 20,
+        "z": -40,
+        "spread": 6
+       }
+      ],
+      "n": [
+       3,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "holdObj": "Mühəndislər bəndi minalardan təmizləyir — mövqeni saxla",
+     "holdBanner": "MÖVQENİ SAXLA",
+     "heldBanner": "BƏND TƏMİZLƏNDİ",
+     "holdHint": "Düşmən kənd tərəfdən bəndə çatmağa çalışacaq. Mühəndisləri qoru!"
+    }
+   ],
+   "spawns": {
+    "$fn": "ZF"
+   },
+   "vehicles": [],
+   "tod": [
+    10,
+    10,
+    10,
+    12,
+    12
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · SUQOVUŞAN",
+    "title": "Bənd xilas edildi!",
+    "text": "Mühəndislər su qovşağını minalardan təmizlədi — bənd və SES salamatdır."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "XF"
+ }
+}

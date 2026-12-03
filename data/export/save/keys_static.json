@@ -1,0 +1,40 @@
+{
+ "note": "Every localStorage key the release game (2.9.16) reads or writes, from the page source. Helper Oo.get/set(n) = localStorage 'bq_'+n as JSON. The migration export (T1.10) copies ALL keys starting with 'bq_' so nothing is lost even if this list misses one. Formats: see localStorage_after.json and keys.json (seen at runtime).",
+ "progress": {
+  "bq_done": "map id -> true when the map's main mission is won; side missions as '<map>:<mid>' (Ex(map,mid)) -> true; inf regions r<k> the same",
+  "bq_shusha": "legacy (1.x): true = Shusha done; rw() folds it into bq_done",
+  "bq_best_<map>:<mid>": "best score of a mission (Oo 'best_'+Ex(m,m.mid))",
+  "bq_endless_<map>": "{wave, score} best endless-defence result per map",
+  "bq_rank": "{xp, v:2} (v<2 = old 11-rank XP, migrated once by __rkMig)",
+  "bq_mseen": "mission ids whose brief/news was seen",
+  "bq_hseen": "hint ids already shown",
+  "bq_tut": "1 = tutorial done"
+ },
+ "economy": {
+  "bq_shop": "{v, c:coins, own:{weapon:1}, eq:[equipped shop weapons], pi:'pistol'|'zafar', up:{weapon:[dmg,mag,acc,reload] 0..5}, adT:last coin-ad time, init, veh:{heli,tank,btr,drone,t90,bmp3,cobra,mrap,su25,mig29,jf17:1}, uni:..}",
+  "bq_sk": "weapon skins {v, own, sel, hs:headshots, ks15, ...}",
+  "bq_bag": "{v:2, owned:{attachment}, on:{rifle:{slot:att}, pistol:{}}, gear:{helmet,vest,pack:0..3}} (AE)",
+  "bq_squadn": "chosen squad size",
+  "bq_squad_hint2": "squad hint shown"
+ },
+ "daily_social": {
+  "bq_dy": "daily: {v, streak, got:'YYYY-MM-DD', tasks, crate, ...}",
+  "bq_wall": "'Your name on the wall': {wk, name, sent, lwk, list, lt, used}",
+  "bq_ref": "invite-a-friend state",
+  "bq_lb": "leaderboard counters {mt, kt, day, md, kd}",
+  "bq_nick": "online nickname",
+  "bq_room:<uid>": "saved online room (30 min)",
+  "bq_onmis": "online: selected mission",
+  "bq_mock_uid": "headless tests only (BroadcastChannel mock)"
+ },
+ "settings": {
+  "bq_settings": "{quality, v, marks, nav, view:'fps'|'tps', sens, sensAds, gyro, sensGyro, invert, autoFire, fpsCap, showFps, gpu, sfx, ...}",
+  "bq_layout": "touch layout {v:1, items:{buttonId:{x,y,s}}} (uS)",
+  "bq_ctl": "controls screen state",
+  "bq_lang": "'az'|'en' chosen in game"
+ },
+ "analytics_state": {
+  "bq_ax": "analytics session/day/ad counters {v,i,s,ad,ld,m,w,l,q,ads,dth}",
+  "bq_ev1": "first-time event flags {mission, kill, quit, open}"
+ }
+}

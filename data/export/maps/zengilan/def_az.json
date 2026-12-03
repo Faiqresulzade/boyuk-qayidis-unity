@@ -1,0 +1,726 @@
+{
+ "id": "zengilan",
+ "name": "Zəngilan",
+ "order": 10,
+ "date": "20 oktyabr 2020",
+ "day": 24,
+ "coords": "39.09°N 46.65°E",
+ "occupied": "29 oktyabr 1993",
+ "liberated": "20 oktyabr 2020",
+ "seed": 1020,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": -16,
+   "z": -40,
+   "yaw": 3.1416,
+   "group": 3,
+   "path": [
+    [
+     -16,
+     -45
+    ],
+    [
+     -16,
+     6
+    ]
+   ],
+   "dismount": 4,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 60,
+  "wrecks": 6,
+  "burning": 0.6,
+  "ruinFires": 3,
+  "rubble": 45,
+  "burnt": 0.15,
+  "intensity": 0.7
+ },
+ "world": {
+  "minX": -185,
+  "maxX": 150,
+  "minZ": -150,
+  "maxZ": 168
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -210,
+   "x1": 200,
+   "z0": -200,
+   "z1": 215
+  },
+  "height": {
+   "$fn": "H9"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#5f7a3a",
+   "grassB": "#6f7f42",
+   "grassC": "#4f6a34"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "OS"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "besitcay",
+   "name": "Bəsitçay qoruğu",
+   "x": -105,
+   "z": 92.4357,
+   "r": 26,
+   "h": 10,
+   "text": "1974-cü ildə Bəsitçay vadisindəki Şərq çinarı meşəsini qorumaq üçün yaradılıb (107 hektar). Bəzi çinarların yaşı yüz illərlə ölçülür, hündürlüyü 30 metrdən çoxdur. İşğal illərində meşənin xeyli hissəsi qırıldı."
+  },
+  {
+   "id": "mammadbeyli",
+   "name": "Məmmədbəyli türbəsi",
+   "x": -100,
+   "z": -35,
+   "r": 16,
+   "h": 14,
+   "text": "Yəhya ibn Məhəmməd türbəsi 1304–1305-ci illərdə tikilib. Səkkizguşəli, piramidal günbəzli türbədir; girişin üstündəki ərəbcə kitabədə tikilmə tarixi yazılıb."
+  },
+  {
+   "id": "oxcucay",
+   "name": "Oxçuçay",
+   "x": -39.0017,
+   "z": 5,
+   "r": 22,
+   "h": 6,
+   "text": "Oxçuçay Zəngilan ərazisindən axan əsas çaylardandır. İşğal illərində çay Ermənistan ərazisindəki mədən müəssisələrinin tullantıları ilə ciddi çirkləndirildi."
+  },
+  {
+   "id": "imam",
+   "name": "İmam Hüseyn məscidi",
+   "x": 35,
+   "z": -55,
+   "r": 16,
+   "h": 14,
+   "text": "Zəngilan şəhərindəki XVII əsrə aid məscid. İşğal illərində rayonun bir çox tarixi abidəsi kimi dağıdılıb."
+  },
+  {
+   "id": "zengilan",
+   "name": "Zəngilan şəhəri",
+   "x": 70,
+   "z": -60,
+   "r": 34,
+   "h": 12,
+   "text": "Zəngilan 29 oktyabr 1993-cü ildə işğal edildi. 20 oktyabr 2020-ci ildə — müharibənin 24-cü günü azad edildi. Bu gün Zəngilan Şəhəri Günü kimi qeyd olunur."
+  }
+ ],
+ "brief": "Müharibənin 24-cü günü. Bölmələr Bəsitçay vadisindən irəliləyir. Qədim çinarların arasındakı postları təmizlə, Məmmədbəyli türbəsini götür, qayalıqdan kəşfiyyat apar, Oxçuçay üzərindəki körpünü keçib BTR-i məhv et və şəhərin mərkəzinə — İmam Hüseyn məscidinin yanındakı meydana bayraq sanc. Xəritə rayonun məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Zəngilan 29 oktyabr 1993-cü ildə işğal edildi; 20 oktyabr 2020-ci ildə — müharibənin 24-cü günü azad edildi.",
+  "Bəsitçay qoruğu 1974-cü ildə Şərq çinarı meşəsini qorumaq üçün yaradılıb; sahəsi 107 hektardır.",
+  "Azadlıqdan sonra Zəngilanın Ağalı kəndi ilk «ağıllı kənd» kimi yenidən quruldu; 2022-ci ildə ilk sakinlər qayıtdı."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": -150,
+    "z": 120,
+    "text": "20 oktyabr Azərbaycanda Zəngilan Şəhəri Günü kimi qeyd olunur."
+   },
+   {
+    "x": -70,
+    "z": 60,
+    "text": "Bəsitçay qoruğundakı Şərq çinarları bəzən 30–35 metr hündürlüyə çatır; işğal illərində meşənin bir hissəsi qırıldı."
+   },
+   {
+    "x": -125,
+    "z": -55,
+    "text": "Məmmədbəyli kəndindəki Yəhya ibn Məhəmməd türbəsi 1304–1305-ci illərdə tikilib."
+   },
+   {
+    "x": 95,
+    "z": -20,
+    "text": "Zəngilan Beynəlxalq Hava Limanı 20 oktyabr 2022-ci ildə açıldı."
+   },
+   {
+    "x": 5,
+    "z": -85,
+    "text": "Ağalı kəndi azad edilmiş ərazilərdə «ağıllı kənd» layihəsi ilə qurulan ilk kənddir; 2022-ci ildə ilk ailələr köçdü."
+   }
+  ]
+ },
+ "start": {
+  "x": -168,
+  "z": 158,
+  "yaw": -0.6671
+ },
+ "stages": [
+  {
+   "id": "besitcay",
+   "title": "Bəsitçay çinarlığı",
+   "obj": "Çinarların arasındakı postları təmizlə",
+   "group": 1,
+   "zone": [
+    -105,
+    78
+   ],
+   "flagAt": [
+    -99,
+    82
+   ],
+   "cp": [
+    -97,
+    80,
+    0.0261
+   ],
+   "hint": "Nəhəng çinarlar yaxşı sığınacaqdır. Çayı keçəndə yavaşlayırsan — sudan tez çıx."
+  },
+  {
+   "id": "mammadbeyli",
+   "title": "Məmmədbəyli türbəsi",
+   "obj": "Türbənin ətrafını təmizlə",
+   "group": 2,
+   "zone": [
+    -100,
+    -35
+   ],
+   "flagAt": [
+    -106,
+    -27
+   ],
+   "cp": [
+    -104,
+    -19,
+    -1.7561
+   ],
+   "hint": "Türbənin yanındakı qayalıqda snayper var. Parıltını görəndə gizlən."
+  },
+  {
+   "id": "kesfiyyat",
+   "title": "Kəşfiyyat",
+   "obj": "Qayalıqda [F] basıb saxla — körpünün o tayını müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": -80,
+    "z": -37
+   },
+   "reveal": [
+    3,
+    4
+   ],
+   "revealFor": 120,
+   "cp": [
+    -82,
+    -35,
+    -1.5708
+   ],
+   "radio": "Körpünün o tayında düşmən var. Əvvəlcə kəşfiyyat apar."
+  },
+  {
+   "id": "kecid",
+   "title": "Oxçuçay keçidi",
+   "obj": "Körpünü keç, şərq sahilindəki mövqeləri və BTR-i məhv et",
+   "group": 3,
+   "zone": [
+    -22,
+    -10
+   ],
+   "targets": [
+    "btr1"
+   ],
+   "flagAt": [
+    -14,
+    -4
+   ],
+   "cp": [
+    -12,
+    -6,
+    -1.5708
+   ],
+   "hint": "Körpü açıq yerdir, pulemyot onu nişan alıb. Qumbara at və ya çayı başqa yerdən keç."
+  },
+  {
+   "id": "mescid",
+   "title": "Zəngilan mərkəzi",
+   "obj": "Məscidin yanındakı meydanı təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 35,
+    "z": -25
+   },
+   "group": 4,
+   "zone": [
+    35,
+    -25
+   ],
+   "cp": [
+    19,
+    -21,
+    -1.5708
+   ],
+   "raisedBanner": [
+    "ZƏNGİLAN AZADDIR",
+    "20 oktyabr 2020 · müharibənin 24-cü günü"
+   ]
+  }
+ ],
+ "tod": [
+  10,
+  10,
+  10,
+  12,
+  12,
+  12
+ ],
+ "menuCam": {
+  "x": -20,
+  "z": -10,
+  "r": 150,
+  "h": 75,
+  "look": [
+   -20,
+   20,
+   -10
+  ]
+ },
+ "victory": {
+  "eyebrow": "20 OKTYABR 2020",
+  "title": "Zəngilan azad edildi!",
+  "text": "Zəngilan 27 illik işğaldan sonra azad edildi. İki il sonra burada hava limanı açıldı, Ağalı kəndinə ilk sakinlər qayıtdı."
+ },
+ "missions": [
+  {
+   "id": "korpu",
+   "title": "Körpünü saxla",
+   "scenario": true,
+   "brief": "Ssenari. Yağışlı payız günü. Zəngilan azad edilib, amma düşmən gecə Oxçuçay körpüsünün şərq başını yenidən tutub. Şəhər tərəfdən gəl: körpünün başını və BTR-i məhv et, qərb sahilindən gələn hücumları dəf et, sonra çayı keçib Məmmədbəyli türbəsini və Bəsitçay çinarlığını təmizlə.",
+   "start": {
+    "x": 110,
+    "z": -10,
+    "yaw": 1.5708
+   },
+   "stages": [
+    {
+     "id": "korpu",
+     "title": "Körpünün şərq başı",
+     "obj": "Körpünün başındakı mövqeləri və BTR-i məhv et",
+     "group": 3,
+     "zone": [
+      -21,
+      -10
+     ],
+     "targets": [
+      "btr1"
+     ],
+     "flagAt": [
+      -12,
+      -2
+     ],
+     "cp": [
+      -10,
+      -6,
+      -1.5708
+     ],
+     "hint": "Şəhərin küçələri ilə yaxınlaş. BTR desant düşürəcək — qumbaraatan (3) hazır olsun.",
+     "radio": "Düşmən körpünün şərq başını tutub. Onu geri al!"
+    },
+    {
+     "id": "mudafie",
+     "title": "Körpünü saxla",
+     "obj": "Qərb sahilindən gələn hücumları dəf et",
+     "type": "defend",
+     "group": 5,
+     "zone": [
+      -21,
+      -10
+     ],
+     "cp": [
+      -10,
+      -6,
+      -1.5708
+     ],
+     "waves": [
+      4,
+      5,
+      6
+     ],
+     "waveFrom": {
+      "x": -84,
+      "z": 8,
+      "spread": 10,
+      "depth": 14
+     },
+     "target": {
+      "x": -41.9867,
+      "z": -10
+     },
+     "hint": "Düşmən qərb sahilindən gəlir. Torbaların arxasında mövqe tut — körpü açıq yerdir.",
+     "radio": "Kəşfiyyat: qərb sahilində düşmən piyadası toplanır!"
+    },
+    {
+     "id": "mammadbeyli",
+     "title": "Məmmədbəyli türbəsi",
+     "obj": "Çayı keç, türbənin ətrafını təmizlə",
+     "group": 2,
+     "zone": [
+      -100,
+      -35
+     ],
+     "flagAt": [
+      -106,
+      -27
+     ],
+     "cp": [
+      -104,
+      -19,
+      3.1313
+     ],
+     "hint": "Türbənin yanındakı qayalıqda snayper var. Parıltını görəndə gizlən."
+    },
+    {
+     "id": "besitcay",
+     "title": "Bəsitçay çinarlığı",
+     "obj": "Çinarların arasındakı postları təmizlə",
+     "group": 1,
+     "zone": [
+      -105,
+      78
+     ],
+     "flagAt": [
+      -99,
+      82
+     ],
+     "cp": [
+      -97,
+      80,
+      0
+     ],
+     "hint": "Nəhəng çinarlar yaxşı sığınacaqdır."
+    }
+   ],
+   "spawns": {
+    "$fn": "O9"
+   },
+   "tod": [
+    11,
+    11,
+    11,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · ZƏNGİLAN",
+    "title": "Körpü bizimdir!",
+    "text": "Oxçuçay körpüsü saxlanıldı, qərb sahilindəki mövqelər təmizləndi. Bəsitçay qoruğunun qədim çinarları yenə bizimdir."
+   }
+  },
+  {
+   "id": "gece",
+   "title": "Gecə: iki anbar",
+   "scenario": true,
+   "brief": "Ssenari. Hücumdan əvvəlki gecə. Kəşfiyyat-təxribat qrupu şəhərə cənubdan sızır. Girişdəki postu səssiz götür, şəhərin cənub və şimal küçələrindəki iki sursat anbarını partlat və şərq yamacına çəkil. Hər partlayış düşməni oyadacaq — ikinci anbara qədər tələs. Bu missiyada avtomatın lüləsində səsboğucu var.",
+   "start": {
+    "x": 60,
+    "z": 150,
+    "yaw": 0.1865
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "post",
+     "title": "Cənub girişi",
+     "obj": "Girişdəki postu səssiz götür",
+     "group": 1,
+     "zone": [
+      42,
+      40
+     ],
+     "flagAt": [
+      56,
+      56
+     ],
+     "cp": [
+      60,
+      70,
+      3.1416
+     ],
+     "hint": "Gecədir — düşmən səni gec görür. Çömbəl, pulemyotçunu birinci zərərsizləşdir.",
+     "radio": "Şəhərə cənubdan giririk. Post üç nəfərdir — səs-küy salma."
+    },
+    {
+     "id": "anbar1",
+     "title": "Cənub küçəsindəki anbar",
+     "obj": "Cənub küçəsindəki anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": 80,
+      "z": 20
+     },
+     "atYaw": 0,
+     "group": 2,
+     "alarm": {
+      "group": 4,
+      "hint": "Həyəcan! Meydandakı dəstə gəlir."
+     },
+     "fuse": 8,
+     "cp": [
+      56,
+      56,
+      -0.588
+     ],
+     "hint": "Keşikçilərin patrul yolunu izlə. Evlərin arxası ilə yaxınlaş.",
+     "radio": "Birinci anbar cənub küçəsindədir."
+    },
+    {
+     "id": "anbar2",
+     "title": "Şimal küçəsindəki anbar",
+     "obj": "Şimal küçəsindəki anbarı partlat və şərqə çəkil",
+     "type": "stealth",
+     "at": {
+      "x": 65,
+      "z": -102
+     },
+     "atYaw": 0,
+     "group": 3,
+     "alarm": {
+      "group": 5,
+      "hint": "Şimal-şərqdən əlavə qüvvə gəlir!"
+     },
+     "fuse": 8,
+     "exit": {
+      "x": 116,
+      "z": -116,
+      "r": 8
+     },
+     "exitObj": "Şərq yamacına çəkil",
+     "exitHint": "İkinci anbar da partladı! Şərq yamacına — çıxış nöqtəsinə çəkil.",
+     "cp": [
+      100,
+      24,
+      0.2709
+     ],
+     "hint": "Şəhər oyanıb — şərq kənarındakı küçə ilə şimala get.",
+     "radio": "İkinci anbar şimal küçəsindədir. Tələs!"
+    }
+   ],
+   "spawns": {
+    "$fn": "G9"
+   },
+   "vehicles": [],
+   "tod": [
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · ZƏNGİLAN",
+    "title": "İki anbar məhv edildi!",
+    "text": "Kəşfiyyat-təxribat qrupu şəhərdəki iki sursat anbarını məhv etdi — səhər hücumu düşmənin müdafiəsini sursatsız qarşılayacaq."
+   }
+  },
+  {
+   "id": "turbe",
+   "title": "Türbə yüksəkliyi",
+   "scenario": true,
+   "brief": "Ssenari. Şəhər azad edilib, amma qərb yamaclarından düşmən əks-hücuma hazırlaşır. Körpünü keç, Məmmədbəyli türbəsinin yanındakı qayalığı götür və saxla — oradan qərb yolu nəzarətdədir. Sonra yol ilə gələn iki BTR-i məhv et və Bəsitçay çinarlığında qalmış yaralı döyüşçünü xilas et.",
+   "start": {
+    "x": 4,
+    "z": -2,
+    "yaw": 1.2635
+   },
+   "stages": [
+    {
+     "id": "turbe",
+     "title": "Məmmədbəyli türbəsi",
+     "obj": "Türbənin yanındakı qayalığı təmizlə",
+     "type": "hold",
+     "group": 2,
+     "zone": [
+      -94,
+      -35
+     ],
+     "r": 22,
+     "time": 100,
+     "cp": [
+      -82,
+      -35,
+      -1.5708
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -160,
+        "z": -40,
+        "spread": 8
+       },
+       {
+        "x": -136,
+        "z": -100,
+        "spread": 8
+       },
+       {
+        "x": -156,
+        "z": 16,
+        "spread": 8
+       }
+      ],
+      "n": [
+       3,
+       4,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "hint": "Türbənin yanındakı qayalıqda snayper var. Körpüdən sonra çayın sahili ilə yaxınlaş.",
+     "radio": "Türbə yüksəkliyini götür — qərb yolu oradan görünür.",
+     "holdObj": "Türbə yüksəkliyini saxla",
+     "holdBanner": "YÜKSƏKLİYİ SAXLA",
+     "heldBanner": "YÜKSƏKLİK SAXLANILDI",
+     "holdHint": "Düşmən qərb yamaclarından gələcək — üç istiqamətdən."
+    },
+    {
+     "id": "zireh",
+     "title": "Qərb yolu",
+     "obj": "Qərb yolu ilə gələn iki BTR-i məhv et",
+     "type": "destroy",
+     "targets": [
+      "btr1",
+      "btr2"
+     ],
+     "timer": 220,
+     "drone": 1,
+     "cp": [
+      -82,
+      -35,
+      3.1416
+     ],
+     "hint": "BTR desant düşürəcək. Qumbaraatan (3) və ya PUA zərbəsi (B).",
+     "radio": "Cənubdan, yol ilə iki BTR gəlir! Onları körpüyə buraxma.",
+     "failText": "BTR-lər körpüyə çatdı. Yenidən cəhd et."
+    },
+    {
+     "id": "yarali",
+     "title": "Çinarlıqda yaralı",
+     "obj": "Çinarlıqda yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+     "type": "rescue",
+     "at": {
+      "x": -92,
+      "z": 72,
+      "yaw": 1.2
+     },
+     "group": 9,
+     "waves": [
+      3,
+      4
+     ],
+     "waveFrom": {
+      "x": -160,
+      "z": 70,
+      "spread": 8,
+      "depth": 8
+     },
+     "cp": [
+      -89,
+      64,
+      3.1416
+     ],
+     "radio": "Çinarlıqda döyüşçümüz yaralanıb! Ona çat.",
+     "done": "Yaralı döyüşçü təhlükəsiz yerə çatdırıldı."
+    }
+   ],
+   "spawns": {
+    "$fn": "W9"
+   },
+   "vehicles": [
+    {
+     "key": "btr1",
+     "type": "btr",
+     "x": -70,
+     "z": 140,
+     "yaw": 3.1416,
+     "group": 11,
+     "stage": 1,
+     "path": [
+      [
+       -70,
+       140
+      ],
+      [
+       -74,
+       60
+      ],
+      [
+       -80,
+       6
+      ],
+      [
+       -74,
+       60
+      ]
+     ],
+     "dismount": 3,
+     "target": true
+    },
+    {
+     "key": "btr2",
+     "type": "btr",
+     "x": -66,
+     "z": 160,
+     "yaw": 3.1416,
+     "group": 11,
+     "stage": 1,
+     "path": [
+      [
+       -66,
+       160
+      ],
+      [
+       -72,
+       80
+      ],
+      [
+       -78,
+       20
+      ],
+      [
+       -72,
+       80
+      ]
+     ],
+     "dismount": 2,
+     "target": true
+    }
+   ],
+   "tod": [
+    10,
+    11,
+    11
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · ZƏNGİLAN",
+    "title": "Qərb yamacları bizimdir!",
+    "text": "Türbə yüksəkliyi saxlanıldı, BTR-lər məhv edildi, yaralı döyüşçü xilas olundu."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "N9"
+ },
+ "spawns": {
+  "$fn": "U9"
+ }
+}

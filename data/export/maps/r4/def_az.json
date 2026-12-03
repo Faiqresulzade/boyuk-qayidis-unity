@@ -1,0 +1,904 @@
+{
+ "id": "r4",
+ "inf": true,
+ "infK": 4,
+ "infBiome": "riv",
+ "infDistrict": "qubadli",
+ "heavy": false,
+ "name": "Daşdərə",
+ "opTitle": "Əməliyyat «Duman»",
+ "order": 1004,
+ "date": "Qubadlı rayonu",
+ "day": 0,
+ "coords": "39.35°N 46.60°E",
+ "occupied": "—",
+ "liberated": "ərazi təmizləndi",
+ "seed": 3052,
+ "drones": 1,
+ "rpg": 3,
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 26,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 16,
+  "k": 1.1
+ },
+ "world": {
+  "minX": -262,
+  "maxX": 262,
+  "minZ": -262,
+  "maxZ": 262
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -600,
+   "x1": 600,
+   "z0": -600,
+   "z1": 600
+  },
+  "hbounds": {
+   "x0": -310,
+   "x1": 310,
+   "z0": -310,
+   "z1": 310
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "isWater": {
+   "$fn": ""
+  },
+  "palette": {
+   "grassA": "#5d7038",
+   "grassB": "#6a783f",
+   "grassC": "#526433",
+   "rockSlope": 0.72,
+   "rockA": "#8a837a",
+   "rockB": "#69635c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "v1",
+   "name": "Daşdərə",
+   "x": -51.9251,
+   "z": 29.1509,
+   "r": 50,
+   "h": 12,
+   "text": "Qubadlı rayonunda kənd. Evlərin çoxu uçulub, küçələrdə köhnə maşınlar qalıb."
+  },
+  {
+   "id": "h2",
+   "name": "Qarayaylaq",
+   "x": 128.5658,
+   "z": -22.5281,
+   "r": 32,
+   "h": 10,
+   "text": "Yolun üstündə kiçik kənd."
+  },
+  {
+   "id": "ht",
+   "name": "1499 yüksəkliyi",
+   "x": 189.9848,
+   "z": -74.5493,
+   "r": 24,
+   "h": 12,
+   "text": "Ətrafa baxan yüksəklik: buradan yol və hər iki kənd görünür."
+  },
+  {
+   "id": "op",
+   "name": "Qartal qayası",
+   "x": -66.1623,
+   "z": -160.5049,
+   "r": 20,
+   "h": 12,
+   "text": "Kəndə baxan sıldırım qaya."
+  },
+  {
+   "id": "dp",
+   "name": "Köhnə anbar",
+   "x": 5.8378,
+   "z": 147.4015,
+   "r": 16,
+   "h": 9,
+   "text": "Tərk edilmiş anbar binaları."
+  },
+  {
+   "id": "fm",
+   "name": "Kiçik Qurugədik ferması",
+   "x": -130.6842,
+   "z": 155.6426,
+   "r": 22,
+   "h": 9,
+   "text": "Uçulmuş ferma və bağ."
+  },
+  {
+   "id": "cay",
+   "name": "Bərgüşad çayı",
+   "x": 64.9352,
+   "z": 3.3114,
+   "r": 18,
+   "h": 8,
+   "text": "Bərgüşad çayı. Keçid yalnız körpüdəndir."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "P": {
+  "B": {
+   "x": -215,
+   "z": -88.2813
+  },
+  "V1": {
+   "x": -51.9251,
+   "z": 29.1509
+  },
+  "H2": {
+   "x": 128.5658,
+   "z": -22.5281
+  },
+  "HT": {
+   "x": 189.9848,
+   "z": -74.5493
+  },
+  "DP": {
+   "x": 5.8378,
+   "z": 147.4015
+  },
+  "AR": {
+   "x": 148.4077,
+   "z": 165.6215
+  },
+  "OP": {
+   "x": -66.1623,
+   "z": -160.5049
+  },
+  "FM": {
+   "x": -130.6842,
+   "z": 155.6426
+  },
+  "LZ": {
+   "x": -196,
+   "z": 57.4101
+  },
+  "A1": {
+   "x": -150,
+   "z": -88.2813
+  },
+  "A2": {
+   "x": -150,
+   "z": 29.1509
+  },
+  "A3": {
+   "x": -99.9251,
+   "z": 29.1509
+  },
+  "BR": {
+   "x": 64.9352,
+   "z": 3.3114
+  }
+ },
+ "C": {
+  "B": {
+   "u": -215,
+   "v": 88.2813
+  },
+  "V1": {
+   "u": -51.9251,
+   "v": -29.1509
+  },
+  "H2": {
+   "u": 128.5658,
+   "v": 22.5281
+  },
+  "HT": {
+   "u": 189.9848,
+   "v": 74.5493
+  },
+  "DP": {
+   "u": 5.8378,
+   "v": -147.4015
+  },
+  "AR": {
+   "u": 148.4077,
+   "v": -165.6215
+  },
+  "OP": {
+   "u": -66.1623,
+   "v": 160.5049
+  },
+  "FM": {
+   "u": -130.6842,
+   "v": -155.6426
+  },
+  "LZ": {
+   "u": -196,
+   "v": -57.4101
+  },
+  "A1": {
+   "u": -150,
+   "v": 88.2813
+  },
+  "A2": {
+   "u": -150,
+   "v": -29.1509
+  },
+  "A3": {
+   "u": -99.9251,
+   "v": -29.1509
+  },
+  "RU": 58,
+  "ruA": 15.229,
+  "ruB": 7.4717,
+  "ruP": 0.0383,
+  "BRv": -3.3114,
+  "BR": {
+   "u": 64.9352,
+   "v": -3.3114
+  }
+ },
+ "W": {
+  "$fn": "W"
+ },
+ "HV": [
+  {
+   "x": -44.6941,
+   "z": 29.7435
+  },
+  {
+   "x": -57.5033,
+   "z": 29.9716
+  },
+  {
+   "x": -54.1031,
+   "z": 22.4505
+  }
+ ],
+ "NEST": {
+  "x": -62.1623,
+  "z": -156.5049
+ },
+ "G1": {
+  "x": 141.4077,
+  "z": 162.6215
+ },
+ "G2": {
+  "x": 156.4077,
+  "z": 169.6215
+ },
+ "GR": {
+  "x": 150.4077,
+  "z": 181.6215
+ },
+ "RD": [
+  [
+   [
+    -215,
+    -88.2813
+   ],
+   [
+    -150,
+    -88.2813
+   ],
+   [
+    -150,
+    29.1509
+   ],
+   [
+    -99.9251,
+    29.1509
+   ],
+   [
+    -51.9251,
+    29.1509
+   ],
+   [
+    48.9352,
+    3.3114
+   ],
+   [
+    80.9352,
+    3.3114
+   ],
+   [
+    128.5658,
+    -22.5281
+   ],
+   [
+    165.9848,
+    -52.1845
+   ]
+  ],
+  [
+   [
+    -51.9251,
+    29.1509
+   ],
+   [
+    -15.0436,
+    88.2762
+   ],
+   [
+    5.8378,
+    147.4015
+   ]
+  ],
+  [
+   [
+    128.5658,
+    -22.5281
+   ],
+   [
+    138.4868,
+    81.5467
+   ],
+   [
+    138.4077,
+    157.6215
+   ]
+  ],
+  [
+   [
+    255,
+    150
+   ],
+   [
+    200,
+    120
+   ],
+   [
+    150,
+    110
+   ],
+   [
+    110,
+    80
+   ],
+   [
+    122.5658,
+    -2.5281
+   ]
+  ],
+  [
+   [
+    -130.6842,
+    155.6426
+   ],
+   [
+    -163.3421,
+    98.5264
+   ],
+   [
+    -196,
+    57.4101
+   ]
+  ]
+ ],
+ "EB": {
+  "x": 255,
+  "z": 150
+ },
+ "names": {
+  "V1n": "Daşdərə",
+  "H2n": "Qarayaylaq",
+  "HTn": "1499 yüksəkliyi",
+  "FMn": "Kiçik Qurugədik ferması",
+  "OPx": "Qartal qayası",
+  "RVn": "Bərgüşad",
+  "dn": "Qubadlı",
+  "opT": "Əməliyyat «Duman»",
+  "ops": [
+   "Duman",
+   "Fog"
+  ]
+ },
+ "T": {
+  "$fn": "__iT"
+ },
+ "spSub": "MÜHARİBƏDƏN SONRA · QUBADLI RAYONU<span class=\"wide-only\"> · 39.35°N 46.60°E</span>",
+ "spOcc": "<div><small>Rayon</small>Qubadlı</div><div class=\"lib\"><small>Əməliyyat</small>Duman</div>",
+ "missions": [
+  {
+   "id": "s1xilas",
+   "title": "Yaralı kəşfiyyatçı",
+   "scenario": true,
+   "brief": "Ssenari. Xilasetmə. Kəşfiyyatçımız Kiçik Qurugədik fermasının yanında yaralanıb və kömək istəyir. Fermanı təmizlə, yaralıya çat və ilk yardım göstər ([F] saxla). Sonra onu pusqulardan qoruyaraq vertolyot meydançasına apar və vertolyot gələnə qədər meydançanı saxla.",
+   "start": {
+    "x": -201.5369,
+    "z": 49.0828,
+    "yaw": -2.5548
+   },
+   "stages": [
+    {
+     "id": "ferma",
+     "title": "Kiçik Qurugədik ferması",
+     "obj": "Fermanı düşməndən təmizlə",
+     "group": 1,
+     "zone": [
+      -130.6842,
+      155.6426
+     ],
+     "cp": [
+      -158.3685,
+      114.0064,
+      -2.5548
+     ],
+     "hint": "Ferma divarlarla əhatələnib — maşının arxası ilə yaxınlaş.",
+     "radio": "Kəşfiyyatçımız fermanın yanında yaralanıb. Əvvəlcə fermanı təmizlə — yaralını vurmasınlar!"
+    },
+    {
+     "id": "yarali",
+     "type": "rescue",
+     "title": "Yaralı kəşfiyyatçı",
+     "obj": "Yaralıya çat və ilk yardım göstər",
+     "at": {
+      "x": -118.706,
+      "z": 154.9196,
+      "yaw": 0.6
+     },
+     "group": 2,
+     "waves": [
+      3,
+      3
+     ],
+     "waveFrom": {
+      "x": -40.8477,
+      "z": 150.2197,
+      "spread": 16,
+      "depth": 8
+     },
+     "cp": [
+      -136.221,
+      147.3154,
+      -1.9804
+     ],
+     "waveHint": "Düşmən yaralını aparmağa imkan vermir — əks-hücum! Mövqe tut.",
+     "radio": "Yaralının yanında [F] saxla — qanaxmanı dayandır."
+    },
+    {
+     "id": "evak",
+     "xt": "evac",
+     "type": "overwatch",
+     "title": "Meydançaya apar",
+     "obj": "Yaralını vertolyot meydançasına apar",
+     "groups": [
+      3,
+      4
+     ],
+     "stopR": 60,
+     "squad": {
+      "path": [
+       [
+        -118.706,
+        154.9196
+       ],
+       [
+        -130.6842,
+        155.6426
+       ],
+       [
+        -135.3496,
+        147.4832
+       ],
+       [
+        -140.015,
+        139.3237
+       ],
+       [
+        -144.6804,
+        131.1642
+       ],
+       [
+        -149.3458,
+        123.0048
+       ],
+       [
+        -154.0112,
+        114.8453
+       ],
+       [
+        -158.6767,
+        106.6858
+       ],
+       [
+        -163.3421,
+        98.5264
+       ],
+       [
+        -169.8737,
+        90.3031
+       ],
+       [
+        -176.4052,
+        82.0798
+       ],
+       [
+        -182.9368,
+        73.8566
+       ],
+       [
+        -189.4684,
+        65.6333
+       ],
+       [
+        -196,
+        57.4101
+       ]
+      ],
+      "n": 1,
+      "speed": 1.7,
+      "hp": 100,
+      "limp": 1
+     },
+     "cp": [
+      -118.706,
+      154.9196,
+      0.6703
+     ],
+     "failText": "Yaralı həlak oldu — tapşırıq uğursuz oldu.",
+     "hint": "Yaralı atəş altında yerə yatır. Pusquları ondan əvvəl təmizlə.",
+     "radio": "Yaralı ayağa qalxdı, amma yavaş gedir. Ondan uzaqlaşma!"
+    },
+    {
+     "id": "lz",
+     "type": "defend",
+     "title": "Vertolyot meydançası",
+     "obj": "Vertolyot gələnə qədər meydançanı saxla",
+     "target": {
+      "x": -196,
+      "z": 57.4101
+     },
+     "group": 5,
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": -132.326,
+      "z": 153.1734,
+      "spread": 22,
+      "depth": 10
+     },
+     "cp": [
+      -201.5369,
+      49.0828,
+      -2.5548
+     ],
+     "hint": "Vertolyot yoldadır. Meydançanı saxla.",
+     "radio": "Vertolyot 3 dəqiqəyə burada olacaq. Meydançanı saxla!"
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    8,
+    8,
+    7,
+    7
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "xt": true,
+   "xtW": null,
+   "xtSq": 0,
+   "air": {
+    "drone": false,
+    "heli": false
+   },
+   "card": [
+    "Yaralının xilası",
+    "cross"
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · XİLAS",
+    "title": "Yaralı təxliyə edildi!",
+    "text": "Kəşfiyyatçı vertolyotla hospitala çatdırıldı. Heç kəs geridə qalmadı."
+   }
+  },
+  {
+   "id": "s2ortuk",
+   "title": "Örtük",
+   "scenario": true,
+   "brief": "Ssenari. Kəşfiyyat qrupu yol ilə Daşdərə kəndinə gedir. Əvvəlcə Qartal qayasındakı postu ələ keçir, sonra PSO-1 nişangahlı avtomatla qrupu oradan örtük altında saxla — evlərdə və yol kənarında atıcılar var. Qrup kəndə çatanda düşmən qayaya hücum edəcək — mövqeni saxla.",
+   "start": {
+    "x": -116.9515,
+    "z": -132.0481,
+    "yaw": -1.151
+   },
+   "stages": [
+    {
+     "id": "qaya",
+     "title": "Qartal qayası",
+     "obj": "Qayadakı postu təmizlə",
+     "group": 1,
+     "zone": [
+      -51.2044,
+      -161.3963
+     ],
+     "cp": [
+      -116.9515,
+      -132.0481,
+      -1.151
+     ],
+     "hint": "Avtomatında PSO-1 nişangahı var — uzaqdan atəş aç.",
+     "radio": "Qrup yola çıxır. Qayanı tut — oradan kənd ovcunun içindədir."
+    },
+    {
+     "id": "kend",
+     "type": "overwatch",
+     "title": "Kəndə doğru",
+     "obj": "Kəşfiyyat qrupunu kəndə çatana qədər qayadan örtük altında saxla",
+     "groups": [
+      2,
+      3
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        -150,
+        29.1509
+       ],
+       [
+        -137.4813,
+        29.1509
+       ],
+       [
+        -124.9625,
+        29.1509
+       ],
+       [
+        -112.4438,
+        29.1509
+       ],
+       [
+        -99.9251,
+        29.1509
+       ],
+       [
+        -87.9251,
+        29.1509
+       ],
+       [
+        -75.9251,
+        29.1509
+       ],
+       [
+        -63.9251,
+        29.1509
+       ],
+       [
+        -51.9251,
+        29.1509
+       ]
+      ],
+      "speed": 2.2,
+      "hp": 100
+     },
+     "cp": [
+      -62.1623,
+      -156.5049,
+      -3.0865
+     ],
+     "hint": "Atəş altında qrup yerə yatır. Atıcıları nişangahla evlərdə tap.",
+     "radio": "Qrup hərəkətdədir. Damlara diqqət!"
+    },
+    {
+     "id": "eks",
+     "type": "defend",
+     "title": "Əks-hücum",
+     "obj": "Qayanı saxla — düşmən yamacdan gəlir",
+     "group": 6,
+     "zone": [
+      -62.1623,
+      -156.5049
+     ],
+     "target": {
+      "x": -62.1623,
+      "z": -156.5049
+     },
+     "waves": [
+      3,
+      4
+     ],
+     "waveFrom": {
+      "x": -56.6566,
+      "z": -56.6566,
+      "spread": 16,
+      "depth": 8
+     },
+     "cp": [
+      -62.1623,
+      -156.5049,
+      -3.0865
+     ],
+     "radio": "Qayanı aşkar etdilər — yamacdan qalxırlar!"
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    6,
+    7,
+    8
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "victory": {
+    "eyebrow": "SSENARİ · QUBADLI",
+    "title": "Qrup kəndə çatdı!",
+    "text": "Qayadan örtüklə kəşfiyyat qrupu kəndə itkisiz çatdı."
+   }
+  }
+ ],
+ "infSides": [
+  "xilas",
+  "ortuk"
+ ],
+ "start": {
+  "x": -215,
+  "z": -88.2813,
+  "yaw": -2.1949
+ },
+ "stages": [
+  {
+   "id": "kesfiyyat",
+   "title": "Qayadan kəşfiyyat",
+   "obj": "Qartal qayasında [F] basıb saxla — düşmən mövqelərini durbinlə aşkar et",
+   "type": "recon",
+   "at": {
+    "x": -62.1623,
+    "z": -156.5049
+   },
+   "reveal": [
+    1,
+    2,
+    3
+   ],
+   "revealFor": 150,
+   "cp": [
+    -71.2938,
+    -152.4288,
+    -3.0353
+   ],
+   "hint": "Qayadan kənd, yol və yüksəklik görünür.",
+   "radio": "Hücumdan əvvəl mövqeləri aşkar et — qayaya qalx."
+  },
+  {
+   "id": "kend",
+   "title": "Daşdərə",
+   "obj": "Daşdərə kəndini təmizlə",
+   "group": 1,
+   "zone": [
+    -51.9251,
+    29.1509
+   ],
+   "cp": [
+    -54.9194,
+    -10.7369,
+    -3.0667
+   ],
+   "hint": "Kəndə qayanın tərəfindən gir — bu tərəf zəif qorunur.",
+   "radio": "Mövqelər aşkarlandı. Kəndə hücum!",
+   "flagAt": [
+    -45.9251,
+    37.1509
+   ]
+  },
+  {
+   "id": "kend2",
+   "title": "Qarayaylaq",
+   "obj": "Qarayaylaq kəndini təmizlə",
+   "group": 2,
+   "zone": [
+    128.5658,
+    -22.5281
+   ],
+   "cp": [
+    90.111,
+    -11.5176,
+    -1.2919
+   ],
+   "hint": "Körpüdən keçəndə açıq yerdəsən — tüstü qumbarasından istifadə et.",
+   "radio": "Növbəti hədəf Qarayaylaq kəndidir.",
+   "flagAt": [
+    134.5658,
+    -14.5281
+   ]
+  },
+  {
+   "id": "yuksek",
+   "title": "1499 yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": 189.9848,
+    "z": -74.5493
+   },
+   "group": 3,
+   "zone": [
+    189.9848,
+    -74.5493
+   ],
+   "cp": [
+    167.0927,
+    -55.1599,
+    -0.8681
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at; daşın üstündəki atıcıya diqqət.",
+   "radio": "1499 yüksəkliyi bütün vadiyə nəzarət edir. Onu almadan yol açılmayacaq.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Qubadlı · 1499 yüksəkliyi"
+   ]
+  }
+ ],
+ "spawns": {
+  "$fn": ""
+ },
+ "vehicles": [],
+ "tod": [
+  13,
+  13,
+  9,
+  9
+ ],
+ "menuTod": 13,
+ "brief": "Ssenari. Qubadlı rayonu, 1499 yüksəkliyi. Düşmən yüksəklikdən yolu atəşə tutur — mühəndis bölmələri irəliləyə bilmir. Qartal qayasından düşmən mövqelərini aşkar et, sonra Daşdərə kəndini təmizlə, Qarayaylaq kəndini al və 1499 yüksəkliyinə bayraq sanc.",
+ "menuCam": {
+  "x": -133.4625,
+  "z": -29.5652,
+  "r": 170,
+  "h": 80,
+  "look": [
+   -51.9251,
+   10,
+   29.1509
+  ]
+ },
+ "victory": {
+  "eyebrow": "MÜHARİBƏDƏN SONRA · QUBADLI",
+  "title": "1499 yüksəkliyi bizimdir!",
+  "text": "Daşdərə kəndi təmizləndi, 1499 yüksəkliyinə bayraq sancıldı. Əməliyyat «Duman» başa çatdı. Bu missiya oyun ssenarisidir."
+ },
+ "facts": [
+  "Qubadlı rayonundan Bərgüşad və Həkəri çayları axır.",
+  "Kolonu müşayiət edən bölmə pusqu ehtimalı olan yerləri — dar keçidləri, körpüləri, meşəli yamacları — əvvəlcədən yoxlayır.",
+  "Qubadlı şəhəri 25 oktyabr 2020-ci ildə azad edildi."
+ ]
+}

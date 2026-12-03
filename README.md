@@ -15,4 +15,4 @@ Köhnə versiya (Three.js + WebView): `Faiqresulzade/boyuk-qayidis` — Play-də
 | [docs/ASSETLER.md](docs/ASSETLER.md) | Assetlər, mənbələr, lisenziyalar |
 | [docs/KOHNE_OYUN.md](docs/KOHNE_OYUN.md) | Köhnə repoda nə harada |
 
-Bu repo **private** qalmalıdır.
+Repo public-dir (Q29). Keystore, parollar və secret-lər buraya **heç vaxt** yazılmır.

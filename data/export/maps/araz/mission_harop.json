@@ -1,0 +1,371 @@
+{
+ "mapId": "araz",
+ "mid": "harop",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 14,
+ "rain": 0,
+ "start": {
+  "x": 420,
+  "z": 350,
+  "yaw": 1.1653
+ },
+ "stages": [
+  {
+   "id": "uc",
+   "dr": "fly",
+   "at": {
+    "x": -330,
+    "z": 28
+   },
+   "r": 300,
+   "cp": [
+    420,
+    350,
+    0
+   ],
+   "title": "Hədəf ərazisi",
+   "obj": "Haropu qərbdəki S-300 mövqeyinə apar",
+   "radio": "«Səma», birinci Harop buraxıldı. Qərbə uç — mövqe çayın şimalındadır.",
+   "hint": "Ekranı sürüşdürərək və ya sol joystiklə idarə et. İQ kamerasında isti maşınlar ağ görünür."
+  },
+  {
+   "id": "radar",
+   "type": "destroy",
+   "targets": [
+    "sr1"
+   ],
+   "cp": [
+    420,
+    350,
+    0
+   ],
+   "title": "Radar",
+   "obj": "S-300 radarını məhv et",
+   "radio": "Mövqe göründü! Əvvəlcə radar — onsuz buraxıcı qurğular kordur.",
+   "hint": "Nişangahı radara tut və HÜCUM düyməsini bas. Şığıyanda da Haropu idarə edə bilərsən."
+  },
+  {
+   "id": "buraxici",
+   "type": "destroy",
+   "targets": [
+    "sl1",
+    "sl2"
+   ],
+   "cp": [
+    420,
+    350,
+    0
+   ],
+   "title": "Buraxıcı qurğular",
+   "obj": "İki buraxıcı qurğunu məhv et",
+   "radio": "Radar susdu! İndi buraxıcı qurğular."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -330,
+   "z": 28
+  },
+  {
+   "x": -330,
+   "z": 24
+  },
+  {
+   "x": -352,
+   "z": 38
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · PUA ƏMƏLİYYATI",
+  "title": "S-300 məhv edildi!",
+  "text": "Haroplar gecə S-300 mövqeyini tapdı: radar və hər iki buraxıcı qurğu məhv edildi."
+ },
+ "units": [
+  {
+   "group": 5,
+   "total": 7,
+   "cx": -330.5714,
+   "cz": 34.2857,
+   "r": 35.6064,
+   "spawned": true,
+   "list": [
+    {
+     "group": 5,
+     "x": -301.3399,
+     "z": 36.8656,
+     "yaw": 1.8708
+    },
+    {
+     "group": 5,
+     "x": -329.5752,
+     "z": 57.997,
+     "yaw": 3.1274
+    },
+    {
+     "group": 5,
+     "x": -358.3976,
+     "z": 37.6736,
+     "yaw": 4.3841
+    },
+    {
+     "group": 5,
+     "x": -347.9754,
+     "z": 3.9816,
+     "yaw": 5.6407
+    },
+    {
+     "group": 5,
+     "x": -312.7119,
+     "z": 3.4823,
+     "yaw": 6.8973
+    },
+    {
+     "group": 5,
+     "x": -304,
+     "z": 52,
+     "yaw": 0
+    },
+    {
+     "group": 5,
+     "x": -360,
+     "z": 48,
+     "yaw": 0
+    }
+   ],
+   "reserve": [
+    {
+     "$ref": "$[0].list[5]"
+    },
+    {
+     "$ref": "$[0].list[6]"
+    }
+   ]
+  }
+ ],
+ "enemies": [
+  {
+   "id": 54,
+   "group": 5,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -301.3399,
+    "z": 36.8656,
+    "yaw": 1.8708
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.6558,
+    "react": 1.1377,
+    "patience": 0.8801
+   },
+   "pos": {
+    "x": -301.3399,
+    "y": 25.0447,
+    "z": 36.8656
+   },
+   "yaw": 1.8708,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 55,
+   "group": 5,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -329.5752,
+    "z": 57.997,
+    "yaw": 3.1274
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.9014,
+    "react": 0.9153,
+    "patience": 0.9947
+   },
+   "pos": {
+    "x": -329.5752,
+    "y": 24.6029,
+    "z": 57.997
+   },
+   "yaw": 3.1274,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 56,
+   "group": 5,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -358.3976,
+    "z": 37.6736,
+    "yaw": 4.3841
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.9743,
+    "react": 1.1252,
+    "patience": 1.154
+   },
+   "pos": {
+    "x": -358.3976,
+    "y": 25.2155,
+    "z": 37.6736
+   },
+   "yaw": 4.3841,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 57,
+   "group": 5,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -347.9754,
+    "z": 3.9816,
+    "yaw": 5.6407
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.4976,
+    "react": 1.0284,
+    "patience": 0.9938
+   },
+   "pos": {
+    "x": -347.9754,
+    "y": 25.6967,
+    "z": 3.9816
+   },
+   "yaw": 5.6407,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 58,
+   "group": 5,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -312.7119,
+    "z": 3.4823,
+    "yaw": 6.8973
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.1652,
+    "react": 1.0612,
+    "patience": 0.7663
+   },
+   "pos": {
+    "x": -312.7119,
+    "y": 25.3338,
+    "z": 3.4823
+   },
+   "yaw": 6.8973,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  }
+ ],
+ "crates": [],
+ "items": [],
+ "flags": [],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 420,
+  "z": 350,
+  "yaw": 1.1653
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [],
+ "lootMarks": [],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.6,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "sr1",
+  "sl1",
+  "sl2"
+ ],
+ "vehicles": [],
+ "air": [],
+ "squad": null,
+ "player": {
+  "pos": {
+   "x": 410.7766,
+   "y": 4.0036,
+   "z": 346.0401
+  },
+  "yaw": 1.0098376894679026,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

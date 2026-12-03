@@ -1,0 +1,276 @@
+{
+ "dc": [
+  {
+   "sky": "#152237",
+   "hor": "#37485e",
+   "fog": "#304156",
+   "far": 108,
+   "sun": 0.7875,
+   "sunCol": "#a7bde3",
+   "hemi": 1.6625,
+   "hemiSky": "#acc4ef",
+   "hemiGr": "#424539",
+   "rain": 1,
+   "sd": [
+    -0.3,
+    0.75,
+    -0.55
+   ]
+  },
+  {
+   "sky": "#192639",
+   "hor": "#3c4b60",
+   "fog": "#35455a",
+   "far": 117,
+   "sun": 0.875,
+   "sunCol": "#a7bde3",
+   "hemi": 1.75,
+   "hemiSky": "#b3cbf3",
+   "hemiGr": "#45483c",
+   "rain": 0.95,
+   "sd": [
+    -0.3,
+    0.75,
+    -0.55
+   ]
+  },
+  {
+   "sky": "#253145",
+   "hor": "#585f71",
+   "fog": "#4f5666",
+   "far": 128,
+   "sun": 0.935,
+   "sunCol": "#bdb9ce",
+   "hemi": 1.7,
+   "hemiSky": "#b4c1da",
+   "hemiGr": "#47483b",
+   "rain": 0.8,
+   "sd": [
+    0.5,
+    0.25,
+    -0.8
+   ]
+  },
+  {
+   "sky": "#374258",
+   "hor": "#927f82",
+   "fog": "#787178",
+   "far": 136,
+   "sun": 1.085,
+   "sunCol": "#f2b091",
+   "hemi": 1.55,
+   "hemiSky": "#b0b6ca",
+   "hemiGr": "#48483a",
+   "rain": 0.6,
+   "sd": [
+    0.75,
+    0.18,
+    -0.6
+   ]
+  },
+  {
+   "sky": "#43536e",
+   "hor": "#b39c8d",
+   "fog": "#958c88",
+   "far": 149,
+   "sun": 1.17,
+   "sunCol": "#fcc197",
+   "hemi": 1.235,
+   "hemiSky": "#b1bacc",
+   "hemiGr": "#464437",
+   "rain": 0.35,
+   "sd": [
+    0.75,
+    0.25,
+    -0.55
+   ]
+  },
+  {
+   "sky": "#537295",
+   "hor": "#c1ad96",
+   "fog": "#a59f97",
+   "far": 160,
+   "sun": 1.232,
+   "sunCol": "#ffddb0",
+   "hemi": 0.896,
+   "hemiSky": "#a2afc1",
+   "hemiGr": "#3f3f33",
+   "rain": 0.12,
+   "sd": [
+    0.7,
+    0.35,
+    -0.5
+   ]
+  },
+  {
+   "sky": "#5d86b3",
+   "hor": "#cbc2b0",
+   "fog": "#b4b2a8",
+   "far": 200,
+   "sun": 1.35,
+   "sunCol": "#ffe0b8",
+   "hemi": 0.85,
+   "hemiSky": "#a9b8c8",
+   "hemiGr": "#3a3a2e",
+   "rain": 0,
+   "sd": [
+    0.6,
+    0.45,
+    -0.45
+   ]
+  },
+  {
+   "sky": "#5f93cc",
+   "hor": "#d9ddd2",
+   "fog": "#c3c8c2",
+   "far": 250,
+   "sun": 1.55,
+   "sunCol": "#fff0d4",
+   "hemi": 0.9,
+   "hemiSky": "#b3c4d6",
+   "hemiGr": "#3e3e30",
+   "rain": 0,
+   "sd": [
+    0.55,
+    0.55,
+    -0.4
+   ]
+  },
+  {
+   "sky": "#6f8fb3",
+   "hor": "#d3cdbd",
+   "fog": "#c0bdb0",
+   "far": 230,
+   "sun": 1.6,
+   "sunCol": "#fff4e0",
+   "hemi": 0.95,
+   "hemiSky": "#b8c8d8",
+   "hemiGr": "#45412f",
+   "rain": 0,
+   "sd": [
+    0.3,
+    0.85,
+    -0.3
+   ]
+  },
+  {
+   "sky": "#7d8d9c",
+   "hor": "#c4baa6",
+   "fog": "#a6a196",
+   "far": 120,
+   "sun": 0.95,
+   "sunCol": "#ffe2bc",
+   "hemi": 0.9,
+   "hemiSky": "#a4adb8",
+   "hemiGr": "#3a392d",
+   "rain": 0,
+   "sd": [
+    0.8,
+    0.3,
+    -0.4
+   ]
+  },
+  {
+   "sky": "#7889a3",
+   "hor": "#dcbf92",
+   "fog": "#bfa889",
+   "far": 200,
+   "sun": 1.5,
+   "sunCol": "#ffd49a",
+   "hemi": 0.85,
+   "hemiSky": "#aab4c2",
+   "hemiGr": "#46402e",
+   "rain": 0,
+   "sd": [
+    -0.7,
+    0.35,
+    -0.5
+   ]
+  },
+  {
+   "sky": "#707880",
+   "hor": "#a7a69d",
+   "fog": "#969798",
+   "far": 147,
+   "sun": 0.75,
+   "sunCol": "#e3e8eb",
+   "hemi": 1.25,
+   "hemiSky": "#a9b2bb",
+   "hemiGr": "#44463a",
+   "rain": 0.35,
+   "sd": [
+    0.2,
+    0.8,
+    -0.4
+   ]
+  },
+  {
+   "sky": "#4b536d",
+   "hor": "#f3a16a",
+   "fog": "#b18a7c",
+   "far": 184,
+   "sun": 1.485,
+   "sunCol": "#ffb976",
+   "hemi": 1.08,
+   "hemiSky": "#9da0b8",
+   "hemiGr": "#4b3f34",
+   "rain": 0,
+   "sd": [
+    -0.85,
+    0.12,
+    -0.3
+   ]
+  },
+  {
+   "sky": "#7d8995",
+   "hor": "#adb1b2",
+   "fog": "#9da3a8",
+   "far": 110,
+   "sun": 0.85,
+   "sunCol": "#e6ebf0",
+   "hemi": 1,
+   "hemiSky": "#a7b1bb",
+   "hemiGr": "#393b33",
+   "rain": 0,
+   "sd": [
+    0.6,
+    0.4,
+    -0.5
+   ]
+  },
+  {
+   "sky": "#141f34",
+   "hor": "#304158",
+   "fog": "#2a394e",
+   "far": 119,
+   "sun": 0.875,
+   "sunCol": "#abbfe1",
+   "hemi": 1.75,
+   "hemiSky": "#b0c7f2",
+   "hemiGr": "#404339",
+   "rain": 0,
+   "sd": [
+    -0.3,
+    0.75,
+    -0.55
+   ]
+  },
+  {
+   "sky": "#38465e",
+   "hor": "#958689",
+   "fog": "#716e77",
+   "far": 132,
+   "sun": 1.085,
+   "sunCol": "#edb499",
+   "hemi": 1.55,
+   "hemiSky": "#afb6ca",
+   "hemiGr": "#46483a",
+   "rain": 0,
+   "sd": [
+    0.75,
+    0.18,
+    -0.6
+   ]
+  }
+ ]
+}

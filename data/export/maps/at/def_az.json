@@ -1,0 +1,1317 @@
+{
+ "id": "at",
+ "name": "Antiterror əməliyyatları",
+ "special": true,
+ "xt": true,
+ "at": true,
+ "order": 104,
+ "opTitle": "Səngər xətti",
+ "spSub": "ANTİTERROR · 8 MİSSİYA",
+ "spOcc": "<div><small>Missiyalar</small>8</div><div class=\"lib\"><small>Rejim</small>Piyada</div>",
+ "date": "19 sentyabr 2023",
+ "day": 0,
+ "coords": "—",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2901,
+ "drones": 1,
+ "rpg": 1,
+ "missions": [
+  {
+   "id": "atesh",
+   "title": "Atəş nöqtələri",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Toplar və «Qrad»",
+    "boom"
+   ],
+   "brief": "19 sentyabr 2023. Yayladakı iki top və «Qrad» qurğusu yolu atəşə tutur. Müşahidə daşlarına çat, sonra topları partlayıcı ([F]) və ya PUA zərbəsi (B) ilə susdur. Minaatan mövqeyini də təmizlə və yaylanı əks-hücumdan qoru.",
+   "facts": [
+    "Lokal xarakterli antiterror tədbirləri 2023-cü il sentyabrın 19–20-də keçirilib və cəmi 23 saat davam edib.",
+    "Rəsmi məlumata görə, əməliyyat zamanı yalnız hərbi hədəflər yüksək dəqiqlikli silahlarla vurulub, mülki əhaliyə zərbə endirilməyib."
+   ],
+   "start": {
+    "x": 110,
+    "z": 262,
+    "yaw": -0.6947
+   },
+   "stages": [
+    {
+     "id": "musahide",
+     "title": "Müşahidə nöqtəsi",
+     "obj": "Yayla qarşısındakı daşlara çat",
+     "type": "reach",
+     "at": {
+      "x": 150,
+      "z": 214
+     },
+     "r": 8,
+     "group": 1,
+     "cp": [
+      120,
+      250,
+      -0.6947
+     ],
+     "hint": "Yamacda patrul var. Kolların arxası ilə get.",
+     "radio": "Yayladan atəş açırlar! Əvvəlcə daşlara çat."
+    },
+    {
+     "id": "toplar",
+     "title": "Toplar və «Qrad»",
+     "obj": "İki topu və «Qrad»ı məhv et",
+     "type": "destroy",
+     "targets": [
+      "g1",
+      "g2",
+      "gr"
+     ],
+     "group": 2,
+     "timer": 300,
+     "drone": 1,
+     "cp": [
+      150,
+      214,
+      -0.8442
+     ],
+     "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir.",
+     "radio": "Hədəflər: iki top və «Qrad». Tez sustur — kolonlarımız yoldadır!",
+     "failText": "Toplar susdurulmadı — kolon ağır itki verdi. Yenidən cəhd et."
+    },
+    {
+     "id": "minaatan",
+     "title": "Minaatan mövqeyi",
+     "obj": "Minaatan mövqeyini təmizlə",
+     "group": 3,
+     "zone": [
+      192,
+      198
+     ],
+     "flagAt": [
+      197,
+      204
+     ],
+     "cp": [
+      222,
+      150,
+      2.583
+     ],
+     "radio": "Cənubda minaatan mövqeyi qaldı. Onu da sustur."
+    },
+    {
+     "id": "mudafie",
+     "type": "defend",
+     "title": "Yaylanı saxla",
+     "obj": "Əks-hücumu dəf et",
+     "group": 5,
+     "zone": [
+      222,
+      150
+     ],
+     "target": {
+      "x": 222,
+      "z": 150
+     },
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": 262,
+      "z": 40,
+      "spread": 20,
+      "depth": 10
+     },
+     "cp": [
+      216,
+      156,
+      -0.3775
+     ],
+     "hint": "Şimal-şərqdən gəlirlər. Qum torbalarının arxasında qal.",
+     "radio": "Yayla bizimdir, amma şimaldan dəstə gəlir!"
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "drones": 1,
+   "rpg": 1,
+   "vehicles": [
+    {
+     "key": "g1",
+     "type": "artillery",
+     "x": 206,
+     "z": 134,
+     "yaw": 1.814,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "g2",
+     "type": "artillery",
+     "x": 236,
+     "z": 164,
+     "yaw": 1.6918,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "gr",
+     "type": "grad",
+     "x": 250,
+     "z": 124,
+     "yaw": 1.8112,
+     "group": 2,
+     "target": true
+    }
+   ],
+   "tod": [
+    8,
+    8,
+    8,
+    9
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · 19 SENTYABR 2023",
+    "title": "Atəş nöqtələri susduruldu!",
+    "text": "Toplar, «Qrad» və minaatan məhv edildi. Yol təhlükəsizdir."
+   }
+  },
+  {
+   "id": "yol",
+   "title": "Yol postları",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Postlar və kolon",
+    "truck"
+   ],
+   "brief": "19 sentyabr 2023. Qəsəbəyə gedən yolda iki silahlı post qurulub. Postları təmizlə, sonra mühəndis kolonunu qəsəbənin girişinə qədər müşayiət et — yolun kənarında pusqu ola bilər.",
+   "facts": {
+    "$ref": "$.missions[0].facts"
+   },
+   "start": {
+    "x": -150,
+    "z": 222,
+    "yaw": -1.2644
+   },
+   "stages": [
+    {
+     "id": "post1",
+     "title": "Birinci post",
+     "obj": "Yoldakı birinci postu təmizlə",
+     "group": 1,
+     "zone": [
+      -52,
+      191
+     ],
+     "flagAt": [
+      -48,
+      197
+     ],
+     "cp": [
+      -120,
+      214,
+      -1.2446
+     ],
+     "hint": "Beton blokların arxasında pulemyot var. Yolun kənarındakı ağacların arxası ilə yaxınlaş.",
+     "radio": "Yolda silahlı post var. Onu təmizlə — kolon gözləyir."
+    },
+    {
+     "id": "post2",
+     "title": "İkinci post",
+     "obj": "İkinci postu təmizlə",
+     "group": 2,
+     "zone": [
+      62,
+      112
+     ],
+     "flagAt": [
+      66,
+      118
+     ],
+     "cp": [
+      10,
+      160,
+      -0.8254
+     ],
+     "radio": "Birinci post təmizdir. İkinci post körpünün o tayındadır."
+    },
+    {
+     "id": "kolon",
+     "type": "escort",
+     "title": "Mühəndis kolonu",
+     "obj": "Kolonu qəsəbənin girişinə qədər müşayiət et",
+     "groups": [
+      3
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        -170,
+        214
+       ],
+       [
+        -90,
+        206
+       ],
+       [
+        -20,
+        178
+       ],
+       [
+        40,
+        140
+       ],
+       [
+        84,
+        84
+       ],
+       [
+        100,
+        24
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "cp": [
+      40,
+      150,
+      -0.588
+     ],
+     "hint": "Kolon pusqu yaxınlığında dayanır — atıcıları zərərsizləşdir.",
+     "radio": "Yol açıqdır! Kolon hərəkətə başladı — qəsəbənin girişində pusqu ola bilər."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "vehicles": [],
+   "drones": 1,
+   "rpg": 1,
+   "tod": [
+    6,
+    7,
+    7
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · 19 SENTYABR 2023",
+    "title": "Yol açıqdır!",
+    "text": "İki post təmizləndi, mühəndis kolonu qəsəbənin girişinə itkisiz çatdı."
+   }
+  },
+  {
+   "id": "anbar",
+   "title": "Meşədəki anbarlar",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Gizli silah anbarları",
+    "boom"
+   ],
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "brief": "19 sentyabr 2023, axşam. Kəşfiyyat Palıdlı meşəsində iki gizli silah anbarı tapıb. Meşənin kənarındakı postu ələ keçir, sonra hər anbara görünmədən çat və partlayıcı qoy ([F] saxla). Aşkarlansan, yaxındakı dəstə köməyə gələcək. Avtomatında səsboğucu var.",
+   "facts": {
+    "$ref": "$.missions[0].facts"
+   },
+   "start": {
+    "x": -262,
+    "z": 20,
+    "yaw": -0.4739
+   },
+   "stages": [
+    {
+     "id": "post",
+     "title": "Meşə postu",
+     "obj": "Meşənin kənarındakı postu ələ keçir",
+     "group": 1,
+     "zone": [
+      -222,
+      -58
+     ],
+     "cp": [
+      -258,
+      8,
+      -0.4993
+     ],
+     "hint": "Axşamdır — düşmən səni gec görür. Səsboğucu ilə yaxından vur.",
+     "radio": "Meşəyə giriş postdan keçir. Səs salmadan təmizlə."
+    },
+    {
+     "id": "anbar1",
+     "title": "Birinci anbar",
+     "obj": "Birinci anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -196,
+      "z": -128
+     },
+     "atYaw": 0.3,
+     "group": 2,
+     "alarm": {
+      "group": 3,
+      "hint": "Həyəcan! Anbarın mühafizəsi köməyə gəlir."
+     },
+     "fuse": 8,
+     "exit": {
+      "x": -152,
+      "z": -98,
+      "r": 9
+     },
+     "exitObj": "Anbardan uzaqlaş",
+     "exitHint": "Partlayıcı qoyuldu! Uzaqlaş.",
+     "cp": [
+      -216,
+      -72,
+      -0.343
+     ],
+     "hint": "Keşikçilərin patrul yolunu izlə.",
+     "radio": "Birinci anbar meşənin içindəki talada, köhnə xarabanın yanındadır."
+    },
+    {
+     "id": "anbar2",
+     "title": "İkinci anbar",
+     "obj": "İkinci anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -96,
+      "z": -214
+     },
+     "atYaw": -0.4,
+     "group": 4,
+     "alarm": {
+      "group": 5,
+      "hint": "Həyəcan! Dəstə anbara tərəf qaçır."
+     },
+     "fuse": 8,
+     "exit": {
+      "x": -40,
+      "z": -170,
+      "r": 10
+     },
+     "exitObj": "Meşədən çıx",
+     "exitHint": "Hər iki anbar partladı! Meşədən çıx.",
+     "cp": [
+      -166,
+      -158,
+      -0.8961
+     ],
+     "radio": "İkinci anbar cənub-şərqdə, təpənin ətəyindədir."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp4"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    12,
+    15,
+    15
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · 19 SENTYABR 2023",
+    "title": "Anbarlar məhv edildi!",
+    "text": "Meşədəki iki gizli silah anbarı partladıldı. Qrup itkisiz geri qayıtdı."
+   }
+  },
+  {
+   "id": "girov",
+   "title": "Girov",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Girovların azad edilməsi",
+    "door"
+   ],
+   "brief": "Xüsusi təyinatlılar. Terror qrupu Qayalı qəsəbəsində iki hərbçimizi girov saxlayır — biri qərb tərəfdəki evdə, digəri şərqdə. Qəsəbənin girişindəki keşikçiləri zərərsizləşdir, sonra evlərə gir. Girovçular həyəcan qaldırsa, girovu öldürmək üçün 20 saniyələri olacaq. Girovu vurma! Sonra azad edilənləri təxliyə meydançasına apar.",
+   "facts": [
+    "Girov azad edilərkən əsas qayda: əvvəlcə girovçuları zərərsizləşdir, sonra girova yaxınlaş.",
+    "Binanı təmizləyərkən qapıdan girməzdən əvvəl qumbara atmaq olar — amma içəridə girov yoxdursa."
+   ],
+   "start": {
+    "x": 22,
+    "z": 22,
+    "yaw": -0.9441
+   },
+   "stages": [
+    {
+     "id": "giris",
+     "title": "Qəsəbənin girişi",
+     "obj": "Girişdəki keşikçiləri zərərsizləşdir",
+     "group": 1,
+     "zone": [
+      90,
+      0
+     ],
+     "cp": [
+      40,
+      20,
+      -1.1903
+     ],
+     "hint": "Səs salma — evdəkilər eşitməməlidir. Səsboğuculu tapança (2) işə yarayar.",
+     "radio": "Girovlar iki evdədir. Əvvəlcə girişdəki keşikçilər."
+    },
+    {
+     "id": "girov1",
+     "type": "rescue",
+     "ak": "hostage",
+     "title": "Qərb evi",
+     "obj": "Girovçuları zərərsizləşdir və girovu azad et",
+     "at": {
+      "x": 75.8,
+      "z": -21.6,
+      "yaw": 1.2
+     },
+     "group": 2,
+     "cp": [
+      64,
+      -6,
+      -0.852
+     ],
+     "aidText": "Girovu azad et",
+     "aidToast": "Girov azad edildi",
+     "exec": 20,
+     "execHint": "Girovçular həyəcan qaldırdı! 20 saniyən var — girovu öldürməmiş onları zərərsizləşdir!",
+     "failText": "Girov həlak oldu — tapşırıq uğursuz oldu.",
+     "hitText": "Girovu vurdun — tapşırıq uğursuz oldu. Atəşə diqqət!",
+     "waitHint": "Əvvəlcə içəridəki girovçuları zərərsizləşdir.",
+     "hint": "Evə qapıdan gir. Girov uzaq küncdə oturub — atəş açarkən diqqətli ol, qumbara atma!",
+     "radio": "Birinci girov qərb evindədir. İçəridə üç-dörd silahlı var."
+    },
+    {
+     "id": "girov2",
+     "type": "rescue",
+     "ak": "hostage",
+     "title": "Şərq evi",
+     "obj": "İkinci girovu azad et",
+     "at": {
+      "x": 127.8,
+      "z": -59.6,
+      "yaw": -1.2
+     },
+     "group": 3,
+     "cp": [
+      90,
+      -30,
+      -0.9828
+     ],
+     "aidText": "Girovu azad et",
+     "aidToast": "Girov azad edildi",
+     "exec": 20,
+     "execHint": "Girovçular həyəcan qaldırdı! 20 saniyən var — girovu öldürməmiş onları zərərsizləşdir!",
+     "failText": "Girov həlak oldu — tapşırıq uğursuz oldu.",
+     "hitText": "Girovu vurdun — tapşırıq uğursuz oldu. Atəşə diqqət!",
+     "waitHint": "Əvvəlcə içəridəki girovçuları zərərsizləşdir.",
+     "hint": "Pəncərədə də atıcı var. Evə küçənin kölgəli tərəfi ilə yaxınlaş.",
+     "radio": "Biri azad edildi! İkinci girov şərq evindədir — tələs."
+    },
+    {
+     "id": "texliye",
+     "ak": "hevac",
+     "type": "overwatch",
+     "title": "Təxliyə",
+     "obj": "Azad edilənləri təxliyə meydançasına apar",
+     "groups": [
+      4
+     ],
+     "stopR": 55,
+     "squad": {
+      "path": [
+       [
+        124,
+        -51
+       ],
+       [
+        112,
+        -44
+       ],
+       [
+        96,
+        -40
+       ],
+       [
+        70,
+        -40
+       ],
+       [
+        48,
+        -44
+       ],
+       [
+        24,
+        -44
+       ]
+      ],
+      "n": 2,
+      "speed": 2.3,
+      "hp": 120
+     },
+     "cp": [
+      122,
+      -48,
+      1.61
+     ],
+     "failText": "Azad edilənlər həlak oldu — tapşırıq uğursuz oldu.",
+     "hint": "Onlar silahsızdır və atəş altında yerə yatırlar. Yolda pusqu var — qabaqda get.",
+     "radio": "Hər iki girov azaddır! Onları meydançaya apar, vertolyot yoldadır."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp5"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    8,
+    8,
+    8,
+    9
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · XÜSUSİ TƏYİNATLILAR",
+    "title": "Girovlar azad edildi!",
+    "text": "İki hərbçimiz sağ-salamat azad edildi və vertolyotla aparıldı."
+   }
+  },
+  {
+   "id": "bina",
+   "title": "Bina-bina",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Binaların təmizlənməsi",
+    "door"
+   ],
+   "brief": "Xüsusi təyinatlılar. Terror qrupu qəsəbədə üç binada möhkəmlənib. Hər binanı otaq-otaq təmizlə: qapıdan girməzdən əvvəl qumbara at, küncləri yoxla, pəncərələrdəki atıcılara diqqət et. Son bina qrupun qərargahıdır. Sonda gələn əlavə qüvvəni dəf et.",
+   "facts": {
+    "$ref": "$.missions[3].facts"
+   },
+   "start": {
+    "x": 104,
+    "z": 34,
+    "yaw": -0.4939
+   },
+   "stages": [
+    {
+     "id": "bina1",
+     "ak": "cqb",
+     "title": "Birinci bina",
+     "obj": "Şərq küçəsindəki binanı təmizlə",
+     "group": 1,
+     "zone": [
+      132,
+      -18
+     ],
+     "cp": [
+      112,
+      14,
+      -0.5586
+     ],
+     "hint": "Qapıya yaxınlaş, qumbara at (G), partlayışdan sonra dərhal gir.",
+     "radio": "Birinci bina küçənin şərq tərəfindədir. Pəncərədə atıcı var."
+    },
+    {
+     "id": "bina2",
+     "ak": "cqb",
+     "title": "İkinci bina",
+     "obj": "Qərb tərəfdəki binanı təmizlə",
+     "group": 2,
+     "zone": [
+      78,
+      -64
+     ],
+     "cp": [
+      118,
+      -26,
+      0.811
+     ],
+     "radio": "İkinci bina yolun qərbindədir. İçəridə iki otaq var."
+    },
+    {
+     "id": "bina3",
+     "ak": "cqb",
+     "title": "Qərargah binası",
+     "obj": "Qrupun qərargahını təmizlə",
+     "group": 3,
+     "zone": [
+      134,
+      -98
+     ],
+     "cp": [
+      94,
+      -76,
+      -1.068
+     ],
+     "hint": "İki pəncərədən atəş açırlar. Divarın dibi ilə qapıya get, qumbara at və gir.",
+     "radio": "Son bina qrupun qərargahıdır — içəridə beş nəfər var."
+    },
+    {
+     "id": "elave",
+     "type": "defend",
+     "title": "Əlavə qüvvə",
+     "obj": "Şimaldan gələn əlavə qüvvəni dəf et",
+     "group": 6,
+     "zone": [
+      134,
+      -98
+     ],
+     "target": {
+      "x": 126,
+      "z": -94
+     },
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": 108,
+      "z": -170,
+      "spread": 20,
+      "depth": 8
+     },
+     "cp": [
+      126,
+      -90,
+      0.2213
+     ],
+     "hint": "Binanın içindən pəncərələrdən atəş aç.",
+     "radio": "Şimaldan köməyə gəlirlər! Mövqeni saxla."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp6"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    9,
+    9,
+    9,
+    10
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · XÜSUSİ TƏYİNATLILAR",
+    "title": "Binalar təmizləndi!",
+    "text": "Üç bina otaq-otaq təmizləndi, əlavə qüvvə dəf edildi."
+   }
+  },
+  {
+   "id": "gece",
+   "title": "Gecə basqını",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Düşərgəyə basqın",
+    "moon"
+   ],
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "brief": "Xüsusi təyinatlılar, gecə. Terror qrupunun lideri şərq təpələrindəki düşərgədədir. Yoldakı postu səssiz keç, lideri zərərsizləşdir — o qırmızı işarə ilə göstərilir. Həyəcan qalxsa, lider 75 saniyəyə maşınla qaçacaq. Sonra düşərgənin anbarına partlayıcı qoy və çəkil.",
+   "facts": {
+    "$ref": "$.missions[3].facts"
+   },
+   "start": {
+    "x": 150,
+    "z": -36,
+    "yaw": -0.3379
+   },
+   "stages": [
+    {
+     "id": "post",
+     "title": "Yol postu",
+     "obj": "Postu səssiz ələ keçir",
+     "group": 1,
+     "zone": [
+      176,
+      -110
+     ],
+     "cp": [
+      146,
+      -40,
+      -0.4049
+     ],
+     "hint": "Gecədir — düşmən səni gec görür. Çömbəl və səssiz hərəkət et.",
+     "radio": "Düşərgəyə gedən yolda post var. Səs salma."
+    },
+    {
+     "id": "lider",
+     "ak": "hvt",
+     "title": "Qrupun lideri",
+     "obj": "Lideri zərərsizləşdir",
+     "group": 2,
+     "zone": [
+      224,
+      -160
+     ],
+     "hvp": [
+      {
+       "x": 226,
+       "z": -164
+      }
+     ],
+     "names": [
+      "Lider"
+     ],
+     "escape": 75,
+     "cp": [
+      184,
+      -120,
+      -0.7854
+     ],
+     "escHint": "Həyəcan! Lider maşına tərəf gedir — 75 saniyən var!",
+     "failText": "Lider qaçdı — tapşırıq uğursuz oldu.",
+     "hint": "Lider çadırların arasındadır. Qırmızı işarəyə bax.",
+     "radio": "Lider düşərgədədir. Onu buraxma!"
+    },
+    {
+     "id": "anbar",
+     "title": "Düşərgənin anbarı",
+     "obj": "Anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": 248,
+      "z": -198
+     },
+     "atYaw": 0.2,
+     "group": 3,
+     "alarm": {
+      "group": 4,
+      "hint": "Həyəcan! Mühafizə köməyə gəlir."
+     },
+     "fuse": 8,
+     "exit": {
+      "x": 170,
+      "z": -96,
+      "r": 10
+     },
+     "exitObj": "Yola çəkil",
+     "exitHint": "Anbar partlayır! Çəkil.",
+     "cp": [
+      214,
+      -150,
+      -0.6163
+     ],
+     "radio": "Lider zərərsizləşdirildi! İndi anbar — düşərgənin cənub-şərqində."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp7"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · XÜSUSİ TƏYİNATLILAR",
+    "title": "Basqın uğurlu oldu!",
+    "text": "Qrupun lideri zərərsizləşdirildi, düşərgənin anbarı partladıldı."
+   }
+  },
+  {
+   "id": "son",
+   "title": "Son sığınacaq",
+   "scenario": true,
+   "xtW": null,
+   "card": [
+    "Hamısı birlikdə",
+    "shield"
+   ],
+   "brief": "Xüsusi təyinatlılar. Qrupun qalıqları qəsəbənin şimalında son sığınacaqdadır: yol postu, möhkəmləndirilmiş bina, girov saxlanılan ev və sursat anbarı. Hamısını bir-bir yerinə yetir və meydanda bayrağı qaldır.",
+   "facts": {
+    "$ref": "$.missions[3].facts"
+   },
+   "start": {
+    "x": 104,
+    "z": -74,
+    "yaw": -0.0624
+   },
+   "stages": [
+    {
+     "id": "post",
+     "title": "Şimal postu",
+     "obj": "Yoldakı postu ələ keçir",
+     "group": 1,
+     "zone": [
+      108,
+      -138
+     ],
+     "cp": [
+      104,
+      -90,
+      -0.0831
+     ],
+     "radio": "Son sığınacağa gedən yol postdan keçir."
+    },
+    {
+     "id": "bina",
+     "ak": "cqb",
+     "title": "Möhkəmləndirilmiş bina",
+     "obj": "Binanı otaq-otaq təmizlə",
+     "group": 2,
+     "zone": [
+      84,
+      -178
+     ],
+     "cp": [
+      100,
+      -148,
+      0.49
+     ],
+     "hint": "Qapıdan girməzdən əvvəl qumbara at.",
+     "radio": "Qərbdəki bina pulemyotla qorunur."
+    },
+    {
+     "id": "girov",
+     "type": "rescue",
+     "ak": "hostage",
+     "title": "Girov",
+     "obj": "Girovçuları zərərsizləşdir və girovu azad et",
+     "at": {
+      "x": 129.8,
+      "z": -177.6,
+      "yaw": 1.4
+     },
+     "group": 3,
+     "cp": [
+      100,
+      -172,
+      -1.4537
+     ],
+     "aidText": "Girovu azad et",
+     "aidToast": "Girov azad edildi",
+     "exec": 20,
+     "execHint": "Girovçular həyəcan qaldırdı! 20 saniyən var — girovu öldürməmiş onları zərərsizləşdir!",
+     "failText": "Girov həlak oldu — tapşırıq uğursuz oldu.",
+     "hitText": "Girovu vurdun — tapşırıq uğursuz oldu. Atəşə diqqət!",
+     "waitHint": "Əvvəlcə içəridəki girovçuları zərərsizləşdir.",
+     "hint": "Girov içəridədir — qumbara atma!",
+     "radio": "Şərq evində bir hərbçimiz girovdur. Ehtiyatlı ol."
+    },
+    {
+     "id": "anbar",
+     "title": "Sursat anbarı",
+     "obj": "Anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": 104,
+      "z": -214
+     },
+     "atYaw": 0,
+     "group": 4,
+     "fuse": 8,
+     "exit": {
+      "x": 126,
+      "z": -166,
+      "r": 10
+     },
+     "exitObj": "Anbardan uzaqlaş",
+     "exitHint": "Partlayıcı qoyuldu! Uzaqlaş.",
+     "cp": [
+      124,
+      -190,
+      0.6947
+     ],
+     "radio": "Girov azaddır! Son iş — meydanın şimalındakı anbar."
+    },
+    {
+     "id": "bayraq",
+     "title": "Meydan",
+     "obj": "Meydanda bayrağı qaldır",
+     "type": "raise",
+     "flag": {
+      "x": 106,
+      "z": -196
+     },
+     "group": 5,
+     "zone": [
+      106,
+      -196
+     ],
+     "cp": [
+      118,
+      -172,
+      0.4636
+     ],
+     "radio": "Qəsəbə təmizdir. Meydanda bayrağı qaldır!",
+     "raisedBanner": [
+      "QƏSƏBƏ TƏMİZDİR",
+      "Antiterror əməliyyatı başa çatdı"
+     ]
+    }
+   ],
+   "spawns": {
+    "$fn": "sp8"
+   },
+   "vehicles": [],
+   "drones": 0,
+   "rpg": 1,
+   "tod": [
+    8,
+    8,
+    8,
+    9,
+    9
+   ],
+   "victory": {
+    "eyebrow": "ANTİTERROR · XÜSUSİ TƏYİNATLILAR",
+    "title": "Son sığınacaq məhv edildi!",
+    "text": "Post və bina təmizləndi, girov azad edildi, anbar partladıldı. Meydanda bayrağımız dalğalanır."
+   }
+  }
+ ],
+ "card": [
+  "Postlar və yüksəklik",
+  "flag"
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [],
+ "war": {
+  "craters": 40,
+  "wrecks": 4,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 34,
+  "burnt": 0.12,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 20,
+  "k": 1.2
+ },
+ "world": {
+  "minX": -300,
+  "maxX": 300,
+  "minZ": -300,
+  "maxZ": 300
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -640,
+   "x1": 640,
+   "z0": -640,
+   "z1": 640
+  },
+  "hbounds": {
+   "x0": -360,
+   "x1": 360,
+   "z0": -360,
+   "z1": 360
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#768043",
+   "grassB": "#83854b",
+   "grassC": "#667339",
+   "rockSlope": 0.7,
+   "rockA": "#8a837a",
+   "rockB": "#69635c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "baza",
+   "name": "Toplanma məntəqəsi",
+   "x": -236,
+   "z": 236,
+   "r": 44,
+   "h": 10,
+   "text": "Bölmənin toplanma məntəqəsi: çadırlar, sursat və vertolyot meydançası."
+  },
+  {
+   "id": "xett",
+   "name": "Səngər xətti",
+   "x": -140,
+   "z": 92,
+   "r": 40,
+   "h": 9,
+   "text": "Qanunsuz silahlı birləşmələrin istehkamlı postları."
+  },
+  {
+   "id": "yuksek",
+   "name": "Ağtəpə yüksəkliyi",
+   "x": -136,
+   "z": 14,
+   "r": 30,
+   "h": 16,
+   "text": "Bütün vadiyə nəzarət edən yüksəklik: bunker və müşahidə qülləsi."
+  },
+  {
+   "id": "yayla",
+   "name": "Yayla",
+   "x": 222,
+   "z": 150,
+   "r": 40,
+   "h": 14,
+   "text": "Toplar və «Qrad» buradan yolu atəşə tutur."
+  },
+  {
+   "id": "qesebe",
+   "name": "Qayalı qəsəbəsi",
+   "x": 104,
+   "z": -50,
+   "r": 60,
+   "h": 14,
+   "text": "Terror qrupunun gizləndiyi qəsəbə. Evlərə girmək olar."
+  },
+  {
+   "id": "mese",
+   "name": "Palıdlı meşəsi",
+   "x": -200,
+   "z": -150,
+   "r": 60,
+   "h": 12,
+   "text": "Meşədə gizli silah anbarları var."
+  },
+  {
+   "id": "duserge",
+   "name": "Düşərgə",
+   "x": 224,
+   "z": -160,
+   "r": 36,
+   "h": 12,
+   "text": "Terror qrupunun təlim düşərgəsi və anbarı."
+  },
+  {
+   "id": "lz",
+   "name": "Təxliyə meydançası",
+   "x": 20,
+   "z": -44,
+   "r": 20,
+   "h": 8,
+   "text": "Girovlar buradan vertolyotla aparılır."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "brief": "19 sentyabr 2023. Lokal antiterror tədbirləri başladı. Qanunsuz silahlı birləşmələr səngər xəttində iki istehkamlı post və vadiyə nəzarət edən Ağtəpə yüksəkliyini saxlayır. Postları bir-bir ələ keçir, yüksəkliyə bayraq sanc və əks-hücumu dəf et. Yalnız silahlı hədəflər — əməliyyat sürətli və dəqiq olmalıdır.",
+ "facts": {
+  "$ref": "$.missions[0].facts"
+ },
+ "start": {
+  "x": -206,
+  "z": 182,
+  "yaw": -0.3286
+ },
+ "stages": [
+  {
+   "id": "post1",
+   "title": "Qərb postu",
+   "obj": "Səngər xəttindəki qərb postunu ələ keçir",
+   "group": 1,
+   "zone": [
+    -176,
+    94
+   ],
+   "flagAt": [
+    -171,
+    101
+   ],
+   "cp": [
+    -186,
+    164,
+    -0.1419
+   ],
+   "hint": "Post pulemyotla qorunur. Qumbara (G) və tüstü ilə yaxınlaş, cinahdan gir.",
+   "radio": "Əməliyyat başladı! Qərb postu yolu atəşə tutur — onu ələ keçir."
+  },
+  {
+   "id": "post2",
+   "title": "Şərq postu",
+   "obj": "Səngər boyunca irəlilə və şərq postunu ələ keçir",
+   "group": 2,
+   "zone": [
+    -100,
+    88
+   ],
+   "flagAt": [
+    -95,
+    95
+   ],
+   "cp": [
+    -168,
+    94,
+    -1.4828
+   ],
+   "hint": "Səngərin içi ilə get — başını aşağı saxla.",
+   "radio": "Qərb postu bizimdir. Səngər boyunca şərqə — ikinci posta!"
+  },
+  {
+   "id": "yuksek",
+   "title": "Ağtəpə yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": -136,
+    "z": 14
+   },
+   "group": 3,
+   "zone": [
+    -136,
+    14
+   ],
+   "cp": [
+    -110,
+    76,
+    0.3971
+   ],
+   "hint": "Yüksəklikdə bunker, qüllədə snayper var. Qüllədəki parıltıya diqqət et.",
+   "radio": "Ağtəpə bütün vadiyə nəzarət edir. Yüksəkliyi al və bayrağı sanc!",
+   "raisedBanner": [
+    "AĞTƏPƏ BİZİMDİR",
+    "19 sentyabr 2023"
+   ]
+  },
+  {
+   "id": "eks",
+   "title": "Əks-hücum",
+   "obj": "Yüksəkliyi saxla — əks-hücumu dəf et",
+   "type": "hold",
+   "group": 4,
+   "zone": [
+    -136,
+    14
+   ],
+   "r": 24,
+   "time": 100,
+   "cp": [
+    -136,
+    22,
+    0
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -196,
+      "z": -76,
+      "spread": 8
+     },
+     {
+      "x": -136,
+      "z": -86,
+      "spread": 8
+     },
+     {
+      "x": -76,
+      "z": -72,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     4,
+     5
+    ],
+    "every": 22,
+    "mg": true
+   },
+   "heldBanner": "ƏKS-HÜCUM DƏF EDİLDİ",
+   "holdHint": "Şimaldan bir neçə istiqamətdən gəlirlər. Bunkerdən və daşların arxasından atəş aç.",
+   "radio": "Diqqət! Şimaldan əks-hücum — yüksəkliyi buraxma!"
+  }
+ ],
+ "tod": [
+  7,
+  7,
+  8,
+  8
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": 20,
+  "z": 40,
+  "r": 220,
+  "h": 96,
+  "look": [
+   60,
+   10,
+   -40
+  ]
+ },
+ "victory": {
+  "eyebrow": "ANTİTERROR · 19 SENTYABR 2023",
+  "title": "Səngər xətti ələ keçirildi!",
+  "text": "İki post və Ağtəpə yüksəkliyi ələ keçirildi, əks-hücum dəf edildi. Vadiyə gedən yol açıqdır."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "sp1"
+ },
+ "__HS": [
+  {
+   "x": 80,
+   "z": -20
+  },
+  {
+   "x": 132,
+   "z": -58
+  },
+  {
+   "x": 78,
+   "z": -64
+  },
+  {
+   "x": 132,
+   "z": -18
+  },
+  {
+   "x": 134,
+   "z": -98
+  },
+  {
+   "x": 84,
+   "z": -178
+  },
+  {
+   "x": 134,
+   "z": -176
+  }
+ ]
+}

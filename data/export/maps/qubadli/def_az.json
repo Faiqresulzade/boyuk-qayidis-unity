@@ -1,0 +1,775 @@
+{
+ "id": "qubadli",
+ "name": "Qubadlı",
+ "order": 13,
+ "date": "25 oktyabr 2020",
+ "day": 29,
+ "coords": "39.34°N 46.58°E",
+ "occupied": "31 avqust 1993",
+ "liberated": "25 oktyabr 2020",
+ "seed": 1025,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "tank1",
+   "type": "tank",
+   "x": -47,
+   "z": -12,
+   "yaw": 3.1416,
+   "group": 2,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 55,
+  "wrecks": 6,
+  "burning": 0.5,
+  "ruinFires": 3,
+  "rubble": 45,
+  "burnt": 0.12,
+  "intensity": 0.7
+ },
+ "world": {
+  "minX": -155,
+  "maxX": 155,
+  "minZ": -150,
+  "maxZ": 195
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -200,
+   "x1": 200,
+   "z0": -200,
+   "z1": 205
+  },
+  "height": {
+   "$fn": "K9"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#557035",
+   "grassB": "#64773b",
+   "grassC": "#46622f"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "YS"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "goyqala",
+   "name": "Göy qala",
+   "x": 80,
+   "z": 100,
+   "r": 24,
+   "h": 14,
+   "text": "Əliquluuşağı kəndindəki Göy qala V əsrə aid edilir. Ölkə əhəmiyyətli memarlıq abidəsidir."
+  },
+  {
+   "id": "bergusad",
+   "name": "Bərgüşad çayı",
+   "x": 20,
+   "z": 42.1153,
+   "r": 20,
+   "h": 6,
+   "text": "Qubadlı rayonunun ərazisindən axan Bərgüşad çayı. Rayonun bir çox kəndi və tarixi körpüləri bu çayın və onun qollarının sahilindədir."
+  },
+  {
+   "id": "lalezar",
+   "name": "Laləzar körpüsü",
+   "x": -55,
+   "z": 17.8703,
+   "r": 18,
+   "h": 10,
+   "text": "Bərgüşad çayı üzərindəki Laləzar körpüsü 1867-ci ildə tikilib. Tək aşırımlıdır: uzunluğu 17 m, eni 2,8 m, sudan hündürlüyü 4,5 m."
+  },
+  {
+   "id": "demirciler",
+   "name": "Dəmirçilər türbələri",
+   "x": -108,
+   "z": -40,
+   "r": 18,
+   "h": 14,
+   "text": "Ağaçayın yaxınlığındakı iki səkkizguşəli qülləvari türbə XIII–XIV əsrlərə aiddir. Dəqiq yonulmuş daşdan, eyni üslubda tikiliblər."
+  },
+  {
+   "id": "qubadli",
+   "name": "Qubadlı şəhəri",
+   "x": 25,
+   "z": -65,
+   "r": 34,
+   "h": 13,
+   "text": "Qubadlı 31 avqust 1993-cü ildə işğal edildi. Şəhər 25 oktyabr 2020-ci ildə — müharibənin 29-cu günü azad edildi."
+  }
+ ],
+ "brief": "Müharibənin 29-cu günü. Yağışlı payız səhəri. Bölmələr meşəli yamaclarla irəliləyir: əvvəlcə təpədəki qədim Göy qalanı götür, Laləzar körpüsünü örtən tankı məhv et, Dəmirçilər türbələrini təmizlə, yaralı kəşfiyyatçını xilas et və yamacdakı şəhərin mərkəzinə bayraq sanc. Xəritə rayonun məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Qubadlı 31 avqust 1993-cü ildə işğal edildi; şəhər 25 oktyabr 2020-ci ildə — müharibənin 29-cu günü azad edildi.",
+  "Əliquluuşağı kəndindəki Göy qala V əsrə aid edilir.",
+  "Bərgüşad üzərindəki tək aşırımlı Laləzar körpüsü 1867-ci ildə tikilib."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 140,
+    "z": 110,
+    "text": "Qubadlı şəhəri müharibənin 29-cu günü — 25 oktyabr 2020-ci ildə azad edildi."
+   },
+   {
+    "x": 60,
+    "z": 120,
+    "text": "Göy qala Əliquluuşağı kəndində yerləşir və V əsrə aid edilir."
+   },
+   {
+    "x": -80,
+    "z": 50,
+    "text": "Laləzar körpüsünün uzunluğu 17 m, eni 2,8 m, sudan hündürlüyü 4,5 metrdir."
+   },
+   {
+    "x": -130,
+    "z": -60,
+    "text": "Dəmirçilər kəndindəki iki səkkizguşəli türbə XIII–XIV əsrlərə aiddir."
+   },
+   {
+    "x": 65,
+    "z": -40,
+    "text": "XIX əsrdə usta Hacı Bədəlin Ağaçay üzərində tikdiyi daş körpü 15 kəndi rayon mərkəzi ilə birləşdirirdi."
+   }
+  ]
+ },
+ "start": {
+  "x": 135,
+  "z": 186,
+  "yaw": 0.569
+ },
+ "stages": [
+  {
+   "id": "goyqala",
+   "title": "Göy qala",
+   "obj": "Təpədəki qədim qalanı təmizlə",
+   "group": 1,
+   "zone": [
+    80,
+    100
+   ],
+   "flagAt": [
+    82,
+    102
+   ],
+   "cp": [
+    78,
+    84,
+    1.2513
+   ],
+   "hint": "Qalanın içində snayper var. Uçuq divarların arxası ilə yaxınlaş."
+  },
+  {
+   "id": "lalezar",
+   "title": "Laləzar körpüsü",
+   "obj": "Körpünü örtən tankı və mövqeləri məhv et",
+   "group": 2,
+   "targets": [
+    "tank1"
+   ],
+   "zone": [
+    -55,
+    -0.1297
+   ],
+   "flagAt": [
+    -50,
+    5.8703
+   ],
+   "cp": [
+    -48,
+    -0.1297,
+    0.9843
+   ],
+   "hint": "Körpünün şimal başında tank dayanıb. Açıqda qalma: PUA zərbəsi (B) və ya qumbaraatanla yandan vur.",
+   "radio": "Laləzar körpüsünü düşmən tankı örtür. PUA hazırdır."
+  },
+  {
+   "id": "demirciler",
+   "title": "Dəmirçilər türbələri",
+   "obj": "Türbələrin ətrafını təmizlə",
+   "group": 3,
+   "zone": [
+    -108,
+    -40
+   ],
+   "flagAt": [
+    -96,
+    -28
+   ],
+   "cp": [
+    -92,
+    -34,
+    -1.2615
+   ]
+  },
+  {
+   "id": "yarali",
+   "title": "Yaralı döyüşçü",
+   "obj": "Yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+   "type": "rescue",
+   "at": {
+    "x": -88,
+    "z": -58,
+    "yaw": 2.2
+   },
+   "group": 11,
+   "waves": [
+    5
+   ],
+   "waveFrom": {
+    "x": -70,
+    "z": -100,
+    "spread": 8,
+    "depth": 8
+   },
+   "cp": [
+    -92,
+    -52,
+    0
+   ],
+   "radio": "Bizim kəşfiyyatçı Dəmirçilər yaxınlığında yaralanıb. Ona çat!",
+   "done": "Yaralı döyüşçü təxliyə edildi."
+  },
+  {
+   "id": "merkez",
+   "title": "Qubadlı mərkəzi",
+   "obj": "Şəhərin mərkəzini təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 5,
+    "z": -65
+   },
+   "group": 4,
+   "zone": [
+    5,
+    -65
+   ],
+   "cp": [
+    -13,
+    -61,
+    -1.5708
+   ],
+   "raisedBanner": [
+    "QUBADLI AZADDIR",
+    "25 oktyabr 2020 · müharibənin 29-cu günü"
+   ]
+  }
+ ],
+ "tod": [
+  11,
+  11,
+  9,
+  9,
+  8,
+  8
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 0,
+  "r": 150,
+  "h": 80,
+  "look": [
+   0,
+   22,
+   -10
+  ]
+ },
+ "victory": {
+  "eyebrow": "25 OKTYABR 2020",
+  "title": "Qubadlı azad edildi!",
+  "text": "Qubadlı 27 illik işğaldan sonra azad edildi. Bu qələbə böyük Zəfəri daha da yaxınlaşdırdı."
+ },
+ "missions": [
+  {
+   "id": "leysan",
+   "title": "Leysan gecəsi",
+   "scenario": true,
+   "brief": "Ssenari. Gecə, leysan yağış. Bərgüşad vadisində iki kəşfiyyatçımız yaralanıb, rabitə kəsilib. Cənub sahilindən çıx: birinci yaralıya çat, Laləzar körpüsünü örtən tankı məhv et, Dəmirçilər türbələrini təmizlə və ikinci yaralını səhər açılana qədər xilas et.",
+   "start": {
+    "x": -136,
+    "z": 168,
+    "yaw": -0.3883
+   },
+   "stages": [
+    {
+     "id": "yarali1",
+     "title": "Birinci kəşfiyyatçı",
+     "obj": "Meşədəki yaralıya ilk yardım göstər ([F] basıb saxla)",
+     "type": "rescue",
+     "at": {
+      "x": -102,
+      "z": 82,
+      "yaw": 1.2
+     },
+     "group": 11,
+     "waves": [
+      3
+     ],
+     "waveFrom": {
+      "x": -58,
+      "z": 128,
+      "spread": 8,
+      "depth": 6
+     },
+     "cp": [
+      -106,
+      90,
+      0
+     ],
+     "radio": "Birinci kəşfiyyatçının siqnalı cənub sahilindəki meşədən gəlir. Ona çat!",
+     "done": "Birinci kəşfiyyatçı təxliyə edildi."
+    },
+    {
+     "id": "lalezar",
+     "title": "Laləzar körpüsü",
+     "obj": "Körpünü örtən tankı və mövqeləri məhv et",
+     "group": 2,
+     "targets": [
+      "tank1"
+     ],
+     "zone": [
+      -55,
+      -0.1297
+     ],
+     "flagAt": [
+      -50,
+      5.8703
+     ],
+     "cp": [
+      -48,
+      -0.1297,
+      0.9843
+     ],
+     "hint": "Yağış səsi addımlarını örtür. Tankı PUA zərbəsi (B) və ya qumbaraatanla yandan vur.",
+     "radio": "Laləzar körpüsünün şimal başında düşmən tankı dayanıb."
+    },
+    {
+     "id": "demirciler",
+     "title": "Dəmirçilər türbələri",
+     "obj": "Türbələrin ətrafını təmizlə",
+     "group": 3,
+     "zone": [
+      -108,
+      -40
+     ],
+     "flagAt": [
+      -96,
+      -28
+     ],
+     "cp": [
+      -92,
+      -34,
+      -0.1651
+     ]
+    },
+    {
+     "id": "yarali2",
+     "title": "İkinci kəşfiyyatçı",
+     "obj": "Yaralı kəşfiyyatçıya ilk yardım göstər ([F] basıb saxla)",
+     "type": "rescue",
+     "at": {
+      "x": -88,
+      "z": -58,
+      "yaw": 2.2
+     },
+     "group": 12,
+     "waves": [
+      5
+     ],
+     "waveFrom": {
+      "x": -70,
+      "z": -100,
+      "spread": 8,
+      "depth": 8
+     },
+     "cp": [
+      -92,
+      -52,
+      0
+     ],
+     "radio": "İkinci kəşfiyyatçı Dəmirçilərin şimalındadır. Tez ol — düşmən onu axtarır!",
+     "done": "Hər iki kəşfiyyatçı xilas edildi."
+    }
+   ],
+   "spawns": {
+    "$fn": "j9"
+   },
+   "tod": [
+    0,
+    1,
+    1,
+    2,
+    3
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · QUBADLI",
+    "title": "Kəşfiyyatçılar xilas edildi!",
+    "text": "Leysan gecəsində hər iki kəşfiyyatçı tapıldı və təxliyə edildi, Laləzar körpüsünü örtən tank məhv edildi."
+   }
+  },
+  {
+   "id": "sahil",
+   "title": "Cənub sahili",
+   "scenario": true,
+   "brief": "Ssenari. Sursat və tibbi yardım daşıyan kolon Bərgüşad çayının cənub sahili ilə Laləzar körpüsünə irəliləyir. Düşmən çayın o tayından — şimal sahilindən pusqu qurub, körpünün yanındakı tank yolu atəşə tutur. Kolonu müşayiət et, tankı məhv et, kolonu körpüyə çatdır, sonra dar daş körpünü piyada keçib şimal başını təmizlə.",
+   "start": {
+    "x": 132,
+    "z": 58,
+    "yaw": 1.3258
+   },
+   "stages": [
+    {
+     "id": "kolon1",
+     "title": "Cənub sahili",
+     "obj": "Kolonu yol boyunca müşayiət et",
+     "type": "escort",
+     "groups": [
+      6
+     ],
+     "cp": [
+      130,
+      60,
+      -1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        118,
+        47.64
+       ],
+       [
+        108.8,
+        48.58
+       ],
+       [
+        99.6,
+        49.3
+       ],
+       [
+        90.4,
+        49.78
+       ],
+       [
+        81.2,
+        49.99
+       ],
+       [
+        72,
+        49.93
+       ],
+       [
+        62.8,
+        49.61
+       ],
+       [
+        53.6,
+        49.03
+       ],
+       [
+        44.4,
+        48.21
+       ],
+       [
+        35.2,
+        47.18
+       ],
+       [
+        26,
+        45.98
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "hint": "Pusqu çayın o tayındadır — sahildəki daşların arxasından vur. Kolondan 85 m-dən çox uzaqlaşma.",
+     "radio": "Kolon yola çıxır. Şimal sahilinə diqqət — çayın o tayından atəş açacaqlar!"
+    },
+    {
+     "id": "tank",
+     "title": "Körpünün tankı",
+     "obj": "Yolu atəşə tutan tankı məhv et",
+     "type": "destroy",
+     "targets": [
+      "tank1"
+     ],
+     "timer": 200,
+     "drone": 1,
+     "cp": [
+      30,
+      52,
+      -1.5708
+     ],
+     "hint": "Tank körpünün şimal başındadır. Qumbaraatan (3) və ya PUA zərbəsi (B).",
+     "radio": "Körpünün yanındakı tank kolonu nişan alıb! Onu tez məhv et.",
+     "failText": "Tank kolonu vurdu. Yenidən cəhd et."
+    },
+    {
+     "id": "kolon2",
+     "title": "Körpüyə",
+     "obj": "Kolonu Laləzar körpüsünə çatdır",
+     "type": "escort",
+     "groups": [
+      7
+     ],
+     "cp": [
+      30,
+      52,
+      -1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        26,
+        45.98
+       ],
+       [
+        16,
+        44.52
+       ],
+       [
+        6,
+        42.96
+       ],
+       [
+        -4,
+        41.36
+       ],
+       [
+        -14,
+        39.79
+       ],
+       [
+        -24,
+        38.31
+       ],
+       [
+        -34,
+        36.97
+       ],
+       [
+        -44,
+        35.83
+       ]
+      ],
+      "speed": 4
+     },
+     "radio": "Kolon hərəkətə başladı. Şimal sahilinin qərb hissəsinə diqqət!"
+    },
+    {
+     "id": "lalezar",
+     "title": "Laləzar körpüsü",
+     "obj": "Körpünü keç, şimal başındakı mövqeləri təmizlə",
+     "group": 2,
+     "zone": [
+      -55,
+      -0.1297
+     ],
+     "flagAt": [
+      -50,
+      5.8703
+     ],
+     "cp": [
+      -49,
+      40.8703,
+      3.1416
+     ],
+     "hint": "Körpü dardır və açıqdır — tüstü qumbarası at (T).",
+     "radio": "Körpü kolon üçün dardır. Şimal başını piyada təmizlə!"
+    }
+   ],
+   "spawns": {
+    "$fn": "J9"
+   },
+   "vehicles": [
+    {
+     "key": "tank1",
+     "type": "tank",
+     "x": -47,
+     "z": -12,
+     "yaw": 3.1416,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    8,
+    8,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · QUBADLI",
+    "title": "Kolon körpüyə çatdı!",
+    "text": "Şimal sahilindəki pusqular dağıdıldı, tank məhv edildi, Laləzar körpüsünün şimal başı təmizləndi."
+   }
+  },
+  {
+   "id": "snayper",
+   "title": "Göy qaladan snayper",
+   "scenario": true,
+   "brief": "Ssenari. Səhər. Kəşfiyyat dəstəsi Bərgüşadın cənub sahili ilə Laləzar körpüsünə irəliləməlidir. Əvvəlcə təpədəki Göy qalanı götür, sonra oradan PSO-1 optikalı avtomatla dəstəni qoru — pusqu çayın o tayında, şimal sahilindədir. Dəstə körpüyə çatanda düşmən qalanı geri almağa çalışacaq: əks-hücumu dəf et.",
+   "start": {
+    "x": 135,
+    "z": 186,
+    "yaw": 0.569
+   },
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "stages": [
+    {
+     "id": "goyqala",
+     "title": "Göy qala",
+     "obj": "Təpədəki qədim qalanı təmizlə — snayper mövqeyi lazımdır",
+     "group": 1,
+     "zone": [
+      80,
+      100
+     ],
+     "flagAt": [
+      82,
+      102
+     ],
+     "cp": [
+      78,
+      84,
+      0.7363
+     ],
+     "hint": "Qalanın divarında snayper var. Avtomatında PSO-1 optikası var — uzaqdan vur.",
+     "radio": "Göy qalanı götür — oradan bütün vadi görünür."
+    },
+    {
+     "id": "sahil",
+     "title": "Cənub sahili",
+     "obj": "Qaladan kəşfiyyat dəstəsini körpüyə qədər qoru",
+     "type": "overwatch",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      76,
+      88,
+      0.6227
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        134,
+        45.563
+       ],
+       [
+        100,
+        49.2744
+       ],
+       [
+        70,
+        49.8836
+       ],
+       [
+        40,
+        47.7388
+       ],
+       [
+        10,
+        43.5894
+       ],
+       [
+        -20,
+        38.8847
+       ],
+       [
+        -46,
+        35.6352
+       ]
+      ],
+      "speed": 2.3,
+      "hp": 100
+     },
+     "hint": "Dəstə atəş altında yerə yatır. Çayın o tayındakı atıcıları optika ilə tap.",
+     "radio": "Dəstə sahil yolu ilə irəliləyir. Çayın o tayında pusqu var!"
+    },
+    {
+     "id": "eks",
+     "title": "Qalaya əks-hücum",
+     "obj": "Göy qalaya gələn əks-hücumu dəf et",
+     "type": "defend",
+     "group": 8,
+     "zone": [
+      80,
+      100
+     ],
+     "cp": [
+      78,
+      84,
+      1.5708
+     ],
+     "waves": [
+      4,
+      5,
+      6
+     ],
+     "waveFrom": {
+      "x": 150,
+      "z": 120,
+      "spread": 12,
+      "depth": 12
+     },
+     "target": {
+      "x": 80,
+      "z": 100
+     },
+     "hint": "Düşmən şərqdən gəlir. Qalanın divarlarının arxasında mövqe tut.",
+     "radio": "Kəşfiyyat: şərqdən düşmən piyadası qalaya doğru irəliləyir!"
+    }
+   ],
+   "spawns": {
+    "$fn": "eF"
+   },
+   "vehicles": [],
+   "tod": [
+    9,
+    9,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · QUBADLI",
+    "title": "Göy qala saxlanıldı!",
+    "text": "Snayper dəstəyi ilə kəşfiyyat dəstəsi körpüyə itkisiz çatdı, qalaya gələn əks-hücum dəf edildi."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "$9"
+ },
+ "spawns": {
+  "$fn": "Z9"
+ }
+}

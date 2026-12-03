@@ -3,8 +3,7 @@
 Qayda: işi **fazalarla, hər fazanı tasklarla** edirik (Q3). Hər task: nə edilir → nəticə (fayl/build) → qəbul meyarı.
 Task bitəndə: `[ ]` → `[x]`, tarix, commit; FUNKSIYALAR.md-də uyğun bəndi işarələ; HANDOFF.md-də "Cari vəziyyət"i yenilə.
 
-**Başlama vaxtı:** Faz 0 bitib (bu sənədlər). Faz 1-dən etibarən kodlama **Karantinin cari mərhələsi bitəndən sonra**
-başlayır (Q23) — Faiq "başla" deyəndə.
+**Başlama vaxtı:** Faiq 3 dekabr 2026-da "başla" dedi (Q24): fazalar dayanmadan gedir, hər fazanın sonunda qısa hesabat (Q26).
 
 Rollar: **C** = Claude (hər şeyi edir), **F** = Faiq (asset yükləyir, telefonda test edir, hesab/konsol işləri, qərar verir).
 
@@ -30,31 +29,37 @@ F0 → F1 (ixrac) → F2 (skelet + nüvə + CI) → F3 (qrafika hədəfi: Şuşa
 - [x] T0.3 Paritet siyahısı (FUNKSIYALAR.md), asset siyahısı (ASSETLER.md), köhnə oyun xəritəsi (KOHNE_OYUN.md)
 - [x] T0.4 Bu plan + HANDOFF.md
 
-## Faz 1 — Köhnə oyundan data ixracı (Unity tələb etmir)
+## Faz 1 — Köhnə oyundan data ixracı (Unity tələb etmir) ✅ (3 dekabr 2026, T1.10 Q25-ə görə sonraya)
 Məqsəd: köhnə oyunun bütün rəqəm və planlarını maşın oxuya bilən JSON-a çıxarmaq — 1:1 paritetin təməli.
 Mühit: köhnə repo + `workspace/restore_bq.sh` + Playwright (köhnə HANDOFF "Fresh session setup").
-- [ ] T1.1 İxrac alətinin skeleti `tools/export/` (Node + Playwright): köhnə test səhifəsini açır, xəritəni yükləyir, JSON yazır.
+- [x] T1.1 (3.12) İxrac alətinin skeleti `tools/export/` (Node + Playwright): köhnə test səhifəsini açır, xəritəni yükləyir, JSON yazır.
       Qəbul: `murovdag` üçün boş-olmayan JSON.
-- [ ] T1.2 Xəritə ixracı: heightfield (addım, ölçü), su/çay, yollar, evlər (`__gwRec`: fasad, açılışlar, material, rəng),
+- [x] T1.2 (3.12) Xəritə ixracı: heightfield (addım, ölçü), su/çay, yollar, evlər (`__gwRec`: fasad, açılışlar, material, rəng),
       xüsusi binalar, landmark-lar (ad, fakt az/en, yer), proplar (instanced qatlar), bitki nöqtələri (növ), spawn-lar,
       örtüklər, uzaq dağ halqası parametrləri. 17 kampaniya + `hava mil ter araz xt zr jt at br`.
       Qəbul: hər xəritə üçün JSON + yuxarıdan görünüş PNG (yoxlama üçün), köhnə oyunun xəritəsi ilə üst-üstə düşür.
-- [ ] T1.3 Missiya/mərhələ ixracı: hər xəritənin bütün missiyaları, mərhələ növləri və parametrləri, tod/hava, loadout,
+- [x] T1.3 (3.12) Missiya/mərhələ ixracı: hər xəritənin bütün missiyaları, mərhələ növləri və parametrləri, tod/hava, loadout,
       dəstə, radio mətnləri (az/en), brifinq mətnləri, uğursuzluq mətnləri. Qəbul: 105+ missiyanın hamısı, sayı köhnə
       `qa/sweep.js` ilə eyni.
-- [ ] T1.4 Statistik cədvəllər: silahlar (`PWS`/`PWM` + `__ARMS` + upgrade), texnika (`__TKK`, heli, jet `__JTK`, dron),
+- [x] T1.4 (3.12) Statistik cədvəllər: silahlar (`PWS`/`PWM` + `__ARMS` + upgrade), texnika (`__TKK`, heli, jet `__JTK`, dron),
       düşmənlər (`yg`, rollar, çətinlik çarpanları, `__nbD`, `__lvE`), mağaza qiymətləri, rütbələr (19 + mükafatlar),
       gündəlik (seriya, tapşırıqlar, sandıq), reklam limitləri (`IH`), coin qaydaları. Qəbul: JSON + qısa cədvəl Markdown-da.
-- [ ] T1.5 Mətnlər: bütün UI sətirləri az/en (köhnə `workspace/i18n` + oyundan), radio xətləri + vo açarları, divar adları
+- [x] T1.5 (3.12) Mətnlər: bütün UI sətirləri az/en (köhnə `workspace/i18n` + oyundan), radio xətləri + vo açarları, divar adları
       (`__NAMES`), sprey qliflər (`__GLY`) — Unity-də istifadə üçün.
-- [ ] T1.6 Saxlama açarları: oyunun yazdığı bütün `localStorage` açarları və formatları (köçürmə üçün). Qəbul: siyahı +
+- [x] T1.6 (3.12) Saxlama açarları: oyunun yazdığı bütün `localStorage` açarları və formatları (köçürmə üçün). Qəbul: siyahı +
       nümunə JSON (test hesabından).
-- [ ] T1.7 Sonsuz bölgələr: generatorun PRNG-si və r1…r30 üçün gözlənilən ad/missiya nəticələri (C# portunu yoxlamaq üçün).
-- [ ] T1.8 İstinad kamera nöqtələri: hər xəritədə 4–6 nöqtədən skrinşot (vizual müqayisə üçün) + nöqtələrin koordinatları.
-- [ ] T1.9 Köhnə səslər/VO: `app/src/main/assets/vo/*.mp3` köçürülür; prosedur silah səsləri istinad üçün wav-a dump.
-- [ ] T1.10 **Köçürmə export yeniləməsi** (köhnə WebView oyunu, 2.9.17, versionCode 97): JS → bridge → `filesDir/bq_migrate.json`.
+- [x] T1.7 (3.12) Sonsuz bölgələr: generatorun PRNG-si və r1…r30 üçün gözlənilən ad/missiya nəticələri (C# portunu yoxlamaq üçün).
+- [x] T1.8 (3.12) İstinad kamera nöqtələri: hər xəritədə 4–6 nöqtədən skrinşot (vizual müqayisə üçün) + nöqtələrin koordinatları.
+- [x] T1.9 (3.12) Köhnə səslər/VO: `app/src/main/assets/vo/*.mp3` köçürülür (90 fayl + 256 xətt). Prosedur silah səslərinin wav dump-ı
+      edilmədi: Q20-yə görə yeni real səslər gəlir; istinad lazım olsa T4.13-də `formulas`-dakı `gunshot221` mənbəyindən.
+- [ ] T1.10 **(Q25: Unity hazır olmağa yaxın — Faz 12-də, T12.7 ilə birlikdə)** **Köçürmə export yeniləməsi** (köhnə WebView oyunu, 2.9.17, versionCode 97): JS → bridge → `filesDir/bq_migrate.json`.
       Q7-yə görə donmuş oyuna icazə verilən yeganə funksional dəyişiklik. Faiq Play-ə yükləyir (erkən — çox oyunçu alsın).
       Qəbul: test APK-da fayl yaranır, məzmunu T1.6 ilə uyğundur.
+
+**Faz 1 nəticəsi:** `tools/export/` (Node + Playwright, `run_all.sh`), `data/export/` (formatlar: `data/export/README.md`,
+icmal: `data/export/SUMMARY.md`): 34 xəritə (17 kampaniya + 9 xüsusi + r1–r8), 128 missiya + 34 gecə/snayper variantı,
+762 ev, 1 808 düşmən spawn-u, 200 cədvəl, qayda funksiyalarının mənbəyi, 9 642 mətn cütü, save açarları, 62 analitika hadisəsi,
+r1–r30 generator test vektorları, istinad kadrları + kamera nöqtələri, 90 VO. Dünya ixracı deterministikdir (iki qaçış bayt-bayt eyni).
 
 ## Faz 2 — Unity skeleti, ortaq nüvə, CI, cihaz yoxlaması
 - [ ] T2.1 Minimum Android API yoxlaması: Unity 6.3, Firebase Unity SDK, Google Mobile Ads plugin, Play Games plugin.

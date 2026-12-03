@@ -1,0 +1,326 @@
+{
+ "id": "br",
+ "name": "Döyüş meydanı",
+ "special": true,
+ "br": true,
+ "order": 104,
+ "opTitle": "Son sağ qalan",
+ "spSub": "AÇIQ DÜNYA · 100 DÜŞMƏN",
+ "spOcc": "<div><small>Düşmən</small>100</div><div class=\"lib\"><small>Rejim</small>Açıq dünya</div>",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "—",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2700,
+ "drones": 0,
+ "rpg": 0,
+ "missions": [],
+ "card": [
+  "Açıq dünya",
+  "scope"
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [],
+ "war": {
+  "craters": 40,
+  "wrecks": 4,
+  "burning": 0.15,
+  "ruinFires": 1,
+  "rubble": 40,
+  "burnt": 0.08,
+  "intensity": 0.3
+ },
+ "backdrop": {
+  "y": 26,
+  "k": 1.3
+ },
+ "world": {
+  "minX": -720,
+  "maxX": 720,
+  "minZ": -720,
+  "maxZ": 720
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -1300,
+   "x1": 1300,
+   "z0": -1300,
+   "z1": 1300
+  },
+  "hbounds": {
+   "x0": -780,
+   "x1": 780,
+   "z0": -780,
+   "z1": 780
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#768043",
+   "grassB": "#83854b",
+   "grassC": "#667339",
+   "rockSlope": 0.7,
+   "rockA": "#8a837a",
+   "rockB": "#69635c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "merkez",
+   "name": "Qəsəbə",
+   "x": 0,
+   "z": 0,
+   "r": 78,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "cinarli",
+   "name": "Çinarlı",
+   "x": -430,
+   "z": -390,
+   "r": 56,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "dasbulaq",
+   "name": "Daşbulaq",
+   "x": 110,
+   "z": -480,
+   "r": 50,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "qizilkend",
+   "name": "Qızılkənd",
+   "x": 440,
+   "z": -300,
+   "r": 56,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "baglipeye",
+   "name": "Bağlıpəyə",
+   "x": -470,
+   "z": 70,
+   "r": 50,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "goytepe",
+   "name": "Göytəpə",
+   "x": 430,
+   "z": 130,
+   "r": 50,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "yuxarioba",
+   "name": "Yuxarı Oba",
+   "x": -260,
+   "z": 440,
+   "r": 46,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "caybasar",
+   "name": "Çaybasar",
+   "x": 190,
+   "z": 440,
+   "r": 56,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "dagkend",
+   "name": "Dağkənd",
+   "x": -170,
+   "z": -130,
+   "r": 40,
+   "h": 14,
+   "text": "Döyüş meydanında yaşayış məntəqəsi: evlərə gir, sursat tap."
+  },
+  {
+   "id": "baza",
+   "name": "Hərbi baza",
+   "x": 300,
+   "z": -60,
+   "r": 50,
+   "h": 12,
+   "text": "Tərk edilmiş hərbi baza: sursat qutuları və çadırlar."
+  },
+  {
+   "id": "ferma",
+   "name": "Ferma",
+   "x": -120,
+   "z": 250,
+   "r": 28,
+   "h": 9,
+   "text": "Uçulmuş ferma."
+  }
+ ],
+ "villages": [
+  {
+   "id": "merkez",
+   "n": "Qəsəbə",
+   "x": 0,
+   "z": 0,
+   "r": 78,
+   "k": 26,
+   "fl": 3
+  },
+  {
+   "id": "cinarli",
+   "n": "Çinarlı",
+   "x": -430,
+   "z": -390,
+   "r": 56,
+   "k": 14,
+   "fl": 2
+  },
+  {
+   "id": "dasbulaq",
+   "n": "Daşbulaq",
+   "x": 110,
+   "z": -480,
+   "r": 50,
+   "k": 12,
+   "fl": 2
+  },
+  {
+   "id": "qizilkend",
+   "n": "Qızılkənd",
+   "x": 440,
+   "z": -300,
+   "r": 56,
+   "k": 14,
+   "fl": 2
+  },
+  {
+   "id": "baglipeye",
+   "n": "Bağlıpəyə",
+   "x": -470,
+   "z": 70,
+   "r": 50,
+   "k": 12,
+   "fl": 2
+  },
+  {
+   "id": "goytepe",
+   "n": "Göytəpə",
+   "x": 430,
+   "z": 130,
+   "r": 50,
+   "k": 12,
+   "fl": 2
+  },
+  {
+   "id": "yuxarioba",
+   "n": "Yuxarı Oba",
+   "x": -260,
+   "z": 440,
+   "r": 46,
+   "k": 10,
+   "fl": 1
+  },
+  {
+   "id": "caybasar",
+   "n": "Çaybasar",
+   "x": 190,
+   "z": 440,
+   "r": 56,
+   "k": 14,
+   "fl": 2
+  },
+  {
+   "id": "dagkend",
+   "n": "Dağkənd",
+   "x": -170,
+   "z": -130,
+   "r": 40,
+   "k": 9,
+   "fl": 2
+  }
+ ],
+ "brBase": {
+  "x": 300,
+  "z": -60
+ },
+ "brFarm": {
+  "x": -120,
+  "z": 250
+ },
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "brief": "Açıq dünya. 1,4 × 1,4 km-lik ərazidə 100 düşmən var. Xəritənin təsadüfi bir yerindən başlayırsan. Zona vaxtaşırı daralır — ağ dairədən kənarda can azalır, düşmənlər də zonaya çəkilir. Evlərə gir, sursat və zireh tap. Göydən paraşütlə düşən hava yükündə mağazada olmayan silahlar var: AWM snayper tüfəngi və M249 pulemyotu. Hamısı ölüb sən sağ qalanda qalib gəlirsən.",
+ "facts": [
+  "Zona daralmazdan əvvəl xəritədə növbəti dairə göstərilir — vaxtında içəri keç.",
+  "Hava yükünün üstündə qırmızı işıq sütunu yanır; onu uzaqdan görmək olur."
+ ],
+ "start": {
+  "x": 0,
+  "z": -60,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "br",
+   "br": 1,
+   "title": "Son sağ qalan",
+   "obj": "Zonada qal və bütün düşmənləri məhv et"
+  }
+ ],
+ "tod": [
+  7
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": 0,
+  "z": -120,
+  "r": 260,
+  "h": 110,
+  "look": [
+   0,
+   10,
+   0
+  ]
+ },
+ "victory": {
+  "eyebrow": "DÖYÜŞ MEYDANI",
+  "title": "Son sağ qalan sənsən!",
+  "text": ""
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ }
+}

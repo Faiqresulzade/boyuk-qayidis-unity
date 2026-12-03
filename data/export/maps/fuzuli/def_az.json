@@ -1,0 +1,778 @@
+{
+ "id": "fuzuli",
+ "name": "Füzuli",
+ "order": 8,
+ "date": "17 oktyabr 2020",
+ "day": 21,
+ "coords": "39.60°N 47.14°E",
+ "occupied": "23 avqust 1993",
+ "liberated": "17 oktyabr 2020",
+ "seed": 1017,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "tank1",
+   "type": "tank",
+   "x": -20,
+   "z": -35,
+   "yaw": -1.5708,
+   "group": 4,
+   "path": [
+    [
+     10,
+     -35
+    ],
+    [
+     10,
+     -65
+    ],
+    [
+     -20,
+     -65
+    ],
+    [
+     -20,
+     -35
+    ]
+   ],
+   "target": true
+  },
+  {
+   "key": "qrad1",
+   "type": "grad",
+   "x": 95,
+   "z": -112,
+   "yaw": 2.6,
+   "group": 0,
+   "target": true
+  },
+  {
+   "key": "qrad2",
+   "type": "grad",
+   "x": 112,
+   "z": -100,
+   "yaw": 2.4,
+   "group": 0,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 120,
+  "wrecks": 9,
+  "burning": 0.6,
+  "ruinFires": 4,
+  "rubble": 70,
+  "burnt": 0.3,
+  "intensity": 0.8
+ },
+ "world": {
+  "minX": -150,
+  "maxX": 150,
+  "minZ": -150,
+  "maxZ": 185
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -190,
+   "x1": 190,
+   "z0": -190,
+   "z1": 190
+  },
+  "height": {
+   "$fn": "S9"
+  },
+  "palette": {
+   "grassA": "#8b8452",
+   "grassB": "#9b9060",
+   "grassC": "#78794a"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "BS"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "xett",
+   "name": "Keçmiş təmas xətti",
+   "x": 0,
+   "z": 66,
+   "r": 24,
+   "h": 6,
+   "text": "İşğal illərində Füzuli rayonunun ərazisindən təmas xətti keçirdi. Düşmən bu xətti səngər, bunker və mina sahələri ilə möhkəmləndirmişdi."
+  },
+  {
+   "id": "mireli",
+   "name": "Mir Əli türbəsi",
+   "x": -105,
+   "z": 5,
+   "r": 16,
+   "h": 14,
+   "text": "XIV əsrə aid qülləvari türbə. Aşağı Veysəlli kəndində yerləşir, altında sərdabəsi var."
+  },
+  {
+   "id": "qargabazar",
+   "name": "Qarğabazar karvansarası",
+   "x": 100,
+   "z": -42,
+   "r": 22,
+   "h": 12,
+   "text": "1681-ci ildə tikilib. Ölçüləri təxminən 23,7 × 34,7 metrdir; tacirlər üçün otaqları və iri dəvə tövlələri var."
+  },
+  {
+   "id": "fuzuli",
+   "name": "Füzuli şəhəri",
+   "x": 25,
+   "z": -60,
+   "r": 34,
+   "h": 12,
+   "text": "Füzuli 23 avqust 1993-cü ildə işğal edildi. İşğal illərində şəhər dağıdılaraq «xəyal şəhər»ə çevrildi. 17 oktyabr 2020-ci ildə azad edildi."
+  },
+  {
+   "id": "haciel",
+   "name": "Hacı Ələkbər məscidi",
+   "x": -5,
+   "z": -82,
+   "r": 16,
+   "h": 15,
+   "text": "1889–1890-cı illərdə tikilib. Memarı Kərbəlayi Səfixan Qarabağidir — Şuşadakı Yuxarı Gövhər Ağa və Saatlı məscidlərinin də memarı."
+  }
+ ],
+ "brief": "Müharibənin 21-ci günü. Bölmələr cənubdan, uzun illər mövcud olmuş təmas xəttini yararaq irəliləyir. Füzuli şəhəri işğal illərində tamamilə dağıdılıb. Mina sahəsini keç, səngərləri yar, Mir Əli türbəsini və Qarğabazar karvansarasını götür, «Qrad» qurğularını PUA ilə məhv et, sonra tankın qoruduğu meydanda — Hacı Ələkbər məscidinin önündə bayraq sanc. Xəritə rayonun məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Füzuli 23 avqust 1993-cü ildə işğal edildi; işğal illərində şəhər dağıdılaraq «xəyal şəhər»ə çevrildi.",
+  "Füzuli 17 oktyabr 2020-ci ildə — müharibənin 21-ci günündə azad edildi.",
+  "Füzuli Beynəlxalq Hava Limanı 26 oktyabr 2021-ci ildə açıldı — azad edilmiş torpaqlarda ilk hava limanı."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 70,
+    "z": 110,
+    "text": "Füzuli şəhəri əvvəllər Qaryagin adlanırdı; 1959-cu ildə böyük şair Məhəmməd Füzulinin adı verildi."
+   },
+   {
+    "x": 118,
+    "z": -10,
+    "text": "Qarğabazar karvansarası 1681-ci ildə tikilib; ölçüləri təxminən 23,7 × 34,7 metrdir."
+   },
+   {
+    "x": 85,
+    "z": -70,
+    "text": "Qarğabazar kəndindəki Hacı Qiyasəddin məscidi 1683–1684-cü illərə aiddir."
+   },
+   {
+    "x": -128,
+    "z": -20,
+    "text": "Mir Əli türbəsi XIV əsrə aiddir və Aşağı Veysəlli kəndində yerləşir."
+   },
+   {
+    "x": -30,
+    "z": -118,
+    "text": "Füzuli Beynəlxalq Hava Limanı 26 oktyabr 2021-ci ildə açıldı."
+   }
+  ]
+ },
+ "start": {
+  "x": 25,
+  "z": 172,
+  "yaw": 0.12
+ },
+ "stages": [
+  {
+   "id": "mina",
+   "title": "Mina sahəsi",
+   "obj": "Təmas xəttinin önündəki mina sahəsini keç",
+   "type": "minefield",
+   "zone": {
+    "x0": -70,
+    "x1": 90,
+    "z0": 96,
+    "z1": 130
+   },
+   "exit": {
+    "x": 10,
+    "z": 91,
+    "r": 6
+   },
+   "mines": 44,
+   "cp": [
+    10,
+    90,
+    0
+   ],
+   "hint": "Təmas xəttinin önü minalanıb. Çömbəlib yavaş get — minalar görünəcək. Səngərdəki gözətçilər hələ səni görməyib.",
+   "radio": "Təmas xəttinin önü sıx minalanıb. Gözətçilər oyaqdır — səs salma.",
+   "done": "İşğaldan azad edilmiş ərazilər minalarla ciddi çirklənib; minatəmizləmə işlərini ANAMA aparır."
+  },
+  {
+   "id": "xett",
+   "title": "Keçmiş təmas xətti",
+   "obj": "Müdafiə xəttindəki səngərləri yar",
+   "group": 1,
+   "zone": [
+    0,
+    62
+   ],
+   "flagAt": [
+    6,
+    56
+   ],
+   "cp": [
+    10,
+    52,
+    0
+   ],
+   "hint": "Səngər xəttində pulemyot var. Qumbaranı səngərin içinə at."
+  },
+  {
+   "id": "mireli",
+   "title": "Mir Əli türbəsi",
+   "obj": "Türbənin ətrafını təmizlə",
+   "group": 2,
+   "zone": [
+    -105,
+    5
+   ],
+   "flagAt": [
+    -97,
+    13
+   ],
+   "cp": [
+    -91,
+    17,
+    -0.8
+   ]
+  },
+  {
+   "id": "qargabazar",
+   "title": "Qarğabazar karvansarası",
+   "obj": "Karvansaranı və həyətini təmizlə",
+   "group": 3,
+   "zone": [
+    100,
+    -36
+   ],
+   "flagAt": [
+    92,
+    -20
+   ],
+   "cp": [
+    86,
+    -14,
+    1.2
+   ],
+   "hint": "Karvansaranın divarında snayper var. Divarların kölgəsi ilə yaxınlaş."
+  },
+  {
+   "id": "qrad",
+   "title": "«Qrad» qurğuları",
+   "obj": "Mövqelərimizi atəşə tutan «Qrad» qurğularını məhv et",
+   "type": "destroy",
+   "targets": [
+    "qrad1",
+    "qrad2"
+   ],
+   "timer": 240,
+   "drone": 1,
+   "cp": [
+    70,
+    -60,
+    -0.6
+   ],
+   "hint": "PUA zərbəsi çağır (B / «PUA» düyməsi): dron kamerasında hədəfi seç və zərbə endir. Yaxında partlayıcı da qoymaq olar.",
+   "radio": "Düşmənin «Qrad» qurğuları yaşayış məntəqələrini atəşə tutur. PUA zərbəsi sənin ixtiyarındadır!",
+   "done": "Vətən müharibəsində PUA-lar düşmən texnikasına və hava hücumundan müdafiə vasitələrinə qarşı geniş istifadə olundu.",
+   "failText": "«Qrad» qurğuları yeni yaylım atəşi açdı. Yenidən cəhd et."
+  },
+  {
+   "id": "merkez",
+   "title": "Hacı Ələkbər məscidi",
+   "obj": "Meydanı təmizlə, tankı məhv et",
+   "type": "raise",
+   "flag": {
+    "x": -5,
+    "z": -52
+   },
+   "group": 4,
+   "zone": [
+    -5,
+    -58
+   ],
+   "targets": [
+    "tank1"
+   ],
+   "hint": "Meydanın ətrafında düşmən tankı var. Qumbaraatanla yandan və ya arxadan vur — 3 raket lazımdır.",
+   "radio": "Mərkəzdə düşmən tankı! Piyada onu örtür — əvvəlcə tankı vur.",
+   "cp": [
+    1,
+    -36,
+    0
+   ],
+   "raisedBanner": [
+    "FÜZULİ AZADDIR",
+    "17 oktyabr 2020 · müharibənin 21-ci günü"
+   ]
+  }
+ ],
+ "tod": [
+  9,
+  8,
+  8,
+  10,
+  10,
+  12,
+  12
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": -40,
+  "r": 150,
+  "h": 70,
+  "look": [
+   0,
+   20,
+   -50
+  ]
+ },
+ "victory": {
+  "eyebrow": "17 OKTYABR 2020",
+  "title": "Füzuli azad edildi!",
+  "text": "Füzuli 27 illik işğaldan sonra azad edildi. Bir il sonra burada azad edilmiş torpaqlarda ilk hava limanı açıldı."
+ },
+ "missions": [
+  {
+   "id": "qrad",
+   "title": "«Qrad» ovu",
+   "scenario": true,
+   "brief": "Ssenari. Düşmənin «Qrad» qurğuları cəbhə xəttini və yaşayış məntəqələrini atəşə tutur. Qərbdən — Mir Əli türbəsi tərəfdən gir: türbəni təmizlə, oradan qurğuların yerini müəyyənləşdir, onları PUA zərbələri ilə məhv et, karvansaranı götür və düşmənin əks-hücumunu dəf et.",
+   "start": {
+    "x": -138,
+    "z": 132,
+    "yaw": -0.2542
+   },
+   "stages": [
+    {
+     "id": "mireli",
+     "title": "Mir Əli türbəsi",
+     "obj": "Türbənin ətrafını təmizlə",
+     "group": 2,
+     "zone": [
+      -105,
+      5
+     ],
+     "flagAt": [
+      -97,
+      13
+     ],
+     "cp": [
+      -99,
+      23,
+      3.1416
+     ],
+     "hint": "Qurumuş bağların arasından yaxınlaş. Türbənin ətrafında pusqu ola bilər."
+    },
+    {
+     "id": "kesfiyyat",
+     "title": "Hədəf kəşfiyyatı",
+     "obj": "Türbənin yanında [F] basıb saxla — «Qrad» mövqelərini müşahidə et",
+     "type": "recon",
+     "at": {
+      "x": -99,
+      "z": -9
+     },
+     "reveal": [
+      3,
+      5,
+      6
+     ],
+     "revealFor": 150,
+     "cp": [
+      -99,
+      -5,
+      -2.2
+     ],
+     "radio": "Qurğuların koordinatlarını müəyyənləşdir — PUA operatorları hazırdır."
+    },
+    {
+     "id": "qrad",
+     "title": "«Qrad» qurğuları",
+     "obj": "Şəhərin şimal-şərqindəki üç «Qrad» qurğusunu məhv et",
+     "type": "destroy",
+     "targets": [
+      "qrad1",
+      "qrad2",
+      "qrad3"
+     ],
+     "timer": 300,
+     "drone": 2,
+     "cp": [
+      -99,
+      -5,
+      -2.2
+     ],
+     "hint": "PUA zərbəsi çağır (B / «PUA» düyməsi). Zərbələr azdırsa, qalanını yaxından — partlayıcı və ya qumbaraatanla.",
+     "radio": "«Qrad»lar yenidən yaylım atəşinə hazırlaşır. PUA zərbələri sənin ixtiyarındadır!",
+     "failText": "«Qrad» qurğuları yeni yaylım atəşi açdı. Yenidən cəhd et."
+    },
+    {
+     "id": "qargabazar",
+     "title": "Qarğabazar karvansarası",
+     "obj": "Karvansaranı və həyətini təmizlə",
+     "group": 3,
+     "zone": [
+      100,
+      -36
+     ],
+     "flagAt": [
+      92,
+      -20
+     ],
+     "cp": [
+      86,
+      -14,
+      1.2
+     ],
+     "hint": "Karvansaranın divarında snayper var. Divarların kölgəsi ilə yaxınlaş."
+    },
+    {
+     "id": "eks",
+     "title": "Əks-hücum",
+     "obj": "Şimaldan gələn əks-hücumu dəf et — karvansaranı saxla",
+     "type": "defend",
+     "group": 4,
+     "zone": [
+      100,
+      -42
+     ],
+     "cp": [
+      86,
+      -14,
+      3.1416
+     ],
+     "waves": [
+      4,
+      5
+     ],
+     "waveFrom": {
+      "x": 105,
+      "z": -128,
+      "spread": 12,
+      "depth": 8
+     },
+     "target": {
+      "x": 100,
+      "z": -42
+     },
+     "hint": "Düşmən şimaldan gəlir. Karvansaranın divarları yaxşı sığınacaqdır."
+    }
+   ],
+   "spawns": {
+    "$fn": "C9"
+   },
+   "drones": 0,
+   "vehicles": [
+    {
+     "key": "qrad1",
+     "type": "grad",
+     "x": 95,
+     "z": -112,
+     "yaw": 2.6,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "qrad2",
+     "type": "grad",
+     "x": 112,
+     "z": -100,
+     "yaw": 2.4,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "qrad3",
+     "type": "grad",
+     "x": 128,
+     "z": -122,
+     "yaw": 2.2,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    10,
+    10,
+    10,
+    10,
+    12,
+    12
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · FÜZULİ",
+    "title": "«Qrad»lar susduruldu!",
+    "text": "Üç «Qrad» qurğusu PUA zərbələri ilə məhv edildi, karvansara saxlanıldı. Vətən müharibəsində PUA-lar düşmən texnikasına qarşı geniş istifadə olundu."
+   }
+  },
+  {
+   "id": "karvan",
+   "title": "Karvansaradan snayper",
+   "scenario": true,
+   "brief": "Ssenari. Kəşfiyyat dəstəsi şəhərə cənub-şərqdən — açıq düzənlikdən daxil olmalıdır. Əvvəlcə təpədəki Qarğabazar karvansarasını götür, sonra onun divarından PSO-1 optikalı avtomatla dəstəni qoru: şəhərin şərq kənarındakı xarabalıqlar və çöldəki kraterlər pusqudur. Dəstə şəhərə çatandan sonra yaxınlıqdakı iki «Qrad» qurğusunu vaxtında məhv et.",
+   "start": {
+    "x": 140,
+    "z": 150,
+    "yaw": 0.2054
+   },
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "stages": [
+    {
+     "id": "karvansara",
+     "title": "Qarğabazar karvansarası",
+     "obj": "Karvansaranı və həyətini təmizlə",
+     "group": 3,
+     "zone": [
+      100,
+      -36
+     ],
+     "flagAt": [
+      92,
+      -20
+     ],
+     "cp": [
+      86,
+      -14,
+      1.2
+     ],
+     "hint": "Karvansaranın divarında snayper var. Avtomatında PSO-1 optikası var — uzaqdan vur.",
+     "radio": "Dəstə düzənliyə çıxır. Karvansaranı götür — oradan şəhərin şərq kənarı ovuc içindədir."
+    },
+    {
+     "id": "kenar",
+     "title": "Şəhərin kənarı",
+     "obj": "Karvansaradan kəşfiyyat dəstəsini şəhərin kənarına qədər qoru",
+     "type": "overwatch",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      88,
+      -22,
+      2.7367
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        134,
+        110
+       ],
+       [
+        108,
+        88
+       ],
+       [
+        86,
+        76
+       ],
+       [
+        83,
+        62
+       ],
+       [
+        82,
+        40
+       ],
+       [
+        80,
+        18
+       ]
+      ],
+      "speed": 2.2,
+      "hp": 100
+     },
+     "hint": "Dəstə atəş altında yerə yatır. Xarabalıqlardakı atıcıları optika ilə tap.",
+     "radio": "Dəstə hərəkətə başladı. Xarabalıqlarda pulemyot var!"
+    },
+    {
+     "id": "qrad",
+     "title": "«Qrad» qurğuları",
+     "obj": "Karvansaranın şimalındakı iki «Qrad» qurğusunu məhv et",
+     "type": "destroy",
+     "targets": [
+      "qrad1",
+      "qrad2"
+     ],
+     "timer": 220,
+     "drone": 1,
+     "cp": [
+      86,
+      -14,
+      3.1416
+     ],
+     "hint": "PUA zərbəsi (B), qumbaraatan və ya yanında [F] — partlayıcı.",
+     "radio": "«Qrad»lar yaylıma hazırlaşır — dəstə hədəfdədir! Onları tez məhv et.",
+     "failText": "«Qrad»lar yaylım atdı — dəstə ağır itki verdi. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "I9"
+   },
+   "vehicles": [
+    {
+     "key": "qrad1",
+     "type": "grad",
+     "x": 95,
+     "z": -112,
+     "yaw": 2.6,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "qrad2",
+     "type": "grad",
+     "x": 116,
+     "z": -98,
+     "yaw": 2.3,
+     "group": 5,
+     "target": true
+    }
+   ],
+   "tod": [
+    10,
+    10,
+    12
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · FÜZULİ",
+    "title": "Dəstə şəhərə çatdı!",
+    "text": "Karvansaradan snayper dəstəyi ilə kəşfiyyat dəstəsi şəhərin kənarına itkisiz çatdı, «Qrad» qurğuları məhv edildi."
+   }
+  },
+  {
+   "id": "xett",
+   "title": "Gecə: təmas xətti",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Kəşfiyyat-təxribat qrupu keçmiş təmas xəttini keçir. Mina sahəsindən ehtiyatla keç, xətdəki müşahidə postunu səssiz götür, şəhərin cənub-qərbindəki sursat anbarını partlat və Mir Əli türbəsi tərəfə geri çəkil. Aşkar olunsan, meydandakı dəstə köməyə gələcək. Bu missiyada avtomatın lüləsində səsboğucu var.",
+   "start": {
+    "x": 25,
+    "z": 172,
+    "yaw": 0.12
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "mina",
+     "title": "Mina sahəsi",
+     "obj": "Təmas xəttinin önündəki mina sahəsini keç",
+     "type": "minefield",
+     "zone": {
+      "x0": -70,
+      "x1": 90,
+      "z0": 96,
+      "z1": 130
+     },
+     "exit": {
+      "x": 10,
+      "z": 91,
+      "r": 6
+     },
+     "mines": 44,
+     "cp": [
+      10,
+      140,
+      3.1416
+     ],
+     "hint": "Çömbəl və yavaş get — yaxındakı minalar görünəcək. Gecədir: post səni uzaqdan görmür.",
+     "radio": "Sapyorlar keçid açmayıb. Mina sahəsini özün keç."
+    },
+    {
+     "id": "post",
+     "title": "Müşahidə postu",
+     "obj": "Təmas xəttindəki postu səssiz götür",
+     "group": 1,
+     "zone": [
+      -24,
+      58
+     ],
+     "flagAt": [
+      -12,
+      72
+     ],
+     "cp": [
+      10,
+      88,
+      3.1416
+     ],
+     "hint": "Xəndəyin gediş yerləri var — oradan keç. Pulemyotçunu birinci zərərsizləşdir."
+    },
+    {
+     "id": "anbar",
+     "title": "Sursat anbarı",
+     "obj": "Şəhərin cənub-qərbindəki anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -50,
+      "z": -38
+     },
+     "atYaw": 0.1,
+     "group": 2,
+     "alarm": {
+      "group": 4,
+      "hint": "Həyəcan! Meydandakı dəstə köməyə gəlir."
+     },
+     "fuse": 8,
+     "exit": {
+      "x": -100,
+      "z": 34,
+      "r": 8
+     },
+     "exitObj": "Mir Əli türbəsi tərəfə çəkil",
+     "exitHint": "Anbar partladı! Cənub-qərbə — türbə tərəfə çəkil.",
+     "cp": [
+      -12,
+      72,
+      0.3326
+     ],
+     "hint": "Keşikçilərin patrul yolunu izlə. Anbar küçənin kəsişməsindədir.",
+     "radio": "Anbar şəhərin cənub-qərb məhəlləsindədir. Aşkar olunma."
+    }
+   ],
+   "spawns": {
+    "$fn": "D9"
+   },
+   "vehicles": [],
+   "tod": [
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · FÜZULİ",
+    "title": "Anbar məhv edildi!",
+    "text": "Kəşfiyyat-təxribat qrupu təmas xəttini keçdi və şəhərdəki sursat anbarını məhv etdi."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "R9"
+ }
+}

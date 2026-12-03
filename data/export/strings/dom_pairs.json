@@ -1,0 +1,1462 @@
+{
+ "title:0": {
+  "az": "Böyük Qayıdış",
+  "en": "Böyük Qayıdış"
+ },
+ "#obj-stage": {
+  "az": "Mərhələ 1 / 7",
+  "en": "Stage 1 / 7"
+ },
+ "#obj-title": {
+  "az": "—",
+  "en": "—"
+ },
+ "#spotted": {
+  "az": "AŞKAR EDİLDİN",
+  "en": "YOU'VE BEEN SPOTTED"
+ },
+ "#mmkey": {
+  "az": "xəritə",
+  "en": "map"
+ },
+ "#mmkey>kbd:0": {
+  "az": "M",
+  "en": "M"
+ },
+ "#health>div:1>span:0": {
+  "az": "Sağlamlıq",
+  "en": "Health"
+ },
+ "#hp-num": {
+  "az": "100",
+  "en": "100"
+ },
+ "#w-name": {
+  "az": "AK-74M",
+  "en": "AK-74M"
+ },
+ "#w-mag": {
+  "az": "30",
+  "en": "30"
+ },
+ "#w-res": {
+  "az": "150",
+  "en": "150"
+ },
+ "#w-gren": {
+  "az": "●●●",
+  "en": "●●●"
+ },
+ "#w-smoke": {
+  "az": "●●",
+  "en": "●●"
+ },
+ "#w-drone": {
+  "az": "PUA zərbəsi",
+  "en": "UAV strike"
+ },
+ "#w-drone>kbd:0": {
+  "az": "B",
+  "en": "B"
+ },
+ "#w-drone>b:1": {
+  "az": "×1",
+  "en": "×1"
+ },
+ "#radio>small:0": {
+  "az": "Qərargah · rabitə",
+  "en": "HQ · radio"
+ },
+ "#lockwarn": {
+  "az": "Siçan kilidi bu pəncərədə işləmir: baxmaq üçün siçanı hərəkət etdir, ekranın kənarına yaxınlaşanda dönəcək. Ən yaxşı nəticə üçün oyunu yeni vərəqdə aç.",
+  "en": "Mouse lock doesn't work in this window: move the mouse to look around, and you'll turn when it nears the edge of the screen. For best results, open the game in a new tab."
+ },
+ "#airbar>b:0": {
+  "az": "Helikopter",
+  "en": "Helicopter"
+ },
+ "#drone-warn": {
+  "az": "ÇOX YAXIN — ÖZ MÖVQEYİN",
+  "en": "TOO CLOSE — YOUR OWN POSITION"
+ },
+ "#droneui>div:4": {
+  "az": "Siçan — hədəfi sürüşdür · Sol düymə — zərbə · — çıx",
+  "en": "Mouse — move target · Left button — strike · — exit"
+ },
+ "#droneui>div:4>kbd:0": {
+  "az": "B",
+  "en": "B"
+ },
+ "#drone-cancel": {
+  "az": "Ləğv et",
+  "en": "Cancel"
+ },
+ "#drone-fire": {
+  "az": "Zərbə",
+  "en": "Strike"
+ },
+ "#autorun>span:1": {
+  "az": "AVTO-QAÇIŞ",
+  "en": "AUTO-RUN"
+ },
+ "#tb-pause@aria-label": {
+  "az": "Fasilə",
+  "en": "Pause"
+ },
+ "#tb-map@aria-label": {
+  "az": "Xəritə",
+  "en": "Map"
+ },
+ "#tb-drone@aria-label": {
+  "az": "PUA zərbəsi",
+  "en": "UAV strike"
+ },
+ "#tb-drone>b:1": {
+  "az": "1",
+  "en": "1"
+ },
+ "#tb-bag@aria-label": {
+  "az": "Çanta",
+  "en": "Bag"
+ },
+ "#tb-fireL@aria-label": {
+  "az": "Atəş (sol)",
+  "en": "Fire (left)"
+ },
+ "#tb-peekL@aria-label": {
+  "az": "Sola əyil",
+  "en": "Lean left"
+ },
+ "#tb-peekR@aria-label": {
+  "az": "Sağa əyil",
+  "en": "Lean right"
+ },
+ "#tb-fire@aria-label": {
+  "az": "Atəş",
+  "en": "Fire"
+ },
+ "#tb-ads@aria-label": {
+  "az": "Nişan al",
+  "en": "Aim"
+ },
+ "#tb-jump@aria-label": {
+  "az": "Tullan",
+  "en": "Jump"
+ },
+ "#tb-crouch@aria-label": {
+  "az": "Çömbəl",
+  "en": "Crouch"
+ },
+ "#tb-prone@aria-label": {
+  "az": "Uzan",
+  "en": "Prone"
+ },
+ "#tb-reload@aria-label": {
+  "az": "Doldur",
+  "en": "Reload"
+ },
+ "#tb-gren@aria-label": {
+  "az": "Qumbara (basıb saxla — seç)",
+  "en": "Grenade (hold — choose)"
+ },
+ "#tb-gren>b:1": {
+  "az": "3",
+  "en": "3"
+ },
+ "#tb-gback@aria-label": {
+  "az": "Qumbaranı geri qoy",
+  "en": "Put the grenade back"
+ },
+ "#gwheel>div:0>b:1": {
+  "az": "3",
+  "en": "3"
+ },
+ "#gwheel>div:0>em:2": {
+  "az": "Qəlpəli",
+  "en": "Frag"
+ },
+ "#gwheel>div:1>b:1": {
+  "az": "2",
+  "en": "2"
+ },
+ "#gwheel>div:1>em:2": {
+  "az": "Tüstü",
+  "en": "Smoke"
+ },
+ "#tb-knife@aria-label": {
+  "az": "Bıçaq",
+  "en": "Knife"
+ },
+ "#slots>button:0@aria-label": {
+  "az": "AK-74M",
+  "en": "AK-74M"
+ },
+ "#slots>button:1@aria-label": {
+  "az": "Tapança",
+  "en": "Pistol"
+ },
+ "#slots>button:2@aria-label": {
+  "az": "RPG-7",
+  "en": "RPG-7"
+ },
+ "#slots>button:3@aria-label": {
+  "az": "PZRK",
+  "en": "MANPADS"
+ },
+ "#tb-note@aria-label": {
+  "az": "Tarix jurnalı",
+  "en": "History journal"
+ },
+ "#tb-obj@aria-label": {
+  "az": "Tapşırıq",
+  "en": "Objective"
+ },
+ "#l-name": {
+  "az": "Düyməni seç və sürüklə",
+  "en": "Select a button and drag it"
+ },
+ "#ltools>label:1": {
+  "az": "Ölçü",
+  "en": "Size"
+ },
+ "#v-lsize": {
+  "az": "100%",
+  "en": "100%"
+ },
+ "#ltools>label:2": {
+  "az": "Görünmə",
+  "en": "Opacity"
+ },
+ "#v-lop": {
+  "az": "100%",
+  "en": "100%"
+ },
+ "#l-reset": {
+  "az": "Sıfırla",
+  "en": "Reset"
+ },
+ "#l-cancel": {
+  "az": "Ləğv et",
+  "en": "Cancel"
+ },
+ "#l-save": {
+  "az": "Yadda saxla",
+  "en": "Save"
+ },
+ "#rotate>div:0": {
+  "az": "Oynamaq üçün telefonu üfüqi vəziyyətə çevir",
+  "en": "Rotate your phone to landscape to play"
+ },
+ "#rotate>div:0>b:0": {
+  "az": "⟳",
+  "en": "⟳"
+ },
+ "#s-loading>div:0": {
+  "az": "Böyük Qayıdış",
+  "en": "Böyük Qayıdış"
+ },
+ "#load-text": {
+  "az": "Hazırdır",
+  "en": "Ready"
+ },
+ "#load-fact": {
+  "az": "Murovdağ silsiləsinin ən hündür zirvəsi Gamış dağıdır (3724 m).",
+  "en": "Visual and fire control over the Vardenis–Aghdara road was established from Murov peak, restricting the enemy's supplies."
+ },
+ "#s-menu>div:0>div:0>div:0>b:0": {
+  "az": "Böyük Qayıdış",
+  "en": "The Great Return"
+ },
+ "#s-menu>div:0>div:0>div:0>small:1": {
+  "az": "44 günlük Vətən müharibəsi · 2020",
+  "en": "44-day Patriotic War · 2020"
+ },
+ "#s-menu>div:0>div:0>div:1>button:0": {
+  "az": "Oyna",
+  "en": "Play"
+ },
+ "#s-menu>div:0>div:0>div:1>button:1": {
+  "az": "Əməliyyatlar",
+  "en": "Operations"
+ },
+ "#s-menu>div:0>div:0>div:1>button:2": {
+  "az": "Onlayn",
+  "en": "Online"
+ },
+ "#s-menu>div:0>div:0>div:1>button:3": {
+  "az": "Mağaza",
+  "en": "Shop"
+ },
+ "#s-menu>div:0>div:0>div:1>button:4": {
+  "az": "Reytinq",
+  "en": "Ranking"
+ },
+ "#menu-coins": {
+  "az": "999 999",
+  "en": "999 999"
+ },
+ "#s-menu>div:0>div:0>div:2>button:1@title": {
+  "az": "Nəzarət",
+  "en": "Controls"
+ },
+ "#s-menu>div:0>div:0>div:2>button:1@aria-label": {
+  "az": "Nəzarət",
+  "en": "Controls"
+ },
+ "#s-menu>div:0>div:0>div:2>button:2@title": {
+  "az": "Parametrlər",
+  "en": "Settings"
+ },
+ "#s-menu>div:0>div:0>div:2>button:2@aria-label": {
+  "az": "Parametrlər",
+  "en": "Settings"
+ },
+ "#s-menu>div:0>div:1": {
+  "az": "44 günlük Vətən müharibəsi · 2020",
+  "en": "44-day Patriotic War · 2020"
+ },
+ "#s-menu>div:0>h1:3>span:0": {
+  "az": "Böyük",
+  "en": "The Great"
+ },
+ "#s-menu>div:0>h1:3>span:1": {
+  "az": "Qayıdış",
+  "en": "Return"
+ },
+ "#s-menu>div:0>p:4": {
+  "az": "Rayonları azad edildikləri ardıcıllıqla — Cəbrayıldan Şuşaya qədər bir-bir azad et. Dəstə halında döyüşən düşmən, tanklar və «Qrad»lar, mina sahələri, PUA zərbələri — hər xəritədə isə rayonun məşhur yerləri və tarixi faktlar.",
+  "en": "Liberate the districts one by one in the order they were freed — from Jabrayil to Shusha. Enemies that fight as squads, tanks and Grad rockets, minefields, UAV strikes — and on every map, the district's famous places and historical facts."
+ },
+ "#b-shop": {
+  "az": "Mağaza",
+  "en": "Shop"
+ },
+ "#b-shop>small:0": {
+  "az": "Silah al, upgrade et",
+  "en": "Buy and upgrade weapons"
+ },
+ "#b-lb": {
+  "az": "Reytinq",
+  "en": "Leaderboards"
+ },
+ "#b-lb>small:0": {
+  "az": "Google Play · günlük və ümumi",
+  "en": "Google Play · daily and all-time"
+ },
+ "#b-controls": {
+  "az": "Nəzarət",
+  "en": "Controls"
+ },
+ "#b-settings": {
+  "az": "Parametrlər",
+  "en": "Settings"
+ },
+ "#b-campaign": {
+  "az": "Kampaniya",
+  "en": "Campaign"
+ },
+ "#camp-sub": {
+  "az": "0 / 17 azad edildi · növbəti: Murovdağ, 27 sentyabr 2020",
+  "en": "0 / 17 liberated · next: Murovdagh, 27 September 2020"
+ },
+ "#b-daily": {
+  "az": "Gündəlik",
+  "en": "Daily"
+ },
+ "#b-daily>small:0": {
+  "az": "🔥 1 gün · tapşırıq 0/3",
+  "en": "🔥 1 days · tasks 0/3"
+ },
+ "#b-on": {
+  "az": "Onlayn",
+  "en": "Online"
+ },
+ "#b-on>small:0": {
+  "az": "YENİ · dostlarla birgə missiya (2–4 nəfər)",
+  "en": "NEW · co-op missions with friends (2–4)"
+ },
+ "#b-br": {
+  "az": "Döyüş meydanı",
+  "en": "Battleground"
+ },
+ "#b-br>small:0": {
+  "az": "YENİ · açıq dünya, 100 düşmən, daralan zona",
+  "en": "NEW · open world, 100 enemies, shrinking zone"
+ },
+ "#b-xt": {
+  "az": "Xüsusi tapşırıqlar",
+  "en": "Special tasks"
+ },
+ "#b-xt>small:0": {
+  "az": "YENİ · snayper, istehkamçı, gözcü, xilas",
+  "en": "NEW · sniper, deminer, spotter, rescue"
+ },
+ "#b-at": {
+  "az": "Antiterror əməliyyatları",
+  "en": "Counter-terror operations"
+ },
+ "#b-at>small:0": {
+  "az": "YENİ · postlar, girov, binalar, anbarlar",
+  "en": "NEW · posts, hostages, buildings, caches"
+ },
+ "#rk-menu>span:0": {
+  "az": "Rütbə · Əsgər",
+  "en": "Rank · Private"
+ },
+ "#rk-menu>small:1": {
+  "az": "0 XP · növbəti: Baş əsgər (700 XP) — +200 coin",
+  "en": "0 XP · next: Private first class (700 XP) — +200 coins"
+ },
+ "#b-ref": {
+  "az": "Dostunu çağır",
+  "en": "Invite a friend"
+ },
+ "#b-ref>small:0": {
+  "az": "+1500 coin hər dost üçün",
+  "en": "+1500 coins per friend"
+ },
+ "#b-heli": {
+  "az": "Hava əməliyyatı",
+  "en": "Air operation"
+ },
+ "#b-heli>small:0": {
+  "az": "Mi-35M helikopteri",
+  "en": "Mi-35M helicopter"
+ },
+ "#b-tank": {
+  "az": "Tank əməliyyatı",
+  "en": "Tank operation"
+ },
+ "#b-tank>small:0": {
+  "az": "T-72B tankı",
+  "en": "T-72B tank"
+ },
+ "#b-btr": {
+  "az": "BTR əməliyyatı",
+  "en": "BTR operation"
+ },
+ "#b-btr>small:0": {
+  "az": "BTR-82A",
+  "en": "BTR-82A"
+ },
+ "#b-drone": {
+  "az": "PUA əməliyyatı",
+  "en": "Drone operation"
+ },
+ "#b-drone>small:0": {
+  "az": "YENİ · Bayraktar TB2",
+  "en": "NEW · Bayraktar TB2"
+ },
+ "#b-zr": {
+  "az": "Zirehli texnika",
+  "en": "Armoured vehicles"
+ },
+ "#b-zr>small:0": {
+  "az": "YENİ · T-90S, BMP-3, Kobra, MRAP",
+  "en": "NEW · T-90S, BMP-3, Kobra, MRAP"
+ },
+ "#b-jt": {
+  "az": "Hava qüvvələri",
+  "en": "Air force"
+ },
+ "#b-jt>small:0": {
+  "az": "YENİ · Su-25, MiG-29, JF-17",
+  "en": "NEW · Su-25, MiG-29, JF-17"
+ },
+ "#s-menu>div:1": {
+  "az": "Bütün hadisələr və məkanlar tarixə əsaslanır; oyun mexanikası uydurmadır.",
+  "en": "All events and places are based on history; the game mechanics are fictional."
+ },
+ "#bq-test": {
+  "az": "TEST · sonsuz pul · bütün missiyalar açıq",
+  "en": "TEST BUILD · endless coins · all missions open"
+ },
+ "#on-back": {
+  "az": "← Menyu",
+  "en": "← Menu"
+ },
+ "#s-online>div:0>div:0>div:1>span:0": {
+  "az": "Onlayn lobbi · co-op",
+  "en": "Online lobby · co-op"
+ },
+ "#s-shop>div:0>div:0>div:0>span:0": {
+  "az": "Mağaza",
+  "en": "Shop"
+ },
+ "#s-shop>div:0>div:0>div:0>h2:1": {
+  "az": "Arsenal",
+  "en": "Arsenal"
+ },
+ "#shop-coins": {
+  "az": "999 999",
+  "en": "999 999"
+ },
+ "#shop-ref": {
+  "az": "+1500 · Dostunu çağır",
+  "en": "+1500 · Invite a friend"
+ },
+ "#shop-back": {
+  "az": "← Menyu",
+  "en": "← Menu"
+ },
+ "#shop-tabs>button:0": {
+  "az": "Silahlar",
+  "en": "Weapons"
+ },
+ "#shop-tabs>button:1": {
+  "az": "Texnika",
+  "en": "Vehicles"
+ },
+ "#shop-tabs>button:2": {
+  "az": "Formalar",
+  "en": "Uniforms"
+ },
+ "#shop-tabs>button:3": {
+  "az": "Rənglər",
+  "en": "Skins"
+ },
+ "#s-campaign>div:0>div:0>div:0>span:0": {
+  "az": "Kampaniya",
+  "en": "Campaign"
+ },
+ "#s-campaign>div:0>div:0>div:0>span:0>span:0": {
+  "az": "· 27 sentyabr – 10 noyabr 2020 · 44 gün",
+  "en": "· 27 September – 10 November 2020 · 44 days"
+ },
+ "#b-camp-back": {
+  "az": "← Menyu",
+  "en": "← Menu"
+ },
+ "#op-eyebrow": {
+  "az": "Əməliyyat 01",
+  "en": "Operation 01"
+ },
+ "#op-name": {
+  "az": "Cəbrayıl",
+  "en": "Jabrayil"
+ },
+ "#op-missions@aria-label": {
+  "az": "Missiyalar",
+  "en": "Missions"
+ },
+ "#op-tabs>button:0": {
+  "az": "Brifinq",
+  "en": "Briefing"
+ },
+ "#op-tabs>button:1": {
+  "az": "Tapşırıqlar",
+  "en": "Objectives"
+ },
+ "#op-tabs>button:2": {
+  "az": "Bilirsinizmi?",
+  "en": "Did you know?"
+ },
+ "#s-campaign>div:0>div:1>div:1>div:2>div:1>div:0": {
+  "az": "Tapşırıqlar",
+  "en": "Objectives"
+ },
+ "#s-campaign>div:0>div:1>div:1>div:2>div:2>div:0": {
+  "az": "Bilirsinizmi?",
+  "en": "Did you know?"
+ },
+ "#var@aria-label": {
+  "az": "Rejim",
+  "en": "Mode"
+ },
+ "#var>button:0": {
+  "az": "Adi",
+  "en": "Standard"
+ },
+ "#var>button:1": {
+  "az": "Gecə reydi",
+  "en": "Night raid"
+ },
+ "#var>button:2": {
+  "az": "Snayper",
+  "en": "Sniper"
+ },
+ "#diff@aria-label": {
+  "az": "Çətinlik",
+  "en": "Difficulty"
+ },
+ "#diff>button:0": {
+  "az": "Asan",
+  "en": "Easy"
+ },
+ "#diff>button:1": {
+  "az": "Normal",
+  "en": "Normal"
+ },
+ "#diff>button:2": {
+  "az": "Çətin",
+  "en": "Hard"
+ },
+ "#squad@title": {
+  "az": "Yoldaş çox olduqca düşmən də çox olur",
+  "en": "More squadmates means more enemies"
+ },
+ "#squad@aria-label": {
+  "az": "Yoldaş sayı",
+  "en": "Squad size"
+ },
+ "#squad>small:0": {
+  "az": "Yoldaş",
+  "en": "Squad"
+ },
+ "#squad>button:1": {
+  "az": "2",
+  "en": "2"
+ },
+ "#squad>button:2": {
+  "az": "4",
+  "en": "4"
+ },
+ "#squad>button:3": {
+  "az": "6",
+  "en": "6"
+ },
+ "#squad>button:3>i:0": {
+  "az": "AD",
+  "en": "AD"
+ },
+ "#squad>button:4": {
+  "az": "8",
+  "en": "8"
+ },
+ "#squad>button:4>i:0": {
+  "az": "AD",
+  "en": "AD"
+ },
+ "#squad>button:5": {
+  "az": "10",
+  "en": "10"
+ },
+ "#squad>button:5>i:0": {
+  "az": "AD",
+  "en": "AD"
+ },
+ "#b-start": {
+  "az": "Missiyaya başla",
+  "en": "Start mission"
+ },
+ "#s-controls>div:0>div:0": {
+  "az": "Nəzarət",
+  "en": "Controls"
+ },
+ "#s-controls>div:0>h2:1": {
+  "az": "Döyüşçünün əlifbası",
+  "en": "Soldier's handbook"
+ },
+ "#s-controls>div:0>dl:2>dt:0": {
+  "az": "Joystik (sol)",
+  "en": "Joystick (left)"
+ },
+ "#s-controls>div:0>dl:2>dd:1": {
+  "az": "Hərəkət. Sona qədər itələ — qaç (atəşdə yerişə keçir); kilidə çəkib burax — avto-qaçış.",
+  "en": "Movement. Push all the way — sprint (switches to walking while firing); drag to the lock and release — auto-run."
+ },
+ "#s-controls>div:0>dl:2>dt:2": {
+  "az": "Ekranın sağı",
+  "en": "Right side of the screen"
+ },
+ "#s-controls>div:0>dl:2>dd:3": {
+  "az": "Sürüşdür — ətrafa bax. Giroskop ayarlardadır.",
+  "en": "Swipe — look around. The gyroscope is in the settings."
+ },
+ "#s-controls>div:0>dl:2>dt:4": {
+  "az": "Atəş (sağ, sol)",
+  "en": "Fire (right, left)"
+ },
+ "#s-controls>div:0>dl:2>dd:5": {
+  "az": "Basıb saxla; barmağı sürüşdürəndə həm də nişan alırsan.",
+  "en": "Hold; sliding your finger also aims."
+ },
+ "#s-controls>div:0>dl:2>dt:6": {
+  "az": "Nişan",
+  "en": "Aim"
+ },
+ "#s-controls>div:0>dl:2>dd:7": {
+  "az": "Toxun — nişangaha keç, yenə toxun — çıx.",
+  "en": "Tap — aim down sights, tap again — exit."
+ },
+ "#s-controls>div:0>dl:2>dt:8": {
+  "az": "Əyilmə",
+  "en": "Lean"
+ },
+ "#s-controls>div:0>dl:2>dd:9": {
+  "az": "Sola / sağa əyil — divarın arxasından atəş aç.",
+  "en": "Lean left / right — fire from behind a wall."
+ },
+ "#s-controls>div:0>dl:2>dt:10": {
+  "az": "Tullan · Çömbəl · Uzan",
+  "en": "Jump · Crouch · Prone"
+ },
+ "#s-controls>div:0>dl:2>dd:11": {
+  "az": "Sağ aşağıda. Uzananda düşmən səni çətin görür.",
+  "en": "Bottom right. When you're prone, the enemy has a hard time seeing you."
+ },
+ "#s-controls>div:0>dl:2>dt:12": {
+  "az": "Silahlar",
+  "en": "Weapons"
+ },
+ "#s-controls>div:0>dl:2>dd:13": {
+  "az": "Aşağıda ortada — toxunub dəyiş. Seçili silaha yenə toxun — çiyinə al, daha sürətli qaç.",
+  "en": "Bottom centre — tap to switch. Tap the selected weapon again to sling it and run faster."
+ },
+ "#s-controls>div:0>dl:2>dt:14": {
+  "az": "Qumbara",
+  "en": "Grenade"
+ },
+ "#s-controls>div:0>dl:2>dd:15": {
+  "az": "Toxun — at. Basıb saxla — qəlpəli və ya tüstü seç.",
+  "en": "Tap — throw. Hold — choose frag or smoke."
+ },
+ "#s-controls>div:0>dl:2>dt:16": {
+  "az": "Əl düyməsi",
+  "en": "Hand button"
+ },
+ "#s-controls>div:0>dl:2>dd:17": {
+  "az": "Bayraq, ilk yardım, partlayıcı — basıb saxla.",
+  "en": "Flag, first aid, explosives — hold."
+ },
+ "#s-controls>div:0>dl:2>dt:18": {
+  "az": "Xəritə, PUA",
+  "en": "Map, UAV"
+ },
+ "#s-controls>div:0>dl:2>dd:19": {
+  "az": "Mini-xəritəyə toxun — böyük xəritə. PUA — dron zərbəsi.",
+  "en": "Tap the minimap — full map. UAV — drone strike."
+ },
+ "#s-controls>div:0>dl:2>dt:20": {
+  "az": "Tarix jurnalı",
+  "en": "History journal"
+ },
+ "#s-controls>div:0>dl:2>dd:21": {
+  "az": "Yuxarıda kitab işarəsi çıxanda toxun — kəşf etdiyin yerləri oxu.",
+  "en": "When the book icon appears at the top, tap it to read about the places you've discovered."
+ },
+ "#s-controls>div:0>dl:3>dt:0>kbd:0": {
+  "az": "W",
+  "en": "W"
+ },
+ "#s-controls>div:0>dl:3>dt:0>kbd:1": {
+  "az": "A",
+  "en": "A"
+ },
+ "#s-controls>div:0>dl:3>dt:0>kbd:2": {
+  "az": "S",
+  "en": "S"
+ },
+ "#s-controls>div:0>dl:3>dt:0>kbd:3": {
+  "az": "D",
+  "en": "D"
+ },
+ "#s-controls>div:0>dl:3>dd:1": {
+  "az": "Hərəkət",
+  "en": "Movement"
+ },
+ "#s-controls>div:0>dl:3>dt:2": {
+  "az": "Siçan",
+  "en": "Mouse"
+ },
+ "#s-controls>div:0>dl:3>dd:3": {
+  "az": "Baxış · sol düymə — atəş · sağ düymə — nişan al",
+  "en": "Look · left button — fire · right button — aim"
+ },
+ "#s-controls>div:0>dl:3>dt:4>kbd:0": {
+  "az": "Shift",
+  "en": "Shift"
+ },
+ "#s-controls>div:0>dl:3>dd:5": {
+  "az": "Qaçış — qaçarkən atəş aç, yerişə keçirsən",
+  "en": "Sprint — firing while sprinting slows you to a walk"
+ },
+ "#s-controls>div:0>dl:3>dt:6": {
+  "az": "/",
+  "en": "/"
+ },
+ "#s-controls>div:0>dl:3>dt:6>kbd:0": {
+  "az": "C",
+  "en": "C"
+ },
+ "#s-controls>div:0>dl:3>dt:6>kbd:1": {
+  "az": "Ctrl",
+  "en": "Ctrl"
+ },
+ "#s-controls>div:0>dl:3>dd:7": {
+  "az": "Çömbəl — düşmən səni gec görür, atəş dəqiqləşir",
+  "en": "Crouch — enemies spot you later, your fire is more accurate"
+ },
+ "#s-controls>div:0>dl:3>dt:8>kbd:0": {
+  "az": "Space",
+  "en": "Space"
+ },
+ "#s-controls>div:0>dl:3>dd:9": {
+  "az": "Tullan",
+  "en": "Jump"
+ },
+ "#s-controls>div:0>dl:3>dt:10>kbd:0": {
+  "az": "R",
+  "en": "R"
+ },
+ "#s-controls>div:0>dl:3>dd:11": {
+  "az": "Daraq dəyiş",
+  "en": "Reload magazine"
+ },
+ "#s-controls>div:0>dl:3>dt:12": {
+  "az": "/ təkər",
+  "en": "/ wheel"
+ },
+ "#s-controls>div:0>dl:3>dt:12>kbd:0": {
+  "az": "1",
+  "en": "1"
+ },
+ "#s-controls>div:0>dl:3>dt:12>kbd:1": {
+  "az": "2",
+  "en": "2"
+ },
+ "#s-controls>div:0>dl:3>dt:12>kbd:2": {
+  "az": "3",
+  "en": "3"
+ },
+ "#s-controls>div:0>dl:3>dd:13": {
+  "az": "Avtomat · səsboğuculu tapança · qumbaraatan (RPG-7)",
+  "en": "Rifle · suppressed pistol · grenade launcher (RPG-7)"
+ },
+ "#s-controls>div:0>dl:3>dt:14>kbd:0": {
+  "az": "B",
+  "en": "B"
+ },
+ "#s-controls>div:0>dl:3>dd:15": {
+  "az": "PUA zərbəsi — dron kamerasında hədəf seç, sol düymə ilə zərbə endir",
+  "en": "UAV strike — pick a target in the drone camera, strike with the left button"
+ },
+ "#s-controls>div:0>dl:3>dt:16>kbd:0": {
+  "az": "G",
+  "en": "G"
+ },
+ "#s-controls>div:0>dl:3>dd:17": {
+  "az": "Qəlpəli qumbara at",
+  "en": "Throw a frag grenade"
+ },
+ "#s-controls>div:0>dl:3>dt:18>kbd:0": {
+  "az": "V",
+  "en": "V"
+ },
+ "#s-controls>div:0>dl:3>dd:19": {
+  "az": "Bıçaq — arxadan və ya xəbərsiz düşmən səssiz zərərsizləşdirilir",
+  "en": "Knife — silently takes out an enemy from behind or off guard"
+ },
+ "#s-controls>div:0>dl:3>dt:20": {
+  "az": "(basıb saxla)",
+  "en": "(hold)"
+ },
+ "#s-controls>div:0>dl:3>dt:20>kbd:0": {
+  "az": "F",
+  "en": "F"
+ },
+ "#s-controls>div:0>dl:3>dd:21": {
+  "az": "Bayraq, ilk yardım, durbin, partlayıcı, minanı zərərsizləşdirmək",
+  "en": "Flag, first aid, binoculars, explosives, defusing mines"
+ },
+ "#s-controls>div:0>dl:3>dt:22>kbd:0": {
+  "az": "Q",
+  "en": "Q"
+ },
+ "#s-controls>div:0>dl:3>dt:22>kbd:1": {
+  "az": "E",
+  "en": "E"
+ },
+ "#s-controls>div:0>dl:3>dd:23": {
+  "az": "Sola / sağa əyil (peek) — divarın arxasından az görünərək atəş aç",
+  "en": "Lean left / right (peek) — fire from behind a wall while barely exposed"
+ },
+ "#s-controls>div:0>dl:3>dt:24>kbd:0": {
+  "az": "Z",
+  "en": "Z"
+ },
+ "#s-controls>div:0>dl:3>dd:25": {
+  "az": "Yerə uzan — düşmən səni çətin görür, atəş ən dəqiqdir",
+  "en": "Go prone — the enemy has a hard time seeing you, fire is most accurate"
+ },
+ "#s-controls>div:0>dl:3>dt:26>kbd:0": {
+  "az": "T",
+  "en": "T"
+ },
+ "#s-controls>div:0>dl:3>dd:27": {
+  "az": "Tüstü qumbarası — bulud düşmənin görməsini kəsir",
+  "en": "Smoke grenade — the cloud blocks the enemy's sight"
+ },
+ "#s-controls>div:0>dl:3>dt:28>kbd:0": {
+  "az": "M",
+  "en": "M"
+ },
+ "#s-controls>div:0>dl:3>dd:29": {
+  "az": "Xəritə",
+  "en": "Map"
+ },
+ "#s-controls>div:0>dl:3>dt:30>kbd:0": {
+  "az": "J",
+  "en": "J"
+ },
+ "#s-controls>div:0>dl:3>dd:31": {
+  "az": "Tarix jurnalı — kəşf etdiyin məşhur yerlər və tapıntılar",
+  "en": "History journal — famous places and finds you've discovered"
+ },
+ "#s-controls>div:0>dl:3>dt:32>kbd:0": {
+  "az": "X",
+  "en": "X"
+ },
+ "#s-controls>div:0>dl:3>dd:33": {
+  "az": "Silahı çiyinə al — daha sürətli qaçırsan (atəş və ya 1/2/3 ilə geri çıxar)",
+  "en": "Sling your weapon — you run faster (fire or 1/2/3 to draw it again)"
+ },
+ "#s-controls>div:0>dl:3>dt:34>kbd:0": {
+  "az": "Esc",
+  "en": "Esc"
+ },
+ "#s-controls>div:0>dl:3>dd:35": {
+  "az": "Fasilə",
+  "en": "Pause"
+ },
+ "#s-controls>div:0>p:4": {
+  "az": "Düşmənin başı üzərində — şübhələnir, — səni gördü. Nişangahın ətrafındakı qövslər səni izləyən tərəfi göstərir.",
+  "en": "Above an enemy's head — suspicious, — has seen you. The arcs around the crosshair show which side is watching you."
+ },
+ "#s-controls>div:0>p:4>b:0": {
+  "az": "?",
+  "en": "?"
+ },
+ "#s-controls>div:0>p:4>b:1": {
+  "az": "!",
+  "en": "!"
+ },
+ "#s-controls>div:0>div:5>button:0": {
+  "az": "← Geri",
+  "en": "← Back"
+ },
+ "#s-settings>div:0>div:0": {
+  "az": "Parametrlər",
+  "en": "Settings"
+ },
+ "#s-settings>div:0>h2:1": {
+  "az": "Ayarlar",
+  "en": "Settings"
+ },
+ "#s-settings>div:0>div:2>span:0": {
+  "az": "Dil · Language",
+  "en": "Dil · Language"
+ },
+ "#o-lang>button:0": {
+  "az": "Azərbaycanca",
+  "en": "Azərbaycanca"
+ },
+ "#o-lang>button:1": {
+  "az": "English",
+  "en": "English"
+ },
+ "#s-settings>div:0>div:2>span:2": {
+  "az": "Kamera",
+  "en": "Camera"
+ },
+ "#o-view>button:0": {
+  "az": "Birinci şəxs",
+  "en": "First person"
+ },
+ "#o-view>button:1": {
+  "az": "Üçüncü şəxs",
+  "en": "Third person"
+ },
+ "#s-settings>div:0>div:2>label:4": {
+  "az": "Kamera həssaslığı",
+  "en": "Camera sensitivity"
+ },
+ "#v-sens": {
+  "az": "1.00",
+  "en": "1.00"
+ },
+ "#s-settings>div:0>div:2>label:6": {
+  "az": "Nişan (ADS) həssaslığı",
+  "en": "Aim (ADS) sensitivity"
+ },
+ "#v-sads": {
+  "az": "0.55",
+  "en": "0.55"
+ },
+ "#s-settings>div:0>div:2>span:8": {
+  "az": "Giroskop",
+  "en": "Gyroscope"
+ },
+ "#o-gyro>button:0": {
+  "az": "Bağlı",
+  "en": "Off"
+ },
+ "#o-gyro>button:1": {
+  "az": "Nişanda",
+  "en": "While aiming"
+ },
+ "#o-gyro>button:2": {
+  "az": "Həmişə",
+  "en": "Always"
+ },
+ "#s-settings>div:0>div:2>label:10": {
+  "az": "Giroskop həssaslığı",
+  "en": "Gyroscope sensitivity"
+ },
+ "#v-sgyro": {
+  "az": "1.2",
+  "en": "1.2"
+ },
+ "#s-settings>div:0>div:2>span:12": {
+  "az": "Avto-atəş",
+  "en": "Auto-fire"
+ },
+ "#o-auto>button:0": {
+  "az": "Açıq",
+  "en": "On"
+ },
+ "#o-auto>button:1": {
+  "az": "Bağlı",
+  "en": "Off"
+ },
+ "#s-settings>div:0>div:2>label:14": {
+  "az": "Səs",
+  "en": "Sound"
+ },
+ "#v-vol": {
+  "az": "80%",
+  "en": "80%"
+ },
+ "#s-settings>div:0>div:2>span:16": {
+  "az": "Qrafika",
+  "en": "Graphics"
+ },
+ "#o-q>button:0": {
+  "az": "Yüksək",
+  "en": "High"
+ },
+ "#o-q>button:1": {
+  "az": "Orta",
+  "en": "Medium"
+ },
+ "#o-q>button:2": {
+  "az": "Aşağı",
+  "en": "Low"
+ },
+ "#s-settings>div:0>div:2>span:18": {
+  "az": "İstiqamət xətti",
+  "en": "Route line"
+ },
+ "#o-nav>button:0": {
+  "az": "Avto",
+  "en": "Auto"
+ },
+ "#o-nav>button:1": {
+  "az": "Bağlı",
+  "en": "Off"
+ },
+ "#s-settings>div:0>div:2>span:20": {
+  "az": "Düşmən nişanları",
+  "en": "Enemy markers"
+ },
+ "#o-marks>button:0": {
+  "az": "Açıq",
+  "en": "On"
+ },
+ "#o-marks>button:1": {
+  "az": "Bağlı",
+  "en": "Off"
+ },
+ "#s-settings>div:0>div:2>span:22": {
+  "az": "Kadr tezliyi",
+  "en": "Frame rate"
+ },
+ "#s-settings>div:0>div:2>span:22>small:0": {
+  "az": "Maks — ekranın imkanı qədər (90–120)",
+  "en": "Max — as high as the screen allows (90–120)"
+ },
+ "#o-cap>button:0": {
+  "az": "Avto",
+  "en": "Auto"
+ },
+ "#o-cap>button:1": {
+  "az": "30",
+  "en": "30"
+ },
+ "#o-cap>button:2": {
+  "az": "60",
+  "en": "60"
+ },
+ "#o-cap>button:3": {
+  "az": "Maks",
+  "en": "Max"
+ },
+ "#s-settings>div:0>div:2>span:24": {
+  "az": "FPS sayğacı",
+  "en": "FPS counter"
+ },
+ "#o-fps>button:0": {
+  "az": "Açıq",
+  "en": "On"
+ },
+ "#o-fps>button:1": {
+  "az": "Bağlı",
+  "en": "Off"
+ },
+ "#s-settings>div:0>div:2>span:26": {
+  "az": "Y oxunu tərsinə çevir",
+  "en": "Invert Y axis"
+ },
+ "#o-inv>button:0": {
+  "az": "Xeyr",
+  "en": "No"
+ },
+ "#o-inv>button:1": {
+  "az": "Bəli",
+  "en": "Yes"
+ },
+ "#s-settings>div:0>div:3>button:0": {
+  "az": "← Geri",
+  "en": "← Back"
+ },
+ "#b-layout": {
+  "az": "Düymələrin yeri",
+  "en": "Button layout"
+ },
+ "#b-privacy": {
+  "az": "Məxfilik",
+  "en": "Privacy"
+ },
+ "#b-adpriv": {
+  "az": "Reklam razılığı",
+  "en": "Ad consent"
+ },
+ "#s-privacy>div:0>div:0>div:0>div:0": {
+  "az": "Böyük Qayıdış · 18 noyabr 2026",
+  "en": "Böyük Qayıdış · 18 November 2026"
+ },
+ "#s-privacy>div:0>div:0>div:0>h2:1": {
+  "az": "Məxfilik siyasəti",
+  "en": "Privacy policy"
+ },
+ "#s-privacy>div:0>div:1>p:0": {
+  "az": "oyun adınız, kontaktlarınız və ya fayllarınız kimi şəxsi məlumat toplamır. Android tətbiqi anonim oyun statistikası və xəta hesabatları üçün Google Firebase-dən istifadə edir; mükafatlı reklam isə Google AdMob ilə yalnız siz düyməyə basanda göstərilir.",
+  "en": "the game collects no personal data such as your name, contacts or files. The Android app uses Google Firebase for anonymous gameplay statistics and crash reports, and shows Google AdMob rewarded ads only when you press a button."
+ },
+ "#s-privacy>div:0>div:1>p:0>b:0": {
+  "az": "Qısaca:",
+  "en": "In short:"
+ },
+ "#s-privacy>div:0>div:1>h3:1": {
+  "az": "Toplanan məlumatlar",
+  "en": "Data collected"
+ },
+ "#s-privacy>div:0>div:1>p:2": {
+  "az": "Qeydiyyat və hesab yoxdur. Oyunu yaxşılaşdırmaq üçün Android tətbiqi anonim istifadə hadisələrini (məsələn, tapşırıq başladı və ya bitdi) və xəta hesabatlarını Google Firebase-ə (Analytics və Crashlytics) göndərir; bunlar adınızla deyil, təsadüfi tətbiq identifikatoru ilə bağlıdır. Oyun oflayn işləyir; internet reklam və bu statistika üçün istifadə olunur.",
+  "en": "There is no registration or account. The Android app sends anonymous usage events (for example, mission started or finished) and crash reports to Google Firebase (Analytics and Crashlytics) to improve the game; these are linked to a random app instance ID, not to your name. The game works offline; the internet is used for ads and these statistics."
+ },
+ "#s-privacy>div:0>div:1>h3:3": {
+  "az": "Reklam (yalnız Android tətbiqi)",
+  "en": "Advertising (Android app only)"
+ },
+ "#s-privacy>div:0>div:1>p:4": {
+  "az": "Mükafatlı reklam həlak olanda «burada davam et», sonsuz müdafiədə bir dəfə davam etmək və PUA zərbəsi bitəndə +1 zərbə üçündür və heç vaxt özü açılmır. Reklamları Google AdMob (Google LLC) göstərir. Bunun üçün Google cihazın reklam identifikatorunu, IP ünvanını (təxmini yer), cihaz haqqında texniki məlumatı və reklamla qarşılıqlı əlaqəni öz məxfilik siyasətinə uyğun emal edə bilər (policies.google.com/privacy). Tərtibatçı şəxsi məlumat almır — yalnız ümumi, anonim reklam hesabatlarını görür. Avropa İqtisadi Zonası və Böyük Britaniyada Google-un razılıq forması göstərilə bilər. Reklam identifikatorunu Android ayarlarında (Google → Reklamlar) sıfırlaya və ya silə bilərsiniz.",
+  "en": "Rewarded ads are offered for \"continue here\" after dying, one continue in endless defence and +1 UAV strike when you run out — they never open by themselves. Ads are served by Google AdMob (Google LLC). To do this, Google may process the device's advertising ID, IP address (approximate location), technical device information and ad interactions under its own privacy policy (policies.google.com/privacy). The developer receives no personal data — only aggregated, anonymous ad reports. In the European Economic Area and the UK, Google's consent form may be shown. You can reset or delete your advertising ID in Android settings (Google → Ads)."
+ },
+ "#s-privacy>div:0>div:1>h3:5": {
+  "az": "Cihazda saxlananlar",
+  "en": "Stored on the device"
+ },
+ "#s-privacy>div:0>div:1>p:6": {
+  "az": "Oyunun gedişatı, ayarlar, düymələrin düzülüşü, çantanın vəziyyəti və qrafika keşi yalnız telefonun daxili yaddaşında saxlanır, tərtibatçıya göndərilmir. Tətbiqi silsəniz və ya Android ayarlarında «Məlumatları təmizlə» seçsəniz, hamısı silinir.",
+  "en": "Game progress, settings, button layout, bag contents and the graphics cache are stored only in the phone's internal storage and are not sent to the developer. Uninstalling the app or choosing \"Clear data\" in Android settings deletes all of it."
+ },
+ "#s-privacy>div:0>div:1>h3:7": {
+  "az": "Sensorlar və icazələr",
+  "en": "Sensors and permissions"
+ },
+ "#s-privacy>div:0>div:1>p:8": {
+  "az": "Giroskopla nişan açıq olanda hərəkət sensorunun göstəriciləri yalnız həmin anda nişan üçün istifadə olunur, saxlanmır. Kamera, mikrofon, yer, kontaktlar və fayllar istənilmir. İnternet və reklam identifikatoru (AD_ID) icazələri reklam və anonim statistika üçündür.",
+  "en": "When gyroscope aiming is on, motion-sensor readings are used only at that moment for aiming and are not stored. Camera, microphone, location, contacts and files are not requested. The internet and advertising ID (AD_ID) permissions are used for ads and anonymous statistics."
+ },
+ "#s-privacy>div:0>div:1>h3:9": {
+  "az": "Uşaqlar",
+  "en": "Children"
+ },
+ "#s-privacy>div:0>div:1>p:10": {
+  "az": "Oyunda müharibə mövzusu və döyüş səhnələri var, o, 13 yaşdan kiçik uşaqlar üçün nəzərdə tutulmayıb.",
+  "en": "The game depicts war and combat and is not intended for children under 13."
+ },
+ "#s-privacy>div:0>div:1>h3:11": {
+  "az": "Əlaqə",
+  "en": "Contact"
+ },
+ "#s-privacy>div:0>div:1>p:12": {
+  "az": "faigrasulzada@gmail.com",
+  "en": "faigrasulzada@gmail.com"
+ },
+ "#s-privacy>div:0>div:1>h3:13": {
+  "az": "Privacy Policy (English)",
+  "en": "Privacy Policy (English)"
+ },
+ "#s-privacy>div:0>div:1>p:14": {
+  "az": "The game collects no personal data such as your name, contacts or files. Progress, settings, control layout, bag state and a graphics cache are kept only on your device. The Android app sends anonymous gameplay events and crash reports to Google Firebase (Analytics, Crashlytics), linked to a random app instance ID. Rewarded ads are shown through Google AdMob (Google LLC) only when you press a button (continue after dying, continue an endless run once, +1 drone strike). To serve and measure ads, Google may process your device’s advertising ID, IP address (approximate location), technical device data and ad interactions under its own privacy policy (policies.google.com/privacy). The developer receives only aggregated, anonymous reports. In the EEA and the UK, Google’s consent form may be shown. You can reset or delete your advertising ID in Android settings (Google → Ads). No camera, microphone, location, contacts or file permissions are requested. The game is not intended for children under 13. Contact: faigrasulzada@gmail.com",
+  "en": "The game collects no personal data such as your name, contacts or files. Progress, settings, control layout, bag state and a graphics cache are kept only on your device. The Android app sends anonymous gameplay events and crash reports to Google Firebase (Analytics, Crashlytics), linked to a random app instance ID. Rewarded ads are shown through Google AdMob (Google LLC) only when you press a button (continue after dying, continue an endless run once, +1 drone strike). To serve and measure ads, Google may process your device’s advertising ID, IP address (approximate location), technical device data and ad interactions under its own privacy policy (policies.google.com/privacy). The developer receives only aggregated, anonymous reports. In the EEA and the UK, Google’s consent form may be shown. You can reset or delete your advertising ID in Android settings (Google → Ads). No camera, microphone, location, contacts or file permissions are requested. The game is not intended for children under 13. Contact: faigrasulzada@gmail.com"
+ },
+ "#b-pv-back": {
+  "az": "← Geri",
+  "en": "← Back"
+ },
+ "#jr-eyebrow": {
+  "az": "Tarix jurnalı",
+  "en": "History journal"
+ },
+ "#jr-title": {
+  "az": "—",
+  "en": "—"
+ },
+ "#b-jr-resume": {
+  "az": "Davam et",
+  "en": "Continue"
+ },
+ "#s-journal>div:0>div:2>button:1": {
+  "az": "← Geri",
+  "en": "← Back"
+ },
+ "#bagov>div:0>b:0": {
+  "az": "Çanta",
+  "en": "Bag"
+ },
+ "#bagov>div:0>div:1>span:0": {
+  "az": "Tutum",
+  "en": "Capacity"
+ },
+ "#bo-close": {
+  "az": "✕",
+  "en": "✕"
+ },
+ "#bo-close@aria-label": {
+  "az": "Bağla",
+  "en": "Close"
+ },
+ "#bagov>div:1>section:0>h3:0": {
+  "az": "Yerdə",
+  "en": "On the ground"
+ },
+ "#bagov>div:1>section:1>h3:0": {
+  "az": "Çanta",
+  "en": "Bag"
+ },
+ "#bagov>div:1>section:2>h3:0": {
+  "az": "Təchizat",
+  "en": "Supplies"
+ },
+ "#bagov>div:1>section:3>h3:0": {
+  "az": "Silahlar",
+  "en": "Weapons"
+ },
+ "#brief-eyebrow": {
+  "az": "Brifinq",
+  "en": "Briefing"
+ },
+ "#brief-title": {
+  "az": "—",
+  "en": "—"
+ },
+ "#brief-ad": {
+  "az": "Reklama bax — əlavə təchizat",
+  "en": "Watch an ad — extra supplies"
+ },
+ "#brief-go": {
+  "az": "Başla",
+  "en": "Start"
+ },
+ "#brief-back": {
+  "az": "← Geri",
+  "en": "← Back"
+ },
+ "#pause-eyebrow": {
+  "az": "Fasilə",
+  "en": "Pause"
+ },
+ "#pause-title": {
+  "az": "Şuşa əməliyyatı",
+  "en": "Shusha operation"
+ },
+ "#b-resume": {
+  "az": "Davam et",
+  "en": "Continue"
+ },
+ "#b-p-journal": {
+  "az": "Tarix jurnalı",
+  "en": "History journal"
+ },
+ "#b-p-bag": {
+  "az": "Çanta",
+  "en": "Bag"
+ },
+ "#b-p-controls": {
+  "az": "Nəzarət",
+  "en": "Controls"
+ },
+ "#b-p-settings": {
+  "az": "Parametrlər",
+  "en": "Settings"
+ },
+ "#b-restart": {
+  "az": "Missiyanı yenidən başla",
+  "en": "Restart mission"
+ },
+ "#b-quit": {
+  "az": "Menyuya çıx",
+  "en": "Quit to menu"
+ },
+ "#death-eyebrow": {
+  "az": "Həlak oldun",
+  "en": "You were killed"
+ },
+ "#death-title": {
+  "az": "Döyüş davam edir",
+  "en": "The battle goes on"
+ },
+ "#b-revive": {
+  "az": "Reklama bax — burada davam et",
+  "en": "Watch an ad — continue here"
+ },
+ "#b-respawn": {
+  "az": "Son nöqtədən davam et",
+  "en": "Continue from the last checkpoint"
+ },
+ "#b-endres": {
+  "az": "Nəticəyə bax",
+  "en": "See the results"
+ },
+ "#b-death-quit": {
+  "az": "Menyuya çıx",
+  "en": "Quit to menu"
+ },
+ "#ad-eb": {
+  "az": "PUA zərbəsi qalmayıb",
+  "en": "No UAV strikes left"
+ },
+ "#ad-h": {
+  "az": "Əlavə PUA zərbəsi",
+  "en": "Extra UAV strike"
+ },
+ "#ad-p": {
+  "az": "Qısa reklama bax — bu missiyada qazan. Reklamı sona qədər izləsən, zərbə dərhal əlavə olunur.",
+  "en": "Watch a short ad to earn in this mission. If you watch the ad to the end, the strike is added immediately."
+ },
+ "#ad-p>b:0": {
+  "az": "+1 PUA zərbəsi",
+  "en": "+1 UAV strike"
+ },
+ "#b-ad-watch": {
+  "az": "Reklama bax",
+  "en": "Watch ad"
+ },
+ "#b-ad-close": {
+  "az": "Bağla",
+  "en": "Close"
+ },
+ "#s-map>div:0": {
+  "az": "· taktiki xəritə —",
+  "en": "· tactical map —"
+ },
+ "#s-map>div:0>span:0": {
+  "az": "Şuşa",
+  "en": "Shusha"
+ },
+ "#s-map>div:0>span:1": {
+  "az": "bağlamaq üçün M",
+  "en": "M to close"
+ },
+ "#s-map>div:0>span:2": {
+  "az": "bağlamaq üçün ekrana toxun",
+  "en": "tap the screen to close"
+ },
+ "#cine-eyebrow": {
+  "az": "8 NOYABR 2020",
+  "en": "8 NOVEMBER 2020"
+ },
+ "#cine-title": {
+  "az": "Əziz Şuşa, sən azadsan!",
+  "en": "Dear Shusha, you are free!"
+ },
+ "#v-eyebrow": {
+  "az": "Missiya tamamlandı",
+  "en": "Mission complete"
+ },
+ "#s-victory>div:0>div:0>div:4>div:0": {
+  "az": "Tarixi faktlar",
+  "en": "Historical facts"
+ },
+ "#b-v-double": {
+  "az": "Reklama bax — xalı 2 qat et",
+  "en": "Watch an ad — double your score"
+ },
+ "#b-v-next": {
+  "az": "Növbəti əməliyyat",
+  "en": "Next operation"
+ },
+ "#b-v-camp": {
+  "az": "Kampaniya xəritəsi",
+  "en": "Campaign map"
+ },
+ "#b-v-again": {
+  "az": "Yenidən oyna",
+  "en": "Play again"
+ },
+ "#ref-box>div:0>span:0": {
+  "az": "Pulsuz coin",
+  "en": "Free coins"
+ },
+ "#ref-box>div:0>h2:1": {
+  "az": "Dostunu çağır",
+  "en": "Invite a friend"
+ },
+ "#ref-box>div:0>div:2>b:1": {
+  "az": "+1500",
+  "en": "+1500"
+ },
+ "#ref-box>div:0>div:2>small:2": {
+  "az": "hər dost üçün",
+  "en": "per friend"
+ },
+ "#ref-box>div:0>ol:3>li:0": {
+  "az": "Linki dostuna göndər",
+  "en": "Send the link to your friend"
+ },
+ "#ref-box>div:0>ol:3>li:1": {
+  "az": "Dostun oyunu yükləsin",
+  "en": "Your friend installs the game"
+ },
+ "#ref-box>div:0>ol:3>li:1>b:0": {
+  "az": "bu linklə",
+  "en": "with this link"
+ },
+ "#ref-box>div:0>ol:3>li:2": {
+  "az": "Dostun 1 missiya qazananda sənə gəlir",
+  "en": "When your friend wins a mission you get"
+ },
+ "#ref-box>div:0>ol:3>li:2>b:0": {
+  "az": "1500 coin",
+  "en": "1500 coins"
+ },
+ "#ref-box>div:0>div:4>span:0": {
+  "az": "Dəvət olunan dostlar",
+  "en": "Friends joined"
+ },
+ "#ref-box>div:0>div:4>b:1": {
+  "az": "0 / 10",
+  "en": "0 / 10"
+ },
+ "#ref-box>div:0>div:7>button:0": {
+  "az": "Bağla",
+  "en": "Close"
+ },
+ "#ref-box>div:0>div:7>button:1": {
+  "az": "Linki paylaş",
+  "en": "Share the link"
+ }
+}

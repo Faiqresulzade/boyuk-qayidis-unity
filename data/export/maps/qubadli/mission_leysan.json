@@ -1,0 +1,3832 @@
+{
+ "mapId": "qubadli",
+ "mid": "leysan",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 0,
+ "rain": 1,
+ "start": {
+  "x": -136,
+  "z": 168,
+  "yaw": -0.3883
+ },
+ "stages": [
+  {
+   "id": "yarali1",
+   "title": "Birinci kəşfiyyatçı",
+   "obj": "Meşədəki yaralıya ilk yardım göstər ([F] basıb saxla)",
+   "type": "rescue",
+   "at": {
+    "x": -102,
+    "z": 82,
+    "yaw": 1.2
+   },
+   "group": 11,
+   "waves": [
+    3
+   ],
+   "waveFrom": {
+    "x": -58,
+    "z": 128,
+    "spread": 8,
+    "depth": 6
+   },
+   "cp": [
+    -106,
+    90,
+    0
+   ],
+   "radio": "Birinci kəşfiyyatçının siqnalı cənub sahilindəki meşədən gəlir. Ona çat!",
+   "done": "Birinci kəşfiyyatçı təxliyə edildi."
+  },
+  {
+   "id": "lalezar",
+   "title": "Laləzar körpüsü",
+   "obj": "Körpünü örtən tankı və mövqeləri məhv et",
+   "group": 2,
+   "targets": [
+    "tank1"
+   ],
+   "zone": [
+    -55,
+    -0.1297
+   ],
+   "flagAt": [
+    -50,
+    5.8703
+   ],
+   "cp": [
+    -48,
+    -0.1297,
+    0.9843
+   ],
+   "hint": "Yağış səsi addımlarını örtür. Tankı PUA zərbəsi (B) və ya qumbaraatanla yandan vur.",
+   "radio": "Laləzar körpüsünün şimal başında düşmən tankı dayanıb."
+  },
+  {
+   "id": "demirciler",
+   "title": "Dəmirçilər türbələri",
+   "obj": "Türbələrin ətrafını təmizlə",
+   "group": 3,
+   "zone": [
+    -108,
+    -40
+   ],
+   "flagAt": [
+    -96,
+    -28
+   ],
+   "cp": [
+    -92,
+    -34,
+    -0.1651
+   ]
+  },
+  {
+   "id": "yarali2",
+   "title": "İkinci kəşfiyyatçı",
+   "obj": "Yaralı kəşfiyyatçıya ilk yardım göstər ([F] basıb saxla)",
+   "type": "rescue",
+   "at": {
+    "x": -88,
+    "z": -58,
+    "yaw": 2.2
+   },
+   "group": 12,
+   "waves": [
+    5
+   ],
+   "waveFrom": {
+    "x": -70,
+    "z": -100,
+    "spread": 8,
+    "depth": 8
+   },
+   "cp": [
+    -92,
+    -52,
+    0
+   ],
+   "radio": "İkinci kəşfiyyatçı Dəmirçilərin şimalındadır. Tez ol — düşmən onu axtarır!",
+   "done": "Hər iki kəşfiyyatçı xilas edildi."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -102,
+   "z": 82
+  },
+  {
+   "x": -55,
+   "z": -0.1297
+  },
+  {
+   "x": -108,
+   "z": -40
+  },
+  {
+   "x": -88,
+   "z": -58
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · QUBADLI",
+  "title": "Kəşfiyyatçılar xilas edildi!",
+  "text": "Leysan gecəsində hər iki kəşfiyyatçı tapıldı və təxliyə edildi, Laləzar körpüsünü örtən tank məhv edildi."
+ },
+ "units": [
+  {
+   "group": 2,
+   "total": 5,
+   "cx": -51.9392,
+   "cz": 3.1212,
+   "r": 13.5131,
+   "spawned": false,
+   "list": [
+    {
+     "group": 2,
+     "x": -43.3354,
+     "z": 2.3072,
+     "yaw": 2.9347
+    },
+    {
+     "group": 2,
+     "x": -50.8995,
+     "z": 5.3669,
+     "yaw": 3.0637
+    },
+    {
+     "group": 2,
+     "x": -59.3725,
+     "z": 5.8261,
+     "yaw": -3.0578,
+     "role": "mg"
+    },
+    {
+     "group": 2,
+     "x": -65.0885,
+     "z": 6.2355,
+     "yaw": -2.9486
+    },
+    {
+     "group": 2,
+     "x": -41,
+     "z": -4.1297,
+     "patrol": [
+      [
+       -41,
+       -4.1297
+      ],
+      [
+       -71,
+       -4.1297
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 3,
+   "total": 5,
+   "cx": -103.674,
+   "cz": -35.0212,
+   "r": 16.1874,
+   "spawned": false,
+   "list": [
+    {
+     "group": 3,
+     "x": -100.4447,
+     "z": -39.9518,
+     "yaw": -2.4755
+    },
+    {
+     "group": 3,
+     "x": -102.8282,
+     "z": -29.2473,
+     "yaw": -2.3487
+    },
+    {
+     "group": 3,
+     "x": -103.0969,
+     "z": -19.9071,
+     "yaw": -2.2366
+    },
+    {
+     "group": 3,
+     "x": -118,
+     "z": -38,
+     "patrol": [
+      [
+       -118,
+       -38
+      ],
+      [
+       -106,
+       -54
+      ]
+     ]
+    },
+    {
+     "group": 3,
+     "x": -94,
+     "z": -48,
+     "yaw": -2.607
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 4,
+   "total": 5,
+   "cx": -3.0152,
+   "cz": -62.7893,
+   "r": 18.5025,
+   "spawned": false,
+   "list": [
+    {
+     "group": 4,
+     "x": 3.0128,
+     "z": -51.5937,
+     "yaw": 1.6751
+    },
+    {
+     "group": 4,
+     "x": 5.5593,
+     "z": -59.1143,
+     "yaw": 1.7829,
+     "role": "mg"
+    },
+    {
+     "group": 4,
+     "x": -2.309,
+     "z": -62.152,
+     "yaw": 1.8598
+    },
+    {
+     "group": 4,
+     "x": -1.2178,
+     "z": -71.2458,
+     "yaw": 1.9907
+    },
+    {
+     "group": 4,
+     "x": -20.1214,
+     "z": -69.8408,
+     "yaw": -3.1416,
+     "y": 24.5557,
+     "static": true,
+     "garrison": {
+      "house": {
+       "x": -18.0809,
+       "z": -72.4954,
+       "w": 8.1619,
+       "d": 7.0092,
+       "x0": -22.1619,
+       "x1": -14,
+       "z0": -76,
+       "z1": -68.9908,
+       "gf": 24.5557,
+       "top": 28.4557,
+       "floors": 1,
+       "upper": false,
+       "dmg": false,
+       "part": {
+        "a": -18.0809,
+        "c": -72.4954,
+        "zone": [
+         -19.1809,
+         -73.1954,
+         -16.9809,
+         -71.7954
+        ]
+       },
+       "stair": null,
+       "door": {
+        "x": -20.1214,
+        "z": -76,
+        "nx": 0,
+        "nz": -1
+       },
+       "windows": [
+        {
+         "x": -20.1214,
+         "z": -69.8408,
+         "y": 24.5557,
+         "nx": 0,
+         "nz": 1,
+         "f": 0
+        },
+        {
+         "x": -16.0405,
+         "z": -69.8408,
+         "y": 24.5557,
+         "nx": 0,
+         "nz": 1,
+         "f": 0
+        },
+        {
+         "x": -16.0405,
+         "z": -75.15,
+         "y": 24.5557,
+         "nx": 0,
+         "nz": -1,
+         "f": 0
+        },
+        {
+         "x": -14.85,
+         "z": -70.7431,
+         "y": 24.5557,
+         "nx": 1,
+         "nz": 0,
+         "f": 0
+        },
+        {
+         "x": -14.85,
+         "z": -74.2477,
+         "y": 24.5557,
+         "nx": 1,
+         "nz": 0,
+         "f": 0
+        },
+        {
+         "x": -21.3119,
+         "z": -74.2477,
+         "y": 24.5557,
+         "nx": -1,
+         "nz": 0,
+         "f": 0
+        },
+        {
+         "x": -21.3119,
+         "z": -70.7431,
+         "y": 24.5557,
+         "nx": -1,
+         "nz": 0,
+         "f": 0
+        }
+       ],
+       "box": {
+        "minX": -22.2419,
+        "minY": 23.0957,
+        "minZ": -76.08,
+        "maxX": -13.92,
+        "maxY": 30.6146,
+        "maxZ": -68.9108,
+        "cover": "tall",
+        "id": 76,
+        "stamp": 1236752,
+        "solid": true,
+        "nav": true,
+        "mat": "stone",
+        "kids": [
+         {
+          "minX": -22.1619,
+          "minY": 23.0957,
+          "minZ": -69.2908,
+          "maxX": -14,
+          "maxY": 25.5857,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 25.5857,
+          "minZ": -69.2908,
+          "maxX": -20.6474,
+          "maxY": 27.2757,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -19.5954,
+          "minY": 25.5857,
+          "minZ": -69.2908,
+          "maxX": -16.5665,
+          "maxY": 27.2757,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -15.5144,
+          "minY": 25.5857,
+          "minZ": -69.2908,
+          "maxX": -14,
+          "maxY": 27.2757,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 27.2757,
+          "minZ": -69.2908,
+          "maxX": -14,
+          "maxY": 28.4557,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 23.0957,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 24.5557,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -19.5714,
+          "minY": 24.5557,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 25.5857,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 24.5557,
+          "minZ": -76,
+          "maxX": -20.6714,
+          "maxY": 25.5857,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -15.5144,
+          "minY": 25.5857,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 26.7557,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -19.5714,
+          "minY": 25.5857,
+          "minZ": -76,
+          "maxX": -16.5665,
+          "maxY": 26.7557,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 25.5857,
+          "minZ": -76,
+          "maxX": -20.6714,
+          "maxY": 26.7557,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -15.5144,
+          "minY": 26.7557,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 27.2757,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 26.7557,
+          "minZ": -76,
+          "maxX": -16.5665,
+          "maxY": 27.2757,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 27.2757,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 28.4557,
+          "maxZ": -75.7,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -14.3,
+          "minY": 23.0957,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 25.5857,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -14.3,
+          "minY": 25.5857,
+          "minZ": -70.2914,
+          "maxX": -14,
+          "maxY": 27.2757,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -14.3,
+          "minY": 25.5857,
+          "minZ": -73.796,
+          "maxX": -14,
+          "maxY": 27.2757,
+          "maxZ": -71.1948,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -14.3,
+          "minY": 25.5857,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 27.2757,
+          "maxZ": -74.6994,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -14.3,
+          "minY": 27.2757,
+          "minZ": -76,
+          "maxX": -14,
+          "maxY": 28.4557,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 23.0957,
+          "minZ": -76,
+          "maxX": -21.8619,
+          "maxY": 25.5857,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 25.5857,
+          "minZ": -76,
+          "maxX": -21.8619,
+          "maxY": 27.2757,
+          "maxZ": -74.6994,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 25.5857,
+          "minZ": -73.796,
+          "maxX": -21.8619,
+          "maxY": 27.2757,
+          "maxZ": -71.1948,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 25.5857,
+          "minZ": -70.2914,
+          "maxX": -21.8619,
+          "maxY": 27.2757,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -22.1619,
+          "minY": 27.2757,
+          "minZ": -76,
+          "maxX": -21.8619,
+          "maxY": 28.4557,
+          "maxZ": -68.9908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -21.8619,
+          "minY": 23.0957,
+          "minZ": -75.7,
+          "maxX": -14.3,
+          "maxY": 24.5557,
+          "maxZ": -69.2908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": -21.8619,
+          "minY": 28.0057,
+          "minZ": -75.7,
+          "maxX": -14.3,
+          "maxY": 29.9669,
+          "maxZ": -69.2908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -18.1559,
+          "minY": 24.5557,
+          "minZ": -75.7,
+          "maxX": -18.0059,
+          "maxY": 28.0057,
+          "maxZ": -72.9704,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -18.1559,
+          "minY": 24.5557,
+          "minZ": -72.0204,
+          "maxX": -18.0059,
+          "maxY": 28.0057,
+          "maxZ": -69.2908,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": -19.1759,
+          "minY": 24.5557,
+          "minZ": -69.8608,
+          "maxX": -18.1759,
+          "maxY": 26.4557,
+          "maxZ": -69.3108,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": -21.8419,
+          "minY": 24.5557,
+          "minZ": -69.8608,
+          "maxX": -20.8419,
+          "maxY": 26.4557,
+          "maxZ": -69.3108,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": -21.1004,
+          "minY": 24.5557,
+          "minZ": -73.4557,
+          "maxX": -19.9004,
+          "maxY": 25.3157,
+          "maxZ": -72.6557,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": -16.7199,
+          "minY": 24.5557,
+          "minZ": -70.1108,
+          "maxX": -14.8699,
+          "maxY": 25.3557,
+          "maxZ": -69.3108,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": -16.6694,
+          "minY": 24.5557,
+          "minZ": -75.68,
+          "maxX": -14.7194,
+          "maxY": 25.0557,
+          "maxZ": -74.78,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": -17.9859,
+          "minY": 24.5557,
+          "minZ": -71.3162,
+          "maxX": -17.0859,
+          "maxY": 25.0557,
+          "maxZ": -69.3662,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         }
+        ],
+        "house": {
+         "$ref": "$[2].list[4].garrison.house"
+        }
+       }
+      },
+      "floor": 0
+     }
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 0,
+   "total": 1,
+   "cx": -29.25,
+   "cz": -95,
+   "r": 0,
+   "spawned": false,
+   "list": [
+    {
+     "group": 0,
+     "x": -29.25,
+     "z": -95,
+     "patrol": [
+      [
+       -29.25,
+       -95
+      ],
+      [
+       70,
+       -95
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -131.915,
+   "z": 168.0505,
+   "y": 31.6827,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -132.54,
+    "minY": 31.3827,
+    "minZ": 167.6755,
+    "maxX": -131.29,
+    "maxY": 32.3427,
+    "maxZ": 168.4255,
+    "cover": "low",
+    "id": 875,
+    "stamp": 1363184,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -67.1809,
+   "z": -12.9135,
+   "y": 14.577,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "pso"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -67.8059,
+    "minY": 14.277,
+    "minZ": -13.2885,
+    "maxX": -66.5559,
+    "maxY": 15.237,
+    "maxZ": -12.5385,
+    "cover": "low",
+    "id": 876,
+    "stamp": 1243193,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -117.9671,
+   "z": -25.861,
+   "y": 15.7982,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "helmet",
+     "lv": 3
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -118.5921,
+    "minY": 15.4982,
+    "minZ": -26.236,
+    "maxX": -117.3421,
+    "maxY": 16.4582,
+    "maxZ": -25.486,
+    "cover": "low",
+    "id": 877,
+    "stamp": 1229277,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 21.2292,
+   "z": -76.6151,
+   "y": 24.6022,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 20.6042,
+    "minY": 24.3022,
+    "minZ": -76.9901,
+    "maxX": 21.8542,
+    "maxY": 25.2622,
+    "maxZ": -76.2401,
+    "cover": "low",
+    "id": 878,
+    "stamp": 1247756,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 140,
+   "y": 20.7157,
+   "z": 110,
+   "text": "Qubadlı şəhəri müharibənin 29-cu günü — 25 oktyabr 2020-ci ildə azad edildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 60,
+   "y": 28.9704,
+   "z": 120,
+   "text": "Göy qala Əliquluuşağı kəndində yerləşir və V əsrə aid edilir.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -80,
+   "y": 14.9381,
+   "z": 50,
+   "text": "Laləzar körpüsünün uzunluğu 17 m, eni 2,8 m, sudan hündürlüyü 4,5 metrdir.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -130,
+   "y": 20.3883,
+   "z": -60,
+   "text": "Dəmirçilər kəndindəki iki səkkizguşəli türbə XIII–XIV əsrlərə aiddir.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 65,
+   "y": 22.4024,
+   "z": -40,
+   "text": "XIX əsrdə usta Hacı Bədəlin Ağaçay üzərində tikdiyi daş körpü 15 kəndi rayon mərkəzi ilə birləşdirirdi.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 1.9424,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {
+  "0": {
+   "rig": {
+    "id": 47,
+    "side": "friend",
+    "role": "rifle",
+    "vis": {
+     "helm": "fast",
+     "beard": false,
+     "glasses": false,
+     "pack": false
+    },
+    "st": {
+     "x": -102,
+     "y": 18.9882,
+     "z": 82,
+     "yaw": 1.2,
+     "vx": 0,
+     "vz": 0,
+     "mode": "relaxed",
+     "aimPitch": 0,
+     "look": 0,
+     "crouch": false,
+     "kneel": false,
+     "lean": 0,
+     "reload": -1,
+     "throwP": -1,
+     "signal": 0,
+     "wounded": 0,
+     "crawl": false,
+     "dead": false,
+     "deathDir": 0,
+     "grab": null,
+     "dragged": false,
+     "static": "lying",
+     "phase": 0,
+     "speedS": 0,
+     "crouchK": 0,
+     "kneelK": 0,
+     "aimK": 0,
+     "readyK": 0,
+     "relaxK": 1,
+     "portK": 0,
+     "leanK": 0,
+     "crawlK": 0,
+     "carryK": 0,
+     "yawS": 0,
+     "turnStep": 0,
+     "springs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "vsprings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "deathT": 3,
+     "deathSide": 0.25,
+     "deathBack": 1,
+     "gunDrop": {
+      "M": {
+       "$deep": 1
+      },
+      "t": 0.3667
+     },
+     "breath": 2.7262,
+     "footL": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "footR": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "lookS": 0,
+     "headT": 0,
+     "lookTo": 0
+    },
+    "S": [
+     0.9993,
+     -0.0275,
+     0.0249,
+     0.0261,
+     0.0298,
+     0.9946,
+     -0.0998,
+     -0.8248,
+     -0.022,
+     0.1005,
+     0.9947,
+     -0.0955,
+     0.9974,
+     -0.0608,
+     0.0385,
+     0.0614,
+     0.0567,
+     0.9933,
+     0.1003,
+     -0.8235,
+     -0.0443,
+     -0.0979,
+     0.9942,
+     0.1148,
+     0.9946,
+     -0.0956,
+     0.0395,
+     0.1049,
+     0.0789,
+     0.9481,
+     0.308,
+     -0.767,
+     -0.0669,
+     -0.3033,
+     0.9506,
+     0.3715,
+     0.9613,
+     -0.2109,
+     0.1772,
+     0.2767,
+     0.1228,
+     0.904,
+     0.4094,
+     -0.7017,
+     -0.2465,
+     -0.3718,
+     0.895,
+     0.4748,
+     0.9388,
+     -0.1526,
+     0.3087,
+     0.1835,
+     0.0814,
+     0.9694,
+     0.2317,
+     -0.8063,
+     -0.3346,
+     -0.1924,
+     0.9225,
+     0.1877,
+     0.4798,
+     0.843,
+     0.2434,
+     -1.3491,
+     -0.1144,
+     0.3351,
+     -0.9352,
+     0.082,
+     -0.8699,
+     0.4208,
+     0.2572,
+     -0.8274,
+     0.4965,
+     0.8597,
+     -0.1195,
+     -1.3633,
+     -0.3666,
+     0.0829,
+     -0.9267,
+     0.2951,
+     -0.7868,
+     0.5039,
+     0.3563,
+     -0.8976,
+     0.1195,
+     0.2568,
+     0.959,
+     -0.7476,
+     0.9267,
+     0.3178,
+     -0.2006,
+     0.5959,
+     -0.3563,
+     0.9127,
+     -0.2,
+     0.0911,
+     0.4344,
+     -0.098,
+     0.8954,
+     0.2149,
+     -0.376,
+     0.8836,
+     0.2791,
+     -0.5874,
+     -0.8185,
+     -0.4579,
+     0.347,
+     0.7377,
+     -0.5128,
+     0.8492,
+     -0.126,
+     -0.5854,
+     0.4007,
+     0.1069,
+     -0.9099,
+     0.0688,
+     -0.7592,
+     -0.5171,
+     -0.3951,
+     0.7878,
+     -0.126,
+     0.2378,
+     0.9631,
+     0.0097,
+     -0.9099,
+     0.359,
+     -0.2077,
+     0.4148,
+     -0.3951,
+     -0.9025,
+     0.1712,
+     -0.1987,
+     0.9745,
+     0.14,
+     0.1753,
+     -0.132,
+     -0.1134,
+     0.9816,
+     -0.1537,
+     -0.8261,
+     -0.1936,
+     0.1299,
+     0.9724,
+     -0.1388,
+     0.9745,
+     0.1218,
+     0.1884,
+     -0.1229,
+     -0.1134,
+     0.992,
+     -0.055,
+     -0.8313,
+     -0.1936,
+     0.0322,
+     0.9806,
+     -0.0899,
+     0.7649,
+     -0.1341,
+     0.63,
+     -0.1213,
+     -0.0732,
+     0.9537,
+     0.2918,
+     -0.8242,
+     -0.64,
+     -0.2693,
+     0.7197,
+     -0.1072,
+     0.4601,
+     -0.4052,
+     -0.79,
+     0.4275,
+     0.0732,
+     0.9041,
+     -0.4211,
+     -0.7447,
+     0.8848,
+     0.1359,
+     0.4457,
+     -0.2127,
+     0.4601,
+     0.199,
+     -0.8653,
+     0.1254,
+     0.0732,
+     0.9627,
+     0.2604,
+     -0.774,
+     0.8848,
+     -0.1832,
+     0.4284,
+     -0.0532,
+     -0.011,
+     0.5649,
+     -0.8251,
+     0.1396,
+     0.1891,
+     0.8114,
+     0.553,
+     -0.7723,
+     0.9819,
+     -0.1499,
+     -0.1158,
+     -0.0654,
+     0.4451,
+     -0.8666,
+     0.2256,
+     0.0625,
+     -0.02,
+     0.2422,
+     0.97,
+     -0.2986,
+     -0.8953,
+     -0.4363,
+     0.0904,
+     -0.0361,
+     0.4451,
+     -0.8666,
+     0.2256,
+     0.0625,
+     -0.02,
+     0.2422,
+     0.97,
+     -0.2986,
+     -0.8953,
+     -0.4363,
+     0.0904,
+     -0.0361,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.4451,
+     -0.8666,
+     0.2256,
+     0.0625,
+     -0.02,
+     0.2422,
+     0.97,
+     -0.2986,
+     -0.8953,
+     -0.4363,
+     0.0904,
+     -0.0361,
+     0.9388,
+     -0.1526,
+     0.3087,
+     0.1835,
+     0.0814,
+     0.9694,
+     0.2317,
+     -0.8063,
+     -0.3346,
+     -0.1924,
+     0.9225,
+     0.1877,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "visible": true,
+    "tint": [
+     1.0019,
+     1.009,
+     1.0161,
+     1.0391
+    ],
+    "scale": 0.9969,
+    "root": {
+     "elements": [
+      0.441,
+      0.0041,
+      -0.8941,
+      0,
+      0.893,
+      0.0468,
+      0.4407,
+      0,
+      0.0438,
+      -0.9958,
+      0.017,
+      0,
+      -102,
+      19.1281,
+      82,
+      1
+     ]
+    },
+    "tilt": 1.5237,
+    "tiltSide": 0.0875,
+    "posed": true,
+    "posedT": 0.35,
+    "hi": false,
+    "muzzleW": {
+     "x": -102.8359,
+     "y": 19.1858,
+     "z": 81.6907
+    },
+    "headW": {
+     "x": -101.3036,
+     "y": 19.3114,
+     "z": 82.4296
+    },
+    "chestW": {
+     "x": -101.5542,
+     "y": 19.1897,
+     "z": 82.247
+    },
+    "hipsW": {
+     "x": -101.8928,
+     "y": 19.1337,
+     "z": 82.0529
+    },
+    "kneeW": {
+     "x": -102.2499,
+     "y": 19.1719,
+     "z": 81.8136
+    },
+    "accDt": 0,
+    "gunMD": {
+     "elements": [
+      0.4451,
+      -0.02,
+      -0.8953,
+      0,
+      -0.8666,
+      0.2422,
+      -0.4363,
+      0,
+      0.2256,
+      0.97,
+      0.0904,
+      0,
+      0.0625,
+      -0.2986,
+      -0.0361,
+      1
+     ]
+    },
+    "gunM": {
+     "$ref": "$.0.rig.gunMD"
+    },
+    "HR": {
+     "elements": [
+      -0.126,
+      -0.9099,
+      -0.3951,
+      0,
+      0.2378,
+      0.359,
+      -0.9025,
+      0,
+      0.9631,
+      -0.2077,
+      0.1712,
+      0,
+      0.0097,
+      0.4148,
+      -0.1987,
+      1
+     ]
+    },
+    "HL": {
+     "elements": [
+      0.1195,
+      0.9267,
+      -0.3563,
+      0,
+      0.2568,
+      0.3178,
+      0.9127,
+      0,
+      0.959,
+      -0.2006,
+      -0.2,
+      0,
+      -0.7476,
+      0.5959,
+      0.0911,
+      1
+     ]
+    },
+    "magM": null,
+    "headP": {
+     "x": -0.0767,
+     "y": 0.8248,
+     "z": -0.1457
+    },
+    "chestP": {
+     "x": -0.0241,
+     "y": 0.5129,
+     "z": -0.0379
+    },
+    "hipsP": {
+     "x": 0,
+     "y": 0.12,
+     "z": 0
+    },
+    "kneeP": {
+     "x": 0.057,
+     "y": -0.3051,
+     "z": -0.0581
+    },
+    "muzzleL": {
+     "x": -0.0924,
+     "y": -0.8855,
+     "z": -0.0999
+    },
+    "__sqf": 121,
+    "__sqd": 8552,
+    "__sqb": {
+     "R": {
+      "$skip": "yi",
+      "name": "sq-body"
+     },
+     "mesh": {
+      "$skip": "y1"
+     },
+     "B": {
+      "LeftToeBase": {
+       "$skip": "yf",
+       "name": "LeftToeBase"
+      },
+      "LeftFoot": {
+       "$skip": "yf",
+       "name": "LeftFoot"
+      },
+      "LeftLeg": {
+       "$skip": "yf",
+       "name": "LeftLeg"
+      },
+      "LeftUpLeg": {
+       "$skip": "yf",
+       "name": "LeftUpLeg"
+      },
+      "RightToeBase": {
+       "$skip": "yf",
+       "name": "RightToeBase"
+      },
+      "RightFoot": {
+       "$skip": "yf",
+       "name": "RightFoot"
+      },
+      "RightLeg": {
+       "$skip": "yf",
+       "name": "RightLeg"
+      },
+      "RightUpLeg": {
+       "$skip": "yf",
+       "name": "RightUpLeg"
+      },
+      "LeftHand": {
+       "$skip": "yf",
+       "name": "LeftHand"
+      },
+      "LeftForeArm": {
+       "$skip": "yf",
+       "name": "LeftForeArm"
+      },
+      "LeftArm": {
+       "$skip": "yf",
+       "name": "LeftArm"
+      },
+      "LeftShoulder": {
+       "$skip": "yf",
+       "name": "LeftShoulder"
+      },
+      "Head": {
+       "$skip": "yf",
+       "name": "Head"
+      },
+      "Neck": {
+       "$skip": "yf",
+       "name": "Neck"
+      },
+      "RightHand": {
+       "$skip": "yf",
+       "name": "RightHand"
+      },
+      "RightForeArm": {
+       "$skip": "yf",
+       "name": "RightForeArm"
+      },
+      "RightArm": {
+       "$skip": "yf",
+       "name": "RightArm"
+      },
+      "RightShoulder": {
+       "$skip": "yf",
+       "name": "RightShoulder"
+      },
+      "Spine2": {
+       "$skip": "yf",
+       "name": "Spine2"
+      },
+      "Spine1": {
+       "$skip": "yf",
+       "name": "Spine1"
+      },
+      "Spine": {
+       "$skip": "yf",
+       "name": "Spine"
+      },
+      "Hips": {
+       "$skip": "yf",
+       "name": "Hips"
+      },
+      "Ch15": {
+       "$skip": "n",
+       "name": "Ch15"
+      },
+      "Armature": {
+       "$skip": "n",
+       "name": "Armature"
+      }
+     },
+     "BQ": {
+      "LeftToeBase": {
+       "$deep": 1
+      },
+      "LeftFoot": {
+       "$deep": 1
+      },
+      "LeftLeg": {
+       "$deep": 1
+      },
+      "LeftUpLeg": {
+       "$deep": 1
+      },
+      "RightToeBase": {
+       "$deep": 1
+      },
+      "RightFoot": {
+       "$deep": 1
+      },
+      "RightLeg": {
+       "$deep": 1
+      },
+      "RightUpLeg": {
+       "$deep": 1
+      },
+      "LeftHand": {
+       "$deep": 1
+      },
+      "LeftForeArm": {
+       "$deep": 1
+      },
+      "LeftArm": {
+       "$deep": 1
+      },
+      "LeftShoulder": {
+       "$deep": 1
+      },
+      "Head": {
+       "$deep": 1
+      },
+      "Neck": {
+       "$deep": 1
+      },
+      "RightHand": {
+       "$deep": 1
+      },
+      "RightForeArm": {
+       "$deep": 1
+      },
+      "RightArm": {
+       "$deep": 1
+      },
+      "RightShoulder": {
+       "$deep": 1
+      },
+      "Spine2": {
+       "$deep": 1
+      },
+      "Spine1": {
+       "$deep": 1
+      },
+      "Spine": {
+       "$deep": 1
+      },
+      "Hips": {
+       "$deep": 1
+      },
+      "Ch15": {
+       "$deep": 1
+      },
+      "Armature": {
+       "$deep": 1
+      }
+     },
+     "JB": [
+      {
+       "$skip": "yf",
+       "name": "Hips"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftUpLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftFoot"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftToeBase"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightUpLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightFoot"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightToeBase"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine1"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine2"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftShoulder"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftForeArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftHand"
+      },
+      {
+       "$skip": "yf",
+       "name": "Neck"
+      },
+      {
+       "$skip": "yf",
+       "name": "Head"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightShoulder"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightForeArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightHand"
+      }
+     ],
+     "UP": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "UPR": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "ARML": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fl": {
+      "$skip": "Mr"
+     },
+     "knife": {
+      "$skip": "yi"
+     },
+     "gren": {
+      "$skip": "yi"
+     },
+     "kind": "friend",
+     "ST": {
+      "stand": {
+       "$deep": 1
+      },
+      "crouch": {
+       "$deep": 1
+      },
+      "prone": {
+       "$deep": 1
+      },
+      "slung": {
+       "$deep": 1
+      },
+      "slungC": {
+       "$deep": 1
+      }
+     },
+     "sw": {
+      "stand": 1,
+      "crouch": 0,
+      "prone": 0,
+      "slung": 0,
+      "slungC": 0
+     },
+     "st": "stand",
+     "t": 0.7,
+     "pose": {
+      "q": {
+       "$deep": 1
+      },
+      "wq": {
+       "$deep": 1
+      },
+      "p": {
+       "$deep": 1
+      },
+      "wp": 1
+     },
+     "tmp": {
+      "q": {
+       "$deep": 1
+      },
+      "wq": {
+       "$deep": 1
+      },
+      "p": {
+       "$deep": 1
+      },
+      "wp": 1
+     },
+     "act": {
+      "role": "death_R",
+      "c": {
+       "$deep": 1
+      },
+      "t": 3.3333,
+      "w": 1,
+      "full": true,
+      "freeL": false,
+      "mask": null,
+      "tail": 0,
+      "rate": 1,
+      "wt": 1
+     },
+     "trans": null,
+     "ikW": 0,
+     "gunAt": "hand",
+     "hipYaw": 0,
+     "pyaw": 0,
+     "proneOff": 0,
+     "drops": [],
+     "kick": 0,
+     "shotN": 0,
+     "grip": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "lhRel": {
+      "isQuaternion": true,
+      "_x": -0.6484,
+      "_y": -0.3971,
+      "_z": -0.1515,
+      "_w": 0.6316
+     },
+     "knifeL": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "sling": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "chest": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "hipH": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "gripC": {
+      "rifle_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_reload": {
+       "$deep": 1
+      },
+      "rifle_crouch_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_prone_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_grenade": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_grenade": {
+       "$deep": 1
+      },
+      "rifle_crouch_grenade": {
+       "$deep": 1
+      },
+      "rifle_prone_grenade": {
+       "$deep": 1
+      },
+      "rifle_unholster_shoulder": {
+       "$deep": 1
+      },
+      "rifle_holster_shoulder": {
+       "$deep": 1
+      }
+     },
+     "marks": {
+      "rifle_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_reload": {
+       "$deep": 1
+      },
+      "rifle_crouch_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_prone_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_grenade": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_grenade": {
+       "$deep": 1
+      },
+      "rifle_crouch_grenade": {
+       "$deep": 1
+      },
+      "rifle_prone_grenade": {
+       "$deep": 1
+      },
+      "dualwield_attack_stab_right": {
+       "$deep": 1
+      },
+      "rifle_holster_shoulder": {
+       "$deep": 1
+      },
+      "rifle_unholster_shoulder": {
+       "$deep": 1
+      }
+     },
+     "vf": {
+      "walk_forward": 1.4991,
+      "walk_forward_left": 1.5689,
+      "walk_forward_right": 1.5027,
+      "walk_left": 1.6327,
+      "walk_right": 1.6045,
+      "walk_backward": 1.6552,
+      "walk_backward_left": 1.5615,
+      "walk_backward_right": 1.5661,
+      "rifle_run": 3.4734,
+      "run_forward_left": 3.7096,
+      "run_forward_right": 3.6559,
+      "run_left": 3.7174,
+      "run_right": 3.7832,
+      "run_backward": 3.8179,
+      "run_backward_left": 3.7732,
+      "run_backward_right": 3.6377,
+      "sprint_forward": 5.8779,
+      "sprint_forward_left": 5.3576,
+      "sprint_forward_right": 5.8824,
+      "sprint_left": 6.2091,
+      "sprint_right": 5.6587,
+      "sprint_backward": 6.0346,
+      "sprint_backward_left": 5.9641,
+      "sprint_backward_right": 5.7404,
+      "walk_crouching_forward": 1.7233,
+      "walk_crouching_forward_left": 1.5644,
+      "walk_crouching_forward_right": 1.1554,
+      "walk_crouching_left": 1.4989,
+      "walk_crouching_right": 1.5751,
+      "walk_crouching_backward": 1.527,
+      "walk_crouching_backward_left": 1.4501,
+      "walk_crouching_backward_right": 1.5926,
+      "rifle_crouch_aim_run": 1.7786,
+      "rifle_crouch_aim_run_back": 1.3623,
+      "rifle_crouch_run_left": 1.2278,
+      "rifle_crouch_run_right": 2.2103,
+      "walk_2": 1.3625,
+      "walk_back_1": 0.5086,
+      "walk_left_1": 1.293,
+      "walk_left_1_m": 1.2929,
+      "run_4": 4.1896,
+      "jog_back_1": 2.1013,
+      "jog_left": 2.645,
+      "jog_right_1": 2.134,
+      "crouch_walk_1": 1.2613,
+      "crouch_walk_back_2": 0.8205,
+      "crouch_walk_left_1": 1.2124,
+      "crouch_walk_right_1": 1.1122
+     },
+     "npc": true,
+     "gunKey": "npc",
+     "P": {
+      "pos": {
+       "$deep": 1
+      },
+      "vel": {
+       "$deep": 1
+      },
+      "weapon": {
+       "$deep": 1
+      },
+      "onGround": true,
+      "holstered": false,
+      "knifeT": 0,
+      "grenReady": null,
+      "shotN": 0,
+      "pitch": 0,
+      "leanT": 0,
+      "crouchT": 0,
+      "proneT": 0,
+      "reloadT": 0,
+      "reloadDur": 1,
+      "throwT": 0,
+      "yaw": 1.2,
+      "__aim": false,
+      "dead": true,
+      "__dinst": true,
+      "__hf": {
+       "$deep": 1
+      },
+      "sprinting": false
+     },
+     "acc": 0.15,
+     "ok": 1,
+     "gunRole": {
+      "geo": {
+       "$skip": "n"
+      },
+      "mat": {
+       "$skip": "nn"
+      },
+      "mz": -0.485
+     },
+     "gun": {
+      "$skip": "yi"
+     },
+     "gunG": {
+      "$skip": "me"
+     },
+     "mag": null,
+     "magC": null,
+     "fore": {
+      "x": 0,
+      "y": -0.045,
+      "z": -0.27
+     },
+     "muzzleZ": -0.485,
+     "rifleSh": {
+      "c": {
+       "$deep": 1
+      },
+      "rh": {
+       "$deep": 1
+      },
+      "lh": {
+       "$deep": 1
+      }
+     },
+     "gunRoleOf": "rifle",
+     "noGun": false,
+     "lite": true,
+     "pcls": null,
+     "lyaw": 1.2,
+     "om": 0,
+     "asp": 0,
+     "deathR": "death_R",
+     "holSeen": null,
+     "grenT": 0,
+     "grenHeld": false,
+     "feet": [
+      {
+       "$deep": 1
+      },
+      {
+       "$deep": 1
+      }
+     ],
+     "gunEase": 1,
+     "shW": 0,
+     "lx": -102,
+     "ly": 18.9882,
+     "lz": 82,
+     "hold": null
+    },
+    "__sqlast": 121
+   },
+   "x": -102,
+   "z": 82,
+   "aided": false
+  },
+  "3": {
+   "rig": {
+    "id": 48,
+    "side": "friend",
+    "role": "rifle",
+    "vis": {
+     "helm": "fast",
+     "beard": false,
+     "glasses": true,
+     "pack": false
+    },
+    "st": {
+     "x": -88,
+     "y": 20.7336,
+     "z": -58,
+     "yaw": 2.2,
+     "vx": 0,
+     "vz": 0,
+     "mode": "relaxed",
+     "aimPitch": 0,
+     "look": 0,
+     "crouch": false,
+     "kneel": false,
+     "lean": 0,
+     "reload": -1,
+     "throwP": -1,
+     "signal": 0,
+     "wounded": 0,
+     "crawl": false,
+     "dead": false,
+     "deathDir": 0,
+     "grab": null,
+     "dragged": false,
+     "static": "lying",
+     "phase": 0,
+     "speedS": 0,
+     "crouchK": 0,
+     "kneelK": 0,
+     "aimK": 0,
+     "readyK": 0,
+     "relaxK": 1,
+     "portK": 0,
+     "leanK": 0,
+     "crawlK": 0,
+     "carryK": 0,
+     "yawS": 0,
+     "turnStep": 0,
+     "springs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "vsprings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "deathT": 3,
+     "deathSide": 0.25,
+     "deathBack": 1,
+     "gunDrop": {
+      "M": {
+       "$deep": 1
+      },
+      "t": 0.3667
+     },
+     "breath": 5.1458,
+     "footL": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "footR": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "lookS": 0,
+     "headT": 0,
+     "lookTo": 0
+    },
+    "S": [
+     0.9993,
+     -0.0275,
+     0.0249,
+     0.0261,
+     0.0298,
+     0.9946,
+     -0.0998,
+     -0.8248,
+     -0.022,
+     0.1005,
+     0.9947,
+     -0.0955,
+     0.9974,
+     -0.0608,
+     0.0385,
+     0.0614,
+     0.0567,
+     0.9933,
+     0.1003,
+     -0.8235,
+     -0.0443,
+     -0.0979,
+     0.9942,
+     0.1148,
+     0.9947,
+     -0.094,
+     0.0422,
+     0.1029,
+     0.0792,
+     0.9595,
+     0.2705,
+     -0.7812,
+     -0.0659,
+     -0.2657,
+     0.9618,
+     0.3245,
+     0.9611,
+     -0.2095,
+     0.18,
+     0.2751,
+     0.1302,
+     0.9184,
+     0.3736,
+     -0.7204,
+     -0.2436,
+     -0.3357,
+     0.9099,
+     0.4299,
+     0.9383,
+     -0.1507,
+     0.3112,
+     0.181,
+     0.0923,
+     0.9765,
+     0.1946,
+     -0.8134,
+     -0.3333,
+     -0.1539,
+     0.9302,
+     0.1392,
+     0.1858,
+     0.2209,
+     0.9574,
+     -0.5059,
+     0.2988,
+     0.9156,
+     -0.2692,
+     -0.676,
+     -0.9361,
+     0.3361,
+     0.1041,
+     -0.7103,
+     0.4148,
+     0.45,
+     0.7908,
+     -0.6994,
+     0.1902,
+     0.807,
+     -0.559,
+     -0.5844,
+     -0.8898,
+     0.3823,
+     0.2492,
+     -0.7494,
+     -0.7908,
+     0.0249,
+     0.6115,
+     -0.4673,
+     0.559,
+     0.4361,
+     0.7052,
+     0.1543,
+     -0.2492,
+     0.8995,
+     -0.3588,
+     0.1713,
+     0.4317,
+     -0.0969,
+     0.8968,
+     0.2141,
+     -0.3446,
+     0.9011,
+     0.2633,
+     -0.6163,
+     -0.8336,
+     -0.4227,
+     0.3557,
+     0.6973,
+     -0.5153,
+     0.8502,
+     -0.1078,
+     -0.5861,
+     0.4174,
+     0.1391,
+     -0.898,
+     0.0274,
+     -0.7485,
+     -0.5078,
+     -0.4266,
+     0.7692,
+     -0.1078,
+     0.2368,
+     0.9656,
+     0.0086,
+     -0.898,
+     0.3935,
+     -0.1968,
+     0.417,
+     -0.4266,
+     -0.8883,
+     0.1702,
+     -0.2012,
+     0.4243,
+     0.3561,
+     0.8325,
+     -0.3841,
+     -0.0468,
+     0.9268,
+     -0.3726,
+     -0.7689,
+     -0.9043,
+     0.1191,
+     0.4099,
+     -0.1949,
+     0.4243,
+     -0.2639,
+     0.8662,
+     -0.0741,
+     -0.0468,
+     0.9489,
+     0.3121,
+     -0.78,
+     -0.9043,
+     -0.173,
+     0.3903,
+     -0.0488,
+     -0.0429,
+     -0.6183,
+     0.7847,
+     -0.0888,
+     -0.1907,
+     0.7761,
+     0.6011,
+     -0.7791,
+     -0.9807,
+     -0.1239,
+     -0.1512,
+     -0.0603,
+     0.9736,
+     -0.1925,
+     -0.1229,
+     0.182,
+     0.1716,
+     0.9717,
+     -0.1626,
+     -0.8167,
+     0.1507,
+     0.1372,
+     0.979,
+     -0.1457,
+     0.9736,
+     -0.1793,
+     -0.1415,
+     0.1753,
+     0.1716,
+     0.983,
+     -0.0648,
+     -0.8224,
+     0.1507,
+     0.0388,
+     0.9878,
+     -0.0965,
+     0.7866,
+     0.065,
+     -0.6141,
+     0.1725,
+     0.1195,
+     0.9596,
+     0.2547,
+     -0.8154,
+     0.6058,
+     -0.2737,
+     0.747,
+     -0.1136,
+     0.4451,
+     -0.8666,
+     0.2256,
+     0.0625,
+     -0.02,
+     0.2422,
+     0.97,
+     -0.2986,
+     -0.8953,
+     -0.4363,
+     0.0904,
+     -0.0361,
+     0.4451,
+     -0.8666,
+     0.2256,
+     0.0625,
+     -0.02,
+     0.2422,
+     0.97,
+     -0.2986,
+     -0.8953,
+     -0.4363,
+     0.0904,
+     -0.0361,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.4451,
+     -0.8666,
+     0.2256,
+     0.0625,
+     -0.02,
+     0.2422,
+     0.97,
+     -0.2986,
+     -0.8953,
+     -0.4363,
+     0.0904,
+     -0.0361,
+     0.9383,
+     -0.1507,
+     0.3112,
+     0.181,
+     0.0923,
+     0.9765,
+     0.1946,
+     -0.8134,
+     -0.3333,
+     -0.1539,
+     0.9302,
+     0.1392,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.9383,
+     -0.1507,
+     0.3112,
+     0.181,
+     0.0923,
+     0.9765,
+     0.1946,
+     -0.8134,
+     -0.3333,
+     -0.1539,
+     0.9302,
+     0.1392,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "visible": true,
+    "tint": [
+     1.0252,
+     0.9961,
+     0.967,
+     1.0256
+    ],
+    "scale": 1.0251,
+    "root": {
+     "elements": [
+      -0.5286,
+      0.0042,
+      -0.8783,
+      0,
+      0.8775,
+      0.0481,
+      -0.5279,
+      0,
+      0.039,
+      -1.024,
+      -0.0284,
+      0,
+      -88,
+      20.8735,
+      -58,
+      1
+     ]
+    },
+    "tilt": 1.5237,
+    "tiltSide": 0.0875,
+    "posed": true,
+    "posedT": 0.35,
+    "hi": false,
+    "muzzleW": {
+     "x": -88.732,
+     "y": 20.9328,
+     "z": -57.4485
+    },
+    "headW": {
+     "x": -87.2365,
+     "y": 21.0457,
+     "z": -58.3677
+    },
+    "chestW": {
+     "x": -87.5376,
+     "y": 20.933,
+     "z": -58.2494
+    },
+    "hipsW": {
+     "x": -87.8947,
+     "y": 20.8792,
+     "z": -58.0633
+    },
+    "kneeW": {
+     "x": -88.2543,
+     "y": 20.9159,
+     "z": -57.806
+    },
+    "accDt": 0,
+    "gunMD": {
+     "elements": [
+      0.4451,
+      -0.02,
+      -0.8953,
+      0,
+      -0.8666,
+      0.2422,
+      -0.4363,
+      0,
+      0.2256,
+      0.97,
+      0.0904,
+      0,
+      0.0625,
+      -0.2986,
+      -0.0361,
+      1
+     ]
+    },
+    "gunM": {
+     "$ref": "$.3.rig.gunMD"
+    },
+    "HR": {
+     "elements": [
+      -0.1078,
+      -0.898,
+      -0.4266,
+      0,
+      0.2368,
+      0.3935,
+      -0.8883,
+      0,
+      0.9656,
+      -0.1968,
+      0.1702,
+      0,
+      0.0086,
+      0.417,
+      -0.2012,
+      1
+     ]
+    },
+    "HL": {
+     "elements": [
+      -0.7908,
+      0.559,
+      -0.2492,
+      0,
+      0.0249,
+      0.4361,
+      0.8995,
+      0,
+      0.6115,
+      0.7052,
+      -0.3588,
+      0,
+      -0.4673,
+      0.1543,
+      0.1713,
+      1
+     ]
+    },
+    "magM": null,
+    "headP": {
+     "x": -0.076,
+     "y": 0.8301,
+     "z": -0.1295
+    },
+    "chestP": {
+     "x": -0.024,
+     "y": 0.5141,
+     "z": -0.0341
+    },
+    "hipsP": {
+     "x": 0,
+     "y": 0.12,
+     "z": 0
+    },
+    "kneeP": {
+     "x": -0.0341,
+     "y": -0.3078,
+     "z": -0.0561
+    },
+    "muzzleL": {
+     "x": -0.0924,
+     "y": -0.8855,
+     "z": -0.0999
+    },
+    "__sqf": 121,
+    "__sqd": 53380,
+    "__sqb": {
+     "R": {
+      "$skip": "yi",
+      "name": "sq-body"
+     },
+     "mesh": {
+      "$skip": "y1"
+     },
+     "B": {
+      "LeftToeBase": {
+       "$skip": "yf",
+       "name": "LeftToeBase"
+      },
+      "LeftFoot": {
+       "$skip": "yf",
+       "name": "LeftFoot"
+      },
+      "LeftLeg": {
+       "$skip": "yf",
+       "name": "LeftLeg"
+      },
+      "LeftUpLeg": {
+       "$skip": "yf",
+       "name": "LeftUpLeg"
+      },
+      "RightToeBase": {
+       "$skip": "yf",
+       "name": "RightToeBase"
+      },
+      "RightFoot": {
+       "$skip": "yf",
+       "name": "RightFoot"
+      },
+      "RightLeg": {
+       "$skip": "yf",
+       "name": "RightLeg"
+      },
+      "RightUpLeg": {
+       "$skip": "yf",
+       "name": "RightUpLeg"
+      },
+      "LeftHand": {
+       "$skip": "yf",
+       "name": "LeftHand"
+      },
+      "LeftForeArm": {
+       "$skip": "yf",
+       "name": "LeftForeArm"
+      },
+      "LeftArm": {
+       "$skip": "yf",
+       "name": "LeftArm"
+      },
+      "LeftShoulder": {
+       "$skip": "yf",
+       "name": "LeftShoulder"
+      },
+      "Head": {
+       "$skip": "yf",
+       "name": "Head"
+      },
+      "Neck": {
+       "$skip": "yf",
+       "name": "Neck"
+      },
+      "RightHand": {
+       "$skip": "yf",
+       "name": "RightHand"
+      },
+      "RightForeArm": {
+       "$skip": "yf",
+       "name": "RightForeArm"
+      },
+      "RightArm": {
+       "$skip": "yf",
+       "name": "RightArm"
+      },
+      "RightShoulder": {
+       "$skip": "yf",
+       "name": "RightShoulder"
+      },
+      "Spine2": {
+       "$skip": "yf",
+       "name": "Spine2"
+      },
+      "Spine1": {
+       "$skip": "yf",
+       "name": "Spine1"
+      },
+      "Spine": {
+       "$skip": "yf",
+       "name": "Spine"
+      },
+      "Hips": {
+       "$skip": "yf",
+       "name": "Hips"
+      },
+      "Ch15": {
+       "$skip": "n",
+       "name": "Ch15"
+      },
+      "Armature": {
+       "$skip": "n",
+       "name": "Armature"
+      }
+     },
+     "BQ": {
+      "LeftToeBase": {
+       "$deep": 1
+      },
+      "LeftFoot": {
+       "$deep": 1
+      },
+      "LeftLeg": {
+       "$deep": 1
+      },
+      "LeftUpLeg": {
+       "$deep": 1
+      },
+      "RightToeBase": {
+       "$deep": 1
+      },
+      "RightFoot": {
+       "$deep": 1
+      },
+      "RightLeg": {
+       "$deep": 1
+      },
+      "RightUpLeg": {
+       "$deep": 1
+      },
+      "LeftHand": {
+       "$deep": 1
+      },
+      "LeftForeArm": {
+       "$deep": 1
+      },
+      "LeftArm": {
+       "$deep": 1
+      },
+      "LeftShoulder": {
+       "$deep": 1
+      },
+      "Head": {
+       "$deep": 1
+      },
+      "Neck": {
+       "$deep": 1
+      },
+      "RightHand": {
+       "$deep": 1
+      },
+      "RightForeArm": {
+       "$deep": 1
+      },
+      "RightArm": {
+       "$deep": 1
+      },
+      "RightShoulder": {
+       "$deep": 1
+      },
+      "Spine2": {
+       "$deep": 1
+      },
+      "Spine1": {
+       "$deep": 1
+      },
+      "Spine": {
+       "$deep": 1
+      },
+      "Hips": {
+       "$deep": 1
+      },
+      "Ch15": {
+       "$deep": 1
+      },
+      "Armature": {
+       "$deep": 1
+      }
+     },
+     "JB": [
+      {
+       "$skip": "yf",
+       "name": "Hips"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftUpLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftFoot"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftToeBase"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightUpLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightFoot"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightToeBase"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine1"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine2"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftShoulder"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftForeArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftHand"
+      },
+      {
+       "$skip": "yf",
+       "name": "Neck"
+      },
+      {
+       "$skip": "yf",
+       "name": "Head"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightShoulder"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightForeArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightHand"
+      }
+     ],
+     "UP": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "UPR": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "ARML": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fl": {
+      "$skip": "Mr"
+     },
+     "knife": {
+      "$skip": "yi"
+     },
+     "gren": {
+      "$skip": "yi"
+     },
+     "kind": "friend",
+     "ST": {
+      "stand": {
+       "$deep": 1
+      },
+      "crouch": {
+       "$deep": 1
+      },
+      "prone": {
+       "$deep": 1
+      },
+      "slung": {
+       "$deep": 1
+      },
+      "slungC": {
+       "$deep": 1
+      }
+     },
+     "sw": {
+      "stand": 1,
+      "crouch": 0,
+      "prone": 0,
+      "slung": 0,
+      "slungC": 0
+     },
+     "st": "stand",
+     "t": 0.6,
+     "pose": {
+      "q": {
+       "$deep": 1
+      },
+      "wq": {
+       "$deep": 1
+      },
+      "p": {
+       "$deep": 1
+      },
+      "wp": 1
+     },
+     "tmp": {
+      "q": {
+       "$deep": 1
+      },
+      "wq": {
+       "$deep": 1
+      },
+      "p": {
+       "$deep": 1
+      },
+      "wp": 1
+     },
+     "act": {
+      "role": "death_R",
+      "c": {
+       "$deep": 1
+      },
+      "t": 3.3333,
+      "w": 1,
+      "full": true,
+      "freeL": false,
+      "mask": null,
+      "tail": 0,
+      "rate": 1,
+      "wt": 1
+     },
+     "trans": null,
+     "ikW": 0,
+     "gunAt": "hand",
+     "hipYaw": 0,
+     "pyaw": 0,
+     "proneOff": 0,
+     "drops": [],
+     "kick": 0,
+     "shotN": 0,
+     "grip": {
+      "$ref": "$.0.rig.__sqb.grip"
+     },
+     "lhRel": {
+      "$ref": "$.0.rig.__sqb.lhRel"
+     },
+     "marks": {
+      "$ref": "$.0.rig.__sqb.marks"
+     },
+     "gripC": {
+      "$ref": "$.0.rig.__sqb.gripC"
+     },
+     "sling": {
+      "$ref": "$.0.rig.__sqb.sling"
+     },
+     "chest": {
+      "$ref": "$.0.rig.__sqb.chest"
+     },
+     "knifeL": {
+      "$ref": "$.0.rig.__sqb.knifeL"
+     },
+     "hipH": {
+      "$ref": "$.0.rig.__sqb.hipH"
+     },
+     "vf": {
+      "$ref": "$.0.rig.__sqb.vf"
+     },
+     "npc": true,
+     "gunKey": "npc",
+     "P": {
+      "pos": {
+       "$deep": 1
+      },
+      "vel": {
+       "$deep": 1
+      },
+      "weapon": {
+       "$deep": 1
+      },
+      "onGround": true,
+      "holstered": false,
+      "knifeT": 0,
+      "grenReady": null,
+      "shotN": 0,
+      "pitch": 0,
+      "leanT": 0,
+      "crouchT": 0,
+      "proneT": 0,
+      "reloadT": 0,
+      "reloadDur": 1,
+      "throwT": 0,
+      "yaw": 2.2,
+      "__aim": false,
+      "dead": true,
+      "__dinst": true,
+      "__hf": {
+       "$deep": 1
+      },
+      "sprinting": false
+     },
+     "acc": 0.2,
+     "ok": 1,
+     "gunRole": {
+      "$ref": "$.0.rig.__sqb.gunRole"
+     },
+     "gun": {
+      "$skip": "yi"
+     },
+     "gunG": {
+      "$skip": "me"
+     },
+     "mag": null,
+     "magC": null,
+     "fore": {
+      "x": 0,
+      "y": -0.045,
+      "z": -0.27
+     },
+     "muzzleZ": -0.485,
+     "rifleSh": {
+      "c": {
+       "$deep": 1
+      },
+      "rh": {
+       "$deep": 1
+      },
+      "lh": {
+       "$deep": 1
+      }
+     },
+     "gunRoleOf": "rifle",
+     "noGun": false,
+     "lite": true,
+     "pcls": null,
+     "lyaw": 2.2,
+     "om": 0,
+     "asp": 0,
+     "deathR": "death_R",
+     "holSeen": null,
+     "grenT": 0,
+     "grenHeld": false,
+     "feet": [
+      {
+       "$deep": 1
+      },
+      {
+       "$deep": 1
+      }
+     ],
+     "gunEase": 1,
+     "shW": 0,
+     "lx": -88,
+     "ly": 20.7336,
+     "lz": -58,
+     "hold": null
+    },
+    "__sqlast": 121
+   },
+   "x": -88,
+   "z": -58,
+   "aided": false
+  }
+ },
+ "depots": {},
+ "checkpoint": {
+  "x": -136,
+  "z": 168,
+  "yaw": -0.3883
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "tank1"
+ ],
+ "vehicles": [
+  {
+   "id": "v3",
+   "type": "tank",
+   "group": 2,
+   "name": "Tank",
+   "maxHp": 2600,
+   "hp": 2600,
+   "pos": {
+    "x": -46.4641,
+    "y": 14.6022,
+    "z": -3.0718
+   },
+   "yaw": 3.141592653589793,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.235108776931851,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 8.990005895176472,
+   "adjust": 0,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 0
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -139.28148466291103,
+   "z": 169.6828126476467
+  },
+  {
+   "name": "Elvin",
+   "x": -134.88092958931495,
+   "z": 172.1313050499726
+  },
+  {
+   "name": "Ramil",
+   "x": -138.04461736689072,
+   "z": 172.99795356351066
+  },
+  {
+   "name": "Tural",
+   "x": -141.67949268580756,
+   "z": 172.37531288388138
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -136,
+   "y": 31.576,
+   "z": 168
+  },
+  "yaw": -0.388318718172466,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

@@ -1,0 +1,598 @@
+{
+ "mapId": "r2",
+ "mid": "s2pusqu",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 3,
+ "rain": 0.6,
+ "start": {
+  "x": 184.876,
+  "z": -208.8745,
+  "yaw": 2.926
+ },
+ "stages": [
+  {
+   "id": "mov",
+   "title": "Pusqu mövqeyi",
+   "obj": "Yolun kənarındakı pusqu mövqeyinə çat",
+   "type": "reach",
+   "at": {
+    "x": 169.901,
+    "z": -140.4951
+   },
+   "r": 8,
+   "cp": [
+    184.876,
+    -208.8745,
+    2.926
+   ],
+   "radio": "Düşmənin təchizat kolonu şərq yolu ilə gələcək. Mövqe tut."
+  },
+  {
+   "id": "kolon",
+   "type": "destroy",
+   "title": "Təchizat kolonu",
+   "obj": "Kolonu kəndə çatmamış məhv et",
+   "targets": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "group": 3,
+   "timer": 100,
+   "drone": 1,
+   "cp": [
+    169.901,
+    -140.4951,
+    -2.9442
+   ],
+   "hint": "Əvvəlcə BTR-i vur — yük maşınları onsuz dayanır. Qumbaraatan (3) və PUA (B).",
+   "radio": "Kolon görünür! Atəş!",
+   "failText": "Kolon kəndə çatdı — tapşırıq uğursuz oldu."
+  },
+  {
+   "id": "kend2",
+   "title": "Yuxarı Ağbulaq",
+   "obj": "Yuxarı Ağbulaq kəndindəki postu təmizlə",
+   "group": 4,
+   "zone": [
+    131.5841,
+    34.4688
+   ],
+   "flagAt": [
+    137.5841,
+    42.4688
+   ],
+   "cp": [
+    169.901,
+    -140.4951,
+    2.926
+   ],
+   "radio": "Kolon məhv edildi. İndi kənddəki postu təmizlə."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 169.901,
+   "z": -140.4951
+  },
+  {
+   "x": 255,
+   "z": -150
+  },
+  {
+   "x": 131.5841,
+   "z": 34.4688
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · FÜZULİ",
+  "title": "Kolon məhv edildi!",
+  "text": "Düşmənin təchizat kolonu yolda məhv edildi, post təmizləndi."
+ },
+ "units": [
+  {
+   "group": 4,
+   "total": 3,
+   "cx": 129.7717,
+   "cz": 30.5223,
+   "r": 17.2366,
+   "spawned": false,
+   "list": [
+    {
+     "group": 4,
+     "x": 122.5318,
+     "z": 40.2972,
+     "yaw": 1.2597,
+     "role": "mg"
+    },
+    {
+     "group": 4,
+     "x": 119.7778,
+     "z": 21.0653,
+     "yaw": 1.3561
+    },
+    {
+     "group": 4,
+     "x": 147.0054,
+     "z": 30.2043,
+     "yaw": 0,
+     "patrol": [
+      [
+       147.0054,
+       30.2043
+      ],
+      [
+       119.2471,
+       37.8803
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 180.8431,
+   "z": -208.2222,
+   "y": 34.1521,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 180.2181,
+    "minY": 33.8521,
+    "minZ": -208.5972,
+    "maxX": 181.4681,
+    "maxY": 34.8121,
+    "maxZ": -207.8472,
+    "cover": "low",
+    "id": 913,
+    "stamp": 7498690,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -50.9755,
+   "z": -25.8368,
+   "y": 34.7539,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -51.6005,
+    "minY": 34.4539,
+    "minZ": -26.2118,
+    "maxX": -50.3505,
+    "maxY": 35.4139,
+    "maxZ": -25.4618,
+    "cover": "low",
+    "id": 914,
+    "stamp": 7344158,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -45.0365,
+   "z": -39.2014,
+   "y": 34.1853,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -45.6615,
+    "minY": 33.8853,
+    "minZ": -39.5764,
+    "maxX": -44.4115,
+    "maxY": 34.8453,
+    "maxZ": -38.8264,
+    "cover": "low",
+    "id": 915,
+    "stamp": 7343514,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 162.0896,
+   "z": -162.5786,
+   "y": 40.0959,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 161.4646,
+    "minY": 39.7959,
+    "minZ": -162.9536,
+    "maxX": 162.7146,
+    "maxY": 40.7559,
+    "maxZ": -162.2036,
+    "cover": "low",
+    "id": 916,
+    "stamp": 7348491,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 7.3418,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 184.876,
+  "z": -208.8745,
+  "yaw": 2.926
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "c1",
+  "c2",
+  "c3"
+ ],
+ "vehicles": [
+  {
+   "id": "v26",
+   "type": "btr",
+   "group": 3,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 255,
+    "y": 46.7534,
+    "z": -150
+   },
+   "yaw": 2.0701430484750265,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.385626255060585,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 10.47918893191051,
+   "adjust": 0
+  },
+  {
+   "id": "v27",
+   "type": "truck",
+   "group": 3,
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": 255,
+    "y": 46.7509,
+    "z": -150
+   },
+   "yaw": 2.0701430484750265,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.382113157022686,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 12.062140889109322,
+   "adjust": 0,
+   "engine": null
+  },
+  {
+   "id": "v28",
+   "type": "truck",
+   "group": 3,
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": 255,
+    "y": 46.7509,
+    "z": -150
+   },
+   "yaw": 2.0701430484750265,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.9386463474683477,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 9.807009712521587,
+   "adjust": 0,
+   "engine": null
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 187.81942905615395,
+   "z": -211.09629586412132
+  },
+  {
+   "name": "Elvin",
+   "x": 183.06353990984474,
+   "z": -212.75204899427635
+  },
+  {
+   "name": "Ramil",
+   "x": 186.03120545050092,
+   "z": -214.14953288999817
+  },
+  {
+   "name": "Tural",
+   "x": 189.71900581032318,
+   "z": -214.16086894287469
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 184.876,
+   "y": 34.7161,
+   "z": -208.8745
+  },
+  "yaw": 2.925997631482222,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

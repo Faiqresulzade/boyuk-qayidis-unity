@@ -1,0 +1,371 @@
+{
+ "mapId": "zengilan",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 12,
+ "rain": 0,
+ "start": {
+  "x": 35,
+  "z": -25,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    35,
+    -25
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 35,
+   "z": -25
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 38.8,
+   "z": -26.5,
+   "y": 17.4877,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 38.175,
+    "minY": 17.1877,
+    "minZ": -26.875,
+    "maxX": 39.425,
+    "maxY": 18.1477,
+    "maxZ": -26.125,
+    "cover": "low",
+    "id": 947,
+    "stamp": 8614910,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 46.6055,
+   "z": -7.9707,
+   "y": 18.0643,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "pack",
+     "lv": 3
+    },
+    {
+     "k": "att",
+     "a": "supp"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 45.9805,
+    "minY": 17.7643,
+    "minZ": -8.3457,
+    "maxX": 47.2305,
+    "maxY": 18.7243,
+    "maxZ": -7.5957,
+    "cover": "low",
+    "id": 948,
+    "stamp": 8502025,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 40.2,
+   "z": -23.4,
+   "y": 17.5586,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 39.575,
+    "minY": 17.2586,
+    "minZ": -23.775,
+    "maxX": 40.825,
+    "maxY": 18.2186,
+    "maxZ": -23.025,
+    "cover": "low",
+    "id": 949,
+    "stamp": 8614909,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -150,
+   "y": 35.2999,
+   "z": 120,
+   "text": "20 oktyabr Azərbaycanda Zəngilan Şəhəri Günü kimi qeyd olunur.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": -70,
+   "y": 18.7966,
+   "z": 60,
+   "text": "Bəsitçay qoruğundakı Şərq çinarları bəzən 30–35 metr hündürlüyə çatır; işğal illərində meşənin bir hissəsi qırıldı.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -125,
+   "y": 35.595,
+   "z": -55,
+   "text": "Məmmədbəyli kəndindəki Yəhya ibn Məhəmməd türbəsi 1304–1305-ci illərdə tikilib.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": 95,
+   "y": 17.3609,
+   "z": -20,
+   "text": "Zəngilan Beynəlxalq Hava Limanı 20 oktyabr 2022-ci ildə açıldı.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 5,
+   "y": 16.7915,
+   "z": -85,
+   "text": "Ağalı kəndi azad edilmiş ərazilərdə «ağıllı kənd» layihəsi ilə qurulan ilk kənddir; 2022-ci ildə ilk ailələr köçdü.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 2.9477,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 38,
+  "z": -22,
+  "yaw": -1.795
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 37.018529416366476,
+   "z": -24.962349907629516
+  },
+  {
+   "name": "Elvin",
+   "x": 34.10712455234429,
+   "z": -20.220808962185526
+  },
+  {
+   "name": "Ramil",
+   "x": 31.985096321513424,
+   "z": -23.20032881172557
+  },
+  {
+   "name": "Tural",
+   "x": 32.75532979918431,
+   "z": -26.888091088009297
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 38,
+   "y": 17.6458,
+   "z": -22
+  },
+  "yaw": -1.7949518721637856,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

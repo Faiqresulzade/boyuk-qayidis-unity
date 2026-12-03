@@ -1,0 +1,232 @@
+{
+ "bq_screen": {
+  "count": 14,
+  "params": {
+   "step": "string",
+   "from": "string",
+   "secs": "number",
+   "map": "string"
+  },
+  "example": {
+   "step": "brief",
+   "from": "menu",
+   "secs": 0,
+   "map": "murovdag"
+  }
+ },
+ "b": {
+  "count": 70,
+  "params": {
+   "0": "string"
+  },
+  "example": "q"
+ },
+ "bq_mission_start": {
+  "count": 5,
+  "params": {
+   "fps_min": "number",
+   "scale": "number",
+   "map": "string",
+   "mid": "string",
+   "variant": "string",
+   "diff": "string",
+   "q": "string",
+   "weak": "number",
+   "rank": "number",
+   "secs": "number",
+   "fps": "number",
+   "load_s": "number",
+   "prev_res": "string",
+   "prev_diff": "string",
+   "prev_same": "number"
+  },
+  "example": {
+   "fps_min": 0,
+   "scale": 100,
+   "map": "murovdag",
+   "mid": "main",
+   "variant": "std",
+   "diff": "normal",
+   "q": "low",
+   "weak": 0,
+   "rank": 0,
+   "secs": 0,
+   "fps": 0,
+   "load_s": 0.4
+  }
+ },
+ "bq_first": {
+  "count": 5,
+  "params": {
+   "step": "string"
+  },
+  "example": {
+   "step": "mission"
+  }
+ },
+ "bq_day": {
+  "count": 1,
+  "params": {
+   "days": "number",
+   "sess": "number",
+   "adays": "number",
+   "rank": "number",
+   "done": "number"
+  },
+  "example": {
+   "days": 0,
+   "sess": 1,
+   "adays": 1,
+   "rank": 0,
+   "done": 0
+  }
+ },
+ "bq_streak_rw": {
+  "count": 14,
+  "params": {
+   "k": "string",
+   "map": "string"
+  },
+  "example": {
+   "k": "uav",
+   "map": "murovdag"
+  }
+ },
+ "bq_stage": {
+  "count": 13,
+  "params": {
+   "map": "string",
+   "mid": "string",
+   "diff": "string",
+   "stage": "number",
+   "secs": "number"
+  },
+  "example": {
+   "map": "murovdag",
+   "mid": "main",
+   "diff": "normal",
+   "stage": 1,
+   "secs": 2
+  }
+ },
+ "bq_skin_earn": {
+  "count": 1,
+  "params": {
+   "k": "string"
+  },
+  "example": {
+   "k": "fire"
+  }
+ },
+ "bq_mission_end": {
+  "count": 5,
+  "params": {
+   "fps_min": "number",
+   "scale": "number",
+   "map": "string",
+   "mid": "string",
+   "variant": "string",
+   "diff": "string",
+   "q": "string",
+   "weak": "number",
+   "rank": "number",
+   "secs": "number",
+   "fps": "number",
+   "result": "string",
+   "score": "number",
+   "kills": "number",
+   "stage": "number",
+   "px": "number",
+   "pz": "number",
+   "wpn": "string",
+   "ammo": "number",
+   "medkits": "number",
+   "squad": "number"
+  },
+  "example": {
+   "fps_min": 14,
+   "scale": 60,
+   "map": "murovdag",
+   "mid": "main",
+   "variant": "std",
+   "diff": "normal",
+   "q": "low",
+   "weak": 0,
+   "rank": 0,
+   "secs": 17,
+   "fps": 27,
+   "result": "quit",
+   "score": 8650,
+   "kills": 35,
+   "stage": 4,
+   "px": -100,
+   "pz": -150,
+   "wpn": "rifle",
+   "ammo": 180,
+   "medkits": 5,
+   "squad": 0
+  }
+ },
+ "bq_weapons": {
+  "count": 5,
+  "params": {
+   "map": "string",
+   "diff": "string",
+   "result": "string",
+   "shots": "number",
+   "hits": "number",
+   "heads": "number",
+   "s_rifle": "number",
+   "k_rifle": "number"
+  },
+  "example": {
+   "map": "murovdag",
+   "diff": "normal",
+   "result": "quit",
+   "shots": 0,
+   "hits": 0,
+   "heads": 0,
+   "s_rifle": 0,
+   "k_rifle": 35
+  }
+ },
+ "bq_app_open": {
+  "count": 1,
+  "params": {
+   "q": "string",
+   "weak": "number",
+   "rank": "number",
+   "touch": "number",
+   "load_s": "number",
+   "done": "number"
+  },
+  "example": {
+   "q": "low",
+   "weak": 0,
+   "rank": 0,
+   "touch": 1,
+   "load_s": 29.7,
+   "done": 1
+  }
+ },
+ "bq_killcam": {
+  "count": 5,
+  "params": {
+   "map": "string",
+   "mid": "string"
+  },
+  "example": {
+   "map": "murovdag",
+   "mid": "yargan"
+  }
+ },
+ "bq_sq_down": {
+  "count": 1,
+  "params": {
+   "map": "string"
+  },
+  "example": {
+   "map": "murovdag"
+  }
+ }
+}

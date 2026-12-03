@@ -1,0 +1,364 @@
+{
+ "id": "mercanli",
+ "name": "Böyük Mərcanlı",
+ "order": 2,
+ "date": "27 sentyabr 2020",
+ "day": 1,
+ "coords": "39.36°N 47.25°E",
+ "occupied": "1993",
+ "liberated": "27 sentyabr 2020",
+ "seed": 2709,
+ "drones": 1,
+ "rpg": 3,
+ "air": {
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": -16,
+   "z": 55.9494,
+   "yaw": -0.9828,
+   "group": 2,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 110,
+  "wrecks": 3,
+  "burning": 0.5,
+  "ruinFires": 2,
+  "hedgehogs": 8,
+  "rubble": 45,
+  "burnt": 0.18,
+  "intensity": 0.8
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -165,
+  "maxZ": 150
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -230,
+   "z1": 240
+  },
+  "height": {
+   "$fn": "cN"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#7d7444",
+   "grassB": "#8a7d4a",
+   "grassC": "#6e6a3c",
+   "rockSlope": 0.95
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "kend",
+   "name": "Böyük Mərcanlı",
+   "x": -94,
+   "z": 100,
+   "r": 26,
+   "h": 12,
+   "text": "Böyük Mərcanlı Araz vadisində, Cəbrayıl şəhərindən 22 km məsafədə yerləşir. Kənd 1993-cü ildən 27 il boş qaldı. 2024-cü ildə burada yeni kəndin təməli qoyuldu."
+  },
+  {
+   "id": "xett",
+   "name": "Təmas xəttinin istehkamları",
+   "x": 30,
+   "z": -10,
+   "r": 24,
+   "h": 8,
+   "text": "Düşmən təmas xəttini 30 il ərzində beton istehkamlar və bir neçə müdafiə xətti ilə möhkəmləndirmişdi. 27 sentyabr səhəri bu xətt yarıldı."
+  },
+  {
+   "id": "demiryolu",
+   "name": "Köhnə dəmir yolu",
+   "x": -6,
+   "z": 63.6043,
+   "r": 18,
+   "h": 6,
+   "text": "Sovet dövründə Araz boyu dəmir yolu işləyirdi; relslər işğal illərində söküldü. Bu gün burada Horadiz–Ağbənd xətti çəkilir — stansiyalarından biri Mərcanlı adını daşıyır."
+  },
+  {
+   "id": "araz",
+   "name": "Araz sahili",
+   "x": 40,
+   "z": 140,
+   "r": 24,
+   "h": 6,
+   "text": "Araz sahili vaxtilə sıx tuqay meşələri ilə örtülü idi. Çayın o tayı İran ərazisidir."
+  },
+  {
+   "id": "nuzgar",
+   "name": "Nüzgar istiqaməti",
+   "x": -112,
+   "z": -100,
+   "r": 24,
+   "h": 8,
+   "text": "Nüzgar kəndi Araz düzündə yerləşir və Böyük Mərcanlı ilə eyni gündə — 27 sentyabr 2020-ci ildə azad edildi. Adının «qamışlıq» mənasını verən sözdən gəldiyi güman edilir."
+  },
+  {
+   "id": "lele",
+   "name": "Lələtəpə istiqaməti",
+   "x": 140,
+   "z": -140,
+   "r": 18,
+   "h": 6,
+   "text": "Lələtəpə yüksəkliyi 2016-cı ilin aprel döyüşlərində azad edildi. Bu, yaxınlıqdakı Cocuq Mərcanlıda yenidən yaşamağı mümkün etdi."
+  }
+ ],
+ "brief": "Müharibənin ilk günü, səhər tezdən. Bölmələr Araz vadisində — 30 il ərzində möhkəmləndirilmiş təmas xəttinə hücum edir. Minalanmış neytral zolağı keç, beton atəş nöqtəli birinci müdafiə xəttini yar və düşmənin əks-hücumunu dəf et, Nüzgar tərəfdəki mövqeləri təmizlə, köhnə dəmir yolu tökməsindəki ikinci xətti götür və Böyük Mərcanlının xarabalıqlarında bayraq qaldır. Xəritə ərazinin xarakterik yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "27 sentyabr 2020 — Vətən müharibəsinin ilk günü. Saat 14:00-da Müdafiə Nazirliyi Cəbrayıl rayonunun Böyük Mərcanlı və Nüzgar kəndlərinin azad edildiyini elan etdi.",
+  "Cəbrayıl rayonu 23 avqust 1993-cü ildə işğal olunmuşdu. Böyük Mərcanlı 27 il boş qaldı.",
+  "27 sentyabr hər il Azərbaycanda Anım Günü kimi qeyd olunur."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 150,
+    "z": -60,
+    "text": "Cocuq Mərcanlı 1994-cü ilin əvvəlində Horadiz əməliyyatında geri qaytarıldı. Lakin Lələtəpə 2016-cı ilin aprelinə qədər düşmənin əlində qaldığı üçün kənddə yaşamaq təhlükəli idi."
+   },
+   {
+    "x": 100,
+    "z": 90,
+    "text": "2017-ci ildə Cocuq Mərcanlıda 50 ev, məktəb və məscid tikildi — bu kənd «Böyük Qayıdış»ın ilk addımı oldu."
+   },
+   {
+    "x": 60,
+    "z": -130,
+    "text": "2017-ci ildə mina axtaranlar 63 gün ərzində Cocuq Mərcanlıda 67 tank əleyhinə mina tapıb zərərsizləşdirdilər."
+   },
+   {
+    "x": -40,
+    "z": -120,
+    "text": "28 sentyabr gündüz və 29 sentyabr gecəsi düşmən Füzuli-Cəbrayıl istiqamətində itirdiyi mövqeləri geri almaq üçün dəfələrlə əks-hücuma keçdi; bütün cəhdlər dəf edildi."
+   },
+   {
+    "x": -140,
+    "z": 60,
+    "text": "2024-cü ildə Böyük Mərcanlıda yeni kəndin təməli qoyuldu: 2040-cı ilə qədər burada 6 mindən çox insanın yaşaması planlaşdırılır."
+   }
+  ]
+ },
+ "start": {
+  "x": 156,
+  "z": 24,
+  "yaw": 1.3072
+ },
+ "stages": [
+  {
+   "id": "zolaq",
+   "title": "Neytral zolaq",
+   "obj": "Minalanmış neytral zolağı keç",
+   "type": "minefield",
+   "axis": "x",
+   "zone": {
+    "x0": 70,
+    "x1": 116,
+    "z0": -70,
+    "z1": 50
+   },
+   "exit": {
+    "x": 62,
+    "z": -6,
+    "r": 6
+   },
+   "mines": 44,
+   "cp": [
+    126,
+    -6,
+    -1.5708
+   ],
+   "hint": "Çömbəl və yavaş get — yaxındakı minalar görünəcək. Quru arx səni düşmənin gözündən gizlədər.",
+   "radio": "Artilleriya hazırlığı bitdi. İrəli — neytral zolaqda sapyorlar keçid açmağa macal tapmayıb!"
+  },
+  {
+   "id": "xett1",
+   "title": "Birinci müdafiə xətti",
+   "obj": "Beton atəş nöqtəli səngər xəttini yar",
+   "group": 1,
+   "zone": [
+    30,
+    -10
+   ],
+   "flagAt": [
+    42,
+    -6
+   ],
+   "cp": [
+    52,
+    -4,
+    -1.5708
+   ],
+   "hint": "Beton nöqtələrin yanında pulemyot var — qumbara at və ya yandan yaxınlaş. Qüllədən də atəş açırlar.",
+   "radio": "Birinci xətti yarın! Düşmən 30 il bu istehkamları qurub."
+  },
+  {
+   "id": "eks",
+   "title": "Əks-hücum",
+   "obj": "Ələ keçirilmiş xətti saxla",
+   "type": "hold",
+   "group": 10,
+   "zone": [
+    30,
+    -10
+   ],
+   "r": 28,
+   "time": 90,
+   "cp": [
+    36,
+    -10,
+    -1.5708
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -70,
+      "z": -20,
+      "spread": 8
+     },
+     {
+      "x": -30,
+      "z": -110,
+      "spread": 8
+     },
+     {
+      "x": -40,
+      "z": 40,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     5
+    ],
+    "every": 24,
+    "mg": true
+   },
+   "holdObj": "Ələ keçirilmiş xətti saxla",
+   "holdBanner": "XƏTTİ SAXLA",
+   "heldBanner": "ƏKS-HÜCUM DƏF EDİLDİ",
+   "holdHint": "Düşmən itirdiyi mövqeləri geri almağa çalışacaq. Səngərdə qal!"
+  },
+  {
+   "id": "nuzgar",
+   "title": "Nüzgar tərəf",
+   "obj": "Qamışlıqdakı mövqeləri təmizlə",
+   "group": 4,
+   "zone": [
+    -112,
+    -90
+   ],
+   "flagAt": [
+    -98,
+    -96
+   ],
+   "cp": [
+    -82,
+    -76,
+    0.8961
+   ],
+   "hint": "Qamışlıq səni gizlədir, amma onları da. Yaxın məsafədə ehtiyatlı ol.",
+   "radio": "Nüzgar istiqamətində düşmən mövqeləri var — cinahı təmizləyin."
+  },
+  {
+   "id": "demiryolu",
+   "title": "Dəmir yolu tökməsi",
+   "obj": "Tökmədəki ikinci xətti və qazılmış BTR-i məhv et",
+   "group": 2,
+   "targets": [
+    "btr1"
+   ],
+   "zone": [
+    -30,
+    58.0557
+   ],
+   "flagAt": [
+    -22,
+    50.5621
+   ],
+   "cp": [
+    -10,
+    45.3413,
+    3.1416
+   ],
+   "hint": "Relssiz tökmə hər iki tərəf üçün örtükdür. BTR-i qumbaraatanla (3) və ya PUA zərbəsi (B) ilə vur.",
+   "radio": "İkinci xətt köhnə dəmir yolunun tökməsindədir. Orada BTR qazılıb!"
+  },
+  {
+   "id": "kend",
+   "title": "Böyük Mərcanlı",
+   "obj": "Kəndin xarabalıqlarını təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": -94,
+    "z": 100
+   },
+   "group": 3,
+   "zone": [
+    -94,
+    100
+   ],
+   "cp": [
+    -76,
+    78,
+    3.1416
+   ],
+   "raisedBanner": [
+    "BÖYÜK MƏRCANLI AZADDIR",
+    "27 sentyabr 2020 · müharibənin 1-ci günü"
+   ]
+  }
+ ],
+ "tod": [
+  15,
+  6,
+  6,
+  7,
+  8,
+  8
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 20,
+  "r": 160,
+  "h": 70,
+  "look": [
+   -20,
+   18,
+   30
+  ]
+ },
+ "victory": {
+  "eyebrow": "27 SENTYABR 2020",
+  "title": "Böyük Mərcanlı azad edildi!",
+  "text": "Müharibənin ilk günü cəbhənin Füzuli-Cəbrayıl istiqamətində Böyük Mərcanlı və Nüzgar kəndləri azad edildi. 30 il qurulan təmas xətti yarıldı."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "uN"
+ }
+}

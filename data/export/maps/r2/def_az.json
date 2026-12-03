@@ -1,0 +1,1497 @@
+{
+ "id": "r2",
+ "inf": true,
+ "infK": 2,
+ "infBiome": "riv",
+ "infDistrict": "fuzuli",
+ "heavy": false,
+ "name": "Daşqaya",
+ "opTitle": "Əməliyyat «Ağ qaya»",
+ "order": 1002,
+ "date": "Füzuli rayonu",
+ "day": 0,
+ "coords": "39.59°N 47.12°E",
+ "occupied": "—",
+ "liberated": "ərazi təmizləndi",
+ "seed": 3026,
+ "drones": 1,
+ "rpg": 3,
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 26,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 16,
+  "k": 1.1
+ },
+ "world": {
+  "minX": -262,
+  "maxX": 262,
+  "minZ": -262,
+  "maxZ": 262
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -600,
+   "x1": 600,
+   "z0": -600,
+   "z1": 600
+  },
+  "hbounds": {
+   "x0": -310,
+   "x1": 310,
+   "z0": -310,
+   "z1": 310
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "isWater": {
+   "$fn": ""
+  },
+  "palette": {
+   "grassA": "#5d7038",
+   "grassB": "#6a783f",
+   "grassC": "#526433",
+   "rockSlope": 0.72,
+   "rockA": "#8a837a",
+   "rockB": "#69635c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "v1",
+   "name": "Daşqaya",
+   "x": -57.5197,
+   "z": -17.604,
+   "r": 50,
+   "h": 12,
+   "text": "Füzuli rayonunda kənd. Evlərin çoxu uçulub, küçələrdə köhnə maşınlar qalıb."
+  },
+  {
+   "id": "h2",
+   "name": "Yuxarı Ağbulaq",
+   "x": 131.5841,
+   "z": 34.4688,
+   "r": 32,
+   "h": 10,
+   "text": "Yolun üstündə kiçik kənd."
+  },
+  {
+   "id": "ht",
+   "name": "1496 yüksəkliyi",
+   "x": 186.4062,
+   "z": 57.1911,
+   "r": 24,
+   "h": 12,
+   "text": "Ətrafa baxan yüksəklik: buradan yol və hər iki kənd görünür."
+  },
+  {
+   "id": "op",
+   "name": "Gözətçi qayası",
+   "x": -69.8268,
+   "z": 170.2683,
+   "r": 20,
+   "h": 12,
+   "text": "Kəndə baxan sıldırım qaya."
+  },
+  {
+   "id": "dp",
+   "name": "Köhnə anbar",
+   "x": 8.8966,
+   "z": -142.3764,
+   "r": 16,
+   "h": 9,
+   "text": "Tərk edilmiş anbar binaları."
+  },
+  {
+   "id": "fm",
+   "name": "Uzunyaylaq ferması",
+   "x": -116.892,
+   "z": -156.7809,
+   "r": 22,
+   "h": 9,
+   "text": "Uçulmuş ferma və bağ."
+  },
+  {
+   "id": "cay",
+   "name": "Quruçay çayı",
+   "x": 45.069,
+   "z": 8.4324,
+   "r": 18,
+   "h": 8,
+   "text": "Quruçay çayı. Keçid yalnız körpüdəndir."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "P": {
+  "B": {
+   "x": -215,
+   "z": 82.726
+  },
+  "V1": {
+   "x": -57.5197,
+   "z": -17.604
+  },
+  "H2": {
+   "x": 131.5841,
+   "z": 34.4688
+  },
+  "HT": {
+   "x": 186.4062,
+   "z": 57.1911
+  },
+  "DP": {
+   "x": 8.8966,
+   "z": -142.3764
+  },
+  "AR": {
+   "x": 149.1717,
+   "z": -167.9038
+  },
+  "OP": {
+   "x": -69.8268,
+   "z": 170.2683
+  },
+  "FM": {
+   "x": -116.892,
+   "z": -156.7809
+  },
+  "LZ": {
+   "x": -196,
+   "z": -51.6659
+  },
+  "A1": {
+   "x": -150,
+   "z": 82.726
+  },
+  "A2": {
+   "x": -150,
+   "z": -17.604
+  },
+  "A3": {
+   "x": -105.5197,
+   "z": -17.604
+  },
+  "BR": {
+   "x": 45.069,
+   "z": 8.4324
+  }
+ },
+ "C": {
+  "B": {
+   "u": -215,
+   "v": 82.726
+  },
+  "V1": {
+   "u": -57.5197,
+   "v": -17.604
+  },
+  "H2": {
+   "u": 131.5841,
+   "v": 34.4688
+  },
+  "HT": {
+   "u": 186.4062,
+   "v": 57.1911
+  },
+  "DP": {
+   "u": 8.8966,
+   "v": -142.3764
+  },
+  "AR": {
+   "u": 149.1717,
+   "v": -167.9038
+  },
+  "OP": {
+   "u": -69.8268,
+   "v": 170.2683
+  },
+  "FM": {
+   "u": -116.892,
+   "v": -156.7809
+  },
+  "LZ": {
+   "u": -196,
+   "v": -51.6659
+  },
+  "A1": {
+   "u": -150,
+   "v": 82.726
+  },
+  "A2": {
+   "u": -150,
+   "v": -17.604
+  },
+  "A3": {
+   "u": -105.5197,
+   "v": -17.604
+  },
+  "RU": 58,
+  "ruA": 17.8902,
+  "ruB": 4.3277,
+  "ruP": 4.3447,
+  "BRv": 8.4324,
+  "BR": {
+   "u": 45.069,
+   "v": 8.4324
+  }
+ },
+ "W": {
+  "$fn": "W"
+ },
+ "HV": [
+  {
+   "x": -53.0236,
+   "z": -16.1994
+  },
+  {
+   "x": -60.2468,
+   "z": -14.1595
+  },
+  {
+   "x": -56.8426,
+   "z": -24.0254
+  }
+ ],
+ "NEST": {
+  "x": -65.8268,
+  "z": 166.2683
+ },
+ "G1": {
+  "x": 142.1717,
+  "z": -164.9038
+ },
+ "G2": {
+  "x": 157.1717,
+  "z": -171.9038
+ },
+ "GR": {
+  "x": 151.1717,
+  "z": -183.9038
+ },
+ "RD": [
+  [
+   [
+    -215,
+    82.726
+   ],
+   [
+    -150,
+    82.726
+   ],
+   [
+    -150,
+    -17.604
+   ],
+   [
+    -105.5197,
+    -17.604
+   ],
+   [
+    -57.5197,
+    -17.604
+   ],
+   [
+    29.069,
+    8.4324
+   ],
+   [
+    61.069,
+    8.4324
+   ],
+   [
+    131.5841,
+    34.4688
+   ],
+   [
+    162.4062,
+    40.0337
+   ]
+  ],
+  [
+   [
+    -57.5197,
+    -17.604
+   ],
+   [
+    -16.3116,
+    -79.9902
+   ],
+   [
+    8.8966,
+    -142.3764
+   ]
+  ],
+  [
+   [
+    131.5841,
+    34.4688
+   ],
+   [
+    140.3779,
+    -76.7175
+   ],
+   [
+    139.1717,
+    -159.9038
+   ]
+  ],
+  [
+   [
+    255,
+    -150
+   ],
+   [
+    200,
+    -120
+   ],
+   [
+    150,
+    -110
+   ],
+   [
+    110,
+    -80
+   ],
+   [
+    125.5841,
+    14.4688
+   ]
+  ],
+  [
+   [
+    -116.892,
+    -156.7809
+   ],
+   [
+    -156.446,
+    -96.2234
+   ],
+   [
+    -196,
+    -51.6659
+   ]
+  ]
+ ],
+ "EB": {
+  "x": 255,
+  "z": -150
+ },
+ "names": {
+  "V1n": "Daşqaya",
+  "H2n": "Yuxarı Ağbulaq",
+  "HTn": "1496 yüksəkliyi",
+  "FMn": "Uzunyaylaq ferması",
+  "OPx": "Gözətçi qayası",
+  "RVn": "Quruçay",
+  "dn": "Füzuli",
+  "opT": "Əməliyyat «Ağ qaya»",
+  "ops": [
+   "Ağ qaya",
+   "White Rock"
+  ]
+ },
+ "T": {
+  "$fn": "__iT"
+ },
+ "spSub": "MÜHARİBƏDƏN SONRA · FÜZULİ RAYONU<span class=\"wide-only\"> · 39.59°N 47.12°E</span>",
+ "spOcc": "<div><small>Rayon</small>Füzuli</div><div class=\"lib\"><small>Əməliyyat</small>Ağ qaya</div>",
+ "missions": [
+  {
+   "id": "s1gozcu",
+   "title": "Gözcü",
+   "scenario": true,
+   "brief": "Ssenari. Artilleriya kəşfiyyatçısı. 1496 yüksəkliyinə çat və durbinlə yayladakı batareyanı tap: nişan al, hədəfi mərkəzdə saxla — koordinatlar göndəriləcək və artilleriyamız zərbə endirəcək. Düşmənin kəşfiyyat qrupu səni axtaracaq — yüksəkliyi saxla. Sonra şərq yolu ilə gələn zirehli kolonu kəndə çatmamış məhv etdir.",
+   "start": {
+    "x": 251.0718,
+    "z": 83.9932,
+    "yaw": 1.1779
+   },
+   "stages": [
+    {
+     "id": "tepe",
+     "spawn": [
+      1
+     ],
+     "title": "1496 yüksəkliyi",
+     "obj": "Yüksəklikdəki müşahidə postuna çat",
+     "type": "reach",
+     "at": {
+      "x": 186.4062,
+      "z": 57.1911
+     },
+     "r": 5,
+     "cp": [
+      251.0718,
+      83.9932,
+      1.1779
+     ],
+     "hint": "Yamacda düşmən patrulu var. Çömbələrək daşların arxası ilə qalx.",
+     "radio": "Yüksəkliyə çat. Oradan bütün yayla görünür."
+    },
+    {
+     "id": "batareya",
+     "xt": "spot",
+     "spawn": [
+      2
+     ],
+     "title": "Düşmən batareyası",
+     "obj": "Durbinlə topları tap, koordinatları göndər",
+     "at": {
+      "x": 186.4062,
+      "z": 57.1911
+     },
+     "targets": [
+      "g1",
+      "g2"
+     ],
+     "delay": 7,
+     "cp": [
+      186.4062,
+      57.1911,
+      0.1639
+     ],
+     "names": {
+      "g1": "Top 1",
+      "g2": "Top 2",
+      "gr": "«Qrad»",
+      "c1": "Tank",
+      "c2": "BTR 1",
+      "c3": "BTR 2"
+     },
+     "hint": "Nişan al (sağ düymə) — durbin. Hədəfi 2 saniyə mərkəzdə saxla.",
+     "radio": "Artilleriya hazırdır. Koordinatları gözləyirik!"
+    },
+    {
+     "id": "eks",
+     "type": "defend",
+     "title": "Kəşfiyyat qrupu",
+     "obj": "Yüksəkliyi saxla — düşmən kəşfiyyatı gəlir",
+     "target": {
+      "x": 186.4062,
+      "z": 57.1911
+     },
+     "group": 3,
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": 224.1209,
+      "z": -56.7282,
+      "spread": 24,
+      "depth": 10
+     },
+     "cp": [
+      186.4062,
+      57.1911,
+      -0.3197
+     ],
+     "hint": "Düşmən səni pelenqlədi. Daşlardan istifadə et.",
+     "radio": "Diqqət! Düşmən kəşfiyyat qrupu yüksəkliyə doğru gəlir!"
+    },
+    {
+     "id": "kolon",
+     "xt": "spot",
+     "title": "Zirehli kolon",
+     "obj": "Şərq yolu ilə gələn kolonu tap və vur",
+     "at": {
+      "x": 186.4062,
+      "z": 57.1911
+     },
+     "targets": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "names": {
+      "$ref": "$.missions[0].stages[1].names"
+     },
+     "delay": 6,
+     "timer": 130,
+     "cp": [
+      186.4062,
+      57.1911,
+      -0.0766
+     ],
+     "failText": "Kolon kəndə çatdı — tapşırıq uğursuz oldu.",
+     "radio": "Şərqdən zirehli kolon gəlir! Onları kəndə buraxma."
+    },
+    {
+     "id": "cekil",
+     "title": "Geri çəkil",
+     "obj": "Yüksəklikdən geri çəkil",
+     "type": "reach",
+     "at": {
+      "x": 251.0718,
+      "z": 83.9932
+     },
+     "r": 10,
+     "cp": [
+      186.4062,
+      57.1911,
+      -1.9637
+     ],
+     "radio": "Əla iş! Batareya və kolon məhv edildi. Geri çəkil."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [
+    {
+     "key": "g1",
+     "type": "artillery",
+     "x": 142.1717,
+     "z": -164.9038,
+     "yaw": 2.177,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "g2",
+     "type": "artillery",
+     "x": 157.1717,
+     "z": -171.9038,
+     "yaw": 2.1708,
+     "group": 2,
+     "target": true
+    },
+    {
+     "key": "c1",
+     "type": "tank",
+     "x": 255,
+     "z": -150,
+     "yaw": 2.0701,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "speed": 3,
+     "path": [
+      [
+       255,
+       -150
+      ],
+      [
+       244,
+       -144
+      ],
+      [
+       233,
+       -138
+      ],
+      [
+       222,
+       -132
+      ],
+      [
+       211,
+       -126
+      ],
+      [
+       200,
+       -120
+      ],
+      [
+       187.5,
+       -117.5
+      ],
+      [
+       175,
+       -115
+      ],
+      [
+       162.5,
+       -112.5
+      ],
+      [
+       150,
+       -110
+      ],
+      [
+       140,
+       -102.5
+      ],
+      [
+       130,
+       -95
+      ],
+      [
+       120,
+       -87.5
+      ],
+      [
+       110,
+       -80
+      ],
+      [
+       111.948,
+       -68.1914
+      ],
+      [
+       113.896,
+       -56.3828
+      ],
+      [
+       115.844,
+       -44.5742
+      ],
+      [
+       117.7921,
+       -32.7656
+      ],
+      [
+       119.7401,
+       -20.957
+      ],
+      [
+       121.6881,
+       -9.1484
+      ],
+      [
+       123.6361,
+       2.6602
+      ],
+      [
+       125.5841,
+       14.4688
+      ]
+     ]
+    },
+    {
+     "key": "c2",
+     "type": "btr",
+     "x": 255,
+     "z": -150,
+     "yaw": 2.0701,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "speed": 3,
+     "path": [
+      [
+       269.3,
+       -157.8
+      ],
+      [
+       244,
+       -144
+      ],
+      [
+       233,
+       -138
+      ],
+      [
+       222,
+       -132
+      ],
+      [
+       211,
+       -126
+      ],
+      [
+       200,
+       -120
+      ],
+      [
+       187.5,
+       -117.5
+      ],
+      [
+       175,
+       -115
+      ],
+      [
+       162.5,
+       -112.5
+      ],
+      [
+       150,
+       -110
+      ],
+      [
+       140,
+       -102.5
+      ],
+      [
+       130,
+       -95
+      ],
+      [
+       120,
+       -87.5
+      ],
+      [
+       110,
+       -80
+      ],
+      [
+       111.948,
+       -68.1914
+      ],
+      [
+       113.896,
+       -56.3828
+      ],
+      [
+       115.844,
+       -44.5742
+      ],
+      [
+       117.7921,
+       -32.7656
+      ],
+      [
+       119.7401,
+       -20.957
+      ],
+      [
+       121.6881,
+       -9.1484
+      ],
+      [
+       123.6361,
+       2.6602
+      ],
+      [
+       125.5841,
+       14.4688
+      ]
+     ]
+    },
+    {
+     "key": "c3",
+     "type": "btr",
+     "x": 255,
+     "z": -150,
+     "yaw": 2.0701,
+     "group": 7,
+     "target": true,
+     "stage": 3,
+     "once": 1,
+     "speed": 3,
+     "path": [
+      [
+       283.6,
+       -165.6
+      ],
+      [
+       244,
+       -144
+      ],
+      [
+       233,
+       -138
+      ],
+      [
+       222,
+       -132
+      ],
+      [
+       211,
+       -126
+      ],
+      [
+       200,
+       -120
+      ],
+      [
+       187.5,
+       -117.5
+      ],
+      [
+       175,
+       -115
+      ],
+      [
+       162.5,
+       -112.5
+      ],
+      [
+       150,
+       -110
+      ],
+      [
+       140,
+       -102.5
+      ],
+      [
+       130,
+       -95
+      ],
+      [
+       120,
+       -87.5
+      ],
+      [
+       110,
+       -80
+      ],
+      [
+       111.948,
+       -68.1914
+      ],
+      [
+       113.896,
+       -56.3828
+      ],
+      [
+       115.844,
+       -44.5742
+      ],
+      [
+       117.7921,
+       -32.7656
+      ],
+      [
+       119.7401,
+       -20.957
+      ],
+      [
+       121.6881,
+       -9.1484
+      ],
+      [
+       123.6361,
+       2.6602
+      ],
+      [
+       125.5841,
+       14.4688
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    7,
+    7,
+    7,
+    7,
+    8
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "xt": true,
+   "xtW": null,
+   "xtSq": 0,
+   "air": {
+    "drone": false,
+    "heli": false
+   },
+   "card": [
+    "Artilleriya kəşfiyyatı",
+    "eye"
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · GÖZCÜ",
+    "title": "Hədəflər məhv edildi!",
+    "text": "Gözcünün koordinatları ilə artilleriya düşmən batareyasını və zirehli kolonu məhv etdi."
+   }
+  },
+  {
+   "id": "s2pusqu",
+   "title": "Pusqu",
+   "scenario": true,
+   "brief": "Ssenari. Düşmənin təchizat kolonu şərq yolu ilə Yuxarı Ağbulaq kəndinə gəlir. Yolun kənarında pusqu qur, kolonu kəndə çatmamış məhv et, sonra kənddəki postu təmizlə.",
+   "start": {
+    "x": 184.876,
+    "z": -208.8745,
+    "yaw": 2.926
+   },
+   "stages": [
+    {
+     "id": "mov",
+     "title": "Pusqu mövqeyi",
+     "obj": "Yolun kənarındakı pusqu mövqeyinə çat",
+     "type": "reach",
+     "at": {
+      "x": 169.901,
+      "z": -140.4951
+     },
+     "r": 8,
+     "cp": [
+      184.876,
+      -208.8745,
+      2.926
+     ],
+     "radio": "Düşmənin təchizat kolonu şərq yolu ilə gələcək. Mövqe tut."
+    },
+    {
+     "id": "kolon",
+     "type": "destroy",
+     "title": "Təchizat kolonu",
+     "obj": "Kolonu kəndə çatmamış məhv et",
+     "targets": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "group": 3,
+     "timer": 100,
+     "drone": 1,
+     "cp": [
+      169.901,
+      -140.4951,
+      -2.9442
+     ],
+     "hint": "Əvvəlcə BTR-i vur — yük maşınları onsuz dayanır. Qumbaraatan (3) və PUA (B).",
+     "radio": "Kolon görünür! Atəş!",
+     "failText": "Kolon kəndə çatdı — tapşırıq uğursuz oldu."
+    },
+    {
+     "id": "kend2",
+     "title": "Yuxarı Ağbulaq",
+     "obj": "Yuxarı Ağbulaq kəndindəki postu təmizlə",
+     "group": 4,
+     "zone": [
+      131.5841,
+      34.4688
+     ],
+     "flagAt": [
+      137.5841,
+      42.4688
+     ],
+     "cp": [
+      169.901,
+      -140.4951,
+      2.926
+     ],
+     "radio": "Kolon məhv edildi. İndi kənddəki postu təmizlə."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [
+    {
+     "key": "c1",
+     "type": "btr",
+     "x": 255,
+     "z": -150,
+     "yaw": 2.0701,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       255,
+       -150
+      ],
+      [
+       244,
+       -144
+      ],
+      [
+       233,
+       -138
+      ],
+      [
+       222,
+       -132
+      ],
+      [
+       211,
+       -126
+      ],
+      [
+       200,
+       -120
+      ],
+      [
+       187.5,
+       -117.5
+      ],
+      [
+       175,
+       -115
+      ],
+      [
+       162.5,
+       -112.5
+      ],
+      [
+       150,
+       -110
+      ],
+      [
+       140,
+       -102.5
+      ],
+      [
+       130,
+       -95
+      ],
+      [
+       120,
+       -87.5
+      ],
+      [
+       110,
+       -80
+      ],
+      [
+       111.948,
+       -68.1914
+      ],
+      [
+       113.896,
+       -56.3828
+      ],
+      [
+       115.844,
+       -44.5742
+      ],
+      [
+       117.7921,
+       -32.7656
+      ],
+      [
+       119.7401,
+       -20.957
+      ],
+      [
+       121.6881,
+       -9.1484
+      ],
+      [
+       123.6361,
+       2.6602
+      ],
+      [
+       125.5841,
+       14.4688
+      ]
+     ]
+    },
+    {
+     "key": "c2",
+     "type": "truck",
+     "x": 255,
+     "z": -150,
+     "yaw": 2.0701,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       269.3,
+       -157.8
+      ],
+      [
+       244,
+       -144
+      ],
+      [
+       233,
+       -138
+      ],
+      [
+       222,
+       -132
+      ],
+      [
+       211,
+       -126
+      ],
+      [
+       200,
+       -120
+      ],
+      [
+       187.5,
+       -117.5
+      ],
+      [
+       175,
+       -115
+      ],
+      [
+       162.5,
+       -112.5
+      ],
+      [
+       150,
+       -110
+      ],
+      [
+       140,
+       -102.5
+      ],
+      [
+       130,
+       -95
+      ],
+      [
+       120,
+       -87.5
+      ],
+      [
+       110,
+       -80
+      ],
+      [
+       111.948,
+       -68.1914
+      ],
+      [
+       113.896,
+       -56.3828
+      ],
+      [
+       115.844,
+       -44.5742
+      ],
+      [
+       117.7921,
+       -32.7656
+      ],
+      [
+       119.7401,
+       -20.957
+      ],
+      [
+       121.6881,
+       -9.1484
+      ],
+      [
+       123.6361,
+       2.6602
+      ],
+      [
+       125.5841,
+       14.4688
+      ]
+     ]
+    },
+    {
+     "key": "c3",
+     "type": "truck",
+     "x": 255,
+     "z": -150,
+     "yaw": 2.0701,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       283.6,
+       -165.6
+      ],
+      [
+       244,
+       -144
+      ],
+      [
+       233,
+       -138
+      ],
+      [
+       222,
+       -132
+      ],
+      [
+       211,
+       -126
+      ],
+      [
+       200,
+       -120
+      ],
+      [
+       187.5,
+       -117.5
+      ],
+      [
+       175,
+       -115
+      ],
+      [
+       162.5,
+       -112.5
+      ],
+      [
+       150,
+       -110
+      ],
+      [
+       140,
+       -102.5
+      ],
+      [
+       130,
+       -95
+      ],
+      [
+       120,
+       -87.5
+      ],
+      [
+       110,
+       -80
+      ],
+      [
+       111.948,
+       -68.1914
+      ],
+      [
+       113.896,
+       -56.3828
+      ],
+      [
+       115.844,
+       -44.5742
+      ],
+      [
+       117.7921,
+       -32.7656
+      ],
+      [
+       119.7401,
+       -20.957
+      ],
+      [
+       121.6881,
+       -9.1484
+      ],
+      [
+       123.6361,
+       2.6602
+      ],
+      [
+       125.5841,
+       14.4688
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    3,
+    4,
+    5
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "victory": {
+    "eyebrow": "SSENARİ · FÜZULİ",
+    "title": "Kolon məhv edildi!",
+    "text": "Düşmənin təchizat kolonu yolda məhv edildi, post təmizləndi."
+   }
+  }
+ ],
+ "infSides": [
+  "gozcu",
+  "pusqu"
+ ],
+ "start": {
+  "x": -215,
+  "z": 82.726,
+  "yaw": -1.0035
+ },
+ "stages": [
+  {
+   "id": "kend",
+   "title": "Daşqaya",
+   "obj": "Daşqaya kəndini təmizlə",
+   "group": 1,
+   "zone": [
+    -57.5197,
+    -17.604
+   ],
+   "cp": [
+    -97.5197,
+    -17.604,
+    -1.5708
+   ],
+   "hint": "Kənddə küçələr dardır — künclərdən ehtiyatla çıx.",
+   "radio": "Daşqaya kəndində düşmən var. Kəndi təmizlə.",
+   "flagAt": [
+    -51.5197,
+    -9.604
+   ]
+  },
+  {
+   "id": "saxla",
+   "title": "Körpü",
+   "obj": "Körpünün şərq başını al və saxla",
+   "type": "hold",
+   "group": 2,
+   "zone": [
+    58.475,
+    12.4669
+   ],
+   "r": 24,
+   "time": 100,
+   "cp": [
+    50.8144,
+    10.1615,
+    -1.8631
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": 136.4768,
+      "z": 82.9348,
+      "spread": 8
+     },
+     {
+      "x": 149.4448,
+      "z": 39.8439,
+      "spread": 8
+     },
+     {
+      "x": 162.4129,
+      "z": -3.2471,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     4,
+     5
+    ],
+    "every": 22,
+    "mg": true
+   },
+   "holdObj": "Körpünü saxla",
+   "holdBanner": "KÖRPÜNÜ SAXLA",
+   "heldBanner": "ƏKS-HÜCUM DƏF EDİLDİ",
+   "holdHint": "Düşmən mövqeni geri almağa çalışacaq — bir neçə tərəfdən. Sığınacaqda qal.",
+   "radio": "Quruçay çayının üstündəki körpü yolun açarıdır. Onu saxla!"
+  },
+  {
+   "id": "top",
+   "title": "Top mövqeyi",
+   "obj": "Yayladakı topları məhv et",
+   "type": "destroy",
+   "targets": [
+    "g1",
+    "g2"
+   ],
+   "timer": 260,
+   "drone": 1,
+   "group": 3,
+   "cp": [
+    143.9769,
+    -108.1291,
+    -0.0867
+   ],
+   "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir. Qırmızı dairə mərmilərin düşəcəyi yerdir!",
+   "radio": "Yayladakı toplar yolu atəşə tutur. Tez sustur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "yuksek",
+   "title": "1496 yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": 186.4062,
+    "z": 57.1911
+   },
+   "group": 4,
+   "zone": [
+    186.4062,
+    57.1911
+   ],
+   "cp": [
+    158.6924,
+    45.7044,
+    -1.9637
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at; daşın üstündəki atıcıya diqqət.",
+   "radio": "1496 yüksəkliyi bütün vadiyə nəzarət edir. Onu almadan yol açılmayacaq.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Füzuli · 1496 yüksəkliyi"
+   ]
+  }
+ ],
+ "spawns": {
+  "$fn": ""
+ },
+ "vehicles": [
+  {
+   "key": "g1",
+   "type": "artillery",
+   "x": 142.1717,
+   "z": -164.9038,
+   "yaw": 2.177,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "g2",
+   "type": "artillery",
+   "x": 157.1717,
+   "z": -171.9038,
+   "yaw": 2.1708,
+   "group": 3,
+   "target": true
+  }
+ ],
+ "tod": [
+  13,
+  13,
+  9,
+  9
+ ],
+ "menuTod": 13,
+ "brief": "Ssenari. Füzuli rayonu. Düşmən dəstəsi tərk edilmiş mövqeləri yenidən tutub və Daşqaya kəndindən keçən yolu bağlayıb. Daşqaya kəndini təmizlə, sonra körpünü al və saxla, yayladakı topları sustur və 1496 yüksəkliyinə bayraq sanc.",
+ "menuCam": {
+  "x": -136.2598,
+  "z": 32.561,
+  "r": 170,
+  "h": 80,
+  "look": [
+   -57.5197,
+   10,
+   -17.604
+  ]
+ },
+ "victory": {
+  "eyebrow": "MÜHARİBƏDƏN SONRA · FÜZULİ",
+  "title": "1496 yüksəkliyi bizimdir!",
+  "text": "Daşqaya kəndi təmizləndi, 1496 yüksəkliyinə bayraq sancıldı. Əməliyyat «Ağ qaya» başa çatdı. Bu missiya oyun ssenarisidir."
+ },
+ "facts": [
+  "Füzuli şəhəri 17 oktyabr 2020-ci ildə azad edildi.",
+  "Dağlarda səs uzağa gedir: gecə atəş açmaq mövqeyini kilometrlərlə uzaqdan bildirə bilər.",
+  "Yüksəklik ətraf ərazini görməyə və atəşlə nəzarətdə saxlamağa imkan verir — buna görə uğrunda döyüş gedir."
+ ]
+}

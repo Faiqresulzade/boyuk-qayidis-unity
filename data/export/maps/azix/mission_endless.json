@@ -1,0 +1,366 @@
+{
+ "mapId": "azix",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 10,
+ "rain": 0,
+ "start": {
+  "x": 30,
+  "z": -100,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    30,
+    -100
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 30,
+   "z": -100
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 33.8,
+   "z": -101.5,
+   "y": 48.6665,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 33.175,
+    "minY": 48.3665,
+    "minZ": -101.875,
+    "maxX": 34.425,
+    "maxY": 49.3265,
+    "maxZ": -101.125,
+    "cover": "low",
+    "id": 646,
+    "stamp": 4309197,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -44.6541,
+   "z": 111.1074,
+   "y": 31.7354,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -45.2791,
+    "minY": 31.4354,
+    "minZ": 110.7324,
+    "maxX": -44.0291,
+    "maxY": 32.3954,
+    "maxZ": 111.4824,
+    "cover": "low",
+    "id": 647,
+    "stamp": 4212825,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 35.2,
+   "z": -98.4,
+   "y": 48.6054,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 34.575,
+    "minY": 48.3054,
+    "minZ": -98.775,
+    "maxX": 35.825,
+    "maxY": 49.2654,
+    "maxZ": -98.025,
+    "cover": "low",
+    "id": 648,
+    "stamp": 4309197,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -150,
+   "y": 68.7299,
+   "z": 120,
+   "text": "Tuğ 30 oktyabr 1991-ci ildə işğal olunmuşdu. Xocavənd rayonunun rəsmi işğal tarixi 2 oktyabr 1992-dir.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 70,
+   "y": 46.8748,
+   "z": 100,
+   "text": "Azıx mağarası 1960-cı ildə arxeoloq Məmmədəli Hüseynovun rəhbərlik etdiyi ekspedisiya tərəfindən tədqiq olunmağa başlandı; qazıntılar 20 ildən çox davam etdi.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 100,
+   "y": 79.3656,
+   "z": -60,
+   "text": "Azıxantropun çənəsi 18–22 yaşlı qadına məxsus olub; bu tapıntı Azərbaycan Milli Tarix Muzeyində saxlanılır.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -40,
+   "y": 36.7295,
+   "z": -40,
+   "text": "Mağaranın ən qədim təbəqələrindəki çay daşından alətlər Quruçay çayının adı ilə «Quruçay mədəniyyəti» adlandırılıb.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -130,
+   "y": 127.1851,
+   "z": -130,
+   "text": "2021-ci ildə Azıx və Tağlar mağaraları UNESCO-nun Ümumdünya İrsi namizədlərinin ilkin siyahısına daxil edildi.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 3.5578,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 33,
+  "z": -97,
+  "yaw": 1.0301
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 34.58495488783638,
+   "z": -94.69065529224687
+  },
+  {
+   "name": "Elvin",
+   "x": 37.25331298754597,
+   "z": -97.47888268915544
+  },
+  {
+   "name": "Ramil",
+   "x": 37.62960367942612,
+   "z": -94.22029322203868
+  },
+  {
+   "name": "Tural",
+   "x": 36.462333039218734,
+   "z": -90.7220823575381
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 33,
+   "y": 47.7571,
+   "z": -97
+  },
+  "yaw": 1.03006803850447,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

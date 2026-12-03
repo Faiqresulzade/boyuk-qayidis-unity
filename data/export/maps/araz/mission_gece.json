@@ -1,0 +1,2134 @@
+{
+ "mapId": "araz",
+ "mid": "gece",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 15,
+ "rain": 0,
+ "start": {
+  "x": 322,
+  "z": 312,
+  "yaw": 1.6868
+ },
+ "stages": [
+  {
+   "id": "axtar",
+   "dr": "spot",
+   "at": {
+    "x": -150,
+    "z": 300
+   },
+   "r": 32,
+   "zoom": 1,
+   "hold": 2.5,
+   "cp": [
+    322,
+    312,
+    1.6
+   ],
+   "title": "Meşəlik",
+   "obj": "Meşəliyi İQ kamerası ilə axtar və böyüt",
+   "radio": "«Səma», bura «Kəşfiyyat». Bizi qərbdən atəşə tuturlar — meşəlikdə nəsə var!",
+   "hint": "İQ kamerasında isti maşınlar və insanlar ağ görünür. Kameranı meşəliyə yönəlt və böyüt."
+  },
+  {
+   "id": "grad",
+   "type": "destroy",
+   "targets": [
+    "gr2",
+    "tr3"
+   ],
+   "cp": [
+    322,
+    312,
+    1.6
+   ],
+   "title": "Qrad",
+   "obj": "Qrad qurğusunu və yük maşınını məhv et",
+   "radio": "Görürəm — Qrad meşəliyin içindədir!"
+  },
+  {
+   "id": "kolon",
+   "dr": "intercept",
+   "targets": [
+    "bt2",
+    "bt3",
+    "tk4"
+   ],
+   "end": {
+    "x": 20,
+    "z": 212
+   },
+   "failText": "Düşmən kolonu kəndə çatdı — kəşfiyyat qrupu geri çəkilməli oldu.",
+   "cp": [
+    262,
+    252,
+    1.6
+   ],
+   "title": "Zirehli kolon",
+   "obj": "Kəndə hücum edən kolonu dayandır",
+   "radio": "Qərb yolunda zirehli texnika! Kəndə çatmamış dayandırın!",
+   "hint": "Osa kompleksi işə düşdü — qırmızı dairədən uzaq dur."
+  },
+  {
+   "id": "zenit",
+   "type": "destroy",
+   "targets": [
+    "ad3"
+   ],
+   "cp": [
+    262,
+    252,
+    1.6
+   ],
+   "title": "Osa",
+   "obj": "Osa kompleksini məhv et",
+   "radio": "Kolon dayandırıldı! İndi Osa kompleksi — o qalsa, səhər uçuşları təhlükədədir."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -150,
+   "z": 300
+  },
+  {
+   "x": -146,
+   "z": 306
+  },
+  {
+   "x": -520,
+   "z": 160
+  },
+  {
+   "x": -372,
+   "z": 104
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · PUA ƏMƏLİYYATI",
+  "title": "Kəşfiyyat qrupu xilas edildi!",
+  "text": "TB2 gecə Qradı və zirehli kolonu məhv etdi, Osa kompleksi susduruldu. Kəşfiyyat qrupu kənddə mövqeyini saxladı."
+ },
+ "units": [
+  {
+   "group": 9,
+   "total": 4,
+   "cx": 51.7056,
+   "cz": 217.3301,
+   "r": 22.295,
+   "spawned": true,
+   "list": [
+    {
+     "group": 9,
+     "x": 42.4647,
+     "z": 225.1857,
+     "yaw": 1.3975,
+     "ally": true
+    },
+    {
+     "group": 9,
+     "x": 45.6212,
+     "z": 217.6928,
+     "yaw": 1.4265,
+     "role": "mg",
+     "ally": true
+    },
+    {
+     "group": 9,
+     "x": 72.6837,
+     "z": 224.8791,
+     "yaw": -1.5708,
+     "ally": true,
+     "y": 8.523,
+     "static": true,
+     "garrison": {
+      "house": {
+       "x": 69.4703,
+       "z": 223.1143,
+       "w": 8.1267,
+       "d": 7.0595,
+       "x0": 65.407,
+       "x1": 73.5337,
+       "z0": 219.5845,
+       "z1": 226.644,
+       "gf": 8.523,
+       "top": 15.923,
+       "floors": 2,
+       "upper": false,
+       "dmg": false,
+       "part": {
+        "a": 69.4703,
+        "c": 223.1143,
+        "zone": [
+         68.3703,
+         222.4143,
+         70.5703,
+         223.8143
+        ]
+       },
+       "stair": null,
+       "door": {
+        "x": 73.5337,
+        "z": 221.3494,
+        "nx": 1,
+        "nz": 0
+       },
+       "windows": [
+        {
+         "x": 67.4387,
+         "z": 225.794,
+         "y": 8.523,
+         "nx": 0,
+         "nz": 1,
+         "f": 0
+        },
+        {
+         "x": 71.502,
+         "z": 225.794,
+         "y": 8.523,
+         "nx": 0,
+         "nz": 1,
+         "f": 0
+        },
+        {
+         "x": 71.502,
+         "z": 220.4345,
+         "y": 8.523,
+         "nx": 0,
+         "nz": -1,
+         "f": 0
+        },
+        {
+         "x": 67.4387,
+         "z": 220.4345,
+         "y": 8.523,
+         "nx": 0,
+         "nz": -1,
+         "f": 0
+        },
+        {
+         "x": 72.6837,
+         "z": 224.8791,
+         "y": 8.523,
+         "nx": 1,
+         "nz": 0,
+         "f": 0
+        },
+        {
+         "x": 66.257,
+         "z": 221.3494,
+         "y": 8.523,
+         "nx": -1,
+         "nz": 0,
+         "f": 0
+        },
+        {
+         "x": 66.257,
+         "z": 224.8791,
+         "y": 8.523,
+         "nx": -1,
+         "nz": 0,
+         "f": 0
+        }
+       ],
+       "box": {
+        "minX": 65.327,
+        "minY": 7.4082,
+        "minZ": 219.5045,
+        "maxX": 73.6137,
+        "maxY": 18.6932,
+        "maxZ": 226.724,
+        "cover": "tall",
+        "id": 96,
+        "stamp": 4239326,
+        "solid": true,
+        "nav": true,
+        "mat": "stone",
+        "kids": [
+         {
+          "minX": 65.407,
+          "minY": 7.4082,
+          "minZ": 226.344,
+          "maxX": 73.5337,
+          "maxY": 9.553,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 9.553,
+          "minZ": 226.344,
+          "maxX": 66.8901,
+          "maxY": 10.873,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 67.9872,
+          "minY": 9.553,
+          "minZ": 226.344,
+          "maxX": 70.9534,
+          "maxY": 10.873,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 72.0505,
+          "minY": 9.553,
+          "minZ": 226.344,
+          "maxX": 73.5337,
+          "maxY": 10.873,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 10.873,
+          "minZ": 226.344,
+          "maxX": 73.5337,
+          "maxY": 15.923,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 7.4082,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 9.553,
+          "maxZ": 219.8845,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 72.0505,
+          "minY": 9.553,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 10.873,
+          "maxZ": 219.8845,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 67.9872,
+          "minY": 9.553,
+          "minZ": 219.5845,
+          "maxX": 70.9534,
+          "maxY": 10.873,
+          "maxZ": 219.8845,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 9.553,
+          "minZ": 219.5845,
+          "maxX": 66.8901,
+          "maxY": 10.873,
+          "maxZ": 219.8845,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 10.873,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 15.923,
+          "maxZ": 219.8845,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 7.4082,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 8.523,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 8.523,
+          "minZ": 221.8994,
+          "maxX": 73.5337,
+          "maxY": 9.553,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 8.523,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 9.553,
+          "maxZ": 220.7994,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 9.553,
+          "minZ": 225.3557,
+          "maxX": 73.5337,
+          "maxY": 10.723,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 9.553,
+          "minZ": 221.8994,
+          "maxX": 73.5337,
+          "maxY": 10.723,
+          "maxZ": 224.4026,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 9.553,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 10.723,
+          "maxZ": 220.7994,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 10.723,
+          "minZ": 225.3557,
+          "maxX": 73.5337,
+          "maxY": 10.873,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 10.723,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 10.873,
+          "maxZ": 224.4026,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 73.2337,
+          "minY": 10.873,
+          "minZ": 219.5845,
+          "maxX": 73.5337,
+          "maxY": 15.923,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 7.4082,
+          "minZ": 219.5845,
+          "maxX": 65.707,
+          "maxY": 9.553,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 9.553,
+          "minZ": 219.5845,
+          "maxX": 65.707,
+          "maxY": 10.873,
+          "maxZ": 220.8729,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 9.553,
+          "minZ": 221.8259,
+          "maxX": 65.707,
+          "maxY": 10.873,
+          "maxZ": 224.4026,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 9.553,
+          "minZ": 225.3557,
+          "maxX": 65.707,
+          "maxY": 10.873,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.407,
+          "minY": 10.873,
+          "minZ": 219.5845,
+          "maxX": 65.707,
+          "maxY": 15.923,
+          "maxZ": 226.644,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 65.707,
+          "minY": 7.4082,
+          "minZ": 219.8845,
+          "maxX": 73.2337,
+          "maxY": 8.523,
+          "maxZ": 226.344,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": 65.707,
+          "minY": 11.773,
+          "minZ": 219.8845,
+          "maxX": 73.2337,
+          "maxY": 12.023,
+          "maxZ": 226.344,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": 65.707,
+          "minY": 15.473,
+          "minZ": 219.8845,
+          "maxX": 73.2337,
+          "maxY": 17.8621,
+          "maxZ": 226.344,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 69.3953,
+          "minY": 8.523,
+          "minZ": 219.8845,
+          "maxX": 69.5453,
+          "maxY": 11.773,
+          "maxZ": 222.6393,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 69.3953,
+          "minY": 8.523,
+          "minZ": 223.5893,
+          "maxX": 69.5453,
+          "maxY": 11.773,
+          "maxZ": 226.344,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "stone",
+          "kid": true
+         },
+         {
+          "minX": 68.8253,
+          "minY": 8.523,
+          "minZ": 219.9045,
+          "maxX": 69.3753,
+          "maxY": 10.423,
+          "maxZ": 220.9045,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": 65.727,
+          "minY": 8.523,
+          "minZ": 219.9045,
+          "maxX": 66.727,
+          "maxY": 10.423,
+          "maxZ": 220.4545,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": 68.3753,
+          "minY": 8.523,
+          "minZ": 225.774,
+          "maxX": 69.3753,
+          "maxY": 10.423,
+          "maxZ": 226.324,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": 71.1522,
+          "minY": 8.523,
+          "minZ": 222.676,
+          "maxX": 72.3522,
+          "maxY": 9.283,
+          "maxZ": 223.476,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         },
+         {
+          "minX": 69.8901,
+          "minY": 8.523,
+          "minZ": 225.424,
+          "maxX": 71.8401,
+          "maxY": 9.023,
+          "maxZ": 226.324,
+          "cover": null,
+          "id": -1,
+          "stamp": 0,
+          "solid": true,
+          "nav": false,
+          "mat": "wood",
+          "kid": true
+         }
+        ],
+        "house": {
+         "$ref": "$[0].list[2].garrison.house"
+        }
+       }
+      },
+      "floor": 0
+     }
+    },
+    {
+     "group": 9,
+     "x": 46.0529,
+     "z": 201.5627,
+     "yaw": 1.4915,
+     "ally": true
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 7,
+   "total": 5,
+   "cx": -148.65,
+   "cz": 299.2,
+   "r": 19.1921,
+   "spawned": true,
+   "list": [
+    {
+     "group": 7,
+     "x": -132.8039,
+     "z": 305.3194,
+     "yaw": 1.8708
+    },
+    {
+     "group": 7,
+     "x": -155.3194,
+     "z": 317.1961,
+     "yaw": 3.4416
+    },
+    {
+     "group": 7,
+     "x": -167.1961,
+     "z": 294.6806,
+     "yaw": 5.0124
+    },
+    {
+     "group": 7,
+     "x": -143.9306,
+     "z": 282.8039,
+     "yaw": 6.5832
+    },
+    {
+     "group": 7,
+     "x": -144,
+     "z": 296,
+     "yaw": 0
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 8,
+   "total": 3,
+   "cx": -372,
+   "cz": 104,
+   "r": 13,
+   "spawned": true,
+   "list": [
+    {
+     "group": 8,
+     "x": -359.5806,
+     "z": 107.8418,
+     "yaw": 1.8708
+    },
+    {
+     "group": 8,
+     "x": -381.5368,
+     "z": 112.8346,
+     "yaw": 3.9652
+    },
+    {
+     "group": 8,
+     "x": -374.8826,
+     "z": 91.3236,
+     "yaw": 6.0596
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [
+  {
+   "id": 59,
+   "group": 9,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 42.4647,
+    "z": 225.1857,
+    "yaw": 1.3975
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.5201,
+    "react": 1.2328,
+    "patience": 1.0616
+   },
+   "pos": {
+    "x": 42.4647,
+    "y": 8.1467,
+    "z": 225.1857
+   },
+   "yaw": 1.3975,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": true
+  },
+  {
+   "id": 60,
+   "group": 9,
+   "role": "mg",
+   "role2": "hold",
+   "at": 0,
+   "static": true,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 45.6212,
+    "z": 217.6928,
+    "yaw": 1.4265
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.2557,
+    "react": 0.9456,
+    "patience": 0.8691
+   },
+   "pos": {
+    "x": 45.6212,
+    "y": 7.9902,
+    "z": 217.6928
+   },
+   "yaw": 1.4265,
+   "health": 130,
+   "grenades": 0,
+   "mag": 80,
+   "state": "idle",
+   "allyAtk": true
+  },
+  {
+   "id": 61,
+   "group": 9,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": true,
+   "fixedY": 8.523,
+   "garrison": {
+    "house": {
+     "x": 69.4703,
+     "z": 223.1143,
+     "w": 8.1267,
+     "d": 7.0595,
+     "x0": 65.407,
+     "x1": 73.5337,
+     "z0": 219.5845,
+     "z1": 226.644,
+     "gf": 8.523,
+     "top": 15.923,
+     "floors": 2,
+     "upper": false,
+     "dmg": false,
+     "part": {
+      "a": 69.4703,
+      "c": 223.1143,
+      "zone": [
+       68.3703,
+       222.4143,
+       70.5703,
+       223.8143
+      ]
+     },
+     "stair": null,
+     "door": {
+      "x": 73.5337,
+      "z": 221.3494,
+      "nx": 1,
+      "nz": 0
+     },
+     "windows": [
+      {
+       "x": 67.4387,
+       "z": 225.794,
+       "y": 8.523,
+       "nx": 0,
+       "nz": 1,
+       "f": 0
+      },
+      {
+       "x": 71.502,
+       "z": 225.794,
+       "y": 8.523,
+       "nx": 0,
+       "nz": 1,
+       "f": 0
+      },
+      {
+       "x": 71.502,
+       "z": 220.4345,
+       "y": 8.523,
+       "nx": 0,
+       "nz": -1,
+       "f": 0
+      },
+      {
+       "x": 67.4387,
+       "z": 220.4345,
+       "y": 8.523,
+       "nx": 0,
+       "nz": -1,
+       "f": 0
+      },
+      {
+       "x": 72.6837,
+       "z": 224.8791,
+       "y": 8.523,
+       "nx": 1,
+       "nz": 0,
+       "f": 0
+      },
+      {
+       "x": 66.257,
+       "z": 221.3494,
+       "y": 8.523,
+       "nx": -1,
+       "nz": 0,
+       "f": 0
+      },
+      {
+       "x": 66.257,
+       "z": 224.8791,
+       "y": 8.523,
+       "nx": -1,
+       "nz": 0,
+       "f": 0
+      }
+     ],
+     "box": {
+      "minX": 65.327,
+      "minY": 7.4082,
+      "minZ": 219.5045,
+      "maxX": 73.6137,
+      "maxY": 18.6932,
+      "maxZ": 226.724,
+      "cover": "tall",
+      "id": 96,
+      "stamp": 4239326,
+      "solid": true,
+      "nav": true,
+      "mat": "stone",
+      "kids": [
+       {
+        "minX": 65.407,
+        "minY": 7.4082,
+        "minZ": 226.344,
+        "maxX": 73.5337,
+        "maxY": 9.553,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 9.553,
+        "minZ": 226.344,
+        "maxX": 66.8901,
+        "maxY": 10.873,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 67.9872,
+        "minY": 9.553,
+        "minZ": 226.344,
+        "maxX": 70.9534,
+        "maxY": 10.873,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 72.0505,
+        "minY": 9.553,
+        "minZ": 226.344,
+        "maxX": 73.5337,
+        "maxY": 10.873,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 10.873,
+        "minZ": 226.344,
+        "maxX": 73.5337,
+        "maxY": 15.923,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 7.4082,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 9.553,
+        "maxZ": 219.8845,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 72.0505,
+        "minY": 9.553,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 10.873,
+        "maxZ": 219.8845,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 67.9872,
+        "minY": 9.553,
+        "minZ": 219.5845,
+        "maxX": 70.9534,
+        "maxY": 10.873,
+        "maxZ": 219.8845,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 9.553,
+        "minZ": 219.5845,
+        "maxX": 66.8901,
+        "maxY": 10.873,
+        "maxZ": 219.8845,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 10.873,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 15.923,
+        "maxZ": 219.8845,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 7.4082,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 8.523,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 8.523,
+        "minZ": 221.8994,
+        "maxX": 73.5337,
+        "maxY": 9.553,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 8.523,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 9.553,
+        "maxZ": 220.7994,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 9.553,
+        "minZ": 225.3557,
+        "maxX": 73.5337,
+        "maxY": 10.723,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 9.553,
+        "minZ": 221.8994,
+        "maxX": 73.5337,
+        "maxY": 10.723,
+        "maxZ": 224.4026,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 9.553,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 10.723,
+        "maxZ": 220.7994,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 10.723,
+        "minZ": 225.3557,
+        "maxX": 73.5337,
+        "maxY": 10.873,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 10.723,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 10.873,
+        "maxZ": 224.4026,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 73.2337,
+        "minY": 10.873,
+        "minZ": 219.5845,
+        "maxX": 73.5337,
+        "maxY": 15.923,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 7.4082,
+        "minZ": 219.5845,
+        "maxX": 65.707,
+        "maxY": 9.553,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 9.553,
+        "minZ": 219.5845,
+        "maxX": 65.707,
+        "maxY": 10.873,
+        "maxZ": 220.8729,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 9.553,
+        "minZ": 221.8259,
+        "maxX": 65.707,
+        "maxY": 10.873,
+        "maxZ": 224.4026,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 9.553,
+        "minZ": 225.3557,
+        "maxX": 65.707,
+        "maxY": 10.873,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.407,
+        "minY": 10.873,
+        "minZ": 219.5845,
+        "maxX": 65.707,
+        "maxY": 15.923,
+        "maxZ": 226.644,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 65.707,
+        "minY": 7.4082,
+        "minZ": 219.8845,
+        "maxX": 73.2337,
+        "maxY": 8.523,
+        "maxZ": 226.344,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       },
+       {
+        "minX": 65.707,
+        "minY": 11.773,
+        "minZ": 219.8845,
+        "maxX": 73.2337,
+        "maxY": 12.023,
+        "maxZ": 226.344,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       },
+       {
+        "minX": 65.707,
+        "minY": 15.473,
+        "minZ": 219.8845,
+        "maxX": 73.2337,
+        "maxY": 17.8621,
+        "maxZ": 226.344,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 69.3953,
+        "minY": 8.523,
+        "minZ": 219.8845,
+        "maxX": 69.5453,
+        "maxY": 11.773,
+        "maxZ": 222.6393,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 69.3953,
+        "minY": 8.523,
+        "minZ": 223.5893,
+        "maxX": 69.5453,
+        "maxY": 11.773,
+        "maxZ": 226.344,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "stone",
+        "kid": true
+       },
+       {
+        "minX": 68.8253,
+        "minY": 8.523,
+        "minZ": 219.9045,
+        "maxX": 69.3753,
+        "maxY": 10.423,
+        "maxZ": 220.9045,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       },
+       {
+        "minX": 65.727,
+        "minY": 8.523,
+        "minZ": 219.9045,
+        "maxX": 66.727,
+        "maxY": 10.423,
+        "maxZ": 220.4545,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       },
+       {
+        "minX": 68.3753,
+        "minY": 8.523,
+        "minZ": 225.774,
+        "maxX": 69.3753,
+        "maxY": 10.423,
+        "maxZ": 226.324,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       },
+       {
+        "minX": 71.1522,
+        "minY": 8.523,
+        "minZ": 222.676,
+        "maxX": 72.3522,
+        "maxY": 9.283,
+        "maxZ": 223.476,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       },
+       {
+        "minX": 69.8901,
+        "minY": 8.523,
+        "minZ": 225.424,
+        "maxX": 71.8401,
+        "maxY": 9.023,
+        "maxZ": 226.324,
+        "cover": null,
+        "id": -1,
+        "stamp": 0,
+        "solid": true,
+        "nav": false,
+        "mat": "wood",
+        "kid": true
+       }
+      ],
+      "house": {
+       "$ref": "$.garrison.house"
+      }
+     }
+    },
+    "floor": 0
+   },
+   "home": {
+    "x": 72.6837,
+    "z": 224.8791,
+    "yaw": -1.5708
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.222,
+    "react": 1.1996,
+    "patience": 1.0883
+   },
+   "pos": {
+    "x": 72.6837,
+    "y": 8.523,
+    "z": 224.8791
+   },
+   "yaw": -1.0213,
+   "health": 100,
+   "grenades": 0,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": true
+  },
+  {
+   "id": 62,
+   "group": 9,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": 46.0529,
+    "z": 201.5627,
+    "yaw": 1.4915
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.8782,
+    "react": 1.091,
+    "patience": 0.8727
+   },
+   "pos": {
+    "x": 46.0529,
+    "y": 8.5714,
+    "z": 201.5627
+   },
+   "yaw": 1.4915,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": true
+  },
+  {
+   "id": 63,
+   "group": 7,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -132.8039,
+    "z": 305.3194,
+    "yaw": 1.8708
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.8916,
+    "react": 0.9296,
+    "patience": 0.8797
+   },
+   "pos": {
+    "x": -132.8039,
+    "y": 3.242,
+    "z": 305.3194
+   },
+   "yaw": 1.8708,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 64,
+   "group": 7,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -155.3194,
+    "z": 317.1961,
+    "yaw": 3.4416
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.6616,
+    "react": 1.0373,
+    "patience": 1.1239
+   },
+   "pos": {
+    "x": -155.3194,
+    "y": 3.4341,
+    "z": 317.1961
+   },
+   "yaw": 3.4416,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 65,
+   "group": 7,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -167.1961,
+    "z": 294.6806,
+    "yaw": 5.0124
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.5174,
+    "react": 1.1355,
+    "patience": 1.1073
+   },
+   "pos": {
+    "x": -167.1961,
+    "y": 4.9409,
+    "z": 294.6806
+   },
+   "yaw": 5.0124,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 66,
+   "group": 7,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -143.9306,
+    "z": 282.8039,
+    "yaw": 6.5832
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.6583,
+    "react": 1.1971,
+    "patience": 0.7677
+   },
+   "pos": {
+    "x": -143.9306,
+    "y": 4.9858,
+    "z": 282.8039
+   },
+   "yaw": 6.5832,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 67,
+   "group": 7,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -144,
+    "z": 296,
+    "yaw": 0
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.8883,
+    "react": 1.0473,
+    "patience": 0.7887
+   },
+   "pos": {
+    "x": -144,
+    "y": 4.2307,
+    "z": 296
+   },
+   "yaw": 0,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 68,
+   "group": 8,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -359.5806,
+    "z": 107.8418,
+    "yaw": 1.8708
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.7981,
+    "react": 0.8558,
+    "patience": 0.7667
+   },
+   "pos": {
+    "x": -359.5806,
+    "y": 21.3668,
+    "z": 107.8418
+   },
+   "yaw": 1.8708,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 69,
+   "group": 8,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -381.5368,
+    "z": 112.8346,
+    "yaw": 3.9652
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.6546,
+    "react": 0.9805,
+    "patience": 1.3184
+   },
+   "pos": {
+    "x": -381.5368,
+    "y": 21.4309,
+    "z": 112.8346
+   },
+   "yaw": 3.9652,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 70,
+   "group": 8,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -374.8826,
+    "z": 91.3236,
+    "yaw": 6.0596
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.1381,
+    "react": 0.87,
+    "patience": 1.2733
+   },
+   "pos": {
+    "x": -374.8826,
+    "y": 22.4271,
+    "z": 91.3236
+   },
+   "yaw": 6.0596,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  }
+ ],
+ "crates": [],
+ "items": [],
+ "flags": [],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 322,
+  "z": 312,
+  "yaw": 1.6868
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [],
+ "lootMarks": [],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.6,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "gr2",
+  "tr3",
+  "bt2",
+  "tk4",
+  "bt3",
+  "ad3"
+ ],
+ "vehicles": [
+  {
+   "id": "v47",
+   "type": "grad",
+   "group": 3,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": -146,
+    "y": 3.6304,
+    "z": 306
+   },
+   "yaw": -1.2722973952087173,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.4366965479073395,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 10.687681253815779,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v48",
+   "type": "truck",
+   "group": 7,
+   "name": "Yük maşını",
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": -159,
+    "y": 4.6436,
+    "z": 295.7321
+   },
+   "yaw": 0.5,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.9612664030540903,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 10.904209279765228,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v49",
+   "type": "btr",
+   "group": 3,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": -520,
+    "y": 15.7422,
+    "z": 160
+   },
+   "yaw": -1.5,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.886389349434231,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 2,
+   "salvoT": 11.042918700527498,
+   "adjust": 0
+  },
+  {
+   "id": "v50",
+   "type": "tank",
+   "group": 3,
+   "name": "Tank",
+   "maxHp": 2600,
+   "hp": 2600,
+   "pos": {
+    "x": -548,
+    "y": 14.9506,
+    "z": 164
+   },
+   "yaw": -1.5,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.265639589424954,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 2,
+   "salvoT": 12.107642763397317,
+   "adjust": 0
+  },
+  {
+   "id": "v51",
+   "type": "btr",
+   "group": 3,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": -576,
+    "y": 14.3873,
+    "z": 168
+   },
+   "yaw": -1.5,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.788194448704492,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 2,
+   "salvoT": 11.397706061074109,
+   "adjust": 0
+  }
+ ],
+ "air": [],
+ "squad": null,
+ "player": {
+  "pos": {
+   "x": 202.8062,
+   "y": 5.2953,
+   "z": 325.8867
+  },
+  "yaw": 1.7485467323278492,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

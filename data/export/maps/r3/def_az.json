@@ -1,0 +1,871 @@
+{
+ "id": "r3",
+ "inf": true,
+ "infK": 3,
+ "infBiome": "mtn",
+ "infDistrict": "lacin",
+ "heavy": false,
+ "name": "Yenifındıq",
+ "opTitle": "Əməliyyat «Qartal»",
+ "order": 1003,
+ "date": "Laçın rayonu",
+ "day": 0,
+ "coords": "39.64°N 46.54°E",
+ "occupied": "—",
+ "liberated": "ərazi təmizləndi",
+ "seed": 3039,
+ "drones": 1,
+ "rpg": 3,
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 26,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 30,
+  "k": 1.5
+ },
+ "world": {
+  "minX": -262,
+  "maxX": 262,
+  "minZ": -262,
+  "maxZ": 262
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -600,
+   "x1": 600,
+   "z0": -600,
+   "z1": 600
+  },
+  "hbounds": {
+   "x0": -310,
+   "x1": 310,
+   "z0": -310,
+   "z1": 310
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "isWater": null,
+  "palette": {
+   "grassA": "#55683a",
+   "grassB": "#617040",
+   "grassC": "#4a5e34",
+   "rockSlope": 0.62,
+   "rockA": "#8a857c",
+   "rockB": "#66625b"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "v1",
+   "name": "Yenifındıq",
+   "x": 57.185,
+   "z": 10.0619,
+   "r": 50,
+   "h": 12,
+   "text": "Laçın rayonunda kənd. Evlərin çoxu uçulub, küçələrdə köhnə maşınlar qalıb."
+  },
+  {
+   "id": "h2",
+   "name": "Alaalma",
+   "x": -143.125,
+   "z": -25.8175,
+   "r": 32,
+   "h": 10,
+   "text": "Yolun üstündə kiçik kənd."
+  },
+  {
+   "id": "ht",
+   "name": "Göyyal yüksəkliyi",
+   "x": -184.8693,
+   "z": -49.825,
+   "r": 24,
+   "h": 12,
+   "text": "Ətrafa baxan yüksəklik: buradan yol və hər iki kənd görünür."
+  },
+  {
+   "id": "op",
+   "name": "Qartal qayası",
+   "x": 80.4439,
+   "z": -160.1174,
+   "r": 20,
+   "h": 12,
+   "text": "Kəndə baxan sıldırım qaya."
+  },
+  {
+   "id": "dp",
+   "name": "Köhnə anbar",
+   "x": -8.0353,
+   "z": 129.7294,
+   "r": 16,
+   "h": 9,
+   "text": "Tərk edilmiş anbar binaları."
+  },
+  {
+   "id": "fm",
+   "name": "Yenidaş ferması",
+   "x": 123.6716,
+   "z": 147.9348,
+   "r": 22,
+   "h": 9,
+   "text": "Uçulmuş ferma və bağ."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "P": {
+  "B": {
+   "x": 215,
+   "z": -97.9546
+  },
+  "V1": {
+   "x": 57.185,
+   "z": 10.0619
+  },
+  "H2": {
+   "x": -143.125,
+   "z": -25.8175
+  },
+  "HT": {
+   "x": -184.8693,
+   "z": -49.825
+  },
+  "DP": {
+   "x": -8.0353,
+   "z": 129.7294
+  },
+  "AR": {
+   "x": -147.1305,
+   "z": 164.0665
+  },
+  "OP": {
+   "x": 80.4439,
+   "z": -160.1174
+  },
+  "FM": {
+   "x": 123.6716,
+   "z": 147.9348
+  },
+  "LZ": {
+   "x": 196,
+   "z": 57.3529
+  },
+  "A1": {
+   "x": 150,
+   "z": -97.9546
+  },
+  "A2": {
+   "x": 150,
+   "z": 10.0619
+  },
+  "A3": {
+   "x": 105.185,
+   "z": 10.0619
+  },
+  "BR": {
+   "x": -63.51,
+   "z": -7.8778
+  }
+ },
+ "C": {
+  "B": {
+   "u": -215,
+   "v": -97.9546
+  },
+  "V1": {
+   "u": -57.185,
+   "v": 10.0619
+  },
+  "H2": {
+   "u": 143.125,
+   "v": -25.8175
+  },
+  "HT": {
+   "u": 184.8693,
+   "v": -49.825
+  },
+  "DP": {
+   "u": 8.0353,
+   "v": 129.7294
+  },
+  "AR": {
+   "u": 147.1305,
+   "v": 164.0665
+  },
+  "OP": {
+   "u": -80.4439,
+   "v": -160.1174
+  },
+  "FM": {
+   "u": -123.6716,
+   "v": 147.9348
+  },
+  "LZ": {
+   "u": -196,
+   "v": 57.3529
+  },
+  "A1": {
+   "u": -150,
+   "v": -97.9546
+  },
+  "A2": {
+   "u": -150,
+   "v": 10.0619
+  },
+  "A3": {
+   "u": -105.185,
+   "v": 10.0619
+  },
+  "RU": 58,
+  "ruA": 20.3822,
+  "ruB": 7.2759,
+  "ruP": 3.2765,
+  "BRv": -7.8778,
+  "BR": {
+   "u": 63.51,
+   "v": -7.8778
+  }
+ },
+ "W": {
+  "$fn": "W"
+ },
+ "HV": [
+  {
+   "x": 63.8108,
+   "z": 14.2245
+  },
+  {
+   "x": 51.0291,
+   "z": 11.1125
+  },
+  {
+   "x": 58.3869,
+   "z": 2.614
+  }
+ ],
+ "NEST": {
+  "x": 76.4439,
+  "z": -156.1174
+ },
+ "G1": {
+  "x": -140.1305,
+  "z": 161.0665
+ },
+ "G2": {
+  "x": -155.1305,
+  "z": 168.0665
+ },
+ "GR": {
+  "x": -149.1305,
+  "z": 180.0665
+ },
+ "RD": [
+  [
+   [
+    215,
+    -97.9546
+   ],
+   [
+    150,
+    -97.9546
+   ],
+   [
+    150,
+    10.0619
+   ],
+   [
+    105.185,
+    10.0619
+   ],
+   [
+    57.185,
+    10.0619
+   ],
+   [
+    -47.51,
+    -7.8778
+   ],
+   [
+    -79.51,
+    -7.8778
+   ],
+   [
+    -143.125,
+    -25.8175
+   ],
+   [
+    -160.8693,
+    -34.8775
+   ]
+  ],
+  [
+   [
+    57.185,
+    10.0619
+   ],
+   [
+    16.5748,
+    69.8957
+   ],
+   [
+    -8.0353,
+    129.7294
+   ]
+  ],
+  [
+   [
+    -143.125,
+    -25.8175
+   ],
+   [
+    -145.1278,
+    79.1245
+   ],
+   [
+    -137.1305,
+    156.0665
+   ]
+  ],
+  [
+   [
+    -255,
+    150
+   ],
+   [
+    -200,
+    120
+   ],
+   [
+    -150,
+    110
+   ],
+   [
+    -110,
+    80
+   ],
+   [
+    -137.125,
+    -5.8175
+   ]
+  ],
+  [
+   [
+    123.6716,
+    147.9348
+   ],
+   [
+    159.8358,
+    94.6438
+   ],
+   [
+    196,
+    57.3529
+   ]
+  ]
+ ],
+ "EB": {
+  "x": -255,
+  "z": 150
+ },
+ "names": {
+  "V1n": "Yenifındıq",
+  "H2n": "Alaalma",
+  "HTn": "Göyyal yüksəkliyi",
+  "FMn": "Yenidaş ferması",
+  "OPx": "Qartal qayası",
+  "RVn": "Həkəri",
+  "dn": "Laçın",
+  "opT": "Əməliyyat «Qartal»",
+  "ops": [
+   "Qartal",
+   "Eagle"
+  ]
+ },
+ "T": {
+  "$fn": "__iT"
+ },
+ "spSub": "MÜHARİBƏDƏN SONRA · LAÇIN RAYONU<span class=\"wide-only\"> · 39.64°N 46.54°E</span>",
+ "spOcc": "<div><small>Rayon</small>Laçın</div><div class=\"lib\"><small>Əməliyyat</small>Qartal</div>",
+ "missions": [
+  {
+   "id": "s1mina",
+   "title": "Minalı yol",
+   "scenario": true,
+   "brief": "Ssenari. İstehkamçı tapşırığı. Mühəndis kolonu Yenifındıq kəndinə getməlidir, amma yol minalanıb. Metal detektorla iki zolağı təmizlə: detektor minaya yaxınlaşdıqca tez-tez səs verir, mina 1,5 metrdən görünür — yanında [F] saxla. Yavaş hərəkət et. Sonra yol kənarındakı pusqunu təmizlə və kolonu kəndə qədər müşayiət et.",
+   "start": {
+    "x": 215,
+    "z": -97.9546,
+    "yaw": 1.5708
+   },
+   "stages": [
+    {
+     "id": "zolaq1",
+     "xt": "demine",
+     "type": "minefield",
+     "title": "Zolaq 1",
+     "obj": "Yoldakı minaları detektorla tap və zərərsizləşdir",
+     "zone": {
+      "x0": 158,
+      "x1": 207,
+      "z0": -101.9546,
+      "z1": -93.9546
+     },
+     "exit": {
+      "x": 153,
+      "z": -97.9546,
+      "r": 4
+     },
+     "mines": 20,
+     "n": 8,
+     "cp": [
+      215,
+      -97.9546,
+      1.5708
+     ],
+     "hint": "Detektor səsi tezləşirsə — mina yaxındadır. Yavaş yeri, mina görünəndə yanında [F] saxla.",
+     "radio": "Yol minalanıb. Zolağı təmizlə, mühəndis kolonu gözləyir.",
+     "done": "İşğaldan azad edilən ərazilər minalarla ağır çirklənib; minatəmizləməni ANAMA aparır."
+    },
+    {
+     "id": "zolaq2",
+     "xt": "demine",
+     "type": "minefield",
+     "title": "Zolaq 2",
+     "obj": "Yolun növbəti hissəsini minalardan təmizlə",
+     "zone": {
+      "x0": 146,
+      "x1": 154,
+      "z0": -91.9546,
+      "z1": 4.0619
+     },
+     "axis": "x",
+     "exit": {
+      "x": 150,
+      "z": 9.0619,
+      "r": 4
+     },
+     "mines": 20,
+     "n": 9,
+     "cp": [
+      158,
+      -97.9546,
+      2.2143
+     ],
+     "radio": "Döngədən sonra da minalar var. Diqqətli ol — tələ minaları ola bilər."
+    },
+    {
+     "id": "pusqu",
+     "title": "Pusqu",
+     "obj": "Yol kənarından atəş açanları zərərsizləşdir",
+     "group": 2,
+     "zone": [
+      130,
+      32.0619
+     ],
+     "cp": [
+      150,
+      4.0619,
+      2.5213
+     ],
+     "radio": "Yolun kənarından atəş açırlar! Onları sustur."
+    },
+    {
+     "id": "kolon",
+     "type": "escort",
+     "title": "Mühəndis kolonu",
+     "obj": "Kolonu Yenifındıq kəndinə qədər müşayiət et",
+     "groups": [
+      6
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        215,
+        -97.9546
+       ],
+       [
+        202,
+        -97.9546
+       ],
+       [
+        189,
+        -97.9546
+       ],
+       [
+        176,
+        -97.9546
+       ],
+       [
+        163,
+        -97.9546
+       ],
+       [
+        150,
+        -97.9546
+       ],
+       [
+        150,
+        -84.4526
+       ],
+       [
+        150,
+        -70.9505
+       ],
+       [
+        150,
+        -57.4484
+       ],
+       [
+        150,
+        -43.9464
+       ],
+       [
+        150,
+        -30.4443
+       ],
+       [
+        150,
+        -16.9422
+       ],
+       [
+        150,
+        -3.4402
+       ],
+       [
+        150,
+        10.0619
+       ],
+       [
+        135.0617,
+        10.0619
+       ],
+       [
+        120.1233,
+        10.0619
+       ],
+       [
+        105.185,
+        10.0619
+       ],
+       [
+        89.185,
+        10.0619
+       ],
+       [
+        73.185,
+        10.0619
+       ],
+       [
+        57.185,
+        10.0619
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "cp": [
+      150,
+      10.0619,
+      1.5708
+     ],
+     "hint": "Kolon pusqu yaxınlığında dayanır — atıcıları zərərsizləşdir.",
+     "radio": "Yol təmizdir! Kolon yola çıxır."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    6,
+    6,
+    7,
+    7
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "xt": true,
+   "xtW": null,
+   "xtSq": 0,
+   "air": {
+    "drone": false,
+    "heli": false
+   },
+   "card": [
+    "Minatəmizləmə",
+    "mine"
+   ],
+   "victory": {
+    "eyebrow": "XÜSUSİ TAPŞIRIQ · İSTEHKAMÇI",
+    "title": "Keçid təhlükəsizdir!",
+    "text": "Yol minalardan təmizləndi, mühəndis kolonu Yenifındıq kəndinə itkisiz çatdı."
+   }
+  },
+  {
+   "id": "s2mudafie",
+   "title": "Sübhə qədər",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Yenifındıq kəndi bizimdir, amma kəşfiyyat düşmənin gecə hücuma hazırlaşdığını bildirir. Kəndi dalğa-dalğa gələn hücumdan qoru, səhərə yaxın isə hücumun gəldiyi postu təmizlə.",
+   "start": {
+    "x": 65.0597,
+    "z": 11.4724,
+    "yaw": 1.3936
+   },
+   "stages": [
+    {
+     "id": "mevqe",
+     "type": "reach",
+     "title": "Mövqe",
+     "obj": "Kəndin şərq kənarında mövqe tut",
+     "at": {
+      "x": 47.3416,
+      "z": 8.2988
+     },
+     "r": 8,
+     "cp": [
+      65.0597,
+      11.4724,
+      1.3936
+     ],
+     "radio": "Kəşfiyyat düşmənin hücuma hazırlaşdığını bildirir. Şərq kənarında mövqe tut."
+    },
+    {
+     "id": "eks",
+     "title": "Gecə hücumu",
+     "obj": "Kəndə gecə hücumunu dəf et",
+     "type": "defend",
+     "group": 1,
+     "zone": [
+      57.185,
+      10.0619
+     ],
+     "target": {
+      "x": 57.185,
+      "z": 10.0619
+     },
+     "waves": [
+      3,
+      4,
+      4
+     ],
+     "waveFrom": {
+      "x": -70.7784,
+      "z": -12.8588,
+      "spread": 16,
+      "depth": 8
+     },
+     "cp": [
+      63.091,
+      11.1198,
+      1.3936
+     ],
+     "hint": "Düşmən dalğalarla gəlir. Daşların və divarların arxasında qal.",
+     "radio": "Düşmən gecə kəndi geri almağa çalışacaq. Mövqe tut!"
+    },
+    {
+     "id": "post",
+     "title": "Alaalma",
+     "obj": "Hücumun gəldiyi postu təmizlə",
+     "group": 2,
+     "zone": [
+      -137.219,
+      -24.7596
+     ],
+     "cp": [
+      -97.8456,
+      -17.7071,
+      1.3936
+     ],
+     "radio": "Hücum dəf edildi. İndi onların postunu götür.",
+     "flagAt": [
+      -131.219,
+      -16.7596
+     ]
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    0,
+    0,
+    0,
+    4
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "victory": {
+    "eyebrow": "SSENARİ · LAÇIN",
+    "title": "Kənd saxlanıldı!",
+    "text": "Gecə hücumu dəf edildi, düşmən postu səhərə yaxın təmizləndi."
+   }
+  }
+ ],
+ "infSides": [
+  "mina",
+  "mudafie"
+ ],
+ "start": {
+  "x": 215,
+  "z": -97.9546,
+  "yaw": 2.171
+ },
+ "stages": [
+  {
+   "id": "kesfiyyat",
+   "title": "Qayadan kəşfiyyat",
+   "obj": "Qartal qayasında [F] basıb saxla — düşmən mövqelərini durbinlə aşkar et",
+   "type": "recon",
+   "at": {
+    "x": 76.4439,
+    "z": -156.1174
+   },
+   "reveal": [
+    1,
+    2,
+    3
+   ],
+   "revealFor": 150,
+   "cp": [
+    85.6645,
+    -152.2468,
+    2.9679
+   ],
+   "hint": "Qayadan kənd, yol və yüksəklik görünür.",
+   "radio": "Hücumdan əvvəl mövqeləri aşkar et — qayaya qalx."
+  },
+  {
+   "id": "kend",
+   "title": "Yenifındıq",
+   "obj": "Yenifındıq kəndini təmizlə",
+   "group": 1,
+   "zone": [
+    57.185,
+    10.0619
+   ],
+   "cp": [
+    62.6016,
+    -29.5697,
+    3.0058
+   ],
+   "hint": "Kəndə qayanın tərəfindən gir — bu tərəf zəif qorunur.",
+   "radio": "Mövqelər aşkarlandı. Kəndə hücum!",
+   "flagAt": [
+    63.185,
+    18.0619
+   ]
+  },
+  {
+   "id": "kend2",
+   "title": "Alaalma",
+   "obj": "Alaalma kəndini təmizlə",
+   "group": 2,
+   "zone": [
+    -143.125,
+    -25.8175
+   ],
+   "cp": [
+    -103.7516,
+    -18.7649,
+    1.3936
+   ],
+   "hint": "Yolun hər iki tərəfində atəş nöqtələri var.",
+   "radio": "Növbəti hədəf Alaalma kəndidir.",
+   "flagAt": [
+    -137.125,
+    -17.8175
+   ]
+  },
+  {
+   "id": "yuksek",
+   "title": "Göyyal yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": -184.8693,
+    "z": -49.825
+   },
+   "group": 3,
+   "zone": [
+    -184.8693,
+    -49.825
+   ],
+   "cp": [
+    -158.8634,
+    -34.8687,
+    1.0489
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at; daşın üstündəki atıcıya diqqət.",
+   "radio": "Göyyal yüksəkliyi bütün vadiyə nəzarət edir. Onu almadan yol açılmayacaq.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Laçın · Göyyal yüksəkliyi"
+   ]
+  }
+ ],
+ "spawns": {
+  "$fn": ""
+ },
+ "vehicles": [],
+ "tod": [
+  13,
+  13,
+  9,
+  9
+ ],
+ "menuTod": 13,
+ "brief": "Ssenari. Laçın rayonu. Düşmən dəstəsi tərk edilmiş mövqeləri yenidən tutub və Yenifındıq kəndindən keçən yolu bağlayıb. Qartal qayasından düşmən mövqelərini aşkar et, sonra Yenifındıq kəndini təmizlə, Alaalma kəndini al və Göyyal yüksəkliyinə bayraq sanc.",
+ "menuCam": {
+  "x": 136.0925,
+  "z": -43.9464,
+  "r": 170,
+  "h": 110,
+  "look": [
+   57.185,
+   10,
+   10.0619
+  ]
+ },
+ "victory": {
+  "eyebrow": "MÜHARİBƏDƏN SONRA · LAÇIN",
+  "title": "Göyyal yüksəkliyi bizimdir!",
+  "text": "Yenifındıq kəndi təmizləndi, Göyyal yüksəkliyinə bayraq sancıldı. Əməliyyat «Qartal» başa çatdı. Bu missiya oyun ssenarisidir."
+ },
+ "facts": [
+  "Laçın rayonundan Həkəri çayı axır.",
+  "Dağlarda səs uzağa gedir: gecə atəş açmaq mövqeyini kilometrlərlə uzaqdan bildirə bilər.",
+  "Yaralını təxliyə etməzdən əvvəl qanaxmanı dayandırmaq lazımdır."
+ ]
+}

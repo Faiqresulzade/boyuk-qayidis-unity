@@ -1,0 +1,804 @@
+{
+ "id": "cebrayil",
+ "name": "Cəbrayıl",
+ "order": 5,
+ "date": "4 oktyabr 2020",
+ "day": 8,
+ "coords": "39.40°N 47.03°E",
+ "occupied": "23 avqust 1993",
+ "liberated": "4 oktyabr 2020",
+ "seed": 1004,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": 108,
+   "z": 21,
+   "yaw": -1.5708,
+   "group": 2,
+   "path": [
+    [
+     66,
+     16
+    ],
+    [
+     118,
+     22
+    ]
+   ],
+   "dismount": 3,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 85,
+  "wrecks": 8,
+  "burning": 0.6,
+  "ruinFires": 3,
+  "rubble": 60,
+  "burnt": 0.2,
+  "intensity": 0.75
+ },
+ "world": {
+  "minX": -160,
+  "maxX": 160,
+  "minZ": -160,
+  "maxZ": 150
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -200,
+   "x1": 200,
+   "z0": -200,
+   "z1": 230
+  },
+  "height": {
+   "$fn": "s9"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "palette": {
+   "grassA": "#7a7a45",
+   "grassB": "#8c8350",
+   "grassC": "#68713d"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "SS"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "cocuq",
+   "name": "Cocuq Mərcanlı istiqaməti",
+   "x": 140,
+   "z": 40,
+   "r": 18,
+   "h": 6,
+   "text": "Cəbrayıl rayonunun Cocuq Mərcanlı kəndi «Böyük Qayıdış»ın başladığı ünvan kimi tanınır — azad edilmiş torpaqlara ilk qayıdış buradan başladı."
+  },
+  {
+   "id": "seher",
+   "name": "Cəbrayıl şəhəri",
+   "x": -10,
+   "z": -25,
+   "r": 34,
+   "h": 14,
+   "text": "Cəbrayıl 1993-cü il avqustun 23-də işğal edildi və 27 il boş, dağıdılmış qaldı. 4 oktyabr 2020-ci ildə azad edildi — Vətən müharibəsində azad edilən ilk rayon mərkəzi."
+  },
+  {
+   "id": "muzey",
+   "name": "Tarix muzeyinin xarabalığı",
+   "x": -70,
+   "z": -50,
+   "r": 16,
+   "h": 10,
+   "text": "İşğal illərində şəhərin tarix muzeyi talan edildi; yaşayış binaları, məktəblər və mədəniyyət ocaqları dağıdıldı."
+  },
+  {
+   "id": "araz",
+   "name": "Araz çayı",
+   "x": -120,
+   "z": 123.8885,
+   "r": 28,
+   "h": 7,
+   "text": "Cəbrayıl rayonu Araz vadisində yerləşir. Araz bu ərazidə Azərbaycanın İranla dövlət sərhədi boyunca axır."
+  },
+  {
+   "id": "xudaferin",
+   "name": "Xudafərin körpüləri",
+   "x": -20,
+   "z": 127.8864,
+   "r": 22,
+   "h": 12,
+   "text": "Araz üzərində iki tarixi körpü: 15 aşırımlı (təxminən 200 m) və 11 aşırımlı (təxminən 130 m). 18 oktyabr 2020-ci ildə Xudafərin körpüsü azad edildi və üzərində bayrağımız dalğalandı."
+  }
+ ],
+ "brief": "Müharibənin 8-ci günü. Bölmələr Cəbrayıla şərqdən yaxınlaşır. 1993-cü ildən boş qalmış şəhər xarabalıqlardan ibarətdir. Əvvəlcə şəhərə baxan yüksəkliyi götür və oradan kəşfiyyat apar, şərq girişindəki BTR-i məhv et, mərkəzə bayraq sanc, minalanmış yolu keçib Araz sahilinə çıx. Xəritə rayonun məşhur yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Cəbrayıl 23 avqust 1993-cü ildə işğal edilmiş, 27 il sonra — 4 oktyabr 2020-ci ildə azad edilmişdir.",
+  "Cəbrayıl Vətən müharibəsində azad edilən ilk rayon mərkəzi oldu.",
+  "Araz üzərindəki Xudafərin körpüləri 18 oktyabr 2020-ci ildə azad edildi."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 118,
+    "z": 4,
+    "text": "44 günlük Vətən müharibəsi 27 sentyabr 2020-ci ildə başladı. Bu gün Azərbaycanda Anım Günü kimi qeyd olunur."
+   },
+   {
+    "x": 78,
+    "z": -60,
+    "text": "Cəbrayıl 1993-cü ildən 2020-ci ilə qədər — 27 ildən çox işğal altında qaldı; şəhər boş və dağıdılmış vəziyyətdə idi."
+   },
+   {
+    "x": -90,
+    "z": -62,
+    "text": "İşğal illərində şəhərin tarix muzeyi talan edildi, yaşayış binaları, məktəblər və mədəniyyət ocaqları dağıdıldı."
+   },
+   {
+    "x": -130,
+    "z": 70,
+    "text": "Xudafərin körpülərindən biri 15, digəri 11 aşırımlıdır. Qaynaqlarda ilk dəfə XIV əsrdə xatırlanır."
+   },
+   {
+    "x": 20,
+    "z": 60,
+    "text": "Azadlıqdan sonra şəhər yeni baş plan əsasında yenidən qurulur; 2024-cü ilin sentyabrında Cəbrayıla ilk sakinlər qayıtdı."
+   }
+  ]
+ },
+ "start": {
+  "x": 145,
+  "z": 128,
+  "yaw": 0.2206
+ },
+ "stages": [
+  {
+   "id": "tepe",
+   "title": "412 yüksəkliyi",
+   "obj": "Şəhərə baxan yüksəklikdəki səngərləri təmizlə",
+   "group": 1,
+   "zone": [
+    95,
+    -95
+   ],
+   "flagAt": [
+    98,
+    -92
+   ],
+   "cp": [
+    107,
+    -73,
+    1.2
+   ],
+   "hint": "Yüksəklikdə pulemyot var. Açıq sahədə qaçma — daşların və təpənin arxası ilə yaxınlaş."
+  },
+  {
+   "id": "kesfiyyat",
+   "title": "Yüksəklikdən kəşfiyyat",
+   "obj": "Təpənin başında [F] basıb saxla — şəhəri durbinlə müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": 87,
+    "z": -89
+   },
+   "reveal": [
+    2,
+    3,
+    4
+   ],
+   "revealFor": 120,
+   "cp": [
+    89,
+    -85,
+    1.5708
+   ],
+   "radio": "412 yüksəkliyi bizimdir. Şəhərə bax — düşmən mövqelərini müəyyənləşdir."
+  },
+  {
+   "id": "giris",
+   "title": "Şərq girişi",
+   "obj": "Şərq girişindəki postları və BTR-i məhv et",
+   "group": 2,
+   "zone": [
+    55,
+    -20
+   ],
+   "targets": [
+    "btr1"
+   ],
+   "flagAt": [
+    62,
+    -12
+   ],
+   "cp": [
+    72,
+    -12,
+    1.5708
+   ],
+   "hint": "Yolda düşmən BTR-i var — qumbaraatanla (3) vur və ya PUA zərbəsi çağır (B). BTR desant düşürəcək!",
+   "radio": "Şərq girişində düşmən zirehli texnikası müşahidə olunur. Qumbaraatan hazır olsun."
+  },
+  {
+   "id": "muzey",
+   "title": "Tarix muzeyinin xarabalığı",
+   "obj": "Muzey xarabalığındakı düşməni zərərsizləşdir",
+   "group": 3,
+   "zone": [
+    -70,
+    -50
+   ],
+   "flagAt": [
+    -60,
+    -38
+   ],
+   "cp": [
+    -50,
+    -38,
+    1.5708
+   ],
+   "hint": "Muzeyin uçuq divarında snayper var. Parıltını görəndə gizlən."
+  },
+  {
+   "id": "merkez",
+   "title": "Şəhər mərkəzi",
+   "obj": "Mərkəzi meydanı təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": -40,
+    "z": -20
+   },
+   "group": 4,
+   "zone": [
+    -40,
+    -20
+   ],
+   "cp": [
+    -28,
+    -10,
+    1.5708
+   ],
+   "raisedBanner": [
+    "CƏBRAYIL AZADDIR",
+    "4 oktyabr 2020 · müharibənin 8-ci günü"
+   ]
+  },
+  {
+   "id": "mina",
+   "title": "Minalanmış yol",
+   "obj": "Araz sahilinə gedən minalanmış sahəni keç",
+   "type": "minefield",
+   "zone": {
+    "x0": -95,
+    "x1": 55,
+    "z0": 42,
+    "z1": 82
+   },
+   "exit": {
+    "x": -20,
+    "z": 88,
+    "r": 6
+   },
+   "mines": 40,
+   "cp": [
+    -20,
+    90,
+    3.1416
+   ],
+   "hint": "Yol minalanıb! Çömbəl və yavaş get — yaxındakı minalar görünəcək. Yan keç və ya yanında [F] basıb saxla — zərərsizləşdir.",
+   "radio": "Sapyorlar gecikir. Sahil yolu minalanıb — ehtiyatla keç.",
+   "done": "İşğaldan azad edilmiş ərazilər minalarla ciddi çirklənib; minatəmizləmə işlərini ANAMA aparır."
+  },
+  {
+   "id": "araz",
+   "title": "Araz sahili",
+   "obj": "Araz sahilinə en və körpünün başındakı postları təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": -20,
+    "z": 123.8864
+   },
+   "group": 5,
+   "zone": [
+    -20,
+    121.8864
+   ],
+   "cp": [
+    -14,
+    97.8864,
+    3.1416
+   ],
+   "hint": "Cənuba — Araz sahilinə doğru irəlilə! Körpünün başında pulemyot var.",
+   "raisedBanner": [
+    "ARAZ SAHİLİNDƏ BAYRAĞIMIZ",
+    "Xudafərin körpülərinə yol açıldı"
+   ]
+  }
+ ],
+ "tod": [
+  9,
+  9,
+  9,
+  8,
+  8,
+  10,
+  10,
+  10
+ ],
+ "menuCam": {
+  "x": -10,
+  "z": -10,
+  "r": 150,
+  "h": 70,
+  "look": [
+   -20,
+   22,
+   -20
+  ]
+ },
+ "victory": {
+  "eyebrow": "4 OKTYABR 2020",
+  "title": "Cəbrayıl azad edildi!",
+  "text": "Cəbrayıl Vətən müharibəsində azad edilən ilk rayon mərkəzi oldu. Araz boyunca irəliləyiş davam etdi — 18 oktyabrda Xudafərin körpüsündə bayrağımız dalğalandı."
+ },
+ "missions": [
+  {
+   "id": "gece",
+   "title": "Gecə axtarışı",
+   "scenario": true,
+   "brief": "Ssenari. Cəbrayıl azad edilib, amma xarabalıqlarda gizlənmiş düşmən qrupları qalıb və şimaldan əks-hücuma hazırlaşırlar. Gecə Araz sahilindəki meşədən çıx: körpünün başını təmizlə, muzeyin xarabalığındakı snayperi zərərsizləşdir, şərq girişindəki BTR-i məhv et və səhərə qədər meydanı qoru.",
+   "start": {
+    "x": -146,
+    "z": 96,
+    "yaw": -1.7437
+   },
+   "stages": [
+    {
+     "id": "sahil",
+     "title": "Körpünün başı",
+     "obj": "Araz sahilindəki düşmən postunu təmizlə",
+     "group": 1,
+     "zone": [
+      -20,
+      117.8864
+     ],
+     "flagAt": [
+      -26,
+      111.8864
+     ],
+     "cp": [
+      -30,
+      101.8864,
+      0
+     ],
+     "hint": "Gecədir — düşmən səni uzaqdan görmür. Meşənin içi ilə yaxınlaş, çömbəl.",
+     "radio": "Körpünün başında düşmən postu var. Səssiz yaxınlaş."
+    },
+    {
+     "id": "muzey",
+     "title": "Muzeyin xarabalığı",
+     "obj": "Muzey xarabalığındakı snayperi və mühafizəni zərərsizləşdir",
+     "group": 2,
+     "zone": [
+      -70,
+      -50
+     ],
+     "flagAt": [
+      -60,
+      -38
+     ],
+     "cp": [
+      -50,
+      -38,
+      1.5708
+     ],
+     "hint": "Uçuq divarın üstündə snayper var. Gecə də linzası parıldayır."
+    },
+    {
+     "id": "giris",
+     "title": "Şərq girişi",
+     "obj": "Şərq girişindəki postları və BTR-i məhv et",
+     "group": 3,
+     "zone": [
+      55,
+      -20
+     ],
+     "targets": [
+      "btr1"
+     ],
+     "flagAt": [
+      62,
+      -12
+     ],
+     "cp": [
+      -28,
+      -10,
+      1.5708
+     ],
+     "hint": "BTR-i qumbaraatanla (3) və ya PUA zərbəsi (B) ilə vur.",
+     "radio": "Şərq girişində düşmən BTR-i işə düşdü!"
+    },
+    {
+     "id": "meydan",
+     "title": "Meydanı qoru",
+     "obj": "Şimaldan gələn əks-hücumu dəf et — meydanı saxla",
+     "type": "defend",
+     "group": 4,
+     "zone": [
+      -40,
+      -20
+     ],
+     "cp": [
+      -28,
+      -10,
+      0
+     ],
+     "waves": [
+      4,
+      5,
+      6
+     ],
+     "waveFrom": {
+      "x": -40,
+      "z": -122,
+      "spread": 14,
+      "depth": 10
+     },
+     "target": {
+      "x": -40,
+      "z": -20
+     },
+     "hint": "Düşmən şimaldan — muzey tərəfdən gəlir. Meydanın beton bloklarının arxasında mövqe tut.",
+     "radio": "Kəşfiyyat: şimaldan düşmən piyadası şəhərə doğru irəliləyir!"
+    }
+   ],
+   "spawns": {
+    "$fn": "l9"
+   },
+   "vehicles": [
+    {
+     "key": "btr1",
+     "type": "btr",
+     "x": 108,
+     "z": 21,
+     "yaw": -1.5708,
+     "group": 3,
+     "path": [
+      [
+       66,
+       16
+      ],
+      [
+       118,
+       22
+      ]
+     ],
+     "dismount": 3,
+     "target": true
+    }
+   ],
+   "tod": [
+    1,
+    1,
+    2,
+    2,
+    4
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · CƏBRAYIL",
+    "title": "Şəhər qorundu!",
+    "text": "Gecə əməliyyatı başa çatdı: xarabalıqlarda gizlənən qruplar zərərsizləşdirildi, meydana yönələn əks-hücum dəf edildi. Səhər açılır."
+   }
+  },
+  {
+   "id": "sahil",
+   "title": "Araz sahilində müdafiə",
+   "scenario": true,
+   "brief": "Ssenari. Şəhər azad edilir, amma Araz üzərindəki körpünün başı hələ düşməndədir. Tuqay meşəsindən çıx, körpünün başındakı postu təmizlə və düşmənin əks-hücumlarına qarşı saxla — onlar şəhər tərəfdən, şərqdən və qərbdən gələcək. Sonra körpüyə doğru irəliləyən iki BTR-i məhv et.",
+   "start": {
+    "x": -146,
+    "z": 96,
+    "yaw": -1.7437
+   },
+   "stages": [
+    {
+     "id": "sahil",
+     "title": "Körpünün başı",
+     "obj": "Araz sahilindəki düşmən postunu təmizlə",
+     "group": 1,
+     "zone": [
+      -20,
+      117.8864
+     ],
+     "flagAt": [
+      -26,
+      111.8864
+     ],
+     "cp": [
+      -30,
+      101.8864,
+      0
+     ],
+     "hint": "Tuqay meşəsinin içi ilə yaxınlaş — açıq sahədə pulemyot səni tez görər.",
+     "radio": "Körpünün başını götürün — o, Araz boyunca yolun açarıdır."
+    },
+    {
+     "id": "saxla",
+     "title": "Körpünü saxla",
+     "obj": "Körpünün başını saxla",
+     "type": "hold",
+     "group": 10,
+     "zone": [
+      -20,
+      119.8864
+     ],
+     "r": 24,
+     "time": 100,
+     "cp": [
+      -26,
+      113.8864,
+      0
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -20,
+        "z": 48,
+        "spread": 8
+       },
+       {
+        "x": 62,
+        "z": 98,
+        "spread": 8
+       },
+       {
+        "x": -104,
+        "z": 66,
+        "spread": 8
+       }
+      ],
+      "n": [
+       3,
+       4,
+       5,
+       5
+      ],
+      "every": 22,
+      "mg": true
+     },
+     "holdObj": "Körpünün başını saxla",
+     "holdBanner": "KÖRPÜNÜ SAXLA",
+     "heldBanner": "ƏKS-HÜCUM DƏF EDİLDİ",
+     "holdHint": "Düşmən körpünü geri almağa çalışacaq — üç tərəfdən. Torbaların arxasında qal."
+    },
+    {
+     "id": "zireh",
+     "title": "Zirehli texnika",
+     "obj": "Körpüyə doğru gələn iki BTR-i məhv et",
+     "type": "destroy",
+     "targets": [
+      "btr1",
+      "btr2"
+     ],
+     "timer": 200,
+     "drone": 1,
+     "cp": [
+      -26,
+      113.8864,
+      3.1416
+     ],
+     "hint": "BTR desant düşürəcək. Qumbaraatanla (3) vur və ya PUA zərbəsi çağır (B).",
+     "radio": "Şəhər tərəfdən iki BTR körpüyə gəlir! Onları körpüyə buraxma.",
+     "failText": "BTR-lər körpünü keçdi. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "d9"
+   },
+   "vehicles": [
+    {
+     "key": "btr1",
+     "type": "btr",
+     "x": -25,
+     "z": -30,
+     "yaw": 3.1416,
+     "group": 11,
+     "stage": 2,
+     "path": [
+      [
+       -25,
+       -30
+      ],
+      [
+       -25,
+       30
+      ],
+      [
+       -22,
+       84
+      ],
+      [
+       -25,
+       30
+      ]
+     ],
+     "dismount": 3,
+     "target": true
+    },
+    {
+     "key": "btr2",
+     "type": "btr",
+     "x": 100,
+     "z": 30,
+     "yaw": 2.3562,
+     "group": 11,
+     "stage": 2,
+     "path": [
+      [
+       100,
+       30
+      ],
+      [
+       62,
+       72
+      ],
+      [
+       24,
+       100
+      ],
+      [
+       62,
+       72
+      ]
+     ],
+     "dismount": 2,
+     "target": true
+    }
+   ],
+   "tod": [
+    10,
+    10,
+    12
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · CƏBRAYIL",
+    "title": "Körpünün başı saxlanıldı!",
+    "text": "Əks-hücumlar dəf edildi, zirehli texnika məhv edildi — Araz boyunca yol açıqdır."
+   }
+  },
+  {
+   "id": "snayper",
+   "title": "Şərq girişində snayper",
+   "scenario": true,
+   "brief": "Ssenari. Kəşfiyyat dəstəsi şəhərə şərqdən — açıq düzənlikdən daxil olmalıdır. Əvvəlcə 412 yüksəkliyini götür, sonra oradan PSO-1 optikalı avtomatla dəstəni qoru: şərq girişindəki mövqelər və kənar evlər onu atəşə tutacaq. Dəstə girişə çatandan sonra şəhərin içinə keç və muzey xarabalığındakı snayperi zərərsizləşdir.",
+   "start": {
+    "x": 145,
+    "z": 128,
+    "yaw": 0.2206
+   },
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "stages": [
+    {
+     "id": "tepe",
+     "title": "412 yüksəkliyi",
+     "obj": "Yüksəklikdəki səngərləri təmizlə — snayper mövqeyi lazımdır",
+     "group": 1,
+     "zone": [
+      95,
+      -95
+     ],
+     "flagAt": [
+      98,
+      -92
+     ],
+     "cp": [
+      107,
+      -73,
+      1.2
+     ],
+     "hint": "Avtomatında PSO-1 optikası var — nişan al və uzaqdan vur. Açıq sahədə qaçma.",
+     "radio": "Dəstə şəhərə yaxınlaşır. 412 yüksəkliyini götür — oradan şərq girişi görünür."
+    },
+    {
+     "id": "giris",
+     "title": "Şərq girişi",
+     "obj": "Yüksəklikdən kəşfiyyat dəstəsini şəhərin girişinə qədər qoru",
+     "type": "overwatch",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      82,
+      -74,
+      2.8526
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        150,
+        70
+       ],
+       [
+        126,
+        50
+       ],
+       [
+        104,
+        32
+       ],
+       [
+        88,
+        20
+       ],
+       [
+        80,
+        14
+       ]
+      ],
+      "speed": 2.2,
+      "hp": 100
+     },
+     "hint": "Dəstə atəş altında yerə yatır və gözləyir. Mövqeləri optika ilə tap və susdur.",
+     "radio": "Dəstə düzənliyə çıxdı. Şərq girişində pulemyot var — onu birinci susdur!"
+    },
+    {
+     "id": "muzey",
+     "title": "Muzeyin xarabalığı",
+     "obj": "Muzey xarabalığındakı snayperi və mühafizəni zərərsizləşdir",
+     "group": 3,
+     "zone": [
+      -70,
+      -50
+     ],
+     "flagAt": [
+      -60,
+      -38
+     ],
+     "cp": [
+      -50,
+      -38,
+      1.5708
+     ],
+     "hint": "Uçuq divarın üstündə snayper var — parıltını görəndə gizlən. Küçələrin arası ilə get.",
+     "radio": "Muzeyin xarabalığından snayper dəstəni atəşə tutur. Onu tap!"
+    }
+   ],
+   "spawns": {
+    "$fn": "f9"
+   },
+   "vehicles": [],
+   "tod": [
+    9,
+    9,
+    8
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · CƏBRAYIL",
+    "title": "Dəstə şəhərə daxil oldu!",
+    "text": "Snayper dəstəyi ilə kəşfiyyat dəstəsi şərq girişini itkisiz keçdi, muzeydəki snayper zərərsizləşdirildi."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "o9"
+ }
+}

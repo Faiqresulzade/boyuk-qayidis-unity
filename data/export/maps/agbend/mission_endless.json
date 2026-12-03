@@ -1,0 +1,415 @@
+{
+ "mapId": "agbend",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 12,
+ "rain": 0,
+ "start": {
+  "x": -122,
+  "z": 74,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    -122,
+    74
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -122,
+   "z": 74
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -118.2,
+   "z": 72.5,
+   "y": 11.8788,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -118.825,
+    "minY": 11.5788,
+    "minZ": 72.125,
+    "maxX": -117.575,
+    "maxY": 12.5388,
+    "maxZ": 72.875,
+    "cover": "low",
+    "id": 373,
+    "stamp": 981118,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 37.5798,
+   "z": 44.5866,
+   "y": 11.38,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 36.9548,
+    "minY": 11.08,
+    "minZ": 44.2116,
+    "maxX": 38.2048,
+    "maxY": 12.04,
+    "maxZ": 44.9616,
+    "cover": "low",
+    "id": 374,
+    "stamp": 895911,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -51.4799,
+   "z": 62.8571,
+   "y": 11.856,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -52.1049,
+    "minY": 11.556,
+    "minZ": 62.4821,
+    "maxX": -50.8549,
+    "maxY": 12.516,
+    "maxZ": 63.2321,
+    "cover": "low",
+    "id": 375,
+    "stamp": 883486,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -116.8,
+   "z": 75.6,
+   "y": 12.9931,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -117.425,
+    "minY": 12.6931,
+    "minZ": 75.225,
+    "maxX": -116.175,
+    "maxY": 13.6531,
+    "maxZ": 75.975,
+    "cover": "low",
+    "id": 376,
+    "stamp": 981118,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 150,
+   "y": 11.5789,
+   "z": 90,
+   "text": "Ağbənd Azərbaycan, Ermənistan və İran sərhədlərinin qovuşduğu yerə yaxın yerləşir.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 70,
+   "y": 11.205,
+   "z": 0,
+   "text": "Ağbənd 1993-cü ilin oktyabrında işğal edilmişdi; işğaldan əvvəl sakinlər əsasən heyvandarlıq və əkinçiliklə məşğul olurdu.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -10,
+   "y": 11.0835,
+   "z": 92,
+   "text": "22 oktyabr 2020-ci ildə Ağbənd sərhəd zastavasında Azərbaycan bayrağı qaldırıldı.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -90,
+   "y": 12.0213,
+   "z": 40,
+   "text": "Müharibədən sonra 110 kilometrlik Horadiz–Ağbənd dəmir yolu çəkilir və Ağbənddə başa çatır; xəttin ən uzun tuneli (1071 m) ölkənin ən uzun dəmir yolu tunelidir.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -150,
+   "y": 11.4614,
+   "z": 90,
+   "text": "Araz üzərində İranla əlaqə yaradacaq 216 metrlik Ağbənd–Kəlalə avtomobil körpüsü tikilir.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 1.8207,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -119,
+  "z": 77,
+  "yaw": -1.795
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -120.50356093425006,
+   "z": 74.3246626666443
+  },
+  {
+   "name": "Elvin",
+   "x": -122.89287544765571,
+   "z": 78.77919103781448
+  },
+  {
+   "name": "Ramil",
+   "x": -124.26490367848658,
+   "z": 75.79967118827443
+  },
+  {
+   "name": "Tural",
+   "x": -124.24467020081569,
+   "z": 72.11190891199071
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -119,
+   "y": 13.2826,
+   "z": 77
+  },
+  "yaw": -1.7949518721637856,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

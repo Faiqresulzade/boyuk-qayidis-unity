@@ -1,0 +1,706 @@
+{
+ "id": "agdam",
+ "name": "Ağdam",
+ "opTitle": "Qayıdış əməliyyatı",
+ "order": 16,
+ "date": "20 noyabr 2020",
+ "day": 44,
+ "coords": "39.99°N 46.93°E",
+ "occupied": "23 iyul 1993",
+ "liberated": "20 noyabr 2020",
+ "spSub": "20 NOYABR 2020 · 10 NOYABR BƏYANATI<span class=\"wide-only\"> · 39.99°N 46.93°E</span>",
+ "spOcc": "<div><small>İşğal</small>23 iyul 1993</div><div class=\"lib\"><small>Qaytarıldı</small>20 noyabr 2020</div>",
+ "seed": 1031,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": 56,
+   "z": -118,
+   "yaw": 2.4,
+   "group": 2,
+   "target": true
+  },
+  {
+   "key": "top2",
+   "type": "artillery",
+   "x": 70,
+   "z": -123,
+   "yaw": 2.6,
+   "group": 2,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 90,
+  "wrecks": 7,
+  "burning": 0.35,
+  "ruinFires": 2,
+  "rubble": 90,
+  "burnt": 0.25,
+  "intensity": 0.55
+ },
+ "world": {
+  "minX": -185,
+  "maxX": 192,
+  "minZ": -185,
+  "maxZ": 180
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -195,
+   "x1": 195,
+   "z0": -195,
+   "z1": 195
+  },
+  "height": {
+   "$fn": "__agH"
+  },
+  "palette": {
+   "grassA": "#8a8250",
+   "grassB": "#998f5e",
+   "grassC": "#76764a"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "__agRoad"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "agdam",
+   "name": "Ağdam şəhəri",
+   "x": -40,
+   "z": -40,
+   "r": 34,
+   "h": 12,
+   "text": "Ağdam 23 iyul 1993-cü ildə işğal edildi. İşğal illərində şəhər dağıdıldı və «Qafqazın Xirosiması» adlandırıldı. 20 noyabr 2020-ci ildə Azərbaycana qaytarıldı."
+  },
+  {
+   "id": "mescid",
+   "name": "Cümə məscidi",
+   "x": 5,
+   "z": -15,
+   "r": 16,
+   "h": 16,
+   "text": "1868–1870-ci illərdə tikilib, memarı Kərbəlayi Səfixan Qarabağidir. İşğal illərində şəhərdə salamat qalan nadir binalardan biri idi — onu tövlə kimi istifadə edirdilər."
+  },
+  {
+   "id": "corek",
+   "name": "Çörək muzeyi",
+   "x": 65,
+   "z": 45,
+   "r": 16,
+   "h": 12,
+   "text": "25 noyabr 1983-cü ildə köhnə dəyirman binasında açılmışdı, təxminən 2800 eksponatı var idi. 12 avqust 1992-ci ildə atəş altında zərər gördü və bağlandı."
+  },
+  {
+   "id": "imaret",
+   "name": "İmarət kompleksi",
+   "x": -128,
+   "z": 28,
+   "r": 22,
+   "h": 12,
+   "text": "Qarabağ xanlığının banisi Pənahəli xanın adı ilə bağlıdır. Burada Pənahəli xanın, İbrahimxəlil xanın və Mehdiqulu xanın türbələri var. Bərpadan sonra 19 sentyabr 2024-cü ildə açıldı."
+  },
+  {
+   "id": "sahbulaq",
+   "name": "Şahbulaq qalası",
+   "x": -40,
+   "z": -142,
+   "r": 22,
+   "h": 13,
+   "text": "1752-ci ildə Qarabağ xanı Pənahəli xan tərəfindən tikilib. Əhəng daşından və yonma daşdan qurulub."
+  }
+ ],
+ "brief": "Ssenari. 20 noyabr 2020. 10 noyabr bəyanatına əsasən Ağdam Azərbaycana qaytarılır — tarixdə şəhər döyüşsüz qaytarılıb. Oyun ssenarisində isə xarabalıqlarda gizlənmiş silahlı dəstə geri çəkilməyib. Minalanmış sahəni keç, Çörək muzeyinin xarabalığını təmizlə, gizlədilmiş topları sustur, Şahbulaq qalasındakı snayperi və İmarət kompleksindəki dəstəni zərərsizləşdir, Cümə məscidinin qarşısında bayraq sanc. Xəritə rayonun tanınmış yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Ağdam 23 iyul 1993-cü ildə işğal edilmiş, 27 il sonra — 20 noyabr 2020-ci ildə 10 noyabr üçtərəfli bəyanatına əsasən döyüşsüz qaytarılmışdır.",
+  "İşğal illərində şəhər dağıdıldı. 2001-ci ildə Ağdamı görən jurnalist Tomas de Vaal onu Xirosimaya bənzətdi — şəhər «Qafqazın Xirosiması» adlandırıldı.",
+  "Ağdam Cümə məscidi 1868–1870-ci illərdə tikilib; memarı Kərbəlayi Səfixan Qarabağidir."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 150,
+    "z": -30,
+    "text": "Ağdam rayonunun 73 faizi işğal altında qalmışdı."
+   },
+   {
+    "x": 96,
+    "z": 80,
+    "text": "Çörək muzeyinin ideyası Almaniyanın Ulm şəhərindəki çörək muzeyindən götürülüb."
+   },
+   {
+    "x": 110,
+    "z": -60,
+    "text": "Muzeydə Çalağantəpədən tapılmış, e.ə. VII minilliyə aid daşlaşmış buğda dənləri saxlanılırdı; onlar Bakıya köçürüldü."
+   },
+   {
+    "x": -150,
+    "z": 80,
+    "text": "İmarət kompleksinin bərpası 2023–2024-cü illərdə aparıldı; kompleks 19 sentyabr 2024-cü ildə açıldı."
+   },
+   {
+    "x": -90,
+    "z": -150,
+    "text": "Cümə məscidinin bərpasına 2022-ci ildə Heydər Əliyev Fondunun dəstəyi ilə başlanıldı."
+   }
+  ]
+ },
+ "start": {
+  "x": 184,
+  "z": 20,
+  "yaw": 1.6893
+ },
+ "stages": [
+  {
+   "id": "mina",
+   "title": "Mina sahəsi",
+   "obj": "Köhnə təmas xəttinin qarşısındakı mina sahəsini keç",
+   "type": "minefield",
+   "zone": {
+    "x0": 112,
+    "x1": 142,
+    "z0": -40,
+    "z1": 90
+   },
+   "exit": {
+    "x": 104,
+    "z": 30,
+    "r": 6
+   },
+   "mines": 40,
+   "cp": [
+    104,
+    30,
+    1.5708
+   ],
+   "hint": "Torpaq minalanıb. Çömbəl və yavaş hərəkət et — yaxındakı minalar görünəcək.",
+   "radio": "Şəhərə gedən yollar minalanıb. Minatəmizləyənlər hələ gəlməyib — ehtiyatla keç.",
+   "done": "İşğaldan azad edilən ərazilər minalarla ağır çirklənib; minatəmizləməni ANAMA aparır."
+  },
+  {
+   "id": "muzey",
+   "title": "Çörək muzeyi",
+   "obj": "Çörək muzeyinin xarabalığını təmizlə",
+   "group": 1,
+   "zone": [
+    65,
+    45
+   ],
+   "flagAt": [
+    75,
+    33
+   ],
+   "cp": [
+    79,
+    31,
+    -1.2
+   ],
+   "hint": "Dəyirmanın qülləsində snayper var. Divarların kölgəsi ilə yaxınlaş."
+  },
+  {
+   "id": "top",
+   "title": "Gizlədilmiş toplar",
+   "obj": "Şəhərin şimal-şərqindəki iki topu məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1",
+    "top2"
+   ],
+   "timer": 240,
+   "cp": [
+    79,
+    31,
+    3.1416
+   ],
+   "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir. Qırmızı dairə mərmilərin düşəcəyi yeri göstərir!",
+   "radio": "Şimal-şərqdə gizlədilmiş toplar mövqelərimizi atəşə tutur. Tez sustur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "qala",
+   "title": "Şahbulaq qalası",
+   "obj": "Təpədəki qalanı təmizlə",
+   "group": 3,
+   "zone": [
+    -40,
+    -142
+   ],
+   "flagAt": [
+    -54,
+    -126
+   ],
+   "cp": [
+    -32,
+    -112,
+    -0.4
+   ],
+   "hint": "Qalanın qülləsində snayper var. Uçmuş divarların arxası ilə qalx."
+  },
+  {
+   "id": "imaret",
+   "title": "İmarət kompleksi",
+   "obj": "Xan türbələrinin ətrafını təmizlə",
+   "group": 4,
+   "zone": [
+    -128,
+    28
+   ],
+   "flagAt": [
+    -112,
+    52
+   ],
+   "cp": [
+    -98,
+    54,
+    -1.5708
+   ],
+   "hint": "Türbələr yaxşı sığınacaqdır — divarın girişindən daxil ol."
+  },
+  {
+   "id": "merkez",
+   "title": "Cümə məscidi",
+   "obj": "Məscidin qarşısındakı meydanı təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 5,
+    "z": 15
+   },
+   "group": 5,
+   "zone": [
+    5,
+    7
+   ],
+   "cp": [
+    21,
+    33,
+    0
+   ],
+   "raisedBanner": [
+    "AĞDAM QAYITDI",
+    "20 noyabr 2020"
+   ]
+  }
+ ],
+ "tod": [
+  9,
+  9,
+  10,
+  10,
+  11,
+  11,
+  11
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 0,
+  "r": 150,
+  "h": 80,
+  "look": [
+   0,
+   24,
+   -20
+  ]
+ },
+ "victory": {
+  "eyebrow": "20 NOYABR 2020",
+  "title": "Ağdam qayıtdı!",
+  "text": "27 illik işğaldan sonra Ağdam 20 noyabr 2020-ci ildə Azərbaycana qaytarıldı. Tarixdə şəhər döyüşsüz qaytarılıb — bu missiya oyun ssenarisidir."
+ },
+ "missions": [
+  {
+   "id": "kolon",
+   "title": "Mühəndis kolonu",
+   "scenario": true,
+   "brief": "Ssenari. Qaytarılan şəhərə mühəndis-istehkam texnikası və minatəmizləmə dəstəsi daxil olur. Yol boyunca pusqular var. Kolonu şərq yolundan şəhərə qədər müşayiət et, yolu bağlayan Çörək muzeyinin xarabalığını təmizlə və kolon boşaldılana qədər Cümə məscidinin qarşısındakı meydanı saxla.",
+   "start": {
+    "x": 184,
+    "z": 40,
+    "yaw": 1.4158
+   },
+   "stages": [
+    {
+     "id": "yol",
+     "title": "Şərq yolu",
+     "obj": "Kolonu şəhərin kənarına qədər müşayiət et",
+     "type": "escort",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      176,
+      40,
+      1.3941
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        176,
+        30
+       ],
+       [
+        168.4,
+        30
+       ],
+       [
+        160.7,
+        30
+       ],
+       [
+        153.1,
+        30
+       ],
+       [
+        145.5,
+        30
+       ],
+       [
+        137.8,
+        30
+       ],
+       [
+        130.2,
+        30
+       ],
+       [
+        122.5,
+        30
+       ],
+       [
+        114.9,
+        30
+       ],
+       [
+        107.3,
+        30
+       ],
+       [
+        99.6,
+        30
+       ],
+       [
+        92,
+        30
+       ]
+      ],
+      "speed": 4.2,
+      "gap": 13,
+      "hp": 100
+     },
+     "hint": "Kolon pusqu yaxınlığında dayanır — atıcıları zərərsizləşdir. Kolondan 85 metrdən uzaq getmə.",
+     "radio": "Kolon yola çıxır. Yolun hər iki tərəfinə diqqət et!"
+    },
+    {
+     "id": "muzey",
+     "title": "Çörək muzeyi",
+     "obj": "Yolu bağlayan xarabalığı təmizlə",
+     "group": 2,
+     "zone": [
+      65,
+      45
+     ],
+     "flagAt": [
+      75,
+      33
+     ],
+     "cp": [
+      92,
+      40,
+      1.7539
+     ],
+     "hint": "Dəyirmanın qülləsində snayper var. Divarların kölgəsi ilə yaxınlaş.",
+     "radio": "Kolon dayandı — xarabalıqdan atəş açırlar!"
+    },
+    {
+     "id": "kolon2",
+     "title": "Şəhər küçəsi",
+     "obj": "Kolonu meydana qədər apar",
+     "type": "escort",
+     "groups": [
+      8
+     ],
+     "cp": [
+      88,
+      40,
+      1.5708
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck"
+      ],
+      "path": [
+       [
+        92,
+        30
+       ],
+       [
+        84,
+        30
+       ],
+       [
+        76,
+        30
+       ],
+       [
+        68,
+        30
+       ],
+       [
+        60,
+        30
+       ],
+       [
+        52,
+        30
+       ],
+       [
+        44,
+        30
+       ],
+       [
+        36,
+        30
+       ],
+       [
+        28,
+        30
+       ],
+       [
+        20,
+        30
+       ],
+       [
+        12,
+        30
+       ]
+      ],
+      "speed": 4
+     },
+     "radio": "Yol açıqdır. Kolon şəhərə girir — xarabalıqların arasına bax!"
+    },
+    {
+     "id": "meydan",
+     "title": "Cümə məscidi meydanı",
+     "obj": "Meydanı təmizlə",
+     "type": "hold",
+     "group": 4,
+     "zone": [
+      5,
+      15
+     ],
+     "r": 22,
+     "time": 75,
+     "cp": [
+      21,
+      33,
+      0
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -60,
+        "z": -80,
+        "spread": 8
+       },
+       {
+        "x": -100,
+        "z": 20,
+        "spread": 8
+       },
+       {
+        "x": 60,
+        "z": -80,
+        "spread": 8
+       }
+      ],
+      "n": [
+       3,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "holdObj": "Kolon boşaldılır — meydanı saxla",
+     "holdBanner": "MEYDANI SAXLA",
+     "heldBanner": "KOLON BOŞALDILDI",
+     "holdHint": "Meydan bizimdir. Kolon boşaldılana qədər hücumları dəf et."
+    }
+   ],
+   "spawns": {
+    "$fn": "__agSpConvoy"
+   },
+   "vehicles": [],
+   "tod": [
+    9,
+    9,
+    10,
+    10,
+    10
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · AĞDAM",
+    "title": "Kolon meydana çatdı!",
+    "text": "Pusqular zərərsizləşdirildi, mühəndis texnikası şəhərin mərkəzinə çatdı."
+   }
+  },
+  {
+   "id": "gece",
+   "title": "Gecə: Şahbulaq",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Kəşfiyyat-təxribat qrupu şimal-qərbdən, Şahbulaq qalası tərəfdən hərəkət edir. Qaladakı postu səssiz ələ keçir, qalanın cənubundakı sursat anbarına partlayıcı qoy, partlayışdan oyanan top heyətlərindən əvvəl topları sustur və şimal-qərbə çəkil. Bu missiyada avtomatında səsboğucu var.",
+   "start": {
+    "x": -176,
+    "z": -176,
+    "yaw": -1.8158
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "qala",
+     "title": "Şahbulaq qalası",
+     "obj": "Qaladakı postu səssiz ələ keçir",
+     "group": 1,
+     "zone": [
+      -40,
+      -142
+     ],
+     "flagAt": [
+      -54,
+      -126
+     ],
+     "cp": [
+      -70,
+      -166,
+      -2.2455
+     ],
+     "hint": "Gecədir — düşmən səni gec görür. Çömbəl və səsboğuculu avtomatla bir-bir zərərsizləşdir.",
+     "radio": "Qalada post var. Səs salma — anbara qədər görünməməlisən."
+    },
+    {
+     "id": "anbar",
+     "title": "Sursat anbarı",
+     "obj": "Qalanın cənubundakı anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -78,
+      "z": -104
+     },
+     "atYaw": 0.2,
+     "group": 2,
+     "alarm": {
+      "group": 3,
+      "hint": "Həyəcan! Şəhər tərəfdən kömək gəlir."
+     },
+     "fuse": 8,
+     "cp": [
+      -54,
+      -126,
+      2.3127
+     ],
+     "hint": "Anbarın yanında [F] saxla. Keşikçilərin arxasından keç.",
+     "radio": "Anbar qalanın cənub yamacındadır. Partlayıcını qoy və uzaqlaş."
+    },
+    {
+     "id": "top",
+     "title": "Toplar",
+     "obj": "Oyanan heyətlər atəş açmamış iki topu məhv et",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2"
+     ],
+     "timer": 180,
+     "cp": [
+      -72,
+      -110,
+      -1.5112
+     ],
+     "hint": "Toplar şimal-şərqdədir. Qumbaraatanla uzaqdan vur və ya yaxınlaşıb [F] ilə partlayıcı qoy.",
+     "radio": "Heyətlər toplara qaçır! Toplar atəş açmamalıdır.",
+     "failText": "Toplar atəş açdı — bölmə ağır itki verdi. Yenidən cəhd et."
+    },
+    {
+     "id": "cekil",
+     "title": "Geri çəkil",
+     "obj": "Şimal-qərbə çəkil",
+     "type": "reach",
+     "at": {
+      "x": -170,
+      "z": -150
+     },
+     "r": 9,
+     "cp": [
+      -70,
+      -166,
+      2.5133
+     ],
+     "radio": "Tapşırıq yerinə yetirildi. Şimal-qərbə çəkil — səni orada gözləyirik."
+    }
+   ],
+   "spawns": {
+    "$fn": "__agSpNight"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 56,
+     "z": -118,
+     "yaw": 2.4,
+     "group": 4,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": 70,
+     "z": -123,
+     "yaw": 2.6,
+     "group": 4,
+     "target": true
+    }
+   ],
+   "drones": 0,
+   "rpg": 4,
+   "tod": [
+    14,
+    14,
+    14,
+    15
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · AĞDAM",
+    "title": "Gecə basqını uğurlu oldu!",
+    "text": "Sursat anbarı və toplar məhv edildi — şəhər səhər atəşsiz qarşılayacaq."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "__agSpMain"
+ }
+}

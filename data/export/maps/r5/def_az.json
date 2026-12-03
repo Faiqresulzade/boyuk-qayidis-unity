@@ -1,0 +1,1129 @@
+{
+ "id": "r5",
+ "inf": true,
+ "infK": 5,
+ "infBiome": "mtn",
+ "infDistrict": "xocavend",
+ "heavy": true,
+ "name": "İstiyurd",
+ "opTitle": "Əməliyyat «Kompas»",
+ "order": 1005,
+ "date": "Xocavənd rayonu",
+ "day": 0,
+ "coords": "39.60°N 47.05°E",
+ "occupied": "—",
+ "liberated": "ərazi təmizləndi",
+ "seed": 3065,
+ "drones": 1,
+ "rpg": 3,
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.25,
+  "ruinFires": 1,
+  "rubble": 26,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 30,
+  "k": 1.5
+ },
+ "world": {
+  "minX": -262,
+  "maxX": 262,
+  "minZ": -262,
+  "maxZ": 262
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -600,
+   "x1": 600,
+   "z0": -600,
+   "z1": 600
+  },
+  "hbounds": {
+   "x0": -310,
+   "x1": 310,
+   "z0": -310,
+   "z1": 310
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "isWater": null,
+  "palette": {
+   "grassA": "#55683a",
+   "grassB": "#617040",
+   "grassC": "#4a5e34",
+   "rockSlope": 0.62,
+   "rockA": "#8a857c",
+   "rockB": "#66625b"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "v1",
+   "name": "İstiyurd",
+   "x": -28.6548,
+   "z": -49.9536,
+   "r": 50,
+   "h": 12,
+   "text": "Xocavənd rayonunda kənd. Evlərin çoxu uçulub, küçələrdə köhnə maşınlar qalıb."
+  },
+  {
+   "id": "h2",
+   "name": "Yaşılkənd",
+   "x": 44.153,
+   "z": 127.3951,
+   "r": 32,
+   "h": 10,
+   "text": "Yolun üstündə kiçik kənd."
+  },
+  {
+   "id": "ht",
+   "name": "Qarayal yüksəkliyi",
+   "x": 48.4722,
+   "z": 179.6814,
+   "r": 24,
+   "h": 12,
+   "text": "Ətrafa baxan yüksəklik: buradan yol və hər iki kənd görünür."
+  },
+  {
+   "id": "op",
+   "name": "Daşlı qayası",
+   "x": 169.7432,
+   "z": -70.5471,
+   "r": 20,
+   "h": 12,
+   "text": "Kəndə baxan sıldırım qaya."
+  },
+  {
+   "id": "dp",
+   "name": "Köhnə anbar",
+   "x": -142.2617,
+   "z": 19.9554,
+   "r": 16,
+   "h": 9,
+   "text": "Tərk edilmiş anbar binaları."
+  },
+  {
+   "id": "fm",
+   "name": "Sarıyal ferması",
+   "x": -149.2514,
+   "z": -118.7116,
+   "r": 22,
+   "h": 9,
+   "text": "Uçulmuş ferma və bağ."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Qeyd",
+  "label": "Qeyd",
+  "items": []
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "P": {
+  "B": {
+   "x": 98.0843,
+   "z": -215
+  },
+  "V1": {
+   "x": -28.6548,
+   "z": -49.9536
+  },
+  "H2": {
+   "x": 44.153,
+   "z": 127.3951
+  },
+  "HT": {
+   "x": 48.4722,
+   "z": 179.6814
+  },
+  "DP": {
+   "x": -142.2617,
+   "z": 19.9554
+  },
+  "AR": {
+   "x": -170.6829,
+   "z": 143.3212
+  },
+  "OP": {
+   "x": 169.7432,
+   "z": -70.5471
+  },
+  "FM": {
+   "x": -149.2514,
+   "z": -118.7116
+  },
+  "LZ": {
+   "x": -63.7867,
+   "z": -196
+  },
+  "A1": {
+   "x": 98.0843,
+   "z": -150
+  },
+  "A2": {
+   "x": -28.6548,
+   "z": -150
+  },
+  "A3": {
+   "x": -28.6548,
+   "z": -97.9536
+  },
+  "BR": {
+   "x": 7.7491,
+   "z": 64.3512
+  }
+ },
+ "C": {
+  "B": {
+   "u": -215,
+   "v": 98.0843
+  },
+  "V1": {
+   "u": -49.9536,
+   "v": -28.6548
+  },
+  "H2": {
+   "u": 127.3951,
+   "v": 44.153
+  },
+  "HT": {
+   "u": 179.6814,
+   "v": 48.4722
+  },
+  "DP": {
+   "u": 19.9554,
+   "v": -142.2617
+  },
+  "AR": {
+   "u": 143.3212,
+   "v": -170.6829
+  },
+  "OP": {
+   "u": -70.5471,
+   "v": 169.7432
+  },
+  "FM": {
+   "u": -118.7116,
+   "v": -149.2514
+  },
+  "LZ": {
+   "u": -196,
+   "v": -63.7867
+  },
+  "A1": {
+   "u": -150,
+   "v": 98.0843
+  },
+  "A2": {
+   "u": -150,
+   "v": -28.6548
+  },
+  "A3": {
+   "u": -97.9536,
+   "v": -28.6548
+  },
+  "RU": 58,
+  "ruA": 20.152,
+  "ruB": 5.2929,
+  "ruP": 6.2429,
+  "BRv": 7.7491,
+  "BR": {
+   "u": 64.3512,
+   "v": 7.7491
+  }
+ },
+ "W": {
+  "$fn": "W"
+ },
+ "HV": [
+  {
+   "x": -25.7294,
+   "z": -45.7027
+  },
+  {
+   "x": -33.0105,
+   "z": -47.772
+  },
+  {
+   "x": -32.0054,
+   "z": -56.8505
+  }
+ ],
+ "NEST": {
+  "x": 165.7432,
+  "z": -66.5471
+ },
+ "G1": {
+  "x": -167.6829,
+  "z": 136.3212
+ },
+ "G2": {
+  "x": -174.6829,
+  "z": 151.3212
+ },
+ "GR": {
+  "x": -186.6829,
+  "z": 145.3212
+ },
+ "RD": [
+  [
+   [
+    98.0843,
+    -215
+   ],
+   [
+    98.0843,
+    -150
+   ],
+   [
+    -28.6548,
+    -150
+   ],
+   [
+    -28.6548,
+    -97.9536
+   ],
+   [
+    -28.6548,
+    -49.9536
+   ],
+   [
+    7.7491,
+    48.3512
+   ],
+   [
+    7.7491,
+    80.3512
+   ],
+   [
+    44.153,
+    127.3951
+   ],
+   [
+    33.9306,
+    155.6814
+   ]
+  ],
+  [
+   [
+    -28.6548,
+    -49.9536
+   ],
+   [
+    -85.4583,
+    -6.9991
+   ],
+   [
+    -142.2617,
+    19.9554
+   ]
+  ],
+  [
+   [
+    44.153,
+    127.3951
+   ],
+   [
+    -73.2649,
+    135.3581
+   ],
+   [
+    -162.6829,
+    133.3212
+   ]
+  ],
+  [
+   [
+    -150,
+    255
+   ],
+   [
+    -120,
+    200
+   ],
+   [
+    -110,
+    150
+   ],
+   [
+    -80,
+    110
+   ],
+   [
+    24.153,
+    121.3951
+   ]
+  ],
+  [
+   [
+    -149.2514,
+    -118.7116
+   ],
+   [
+    -98.519,
+    -157.3558
+   ],
+   [
+    -63.7867,
+    -196
+   ]
+  ]
+ ],
+ "EB": {
+  "x": -150,
+  "z": 255
+ },
+ "names": {
+  "V1n": "İstiyurd",
+  "H2n": "Yaşılkənd",
+  "HTn": "Qarayal yüksəkliyi",
+  "FMn": "Sarıyal ferması",
+  "OPx": "Daşlı qayası",
+  "RVn": "Köndələnçay",
+  "dn": "Xocavənd",
+  "opT": "Əməliyyat «Kompas»",
+  "ops": [
+   "Kompas",
+   "Compass"
+  ]
+ },
+ "T": {
+  "$fn": "__iT"
+ },
+ "spSub": "MÜHARİBƏDƏN SONRA · XOCAVƏND RAYONU<span class=\"wide-only\"> · 39.60°N 47.05°E</span>",
+ "spOcc": "<div><small>Rayon</small>Xocavənd</div><div class=\"lib\"><small>Əməliyyat</small>Kompas</div>",
+ "missions": [
+  {
+   "id": "s1pusqu",
+   "title": "Pusqu",
+   "scenario": true,
+   "brief": "Ssenari. Düşmənin təchizat kolonu şərq yolu ilə Yaşılkənd kəndinə gəlir. Yolun kənarında pusqu qur, kolonu kəndə çatmamış məhv et, sonra kənddəki postu təmizlə.",
+   "start": {
+    "x": -154.625,
+    "z": 205.7772,
+    "yaw": -1.1952
+   },
+   "stages": [
+    {
+     "id": "mov",
+     "title": "Pusqu mövqeyi",
+     "obj": "Yolun kənarındakı pusqu mövqeyinə çat",
+     "type": "reach",
+     "at": {
+      "x": -89.5049,
+      "z": 180.099
+     },
+     "r": 8,
+     "cp": [
+      -154.625,
+      205.7772,
+      -1.1952
+     ],
+     "radio": "Düşmənin təchizat kolonu şərq yolu ilə gələcək. Mövqe tut."
+    },
+    {
+     "id": "kolon",
+     "type": "destroy",
+     "title": "Təchizat kolonu",
+     "obj": "Kolonu kəndə çatmamış məhv et",
+     "targets": [
+      "c1",
+      "c2",
+      "c3"
+     ],
+     "group": 3,
+     "timer": 100,
+     "drone": 1,
+     "cp": [
+      -89.5049,
+      180.099,
+      1.3734
+     ],
+     "hint": "Əvvəlcə BTR-i vur — yük maşınları onsuz dayanır. Qumbaraatan (3) və PUA (B).",
+     "radio": "Kolon görünür! Atəş!",
+     "failText": "Kolon kəndə çatdı — tapşırıq uğursuz oldu."
+    },
+    {
+     "id": "kend2",
+     "title": "Yaşılkənd",
+     "obj": "Yaşılkənd kəndindəki postu təmizlə",
+     "group": 4,
+     "zone": [
+      44.153,
+      127.3951
+     ],
+     "flagAt": [
+      50.153,
+      135.3951
+     ],
+     "cp": [
+      -89.5049,
+      180.099,
+      -1.1952
+     ],
+     "radio": "Kolon məhv edildi. İndi kənddəki postu təmizlə."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [
+    {
+     "key": "c1",
+     "type": "btr",
+     "x": -150,
+     "z": 255,
+     "yaw": -0.4993,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       -150,
+       255
+      ],
+      [
+       -144,
+       244
+      ],
+      [
+       -138,
+       233
+      ],
+      [
+       -132,
+       222
+      ],
+      [
+       -126,
+       211
+      ],
+      [
+       -120,
+       200
+      ],
+      [
+       -117.5,
+       187.5
+      ],
+      [
+       -115,
+       175
+      ],
+      [
+       -112.5,
+       162.5
+      ],
+      [
+       -110,
+       150
+      ],
+      [
+       -102.5,
+       140
+      ],
+      [
+       -95,
+       130
+      ],
+      [
+       -87.5,
+       120
+      ],
+      [
+       -80,
+       110
+      ],
+      [
+       -68.4274,
+       111.2661
+      ],
+      [
+       -56.8549,
+       112.5322
+      ],
+      [
+       -45.2823,
+       113.7984
+      ],
+      [
+       -33.7098,
+       115.0645
+      ],
+      [
+       -22.1372,
+       116.3306
+      ],
+      [
+       -10.5647,
+       117.5967
+      ],
+      [
+       1.0079,
+       118.8629
+      ],
+      [
+       12.5804,
+       120.129
+      ],
+      [
+       24.153,
+       121.3951
+      ]
+     ]
+    },
+    {
+     "key": "c2",
+     "type": "truck",
+     "x": -150,
+     "z": 255,
+     "yaw": -0.4993,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       -157.8,
+       269.3
+      ],
+      [
+       -144,
+       244
+      ],
+      [
+       -138,
+       233
+      ],
+      [
+       -132,
+       222
+      ],
+      [
+       -126,
+       211
+      ],
+      [
+       -120,
+       200
+      ],
+      [
+       -117.5,
+       187.5
+      ],
+      [
+       -115,
+       175
+      ],
+      [
+       -112.5,
+       162.5
+      ],
+      [
+       -110,
+       150
+      ],
+      [
+       -102.5,
+       140
+      ],
+      [
+       -95,
+       130
+      ],
+      [
+       -87.5,
+       120
+      ],
+      [
+       -80,
+       110
+      ],
+      [
+       -68.4274,
+       111.2661
+      ],
+      [
+       -56.8549,
+       112.5322
+      ],
+      [
+       -45.2823,
+       113.7984
+      ],
+      [
+       -33.7098,
+       115.0645
+      ],
+      [
+       -22.1372,
+       116.3306
+      ],
+      [
+       -10.5647,
+       117.5967
+      ],
+      [
+       1.0079,
+       118.8629
+      ],
+      [
+       12.5804,
+       120.129
+      ],
+      [
+       24.153,
+       121.3951
+      ]
+     ]
+    },
+    {
+     "key": "c3",
+     "type": "truck",
+     "x": -150,
+     "z": 255,
+     "yaw": -0.4993,
+     "group": 3,
+     "target": true,
+     "stage": 1,
+     "once": 1,
+     "speed": 3.2,
+     "path": [
+      [
+       -165.6,
+       283.6
+      ],
+      [
+       -144,
+       244
+      ],
+      [
+       -138,
+       233
+      ],
+      [
+       -132,
+       222
+      ],
+      [
+       -126,
+       211
+      ],
+      [
+       -120,
+       200
+      ],
+      [
+       -117.5,
+       187.5
+      ],
+      [
+       -115,
+       175
+      ],
+      [
+       -112.5,
+       162.5
+      ],
+      [
+       -110,
+       150
+      ],
+      [
+       -102.5,
+       140
+      ],
+      [
+       -95,
+       130
+      ],
+      [
+       -87.5,
+       120
+      ],
+      [
+       -80,
+       110
+      ],
+      [
+       -68.4274,
+       111.2661
+      ],
+      [
+       -56.8549,
+       112.5322
+      ],
+      [
+       -45.2823,
+       113.7984
+      ],
+      [
+       -33.7098,
+       115.0645
+      ],
+      [
+       -22.1372,
+       116.3306
+      ],
+      [
+       -10.5647,
+       117.5967
+      ],
+      [
+       1.0079,
+       118.8629
+      ],
+      [
+       12.5804,
+       120.129
+      ],
+      [
+       24.153,
+       121.3951
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    13,
+    13,
+    9
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "victory": {
+    "eyebrow": "SSENARİ · XOCAVƏND",
+    "title": "Kolon məhv edildi!",
+    "text": "Düşmənin təchizat kolonu yolda məhv edildi, post təmizləndi."
+   }
+  },
+  {
+   "id": "s2basqin",
+   "title": "Gecə basqını",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Təxribat qrupu yoldakı postu səssiz ələ keçirməli, düşmənin köhnə anbardakı sursatına partlayıcı qoymalı və geri çəkilməlidir. Aşkarlansan, İstiyurd kəndindəki dəstə köməyə gələcək. Bu missiyada avtomatında səsboğucu var.",
+   "start": {
+    "x": -44.1127,
+    "z": -59.8247,
+    "yaw": 2.4775
+   },
+   "stages": [
+    {
+     "id": "post",
+     "title": "Yoldakı post",
+     "obj": "Postu səssiz ələ keçir",
+     "group": 1,
+     "zone": [
+      -85.4583,
+      -6.9991
+     ],
+     "flagAt": [
+      -80.4583,
+      -0.9991
+     ],
+     "cp": [
+      -44.1127,
+      -59.8247,
+      2.4775
+     ],
+     "hint": "Gecədir — düşmən səni gec görür. Çömbəl və səssiz hərəkət et.",
+     "radio": "Yolda post var. Anbara qədər görünməməlisən."
+    },
+    {
+     "id": "anbar",
+     "title": "Anbar",
+     "obj": "Anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -142.2617,
+      "z": 19.9554
+     },
+     "atYaw": 0.3,
+     "group": 2,
+     "alarm": {
+      "group": 3,
+      "hint": "Həyəcan! İstiyurd kəndindəki dəstə köməyə gəlir."
+     },
+     "fuse": 8,
+     "exit": {
+      "x": -193.3618,
+      "z": 51.4003,
+      "r": 9
+     },
+     "exitObj": "Meşəyə çəkil",
+     "exitHint": "Anbar partladı! Çəkil.",
+     "cp": [
+      -85.4583,
+      -6.9991,
+      2.0139
+     ],
+     "hint": "Keşikçilərin patrul yolunu izlə.",
+     "radio": "Anbar yolun sonundadır. Görünmə."
+    }
+   ],
+   "spawns": {
+    "$fn": "spawns"
+   },
+   "vehicles": [],
+   "tod": [
+    1,
+    1,
+    2
+   ],
+   "drones": 1,
+   "rpg": 3,
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "victory": {
+    "eyebrow": "SSENARİ · XOCAVƏND",
+    "title": "Anbar məhv edildi!",
+    "text": "Təxribat qrupu gecə düşmənin sursat anbarını məhv etdi."
+   }
+  }
+ ],
+ "infSides": [
+  "pusqu",
+  "basqin"
+ ],
+ "start": {
+  "x": 98.0843,
+  "z": -215,
+  "yaw": 2.4867
+ },
+ "stages": [
+  {
+   "id": "giris",
+   "title": "Kəndin girişi",
+   "obj": "Kəndin girişindəki postu təmizlə",
+   "group": 1,
+   "zone": [
+    -28.6548,
+    -97.9536
+   ],
+   "cp": [
+    0.7308,
+    -125.0919,
+    2.3165
+   ],
+   "hint": "Postda pulemyot var. Yolun kənarındakı kolların arxası ilə yaxınlaş.",
+   "radio": "Yol İstiyurd kəndindən keçir. Əvvəlcə girişdəki postu götür.",
+   "flagAt": [
+    -22.6548,
+    -89.9536
+   ]
+  },
+  {
+   "id": "kend",
+   "title": "İstiyurd",
+   "obj": "İstiyurd kəndini təmizlə",
+   "group": 2,
+   "zone": [
+    -28.6548,
+    -49.9536
+   ],
+   "cp": [
+    -28.6548,
+    -89.9536,
+    -3.1416
+   ],
+   "hint": "Kənddə düşmən BTR-i var — qumbaraatanla vur və ya PUA zərbəsi çağır (B).",
+   "radio": "Kəndin xarabalıqlarında düşmən möhkəmlənib. Ev-ev təmizlə.",
+   "flagAt": [
+    -22.6548,
+    -41.9536
+   ],
+   "targets": [
+    "btr1"
+   ]
+  },
+  {
+   "id": "top",
+   "title": "Top mövqeyi",
+   "obj": "Yayladakı topları məhv et",
+   "type": "destroy",
+   "targets": [
+    "g1",
+    "g2",
+    "gr"
+   ],
+   "timer": 260,
+   "drone": 1,
+   "group": 3,
+   "cp": [
+    -110.847,
+    138.8855,
+    1.6448
+   ],
+   "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir. Qırmızı dairə mərmilərin düşəcəyi yerdir!",
+   "radio": "Yayladakı toplar yolu atəşə tutur. Tez sustur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "yuksek",
+   "title": "Qarayal yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": 48.4722,
+    "z": 179.6814
+   },
+   "group": 4,
+   "zone": [
+    48.4722,
+    179.6814
+   ],
+   "cp": [
+    46.0024,
+    149.7832,
+    -3.0592
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at; daşın üstündəki atıcıya diqqət.",
+   "radio": "Qarayal yüksəkliyi bütün vadiyə nəzarət edir. Onu almadan yol açılmayacaq.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Xocavənd · Qarayal yüksəkliyi"
+   ],
+   "targets": [
+    "tk1"
+   ]
+  },
+  {
+   "id": "eks",
+   "title": "Böyük əks-hücum",
+   "obj": "Şərqdən gələn böyük əks-hücumu dəf et",
+   "type": "defend",
+   "group": 5,
+   "zone": [
+    48.4722,
+    179.6814
+   ],
+   "target": {
+    "x": 48.4722,
+    "z": 179.6814
+   },
+   "waves": [
+    4,
+    5,
+    5
+   ],
+   "waveFrom": {
+    "x": -150,
+    "z": 255,
+    "spread": 16,
+    "depth": 8
+   },
+   "cp": [
+    54.0819,
+    177.5525,
+    1.9335
+   ],
+   "hint": "Düşmən dalğalarla gəlir. Daşların və divarların arxasında qal.",
+   "radio": "Diqqət! Düşmənin əsas qüvvələri şərqdən gəlir!"
+  }
+ ],
+ "spawns": {
+  "$fn": ""
+ },
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": -20.6548,
+   "z": -55.9536,
+   "yaw": 0,
+   "group": 1,
+   "target": true
+  },
+  {
+   "key": "g1",
+   "type": "artillery",
+   "x": -167.6829,
+   "z": 136.3212,
+   "yaw": -0.6476,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "g2",
+   "type": "artillery",
+   "x": -174.6829,
+   "z": 151.3212,
+   "yaw": -0.64,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "gr",
+   "type": "grad",
+   "x": -186.6829,
+   "z": 145.3212,
+   "yaw": -0.6688,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "tk1",
+   "type": "tank",
+   "x": 54.153,
+   "z": 133.3951,
+   "yaw": 0.3896,
+   "group": 4,
+   "target": true
+  }
+ ],
+ "tod": [
+  3,
+  4,
+  5,
+  6,
+  6
+ ],
+ "menuTod": 3,
+ "brief": "Ssenari. Xocavənd rayonu, Qarayal yüksəkliyi. Düşmən yüksəklikdən yolu atəşə tutur — mühəndis bölmələri irəliləyə bilmir. Kəndin girişindəki postu təmizlə, sonra İstiyurd kəndini təmizlə, yayladakı topları sustur, Qarayal yüksəkliyinə bayraq sanc və əks-hücumu dəf et. Bu ağır əməliyyatdır: düşmən zirehli texnika ilə gəlir.",
+ "menuCam": {
+  "x": 34.7147,
+  "z": -132.4768,
+  "r": 170,
+  "h": 110,
+  "look": [
+   -28.6548,
+   10,
+   -49.9536
+  ]
+ },
+ "victory": {
+  "eyebrow": "MÜHARİBƏDƏN SONRA · XOCAVƏND",
+  "title": "Qarayal yüksəkliyi bizimdir!",
+  "text": "İstiyurd kəndi təmizləndi, Qarayal yüksəkliyinə bayraq sancıldı. Əməliyyat «Kompas» başa çatdı. Bu missiya oyun ssenarisidir."
+ },
+ "facts": [
+  "Hadrut qəsəbəsi 9 oktyabr 2020-ci ildə azad edildi.",
+  "Yüksəklik ətraf ərazini görməyə və atəşlə nəzarətdə saxlamağa imkan verir — buna görə uğrunda döyüş gedir.",
+  "Dağlarda səs uzağa gedir: gecə atəş açmaq mövqeyini kilometrlərlə uzaqdan bildirə bilər."
+ ]
+}

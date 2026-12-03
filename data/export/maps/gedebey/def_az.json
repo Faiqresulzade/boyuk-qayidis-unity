@@ -1,0 +1,583 @@
+{
+ "id": "gedebey",
+ "name": "Gədəbəy",
+ "opTitle": "Sərhəd əməliyyatı",
+ "order": 17,
+ "date": "Sərhəd zonası",
+ "day": 0,
+ "coords": "40.57°N 45.82°E",
+ "occupied": "—",
+ "liberated": "sərhəd qorundu",
+ "spSub": "SSENARİ · SƏRHƏD YÜKSƏKLİYİ<span class=\"wide-only\"> · 40.57°N 45.82°E</span>",
+ "spOcc": "<div><small>Rayon</small>Gədəbəy</div><div class=\"lib\"><small>Mövqe</small>Sərhəd yüksəkliyi</div>",
+ "seed": 1033,
+ "drones": 1,
+ "rpg": 3,
+ "vehicles": [
+  {
+   "key": "top1",
+   "type": "artillery",
+   "x": 39,
+   "z": -78,
+   "yaw": 0.4,
+   "group": 4,
+   "target": true
+  },
+  {
+   "key": "top2",
+   "type": "artillery",
+   "x": 54,
+   "z": -82,
+   "yaw": 0.2,
+   "group": 4,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 45,
+  "wrecks": 3,
+  "burning": 0.3,
+  "ruinFires": 1,
+  "rubble": 25,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "world": {
+  "minX": -188,
+  "maxX": 188,
+  "minZ": -188,
+  "maxZ": 188
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -200,
+   "x1": 200,
+   "z0": -200,
+   "z1": 200
+  },
+  "height": {
+   "$fn": "__gdH"
+  },
+  "isWater": {
+   "$fn": "__gdWater"
+  },
+  "palette": {
+   "grassA": "#5d6436",
+   "grassB": "#6b6c3a",
+   "grassC": "#4f5a31",
+   "rockSlope": 0.75
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "cay",
+   "name": "Mis çayı",
+   "x": 27.0881,
+   "z": 112,
+   "r": 20,
+   "h": 8,
+   "text": "Gədəbəy şəhəri Kiçik Qafqazda, Şahdağ silsiləsinin şimal ətəyində, Mis çayının sahilində, təxminən 1460 metr hündürlükdədir."
+  },
+  {
+   "id": "zavod",
+   "name": "Siemens mis zavodu",
+   "x": -34,
+   "z": 18,
+   "r": 22,
+   "h": 14,
+   "text": "Yerli sahibkarların 1855–1856-cı illərdə tikdiyi mis zavodunu 1865-ci ildə Siemens qardaşlarının şirkəti alıb yenidən qurdu."
+  },
+  {
+   "id": "demiryol",
+   "name": "Qalakənd dəmir yolu",
+   "x": 12.5916,
+   "z": 40,
+   "r": 14,
+   "h": 6,
+   "text": "Gədəbəy ilə Qalakənd arasında 28 km-lik dəmir yolu 1879–1883-cü illərdə çəkildi; onun 4 parovozu və 33 vaqonu var idi."
+  },
+  {
+   "id": "yuksek",
+   "name": "Sərhəd yüksəkliyi",
+   "x": -78,
+   "z": -138,
+   "r": 22,
+   "h": 10,
+   "text": "Gədəbəy rayonu Ermənistanla həmsərhəddir. Bu yüksəklik və buradakı döyüş oyun üçün düşünülmüş ssenaridir."
+  }
+ ],
+ "brief": "Ssenari. Gədəbəy rayonunun dağlıq sərhəd zonası. Düşmən dəstəsi gecə Mis çayı vadisindəki körpünü və ondan yuxarıdakı sərhəd yüksəkliyini ələ keçirib. Körpüdəki postu təmizlə, müşahidə qayasından mövqeləri aşkar et, köhnə Siemens mis zavodunun xarabalığındakı snayperi zərərsizləşdir, topları sustur, yüksəkliyə bayraq sanc və əks-hücumu dəf et. Bu, oyun ssenarisidir; xəritə rayonun tanınmış yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Gədəbəy Kiçik Qafqazda, Şahdağ silsiləsinin şimal ətəyində, təxminən 1460 metr hündürlükdə yerləşir. Rayon Ermənistanla həmsərhəddir.",
+  "1865-ci ildə Siemens qardaşlarının şirkəti Gədəbəydəki mis zavodunu alıb yenidən qurdu; 1883-cü ildə Qalakənddə ikinci zavod işə düşdü.",
+  "1883-cü ildə Qalakənddə su elektrik stansiyası tikildi və mis elektroliz üsulu ilə təmizlənməyə başladı."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": 130,
+    "z": 80,
+    "text": "Siemens 1873-cü ildə Gədəbəy mədənlərində filizi daşımaq üçün atla işləyən asma yol qurdu."
+   },
+   {
+    "x": -120,
+    "z": 150,
+    "text": "Qalakənd zavodunda elektroliz yolu ilə qızıl və gümüş də alınırdı."
+   },
+   {
+    "x": -150,
+    "z": -20,
+    "text": "Zavodların ən məhsuldar ili 1900-cü il oldu."
+   },
+   {
+    "x": 120,
+    "z": -110,
+    "text": "Zavodlar 1914-cü ildə, Birinci Dünya müharibəsinin başlanğıcında dayandı; 1920-ci ildə milliləşdirildi."
+   },
+   {
+    "x": -40,
+    "z": -170,
+    "text": "Gədəbəy–Qalakənd dəmir yolu 1915-ci ildə bağlandı."
+   }
+  ]
+ },
+ "start": {
+  "x": 60,
+  "z": 186,
+  "yaw": 0.4185
+ },
+ "stages": [
+  {
+   "id": "korpu",
+   "title": "Mis çayı körpüsü",
+   "obj": "Körpüdəki postu təmizlə",
+   "group": 1,
+   "zone": [
+    35.0881,
+    112
+   ],
+   "flagAt": [
+    41.0881,
+    124
+   ],
+   "cp": [
+    43.0881,
+    126,
+    0
+   ],
+   "hint": "Postda pulemyot var. Kəndin evlərinin arxası ilə yaxınlaş.",
+   "radio": "Düşmən gecə körpünü tutub. Vadini açmaq üçün əvvəlcə postu təmizlə!"
+  },
+  {
+   "id": "qaya",
+   "title": "Müşahidə qayası",
+   "obj": "Qayada [F] saxla — durbinlə düşmən mövqelərini aşkar et",
+   "type": "recon",
+   "at": {
+    "x": 96,
+    "z": 34
+   },
+   "reveal": [
+    3,
+    4,
+    5
+   ],
+   "revealFor": 150,
+   "cp": [
+    102,
+    42,
+    1.1802
+   ],
+   "hint": "Qayadan zavod, top mövqeyi və yüksəklik görünür.",
+   "radio": "Hücumdan əvvəl mövqeləri aşkar et — qayaya qalx."
+  },
+  {
+   "id": "zavod",
+   "title": "Siemens mis zavodu",
+   "obj": "Zavodun xarabalığını təmizlə",
+   "group": 3,
+   "zone": [
+    -34,
+    18
+   ],
+   "flagAt": [
+    -18,
+    38
+   ],
+   "cp": [
+    -12,
+    42,
+    -1
+   ],
+   "hint": "Zavodun qülləsində snayper var. Uçmuş divarların arxası ilə yaxınlaş."
+  },
+  {
+   "id": "top",
+   "title": "Top mövqeyi",
+   "obj": "Mövqelərimizi atəşə tutan iki topu məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1",
+    "top2"
+   ],
+   "timer": 240,
+   "cp": [
+    -12,
+    42,
+    3.1416
+   ],
+   "hint": "[F] topun yanında — partlayıcı. PUA zərbəsi (B) və qumbaraatan da işləyir. Qırmızı dairə mərmilərin düşəcəyi yeri göstərir!",
+   "radio": "Yamacdakı toplar vadini atəşə tutur. Tez sustur!",
+   "failText": "Toplar susdurulmadı — bölmə ağır itki verdi. Yenidən cəhd et."
+  },
+  {
+   "id": "yuksek",
+   "title": "Sərhəd yüksəkliyi",
+   "obj": "Yüksəkliyi təmizlə və bayraq sanc",
+   "type": "raise",
+   "flag": {
+    "x": -78,
+    "z": -138
+   },
+   "group": 5,
+   "zone": [
+    -78,
+    -132
+   ],
+   "cp": [
+    -62,
+    -116,
+    -0.6
+   ],
+   "hint": "Yüksəklikdə bunker və pulemyot var. Bunkerə qumbara at.",
+   "raisedBanner": [
+    "YÜKSƏKLİK BİZİMDİR",
+    "Gədəbəy · sərhəd mövqeyi"
+   ]
+  },
+  {
+   "id": "eks",
+   "title": "Əks-hücum",
+   "obj": "Şimal-qərbdən gələn əks-hücumu dəf et — yüksəkliyi saxla",
+   "type": "defend",
+   "group": 6,
+   "zone": [
+    -78,
+    -138
+   ],
+   "cp": [
+    -62,
+    -116,
+    -0.6
+   ],
+   "waves": [
+    4,
+    5
+   ],
+   "waveFrom": {
+    "x": -130,
+    "z": -178,
+    "spread": 14,
+    "depth": 8
+   },
+   "target": {
+    "x": -78,
+    "z": -138
+   },
+   "hint": "Düşmən şimal-qərbdən gəlir. Bunker və səngər yaxşı sığınacaqdır."
+  }
+ ],
+ "tod": [
+  5,
+  6,
+  6,
+  7,
+  8,
+  8,
+  8
+ ],
+ "menuCam": {
+  "x": 0,
+  "z": 0,
+  "r": 150,
+  "h": 95,
+  "look": [
+   -20,
+   30,
+   -30
+  ]
+ },
+ "victory": {
+  "eyebrow": "SƏRHƏD · GƏDƏBƏY",
+  "title": "Sərhəd yüksəkliyi qorundu!",
+  "text": "Körpü, mis zavodu və sərhəd yüksəkliyi geri alındı, əks-hücum dəf edildi. Bu missiya oyun ssenarisidir."
+ },
+ "missions": [
+  {
+   "id": "cigir",
+   "title": "Dağ yolu",
+   "scenario": true,
+   "brief": "Ssenari. Kəşfiyyat qrupu vadidəki yol ilə köhnə mis zavoduna doğru irəliləyir. Əvvəlcə şərqdəki müşahidə qayasını ələ keçir, sonra PSO-1 nişangahlı avtomatla qrupu oradan örtük altında saxla: zavodun xarabalıqlarında və yol kənarında pusqular var. Qrup zavoda çatanda yaxındakı iki topu vaxtında məhv et.",
+   "start": {
+    "x": 150,
+    "z": 150,
+    "yaw": 0.4357
+   },
+   "lend": {
+    "rifle": {
+     "optic": "pso"
+    }
+   },
+   "stages": [
+    {
+     "id": "qaya",
+     "title": "Müşahidə qayası",
+     "obj": "Qayadakı postu təmizlə",
+     "group": 3,
+     "zone": [
+      96,
+      34
+     ],
+     "flagAt": [
+      104,
+      44
+     ],
+     "cp": [
+      106,
+      48,
+      1.1456
+     ],
+     "hint": "Avtomatında PSO-1 nişangahı var — uzaqdan atəş aç.",
+     "radio": "Qrup yola çıxır. Qayanı tut — oradan bütün vadi ovcunun içindədir."
+    },
+    {
+     "id": "zavod",
+     "title": "Zavoda doğru",
+     "obj": "Kəşfiyyat qrupunu zavoda çatana qədər qayadan örtük altında saxla",
+     "type": "overwatch",
+     "groups": [
+      6,
+      7
+     ],
+     "cp": [
+      102,
+      40,
+      1.1971
+     ],
+     "squad": {
+      "n": 4,
+      "path": [
+       [
+        70,
+        120
+       ],
+       [
+        58,
+        96
+       ],
+       [
+        52,
+        72
+       ],
+       [
+        44,
+        52
+       ],
+       [
+        30,
+        34
+       ],
+       [
+        14,
+        22
+       ],
+       [
+        0,
+        16
+       ]
+      ],
+      "speed": 2.2,
+      "hp": 100
+     },
+     "hint": "Atəş altında qrup yerə yatır. Atıcıları nişangahla xarabalıqlarda tap.",
+     "radio": "Qrup hərəkətdədir. Zavodun qülləsində snayper var!"
+    },
+    {
+     "id": "top",
+     "title": "Toplar",
+     "obj": "Zavodun şimalındakı iki topu məhv et",
+     "type": "destroy",
+     "targets": [
+      "top1",
+      "top2"
+     ],
+     "timer": 220,
+     "drone": 1,
+     "cp": [
+      102,
+      40,
+      3.1416
+     ],
+     "hint": "PUA zərbəsi (B), qumbaraatan və ya yanında [F] — partlayıcı.",
+     "radio": "Toplar qrupu hədəf alır! Tez məhv et.",
+     "failText": "Toplar atəş açdı — qrup ağır itki verdi. Yenidən cəhd et."
+    }
+   ],
+   "spawns": {
+    "$fn": "__gdSpSnip"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 39,
+     "z": -78,
+     "yaw": 0.4,
+     "group": 4,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": 54,
+     "z": -82,
+     "yaw": 0.2,
+     "group": 4,
+     "target": true
+    }
+   ],
+   "drones": 0,
+   "rpg": 3,
+   "tod": [
+    9,
+    9,
+    11
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · GƏDƏBƏY",
+    "title": "Qrup zavoda çatdı!",
+    "text": "Qayadan snayper örtüyü ilə kəşfiyyat qrupu itkisiz zavoda çatdı, toplar məhv edildi."
+   }
+  },
+  {
+   "id": "duman",
+   "title": "Gecə: duman",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Dumanlı dağ meşəsindən keçən təxribat qrupu köhnə mis zavodunun xarabalığındakı postu səssiz ələ keçirməli, yüksəkliyin altındakı yanacaq-sursat anbarına partlayıcı qoymalı və qərbdəki meşəyə çəkilməlidir. Aşkarlansan, topların yanındakı dəstə köməyə gələcək. Bu missiyada avtomatında səsboğucu var.",
+   "start": {
+    "x": -176,
+    "z": 120,
+    "yaw": -0.9479
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "zavod",
+     "title": "Mis zavodu",
+     "obj": "Zavoddakı postu səssiz ələ keçir",
+     "group": 1,
+     "zone": [
+      -34,
+      18
+     ],
+     "flagAt": [
+      -42,
+      36
+     ],
+     "cp": [
+      -64,
+      48,
+      -0.7854
+     ],
+     "hint": "Gecədir və duman var — düşmən səni gec görür. Çömbəl və səssiz hərəkət et.",
+     "radio": "Zavodda post var. Anbara qədər görünməməlisən."
+    },
+    {
+     "id": "anbar",
+     "title": "Anbar",
+     "obj": "Yüksəkliyin altındakı anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -6,
+      "z": -44
+     },
+     "atYaw": 0.3,
+     "group": 2,
+     "alarm": {
+      "group": 3,
+      "hint": "Həyəcan! Topların yanındakı dəstə köməyə gəlir."
+     },
+     "fuse": 8,
+     "exit": {
+      "x": -120,
+      "z": -10,
+      "r": 9
+     },
+     "exitObj": "Qərbdəki meşəyə çəkil",
+     "exitHint": "Anbar partladı! Qərbə, meşəyə çəkil.",
+     "cp": [
+      -42,
+      36,
+      -0.4229
+     ],
+     "hint": "Keşikçilərin patrul yolunu izlə. Anbar yamacın altındadır.",
+     "radio": "Anbar zavodun şimalındadır. Görünmə."
+    }
+   ],
+   "spawns": {
+    "$fn": "__gdSpNight"
+   },
+   "vehicles": [
+    {
+     "key": "top1",
+     "type": "artillery",
+     "x": 39,
+     "z": -78,
+     "yaw": 0.4,
+     "group": 4,
+     "target": true
+    },
+    {
+     "key": "top2",
+     "type": "artillery",
+     "x": 54,
+     "z": -82,
+     "yaw": 0.2,
+     "group": 4,
+     "target": true
+    }
+   ],
+   "drones": 0,
+   "rpg": 3,
+   "tod": [
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · GƏDƏBƏY",
+    "title": "Anbar məhv edildi!",
+    "text": "Təxribat qrupu dumanlı meşədən keçib düşmənin yanacaq-sursat anbarını məhv etdi."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "__gdSpMain"
+ }
+}

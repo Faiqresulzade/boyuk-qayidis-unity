@@ -1,0 +1,1419 @@
+{
+ "Hr": [
+  {
+   "id": "rifle",
+   "name": "AK-74M",
+   "magSize": 30,
+   "reserveMax": 240,
+   "rate": 0.092,
+   "dmg": 34,
+   "auto": true,
+   "hip": 0.032,
+   "ads": 0.0035,
+   "recoil": 0.013,
+   "reload": 2.3,
+   "noise": 90,
+   "zoom": 52
+  },
+  {
+   "id": "pistol",
+   "name": "Səsboğuculu tapança",
+   "magSize": 12,
+   "reserveMax": 84,
+   "rate": 0.16,
+   "dmg": 46,
+   "auto": false,
+   "hip": 0.02,
+   "ads": 0.006,
+   "recoil": 0.022,
+   "reload": 1.6,
+   "noise": 9,
+   "zoom": 60
+  },
+  {
+   "id": "rpg",
+   "name": "RPG-7 qumbaraatan",
+   "magSize": 1,
+   "reserveMax": 4,
+   "rate": 1,
+   "dmg": 0,
+   "auto": false,
+   "hip": 0.012,
+   "ads": 0.003,
+   "recoil": 0.06,
+   "reload": 2.8,
+   "noise": 110,
+   "zoom": 28,
+   "projectile": true
+  },
+  {
+   "id": "sam",
+   "name": "PZRK «İqla»",
+   "magSize": 1,
+   "reserveMax": 2,
+   "rate": 1,
+   "dmg": 0,
+   "auto": false,
+   "hip": 0.02,
+   "ads": 0.004,
+   "recoil": 0.05,
+   "reload": 3.4,
+   "noise": 100,
+   "zoom": 48,
+   "projectile": true,
+   "guided": true
+  }
+ ],
+ "PWS": {
+  "pkm": {
+   "id": "rifle",
+   "pw": "pkm",
+   "name": "PKM pulemyotu",
+   "magSize": 100,
+   "reserveMax": 300,
+   "rate": 0.1,
+   "dmg": 40,
+   "auto": true,
+   "hip": 0.05,
+   "ads": 0.0075,
+   "recoil": 0.017,
+   "reload": 4.6,
+   "noise": 110,
+   "zoom": 52,
+   "pool": "762",
+   "snd": "mg"
+  },
+  "svd": {
+   "id": "rifle",
+   "pw": "svd",
+   "name": "SVD snayper tüfəngi",
+   "magSize": 10,
+   "reserveMax": 60,
+   "rate": 0.34,
+   "dmg": 100,
+   "auto": false,
+   "hip": 0.06,
+   "ads": 0.0008,
+   "recoil": 0.05,
+   "reload": 2.8,
+   "noise": 120,
+   "zoom": 52,
+   "pool": "762"
+  },
+  "m762": {
+   "id": "rifle",
+   "pw": "m762",
+   "magSize": 30,
+   "reserveMax": 240,
+   "res0": 180,
+   "rate": 0.086,
+   "dmg": 38,
+   "auto": true,
+   "hip": 0.034,
+   "ads": 0.0038,
+   "recoil": 0.017,
+   "reload": 2.4,
+   "noise": 95,
+   "zoom": 52,
+   "name": "M762"
+  },
+  "groza": {
+   "id": "rifle",
+   "pw": "groza",
+   "magSize": 20,
+   "reserveMax": 200,
+   "res0": 140,
+   "rate": 0.085,
+   "dmg": 40,
+   "auto": true,
+   "hip": 0.028,
+   "ads": 0.0042,
+   "recoil": 0.015,
+   "reload": 2.6,
+   "noise": 90,
+   "zoom": 52,
+   "name": "Groza"
+  },
+  "uzi": {
+   "id": "rifle",
+   "pw": "uzi",
+   "magSize": 32,
+   "reserveMax": 256,
+   "res0": 192,
+   "rate": 0.055,
+   "dmg": 22,
+   "auto": true,
+   "hip": 0.026,
+   "ads": 0.009,
+   "recoil": 0.008,
+   "reload": 1.9,
+   "noise": 80,
+   "zoom": 60,
+   "name": "UZI"
+  },
+  "pump": {
+   "id": "rifle",
+   "pw": "pump",
+   "magSize": 6,
+   "reserveMax": 48,
+   "res0": 36,
+   "rate": 0.85,
+   "dmg": 18,
+   "pellets": 9,
+   "pspread": 0.05,
+   "auto": false,
+   "hip": 0.02,
+   "ads": 0.012,
+   "recoil": 0.06,
+   "reload": 3.6,
+   "noise": 115,
+   "zoom": 60,
+   "name": "Pompa ov tüfəngi"
+  },
+  "up762": {
+   "id": "rifle",
+   "pw": "up762",
+   "pool": "762",
+   "magSize": 100,
+   "reserveMax": 300,
+   "rate": 0.09,
+   "dmg": 42,
+   "auto": true,
+   "hip": 0.05,
+   "ads": 0.007,
+   "recoil": 0.016,
+   "reload": 4.4,
+   "noise": 110,
+   "zoom": 52,
+   "snd": "mg",
+   "name": "UP-7.62 pulemyotu"
+  },
+  "m24": {
+   "id": "rifle",
+   "pw": "m24",
+   "magSize": 5,
+   "reserveMax": 40,
+   "res0": 30,
+   "rate": 1.3,
+   "dmg": 120,
+   "auto": false,
+   "hip": 0.07,
+   "ads": 0.0006,
+   "recoil": 0.06,
+   "reload": 3.2,
+   "noise": 125,
+   "zoom": 52,
+   "name": "M24 snayper tüfəngi"
+  },
+  "vashag": {
+   "id": "rifle",
+   "pw": "vashag",
+   "magSize": 1,
+   "reserveMax": 30,
+   "res0": 24,
+   "rate": 0.5,
+   "dmg": 170,
+   "auto": false,
+   "hip": 0.08,
+   "ads": 0.0005,
+   "recoil": 0.08,
+   "reload": 1.7,
+   "noise": 130,
+   "zoom": 52,
+   "name": "Vaşaq snayper tüfəngi"
+  },
+  "istiqlal": {
+   "id": "rifle",
+   "pw": "istiqlal",
+   "magSize": 5,
+   "reserveMax": 25,
+   "res0": 20,
+   "rate": 1.6,
+   "dmg": 260,
+   "ap": 0.6,
+   "auto": false,
+   "hip": 0.09,
+   "ads": 0.0005,
+   "recoil": 0.12,
+   "reload": 4.2,
+   "noise": 135,
+   "zoom": 52,
+   "name": "İstiqlal IST-14.5"
+  },
+  "m416": {
+   "id": "rifle",
+   "pw": "m416",
+   "name": "M416",
+   "magSize": 30,
+   "res0": 180,
+   "reserveMax": 240,
+   "rate": 0.075,
+   "dmg": 34,
+   "auto": true,
+   "hip": 0.03,
+   "ads": 0.0035,
+   "recoil": 0.013,
+   "reload": 2.3,
+   "noise": 95,
+   "zoom": 52
+  },
+  "scar": {
+   "id": "rifle",
+   "pw": "scar",
+   "name": "SCAR-L",
+   "magSize": 30,
+   "res0": 180,
+   "reserveMax": 240,
+   "rate": 0.085,
+   "dmg": 37,
+   "auto": true,
+   "hip": 0.03,
+   "ads": 0.0034,
+   "recoil": 0.014,
+   "reload": 2.5,
+   "noise": 98,
+   "zoom": 52
+  },
+  "aug": {
+   "id": "rifle",
+   "pw": "aug",
+   "name": "AUG A3",
+   "magSize": 30,
+   "res0": 180,
+   "reserveMax": 240,
+   "rate": 0.078,
+   "dmg": 35,
+   "auto": true,
+   "hip": 0.03,
+   "ads": 0.003,
+   "recoil": 0.012,
+   "reload": 2.6,
+   "noise": 95,
+   "zoom": 40
+  },
+  "tavor": {
+   "id": "rifle",
+   "pw": "tavor",
+   "name": "Tavor TAR-21",
+   "magSize": 30,
+   "res0": 180,
+   "reserveMax": 240,
+   "rate": 0.07,
+   "dmg": 34,
+   "auto": true,
+   "hip": 0.028,
+   "ads": 0.0035,
+   "recoil": 0.012,
+   "reload": 2.4,
+   "noise": 95,
+   "zoom": 44
+  },
+  "aks74u": {
+   "id": "rifle",
+   "pw": "aks74u",
+   "name": "AKS-74U",
+   "magSize": 30,
+   "res0": 180,
+   "reserveMax": 240,
+   "rate": 0.07,
+   "dmg": 30,
+   "auto": true,
+   "hip": 0.03,
+   "ads": 0.006,
+   "recoil": 0.013,
+   "reload": 2.2,
+   "noise": 98,
+   "zoom": 56
+  },
+  "ump": {
+   "id": "rifle",
+   "pw": "ump",
+   "name": "UMP45",
+   "magSize": 25,
+   "res0": 175,
+   "reserveMax": 250,
+   "rate": 0.085,
+   "dmg": 28,
+   "auto": true,
+   "hip": 0.024,
+   "ads": 0.007,
+   "recoil": 0.009,
+   "reload": 2,
+   "noise": 85,
+   "zoom": 58
+  },
+  "vector": {
+   "id": "rifle",
+   "pw": "vector",
+   "name": "Vector",
+   "magSize": 19,
+   "res0": 152,
+   "reserveMax": 228,
+   "rate": 0.045,
+   "dmg": 24,
+   "auto": true,
+   "hip": 0.022,
+   "ads": 0.008,
+   "recoil": 0.008,
+   "reload": 1.8,
+   "noise": 80,
+   "zoom": 58
+  },
+  "m249": {
+   "id": "rifle",
+   "pw": "m249",
+   "name": "M249 pulemyotu",
+   "magSize": 100,
+   "res0": 200,
+   "reserveMax": 400,
+   "rate": 0.07,
+   "dmg": 32,
+   "auto": true,
+   "hip": 0.05,
+   "ads": 0.007,
+   "recoil": 0.014,
+   "reload": 5,
+   "noise": 110,
+   "zoom": 52,
+   "snd": "mg"
+  },
+  "negev": {
+   "id": "rifle",
+   "pw": "negev",
+   "name": "Negev pulemyotu",
+   "magSize": 150,
+   "res0": 300,
+   "reserveMax": 450,
+   "rate": 0.065,
+   "dmg": 32,
+   "auto": true,
+   "hip": 0.05,
+   "ads": 0.007,
+   "recoil": 0.013,
+   "reload": 4.8,
+   "noise": 110,
+   "zoom": 52,
+   "snd": "mg"
+  },
+  "sks": {
+   "id": "rifle",
+   "pw": "sks",
+   "name": "SKS",
+   "magSize": 10,
+   "res0": 60,
+   "reserveMax": 100,
+   "rate": 0.25,
+   "dmg": 62,
+   "auto": false,
+   "hip": 0.04,
+   "ads": 0.0015,
+   "recoil": 0.03,
+   "reload": 2.8,
+   "noise": 110,
+   "zoom": 50
+  },
+  "kar98": {
+   "id": "rifle",
+   "pw": "kar98",
+   "name": "Kar98k",
+   "magSize": 5,
+   "res0": 30,
+   "reserveMax": 40,
+   "rate": 1.4,
+   "dmg": 150,
+   "auto": false,
+   "hip": 0.07,
+   "ads": 0.0006,
+   "recoil": 0.07,
+   "reload": 3.4,
+   "noise": 125,
+   "zoom": 52
+  },
+  "galil": {
+   "id": "rifle",
+   "pw": "galil",
+   "name": "Galil snayper tüfəngi",
+   "magSize": 10,
+   "res0": 50,
+   "reserveMax": 80,
+   "rate": 0.4,
+   "dmg": 85,
+   "auto": false,
+   "hip": 0.05,
+   "ads": 0.0008,
+   "recoil": 0.04,
+   "reload": 2.8,
+   "noise": 120,
+   "zoom": 52
+  },
+  "awm": {
+   "id": "rifle",
+   "pw": "awm",
+   "name": "AWM snayper tüfəngi",
+   "magSize": 5,
+   "res0": 25,
+   "reserveMax": 35,
+   "rate": 1.6,
+   "dmg": 220,
+   "auto": false,
+   "hip": 0.08,
+   "ads": 0.0004,
+   "recoil": 0.09,
+   "reload": 3.8,
+   "noise": 135,
+   "zoom": 52
+  }
+ },
+ "PWM": {
+  "pkm": {
+   "zoom": 52,
+   "noise": 110,
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "scope": null,
+   "sup": false,
+   "laser": false,
+   "optic": null
+  },
+  "svd": {
+   "zoom": 18.75,
+   "noise": 120,
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "scope": "pso",
+   "sup": false,
+   "laser": false,
+   "optic": "pso"
+  },
+  "m762": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 95,
+   "scope": null,
+   "optic": null
+  },
+  "groza": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 90,
+   "scope": null,
+   "optic": null
+  },
+  "uzi": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 80,
+   "scope": null,
+   "optic": null
+  },
+  "pump": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 115,
+   "scope": null,
+   "optic": null
+  },
+  "up762": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 110,
+   "scope": null,
+   "optic": null
+  },
+  "m24": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 18.75,
+   "noise": 125,
+   "scope": "pso",
+   "optic": null
+  },
+  "vashag": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 18.75,
+   "noise": 130,
+   "scope": "pso",
+   "optic": null
+  },
+  "istiqlal": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 18.75,
+   "noise": 135,
+   "scope": "pso",
+   "optic": null
+  },
+  "m416": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 95,
+   "scope": null,
+   "optic": null
+  },
+  "scar": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 98,
+   "scope": null,
+   "optic": null
+  },
+  "aug": {
+   "hipMul": 1,
+   "adsMul": 0.8,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 40,
+   "noise": 95,
+   "scope": null,
+   "optic": null
+  },
+  "tavor": {
+   "hipMul": 1,
+   "adsMul": 0.8,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 44,
+   "noise": 95,
+   "scope": null,
+   "optic": null
+  },
+  "aks74u": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 56,
+   "noise": 98,
+   "scope": null,
+   "optic": null
+  },
+  "ump": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 58,
+   "noise": 85,
+   "scope": null,
+   "optic": null
+  },
+  "vector": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 58,
+   "noise": 80,
+   "scope": null,
+   "optic": null
+  },
+  "m249": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 110,
+   "scope": null,
+   "optic": null
+  },
+  "negev": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 52,
+   "noise": 110,
+   "scope": null,
+   "optic": null
+  },
+  "sks": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 50,
+   "noise": 110,
+   "scope": null,
+   "optic": null
+  },
+  "kar98": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 18.75,
+   "noise": 125,
+   "scope": "pso",
+   "optic": null
+  },
+  "galil": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 18.75,
+   "noise": 120,
+   "scope": "pso",
+   "optic": null
+  },
+  "awm": {
+   "hipMul": 1,
+   "adsMul": 1,
+   "recoilMul": 1,
+   "heatMul": 1,
+   "sup": false,
+   "laser": false,
+   "zoom": 18.75,
+   "noise": 135,
+   "scope": "pso",
+   "optic": null
+  }
+ },
+ "__ARMS": {
+  "m416": {
+   "c": "ar",
+   "p": 1500,
+   "s": {
+    "magSize": 30,
+    "res0": 180,
+    "reserveMax": 240,
+    "rate": 0.075,
+    "dmg": 34,
+    "auto": true,
+    "hip": 0.03,
+    "ads": 0.0035,
+    "recoil": 0.013,
+    "reload": 2.3,
+    "noise": 95,
+    "zoom": 52
+   }
+  },
+  "scar": {
+   "c": "ar",
+   "p": 1600,
+   "s": {
+    "magSize": 30,
+    "res0": 180,
+    "reserveMax": 240,
+    "rate": 0.085,
+    "dmg": 37,
+    "auto": true,
+    "hip": 0.03,
+    "ads": 0.0034,
+    "recoil": 0.014,
+    "reload": 2.5,
+    "noise": 98,
+    "zoom": 52
+   }
+  },
+  "aug": {
+   "c": "ar",
+   "p": 1700,
+   "s": {
+    "magSize": 30,
+    "res0": 180,
+    "reserveMax": 240,
+    "rate": 0.078,
+    "dmg": 35,
+    "auto": true,
+    "hip": 0.03,
+    "ads": 0.003,
+    "recoil": 0.012,
+    "reload": 2.6,
+    "noise": 95,
+    "zoom": 40
+   }
+  },
+  "tavor": {
+   "c": "ar",
+   "p": 1700,
+   "s": {
+    "magSize": 30,
+    "res0": 180,
+    "reserveMax": 240,
+    "rate": 0.07,
+    "dmg": 34,
+    "auto": true,
+    "hip": 0.028,
+    "ads": 0.0035,
+    "recoil": 0.012,
+    "reload": 2.4,
+    "noise": 95,
+    "zoom": 44
+   }
+  },
+  "aks74u": {
+   "c": "ar",
+   "p": 900,
+   "s": {
+    "magSize": 30,
+    "res0": 180,
+    "reserveMax": 240,
+    "rate": 0.07,
+    "dmg": 30,
+    "auto": true,
+    "hip": 0.03,
+    "ads": 0.006,
+    "recoil": 0.013,
+    "reload": 2.2,
+    "noise": 98,
+    "zoom": 56
+   }
+  },
+  "ump": {
+   "c": "smg",
+   "p": 1000,
+   "s": {
+    "magSize": 25,
+    "res0": 175,
+    "reserveMax": 250,
+    "rate": 0.085,
+    "dmg": 28,
+    "auto": true,
+    "hip": 0.024,
+    "ads": 0.007,
+    "recoil": 0.009,
+    "reload": 2,
+    "noise": 85,
+    "zoom": 58
+   }
+  },
+  "vector": {
+   "c": "smg",
+   "p": 1300,
+   "s": {
+    "magSize": 19,
+    "res0": 152,
+    "reserveMax": 228,
+    "rate": 0.045,
+    "dmg": 24,
+    "auto": true,
+    "hip": 0.022,
+    "ads": 0.008,
+    "recoil": 0.008,
+    "reload": 1.8,
+    "noise": 80,
+    "zoom": 58
+   }
+  },
+  "m249": {
+   "c": "mg",
+   "p": 2000,
+   "s": {
+    "magSize": 100,
+    "res0": 200,
+    "reserveMax": 400,
+    "rate": 0.07,
+    "dmg": 32,
+    "auto": true,
+    "hip": 0.05,
+    "ads": 0.007,
+    "recoil": 0.014,
+    "reload": 5,
+    "noise": 110,
+    "zoom": 52,
+    "snd": "mg"
+   }
+  },
+  "negev": {
+   "c": "mg",
+   "p": 2100,
+   "s": {
+    "magSize": 150,
+    "res0": 300,
+    "reserveMax": 450,
+    "rate": 0.065,
+    "dmg": 32,
+    "auto": true,
+    "hip": 0.05,
+    "ads": 0.007,
+    "recoil": 0.013,
+    "reload": 4.8,
+    "noise": 110,
+    "zoom": 52,
+    "snd": "mg"
+   }
+  },
+  "sks": {
+   "c": "sn",
+   "p": 1500,
+   "s": {
+    "magSize": 10,
+    "res0": 60,
+    "reserveMax": 100,
+    "rate": 0.25,
+    "dmg": 62,
+    "auto": false,
+    "hip": 0.04,
+    "ads": 0.0015,
+    "recoil": 0.03,
+    "reload": 2.8,
+    "noise": 110,
+    "zoom": 50
+   }
+  },
+  "kar98": {
+   "c": "sn",
+   "p": 1900,
+   "s": {
+    "magSize": 5,
+    "res0": 30,
+    "reserveMax": 40,
+    "rate": 1.4,
+    "dmg": 150,
+    "auto": false,
+    "hip": 0.07,
+    "ads": 0.0006,
+    "recoil": 0.07,
+    "reload": 3.4,
+    "noise": 125,
+    "zoom": 52
+   },
+   "scope": 1
+  },
+  "galil": {
+   "c": "sn",
+   "p": 2300,
+   "s": {
+    "magSize": 10,
+    "res0": 50,
+    "reserveMax": 80,
+    "rate": 0.4,
+    "dmg": 85,
+    "auto": false,
+    "hip": 0.05,
+    "ads": 0.0008,
+    "recoil": 0.04,
+    "reload": 2.8,
+    "noise": 120,
+    "zoom": 52
+   },
+   "scope": 1
+  },
+  "awm": {
+   "c": "sn",
+   "p": 3200,
+   "s": {
+    "magSize": 5,
+    "res0": 25,
+    "reserveMax": 35,
+    "rate": 1.6,
+    "dmg": 220,
+    "auto": false,
+    "hip": 0.08,
+    "ads": 0.0004,
+    "recoil": 0.09,
+    "reload": 3.8,
+    "noise": 135,
+    "zoom": 52
+   },
+   "scope": 1
+  }
+ },
+ "__ARMS_T": {
+  "az": {
+   "names": {
+    "m416": "M416",
+    "scar": "SCAR-L",
+    "aug": "AUG A3",
+    "tavor": "Tavor TAR-21",
+    "aks74u": "AKS-74U",
+    "ump": "UMP45",
+    "vector": "Vector",
+    "m249": "M249 pulemyotu",
+    "negev": "Negev pulemyotu",
+    "sks": "SKS",
+    "kar98": "Kar98k",
+    "galil": "Galil snayper tüfəngi",
+    "awm": "AWM snayper tüfəngi"
+   },
+   "desc": {
+    "m416": "Ən balanslı avtomat: az geri təpir, uzaqda da dəqiqdir.",
+    "scar": "Güclü 5.56 mm avtomat, möhkəm və dəqiq.",
+    "aug": "Bullpup avtomat, daxili 1.5x optikası var.",
+    "tavor": "İsrail istehsalı bullpup avtomat. Azərbaycan ordusunda istifadə olunur.",
+    "aks74u": "Qısa AK. Binalarda və yaxın döyüşdə rahatdır.",
+    "ump": "Pistolet-pulemyot: iri güllə, idarəsi asandır.",
+    "vector": "Çox sürətli atəş: yaxında hər kəsi saniyələrdə susdurur.",
+    "m249": "Yüngül pulemyot: 100-lük lent, uzun atəş.",
+    "negev": "Yüngül pulemyot: 150-lik lent. Azərbaycan ordusunda istifadə olunur.",
+    "sks": "Yarımavtomat karabin: 10 patron, güclü tək atəşlər.",
+    "kar98": "Klassik sürgülü tüfəng, 4x dürbün. Başa bir atəş — bitdi.",
+    "galil": "Yarımavtomat snayper tüfəngi, ikiayaqlı dayaq və dürbün. Azərbaycan ordusunda istifadə olunur.",
+    "awm": "Ən güclü snayper tüfəngi: .300 Magnum, 8x dürbün."
+   }
+  },
+  "en": {
+   "names": {
+    "m416": "M416",
+    "scar": "SCAR-L",
+    "aug": "AUG A3",
+    "tavor": "Tavor TAR-21",
+    "aks74u": "AKS-74U",
+    "ump": "UMP45",
+    "vector": "Vector",
+    "m249": "M249 machine gun",
+    "negev": "Negev machine gun",
+    "sks": "SKS",
+    "kar98": "Kar98k",
+    "galil": "Galil sniper rifle",
+    "awm": "AWM sniper rifle"
+   },
+   "desc": {
+    "m416": "The most balanced rifle: low recoil, accurate at range.",
+    "scar": "Powerful 5.56 mm rifle, sturdy and accurate.",
+    "aug": "Bullpup rifle with a built-in 1.5x optic.",
+    "tavor": "Israeli bullpup rifle, used by the Azerbaijani army.",
+    "aks74u": "Short AK. Handy indoors and at close range.",
+    "ump": "Submachine gun: big rounds, easy to control.",
+    "vector": "Very fast fire: silences anyone up close in seconds.",
+    "m249": "Light machine gun: 100-round belt, long bursts.",
+    "negev": "Light machine gun: 150-round belt. Used by the Azerbaijani army.",
+    "sks": "Semi-automatic carbine: 10 rounds, hard-hitting single shots.",
+    "kar98": "Classic bolt-action rifle, 4x scope. One shot to the head and it's over.",
+    "galil": "Semi-automatic sniper rifle with bipod and scope. Used by the Azerbaijani army.",
+    "awm": "The strongest sniper rifle: .300 Magnum, 8x scope."
+   }
+  }
+ },
+ "__ZAF": {
+  "name": null,
+  "noise": 70,
+  "magSize": 15,
+  "reserveMax": 90,
+  "rate": 0.15,
+  "dmg": 52,
+  "hip": 0.018,
+  "ads": 0.005,
+  "recoil": 0.02,
+  "reload": 1.5
+ },
+ "__SL": {
+  "shop": "Mağaza",
+  "arsenal": "Arsenal",
+  "back": "← Menyu",
+  "tabW": "Silahlar",
+  "tabV": "Texnika",
+  "menuSub": "Silah al, upgrade et",
+  "coins": "coin",
+  "adBtn": "Reklam",
+  "adWait": "Növbəti reklam",
+  "adLoad": "Reklam yüklənir…",
+  "adNone": "Reklam hazır deyil",
+  "adGot": "+150 coin alındı",
+  "buy": "Al",
+  "equip": "Götür",
+  "equipped": "Götürülüb",
+  "unequip": "Çıxar",
+  "owned": "Səndədir",
+  "noCoins": "Coin çatmır",
+  "std": "Standart",
+  "az": "Azərbaycan istehsalı",
+  "max": "MAKS",
+  "lv": "Səviyyə",
+  "st": [
+   "Zərər",
+   "Daraq",
+   "Dəqiqlik",
+   "Doldurma"
+  ],
+  "bar": [
+   "Zərər",
+   "Atəş sürəti",
+   "Dəqiqlik",
+   "Daraq"
+  ],
+  "cat": {
+   "ar": "Avtomat",
+   "smg": "Pistolet-pulemyot",
+   "sg": "Ov tüfəngi",
+   "sn": "Snayper tüfəngi",
+   "mg": "Pulemyot",
+   "pi": "Tapança",
+   "base": "Əsas silah"
+  },
+  "eqNote": "Missiyaya AK-74M + götürdüyün 2 silah aparılır. Silah düyməsinə yenidən toxun — dəyiş.",
+  "pistolNote": "Tapança yuvasına keçir.",
+  "soon": "Tezliklə",
+  "vehNote": "Texnika missiyaları növbəti yeniləmələrdə gəlir.",
+  "veh": [
+   [
+    "heli",
+    "Mi-35M helikopteri",
+    "3 missiya"
+   ],
+   [
+    "tank",
+    "T-72B tankı",
+    "3 missiya"
+   ],
+   [
+    "btr",
+    "BTR-82A",
+    "3 missiya"
+   ],
+   [
+    "drone",
+    "Zərbə dronu",
+    "3 missiya"
+   ],
+   [
+    "t90",
+    "T-90S tankı",
+    "1 missiya"
+   ],
+   [
+    "bmp3",
+    "BMP-3",
+    "1 missiya"
+   ],
+   [
+    "cobra",
+    "Kobra 4×4",
+    "1 missiya"
+   ],
+   [
+    "mrap",
+    "MRAP",
+    "1 missiya"
+   ],
+   [
+    "su25",
+    "Su-25 hücum təyyarəsi",
+    "1 missiya"
+   ],
+   [
+    "mig29",
+    "MiG-29 qırıcısı",
+    "1 missiya"
+   ],
+   [
+    "jf17",
+    "JF-17 qırıcısı",
+    "1 missiya"
+   ]
+  ],
+  "win": "Qələbə",
+  "kills": "Öldürmə",
+  "coinWin": "coin qazandın",
+  "desc": {
+   "rifle": "Ordunun əsas avtomatı. Həmişə səninlədir.",
+   "pistol": "Səsboğuculu tapança — səssiz iş üçün.",
+   "zafar": "Azərbaycanda TİSAŞ ilə birgə istehsal olunan tapança. Daha güclü güllə, 15-lik daraq, səsboğucusuz.",
+   "m762": "AK sxemli müasir avtomat: 7.62 mm, güclü, amma geri təpməsi çox.",
+   "groza": "Qısa buppap avtomat. Yaxın döyüşdə və binalarda rahatdır.",
+   "uzi": "Kiçik pistolet-pulemyot. Çox sürətli atəş, az zərər.",
+   "pump": "Pompa ov tüfəngi: bir atəşdə 9 qırma. Yaxında öldürücü, uzaqda zəif.",
+   "pkm": "Ağır pulemyot: 100-lük lent, uzun atəş.",
+   "up762": "Azərbaycanda istehsal olunan 7.62 mm pulemyot. 100-lük lent.",
+   "svd": "Yarımavtomat snayper tüfəngi, 10-luq daraq, PSO dürbünü.",
+   "m24": "Sürgülü snayper tüfəngi. Dəqiq və güclü, amma yavaş.",
+   "vashag": "Azərbaycanda istehsal olunan 8.6 mm snayper tüfəngi. Tək atışlı: hər güllə öldürücüdür.",
+   "istiqlal": "Azərbaycanda istehsal olunan 14.5 mm iri çaplı tüfəng. Zirehli texnikaya da zərər vurur.",
+   "m416": "Ən balanslı avtomat: az geri təpir, uzaqda da dəqiqdir.",
+   "scar": "Güclü 5.56 mm avtomat, möhkəm və dəqiq.",
+   "aug": "Bullpup avtomat, daxili 1.5x optikası var.",
+   "tavor": "İsrail istehsalı bullpup avtomat. Azərbaycan ordusunda istifadə olunur.",
+   "aks74u": "Qısa AK. Binalarda və yaxın döyüşdə rahatdır.",
+   "ump": "Pistolet-pulemyot: iri güllə, idarəsi asandır.",
+   "vector": "Çox sürətli atəş: yaxında hər kəsi saniyələrdə susdurur.",
+   "m249": "Yüngül pulemyot: 100-lük lent, uzun atəş.",
+   "negev": "Yüngül pulemyot: 150-lik lent. Azərbaycan ordusunda istifadə olunur.",
+   "sks": "Yarımavtomat karabin: 10 patron, güclü tək atəşlər.",
+   "kar98": "Klassik sürgülü tüfəng, 4x dürbün. Başa bir atəş — bitdi.",
+   "galil": "Yarımavtomat snayper tüfəngi, ikiayaqlı dayaq və dürbün. Azərbaycan ordusunda istifadə olunur.",
+   "awm": "Ən güclü snayper tüfəngi: .300 Magnum, 8x dürbün."
+  },
+  "names": {
+   "zafar": "Zəfər tapançası",
+   "m762": "M762",
+   "groza": "Groza",
+   "uzi": "UZI",
+   "pump": "Pompa ov tüfəngi",
+   "up762": "UP-7.62 pulemyotu",
+   "m24": "M24 snayper tüfəngi",
+   "vashag": "Vaşaq snayper tüfəngi",
+   "istiqlal": "İstiqlal IST-14.5",
+   "m416": "M416",
+   "scar": "SCAR-L",
+   "aug": "AUG A3",
+   "tavor": "Tavor TAR-21",
+   "aks74u": "AKS-74U",
+   "ump": "UMP45",
+   "vector": "Vector",
+   "m249": "M249 pulemyotu",
+   "negev": "Negev pulemyotu",
+   "sks": "SKS",
+   "kar98": "Kar98k",
+   "galil": "Galil snayper tüfəngi",
+   "awm": "AWM snayper tüfəngi"
+  },
+  "rk3": "+500 coin",
+  "rk5": "+500 coin",
+  "rkCoin": "Rütbə bonusu",
+  "vdesc": {
+   "heli": "Mi-35M zərbə helikopteri: 23 mm-lik top, S-8 raketləri və istilik tələləri. Alandan sonra 3 hava missiyası açılır.",
+   "tank": "T-72B tankı: 125 mm-lik top (zirehdələn və fuqas mərmilər), koaksial PKT pulemyotu və tüstü qumbaraları. Alandan sonra 3 tank missiyası açılır.",
+   "btr": "BTR-82A: 30 mm-lik 2A72 avtomatik topu, PKTM pulemyotu, tüstü qumbaraları və arxada desant. Suda üzə bilir. Alandan sonra 3 BTR missiyası açılır.",
+   "drone": "Bayraktar TB2: EO/İQ kamera və lazerlə idarə olunan 4 MAM-L. Bir missiyada IAI Harop patrul edən sursatı. Alandan sonra 3 PUA missiyası açılır.",
+   "t90": "T-90S: 125 mm-lik top, «Kontakt-5» reaktiv zirehi və «Ştora» qoruyucu sistemi. «Zirehli texnika» xəritəsində «Polad sipər» missiyasını açır.",
+   "bmp3": "BMP-3: 100 mm + 30 mm qoşa top, 6 nəfərlik desant, yerində dönə bilir. «Desant» missiyasını açır.",
+   "cobra": "Kobra 4×4: sürətli 4×4 zirehli maşın, 12,7 mm pulemyot və 40 mm avtomatik qumbaraatan. «İldırım basqını» missiyasını açır.",
+   "mrap": "MRAP: minaya davamlı V-gövdə, 12,7 mm pulemyot. «Minalanmış yol» missiyasını açır.",
+   "su25": "Su-25: zirehli hücum təyyarəsi — 30 mm top, S-8 raketləri, FAB-250 bombaları, R-60. «Hava qüvvələri» xəritəsində «Atəş dəstəyi» missiyasını açır.",
+   "mig29": "MiG-29: qırıcı — R-73 və R-27 hava raketləri, 30 mm top, S-8. «Səma qalxanı» missiyasını açır.",
+   "jf17": "JF-17: çoxməqsədli qırıcı — PL-5 raketləri, LS-6 idarəolunan bombaları, S-8, 23 mm top. «Dərin zərbə» missiyasını açır."
+  },
+  "vMis": "Missiyalar",
+  "vGo": "Missiyalara keç",
+  "vOwned": "Alınıb",
+  "vLock": "Mağazada",
+  "vBuyStart": "Mağazada al",
+  "vSoonNote": "Bu texnikanın missiyaları növbəti yeniləmələrdə gəlir.",
+  "vNeedMainD": "2-ci və 3-cü missiyalar əsas PUA əməliyyatından sonra açılır.",
+  "vNeedMainB": "2-ci və 3-cü missiyalar əsas BTR əməliyyatından sonra açılır.",
+  "vNeedMainT": "2-ci və 3-cü missiyalar əsas tank əməliyyatından sonra açılır.",
+  "vNeedMain": "2-ci və 3-cü missiyalar əsas hava əməliyyatından sonra açılır."
+ },
+ "__SH": {
+  "W": {
+   "rifle": {
+    "p": 0,
+    "c": "base",
+    "base": 1
+   },
+   "pistol": {
+    "p": 0,
+    "c": "pi",
+    "base": 1
+   },
+   "zafar": {
+    "p": 500,
+    "c": "pi",
+    "az": 1
+   },
+   "aks74u": {
+    "p": 900,
+    "c": "ar"
+   },
+   "m762": {
+    "p": 1200,
+    "c": "ar"
+   },
+   "groza": {
+    "p": 1400,
+    "c": "ar"
+   },
+   "m416": {
+    "p": 1500,
+    "c": "ar"
+   },
+   "scar": {
+    "p": 1600,
+    "c": "ar"
+   },
+   "aug": {
+    "p": 1700,
+    "c": "ar"
+   },
+   "tavor": {
+    "p": 1700,
+    "c": "ar"
+   },
+   "uzi": {
+    "p": 600,
+    "c": "smg"
+   },
+   "ump": {
+    "p": 1000,
+    "c": "smg"
+   },
+   "vector": {
+    "p": 1300,
+    "c": "smg"
+   },
+   "pump": {
+    "p": 800,
+    "c": "sg"
+   },
+   "pkm": {
+    "p": 1500,
+    "c": "mg"
+   },
+   "up762": {
+    "p": 1800,
+    "c": "mg",
+    "az": 1
+   },
+   "m249": {
+    "p": 2000,
+    "c": "mg"
+   },
+   "negev": {
+    "p": 2100,
+    "c": "mg"
+   },
+   "sks": {
+    "p": 1500,
+    "c": "sn"
+   },
+   "svd": {
+    "p": 1600,
+    "c": "sn"
+   },
+   "kar98": {
+    "p": 1900,
+    "c": "sn"
+   },
+   "m24": {
+    "p": 2000,
+    "c": "sn"
+   },
+   "galil": {
+    "p": 2300,
+    "c": "sn"
+   },
+   "vashag": {
+    "p": 2400,
+    "c": "sn",
+    "az": 1
+   },
+   "istiqlal": {
+    "p": 3000,
+    "c": "sn",
+    "az": 1
+   },
+   "awm": {
+    "p": 3200,
+    "c": "sn"
+   }
+  },
+  "UPC": [
+   150,
+   300,
+   500,
+   800,
+   1200
+  ],
+  "V": {
+   "heli": {
+    "p": 2500
+   },
+   "tank": {
+    "p": 2500
+   },
+   "btr": {
+    "p": 2500
+   },
+   "drone": {
+    "p": 2500
+   },
+   "t90": {
+    "p": 2500
+   },
+   "bmp3": {
+    "p": 2500
+   },
+   "cobra": {
+    "p": 2500
+   },
+   "mrap": {
+    "p": 2500
+   },
+   "su25": {
+    "p": 2500
+   },
+   "mig29": {
+    "p": 2500
+   },
+   "jf17": {
+    "p": 2500
+   }
+  },
+  "AD": 150,
+  "CD": 60000,
+  "WIN": {
+   "easy": 120,
+   "normal": 180,
+   "hard": 260
+  },
+  "KILL": {
+   "easy": 2,
+   "normal": 2,
+   "hard": 3
+  }
+ }
+}

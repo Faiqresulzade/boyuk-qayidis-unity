@@ -1,0 +1,171 @@
+{
+ "__DY": {
+  "s": {
+   "v": 1,
+   "streak": 1,
+   "got": "2026-12-03",
+   "tk": {
+    "d": "2026-12-03",
+    "ids": [
+     "win1",
+     "kill30",
+     "day1"
+    ],
+    "p": {},
+    "c": {}
+   },
+   "dm": {
+    "d": "2026-12-03",
+    "m": "murovdag",
+    "k": "main",
+    "done": 0
+   }
+  },
+  "ui": {
+   "$skip": "HTMLDivElement"
+  }
+ },
+ "__dyREW": [
+  100,
+  150,
+  200,
+  250,
+  300,
+  400,
+  1000
+ ],
+ "__dyT": [
+  {
+   "id": "win1",
+   "n": 1,
+   "c": 150,
+   "t": [
+    "1 missiya qazan",
+    "Win 1 mission"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "kill30",
+   "n": 30,
+   "c": 200,
+   "t": [
+    "30 düşməni zərərsizləşdir",
+    "Take out 30 enemies"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "day1",
+   "n": 1,
+   "c": 200,
+   "t": [
+    "Günün missiyasını qazan",
+    "Win the mission of the day"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "win3",
+   "n": 3,
+   "c": 350,
+   "t": [
+    "3 missiya qazan",
+    "Win 3 missions"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "kill60",
+   "n": 60,
+   "c": 350,
+   "t": [
+    "60 düşməni zərərsizləşdir",
+    "Take out 60 enemies"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "head8",
+   "n": 8,
+   "c": 250,
+   "t": [
+    "8 düşməni başdan vur",
+    "Get 8 headshots"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "silent5",
+   "n": 5,
+   "c": 250,
+   "t": [
+    "5 düşməni səssiz zərərsizləşdir",
+    "Take out 5 enemies silently"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "at1",
+   "n": 1,
+   "c": 300,
+   "t": [
+    "1 antiterror missiyası qazan",
+    "Win 1 counter-terror mission"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "xt1",
+   "n": 1,
+   "c": 300,
+   "t": [
+    "1 xüsusi tapşırıq qazan",
+    "Win 1 special task"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "hard1",
+   "n": 1,
+   "c": 400,
+   "t": [
+    "Çətin rejimdə 1 missiya qazan",
+    "Win 1 mission on hard"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  },
+  {
+   "id": "coop1",
+   "n": 1,
+   "c": 300,
+   "t": [
+    "Onlayn rejimdə 1 missiya qazan",
+    "Win 1 mission online"
+   ],
+   "f": {
+    "$fn": "f"
+   }
+  }
+ ]
+}

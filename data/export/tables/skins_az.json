@@ -1,0 +1,201 @@
+{
+ "__SKB": [
+  "met",
+  "met2",
+  "poly",
+  "poly2",
+  "mag",
+  "wood",
+  "olive",
+  "blk",
+  "blk2",
+  "blued",
+  "alu",
+  "alu2",
+  "tan",
+  "tan2",
+  "odg",
+  "odg2",
+  "wood2"
+ ],
+ "__SKD": {
+  "none": {
+   "p": 0,
+   "az": "Standart",
+   "en": "Standard",
+   "d": [
+    "Zavod rəngi.",
+    "Factory finish."
+   ]
+  },
+  "black": {
+   "p": 250,
+   "t": "solid",
+   "c": [
+    "#1d1e20"
+   ],
+   "m": 0.25,
+   "r": 0.62,
+   "az": "Mat qara",
+   "en": "Matte black",
+   "d": [
+    "Gecə əməliyyatları üçün parıltısız qara.",
+    "Glare-free black for night operations."
+   ]
+  },
+  "desert": {
+   "p": 400,
+   "t": "camo",
+   "c": [
+    "#b39a6b",
+    "#7f6444",
+    "#d9c79f"
+   ],
+   "az": "Səhra",
+   "en": "Desert",
+   "d": [
+    "Qum və daş rəngli ləkələr.",
+    "Sand and stone blotches."
+   ]
+  },
+  "forest": {
+   "p": 400,
+   "t": "camo",
+   "c": [
+    "#56603b",
+    "#2e3624",
+    "#6e5b3d"
+   ],
+   "az": "Meşə",
+   "en": "Woodland",
+   "d": [
+    "Qarabağ meşələri üçün yaşıl-qəhvəyi.",
+    "Green and brown for the Karabakh woods."
+   ]
+  },
+  "winter": {
+   "p": 600,
+   "t": "camo",
+   "c": [
+    "#d8dcdc",
+    "#8f979b",
+    "#f3f3f0"
+   ],
+   "az": "Qış",
+   "en": "Winter",
+   "d": [
+    "Qarlı dağ yolları üçün ağ-boz.",
+    "White and grey for snowy mountain passes."
+   ]
+  },
+  "urban": {
+   "p": 600,
+   "t": "digi",
+   "c": [
+    "#6c7074",
+    "#36393c",
+    "#a4a7a9"
+   ],
+   "az": "Şəhər rəqəmsal",
+   "en": "Urban digital",
+   "d": [
+    "Bina-bina döyüş üçün piksel kamuflyaj.",
+    "Pixel camo for room-to-room fights."
+   ]
+  },
+  "steel": {
+   "req": "hs",
+   "n": 100,
+   "t": "solid",
+   "c": [
+    "#3d5675"
+   ],
+   "m": 0.9,
+   "r": 0.24,
+   "az": "Mavi polad",
+   "en": "Blued steel",
+   "d": [
+    "100 başdan vuruşla açılır.",
+    "Unlocked by 100 headshots."
+   ]
+  },
+  "flag": {
+   "req": "win",
+   "n": 20,
+   "t": "flag",
+   "c": [
+    "#00a3d4",
+    "#e8303c",
+    "#3f9a2a"
+   ],
+   "az": "Üçrəngli",
+   "en": "Tricolour",
+   "d": [
+    "20 missiya qazanana verilir.",
+    "Earned by winning 20 missions."
+   ]
+  },
+  "fire": {
+   "req": "ks",
+   "n": 1,
+   "t": "camo",
+   "c": [
+    "#1a1414",
+    "#8c1a16",
+    "#2c2a28"
+   ],
+   "az": "Od seriyası",
+   "en": "Firestreak",
+   "d": [
+    "Ölmədən 15 düşməni zərərsizləşdir.",
+    "Take out 15 enemies without dying."
+   ]
+  },
+  "gold": {
+   "req": "at",
+   "n": 8,
+   "t": "solid",
+   "c": [
+    "#d4aa45"
+   ],
+   "m": 1,
+   "r": 0.2,
+   "az": "Qızıl",
+   "en": "Gold",
+   "d": [
+    "8 antiterror missiyasının hamısını qazan.",
+    "Win all 8 counter-terror missions."
+   ]
+  }
+ },
+ "__SKK": [
+  "none",
+  "black",
+  "desert",
+  "forest",
+  "winter",
+  "urban",
+  "steel",
+  "flag",
+  "fire",
+  "gold"
+ ],
+ "__SKFR": "\n{vec3 q=vSkP*skF;\n#if SKT==2\n q=floor(vSkP*70.)/70.*skF;\n#endif\n float n=skN(q)*.62+skN(q*2.7+7.3)*.38;vec3 c=n<.44?skA:(n<.6?skB:skC);\n#if SKT==3\n c=vSkP.y>.022?skA:(vSkP.y>-.045?skB:skC);\n#endif\n float sh=clamp(dot(diffuseColor.rgb,vec3(.3333))*skG,.35,1.15);diffuseColor.rgb=c*sh;}\n",
+ "__SKGL": "\nvarying vec3 vSkP;uniform vec3 skA,skB,skC;uniform float skF;\nfloat skH(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}\nfloat skN(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(mix(skH(i),skH(i+vec3(1.,0.,0.)),f.x),mix(skH(i+vec3(0.,1.,0.)),skH(i+vec3(1.,1.,0.)),f.x),f.y),\n  mix(mix(skH(i+vec3(0.,0.,1.)),skH(i+vec3(1.,0.,1.)),f.x),mix(skH(i+vec3(0.,1.,1.)),skH(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}\n",
+ "__UNIK": [
+  "QQ",
+  "XTQ",
+  "DSX",
+  "XTQQ",
+  "KOM"
+ ],
+ "__KS": {
+  "n": 0,
+  "d": 0,
+  "uav": 0,
+  "best": 0,
+  "el": null,
+  "cv": null,
+  "v": null
+ }
+}

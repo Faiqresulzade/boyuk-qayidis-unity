@@ -1,0 +1,607 @@
+{
+ "mapId": "hadrut",
+ "mid": "magara",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 9,
+ "rain": 0,
+ "start": {
+  "x": -23,
+  "z": 178,
+  "yaw": 0.2316
+ },
+ "stages": [
+  {
+   "id": "asirim",
+   "title": "Aşırımdan kəşfiyyat",
+   "obj": "Düzəngahda [F] basıb saxla — vadini durbinlə müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": -44,
+    "z": 66
+   },
+   "reveal": [
+    2,
+    5
+   ],
+   "revealFor": 150,
+   "cp": [
+    -42,
+    76,
+    0
+   ],
+   "radio": "Aşırıma çıx və mağaranın ətrafını müşahidə et."
+  },
+  {
+   "id": "azix",
+   "title": "Mağara yüksəkliyi",
+   "obj": "Mağaranın önündəki mövqeləri təmizlə",
+   "type": "hold",
+   "group": 2,
+   "zone": [
+    40.8,
+    21
+   ],
+   "r": 20,
+   "time": 100,
+   "cp": [
+    32,
+    38,
+    -1.4
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -8.6836,
+      "z": -24,
+      "spread": 6
+     },
+     {
+      "x": 16.049,
+      "z": 90,
+      "spread": 8
+     },
+     {
+      "x": 10,
+      "z": 0,
+      "spread": 6
+     }
+    ],
+    "n": [
+     3,
+     4,
+     4,
+     5
+    ],
+    "every": 24,
+    "mg": true
+   },
+   "hint": "Mağaranın üstündəki qayada snayper var.",
+   "holdObj": "Mağara yüksəkliyini saxla",
+   "holdBanner": "YÜKSƏKLİYİ SAXLA",
+   "heldBanner": "YÜKSƏKLİK SAXLANILDI",
+   "holdHint": "Düşmən qəsəbədən və vadidən gələcək. Qayaların arxasında qal."
+  },
+  {
+   "id": "haubitsa",
+   "title": "Haubitsa",
+   "obj": "Qəsəbənin şimalındakı haubitsanı məhv et",
+   "type": "destroy",
+   "targets": [
+    "top1"
+   ],
+   "timer": 240,
+   "drone": 1,
+   "cp": [
+    32,
+    38,
+    3.1416
+   ],
+   "hint": "Qəsəbədən şərq yamacı ilə yan keç. Haubitsanın yanında [F] — partlayıcı; PUA (B) və qumbaraatan da olar.",
+   "radio": "Haubitsa mağara yüksəkliyini atəşə tutmağa hazırlaşır. Onu tez susdur!",
+   "failText": "Haubitsa atəş açdı — mövqe dağıdıldı. Yenidən cəhd et."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -44,
+   "z": 66
+  },
+  {
+   "x": 40.8,
+   "z": 21
+  },
+  {
+   "x": 7,
+   "z": -124.8038
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · HADRUT",
+  "title": "Yüksəklik saxlanıldı!",
+  "text": "Mağara yüksəkliyi əks-hücumlara qarşı saxlanıldı, qəsəbəni atəşə tutan haubitsa susduruldu."
+ },
+ "units": [
+  {
+   "group": 2,
+   "total": 5,
+   "cx": 40.5963,
+   "cz": 19.1859,
+   "r": 17.2674,
+   "spawned": false,
+   "list": [
+    {
+     "group": 2,
+     "x": 55.8,
+     "z": 11,
+     "y": 57.6414,
+     "role": "sniper",
+     "yaw": 2.1732
+    },
+    {
+     "group": 2,
+     "x": 41.1398,
+     "z": 33.632,
+     "yaw": 2.0469
+    },
+    {
+     "group": 2,
+     "x": 40.6884,
+     "z": 23.3526,
+     "yaw": 2.22,
+     "role": "mg"
+    },
+    {
+     "group": 2,
+     "x": 32.5533,
+     "z": 16.9451,
+     "yaw": 2.3481
+    },
+    {
+     "group": 2,
+     "x": 32.8,
+     "z": 11,
+     "patrol": [
+      [
+       32.8,
+       11
+      ],
+      [
+       28.8,
+       37
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 5,
+   "total": 3,
+   "cx": -1.142,
+   "cz": -114.2047,
+   "r": 17.0307,
+   "spawned": false,
+   "list": [
+    {
+     "group": 5,
+     "x": -5.426,
+     "z": -116.6142,
+     "yaw": 0.1571
+    },
+    {
+     "group": 5,
+     "x": 14,
+     "z": -122,
+     "yaw": -0.4,
+     "role": "mg"
+    },
+    {
+     "group": 5,
+     "x": -12,
+     "z": -104,
+     "patrol": [
+      [
+       -12,
+       -104
+      ],
+      [
+       16.6142,
+       -107.426
+      ],
+      [
+       -30,
+       -102
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -19.6458,
+   "z": 175.6678,
+   "y": 23.4899,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -20.2708,
+    "minY": 23.1899,
+    "minZ": 175.2928,
+    "maxX": -19.0208,
+    "maxY": 24.1499,
+    "maxZ": 176.0428,
+    "cover": "low",
+    "id": 997,
+    "stamp": 5092233,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -32.887,
+   "z": 49.9093,
+   "y": 29.3096,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "laser"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -33.512,
+    "minY": 29.0096,
+    "minZ": 49.5343,
+    "maxX": -32.262,
+    "maxY": 29.9696,
+    "maxZ": 50.2843,
+    "cover": "low",
+    "id": 998,
+    "stamp": 5023730,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -17.5186,
+   "z": -62.3925,
+   "y": 34.2675,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "helmet",
+     "lv": 2
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -18.1436,
+    "minY": 33.9675,
+    "minZ": -62.7675,
+    "maxX": -16.8936,
+    "maxY": 34.9275,
+    "maxZ": -62.0175,
+    "cover": "low",
+    "id": 999,
+    "stamp": 4979552,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -70,
+   "y": 62.1,
+   "z": 128,
+   "text": "Hadrut müharibənin 13-cü günündə — 9 oktyabr 2020-ci ildə azad edildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 30,
+   "y": 29.2145,
+   "z": 60,
+   "text": "Azıx mağarası 1960-cı ildə aşkarlanıb.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 40,
+   "y": 32.3634,
+   "z": 5,
+   "text": "1968-ci ildə Azıx mağarasında qədim insanın çənə sümüyü tapıldı; elmdə «azıxantrop» adlanır.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -40,
+   "y": 32.5559,
+   "z": -20,
+   "text": "Azıx mağarasının ən aşağı təbəqələrinin yaşı alimlərin hesablamalarına görə 700 min ildən çoxdur.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 17.75,
+   "y": 35.5745,
+   "z": -95,
+   "text": "Hadrut uğrunda döyüşlər dağlıq ərazidə gedirdi; bölmələr meşəli yamaclarla irəliləyirdi.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 0.012,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -23,
+  "z": 178,
+  "yaw": 0.2316
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "top1"
+ ],
+ "vehicles": [
+  {
+   "id": "v19",
+   "type": "artillery",
+   "group": 5,
+   "name": "Haubitsa",
+   "maxHp": 600,
+   "hp": 600,
+   "pos": {
+    "x": 7,
+    "y": 37.9029,
+    "z": -124.8038
+   },
+   "yaw": -0.3,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.0203663274191346,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 11.806096094886875,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.15000000000000002,
+   "canSee": false,
+   "soundSeq": 13
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -24.693168825839052,
+   "z": 181.27615312938923
+  },
+  {
+   "name": "Elvin",
+   "x": -19.6889551052193,
+   "z": 180.71237565701114
+  },
+  {
+   "name": "Ramil",
+   "x": -21.760424124250154,
+   "z": 183.25580171317935
+  },
+  {
+   "name": "Tural",
+   "x": -25.080651062554928,
+   "z": 184.8608229211873
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -23,
+   "y": 23.2804,
+   "z": 178
+  },
+  "yaw": 0.23161642950286765,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

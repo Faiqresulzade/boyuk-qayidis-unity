@@ -1,0 +1,2093 @@
+{
+ "mapId": "zengilan",
+ "mid": "turbe",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 10,
+ "rain": 0,
+ "start": {
+  "x": 4,
+  "z": -2,
+  "yaw": 1.2635
+ },
+ "stages": [
+  {
+   "id": "turbe",
+   "title": "Məmmədbəyli türbəsi",
+   "obj": "Türbənin yanındakı qayalığı təmizlə",
+   "type": "hold",
+   "group": 2,
+   "zone": [
+    -94,
+    -35
+   ],
+   "r": 22,
+   "time": 100,
+   "cp": [
+    -82,
+    -35,
+    -1.5708
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -160,
+      "z": -40,
+      "spread": 8
+     },
+     {
+      "x": -136,
+      "z": -100,
+      "spread": 8
+     },
+     {
+      "x": -156,
+      "z": 16,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     4,
+     5
+    ],
+    "every": 24,
+    "mg": true
+   },
+   "hint": "Türbənin yanındakı qayalıqda snayper var. Körpüdən sonra çayın sahili ilə yaxınlaş.",
+   "radio": "Türbə yüksəkliyini götür — qərb yolu oradan görünür.",
+   "holdObj": "Türbə yüksəkliyini saxla",
+   "holdBanner": "YÜKSƏKLİYİ SAXLA",
+   "heldBanner": "YÜKSƏKLİK SAXLANILDI",
+   "holdHint": "Düşmən qərb yamaclarından gələcək — üç istiqamətdən."
+  },
+  {
+   "id": "zireh",
+   "title": "Qərb yolu",
+   "obj": "Qərb yolu ilə gələn iki BTR-i məhv et",
+   "type": "destroy",
+   "targets": [
+    "btr1",
+    "btr2"
+   ],
+   "timer": 220,
+   "drone": 1,
+   "cp": [
+    -82,
+    -35,
+    3.1416
+   ],
+   "hint": "BTR desant düşürəcək. Qumbaraatan (3) və ya PUA zərbəsi (B).",
+   "radio": "Cənubdan, yol ilə iki BTR gəlir! Onları körpüyə buraxma.",
+   "failText": "BTR-lər körpüyə çatdı. Yenidən cəhd et."
+  },
+  {
+   "id": "yarali",
+   "title": "Çinarlıqda yaralı",
+   "obj": "Çinarlıqda yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+   "type": "rescue",
+   "at": {
+    "x": -92,
+    "z": 72,
+    "yaw": 1.2
+   },
+   "group": 9,
+   "waves": [
+    3,
+    4
+   ],
+   "waveFrom": {
+    "x": -160,
+    "z": 70,
+    "spread": 8,
+    "depth": 8
+   },
+   "cp": [
+    -89,
+    64,
+    3.1416
+   ],
+   "radio": "Çinarlıqda döyüşçümüz yaralanıb! Ona çat.",
+   "done": "Yaralı döyüşçü təhlükəsiz yerə çatdırıldı."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -94,
+   "z": -35
+  },
+  {
+   "x": -70,
+   "z": 140
+  },
+  {
+   "x": -92,
+   "z": 72
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · ZƏNGİLAN",
+  "title": "Qərb yamacları bizimdir!",
+  "text": "Türbə yüksəkliyi saxlanıldı, BTR-lər məhv edildi, yaralı döyüşçü xilas olundu."
+ },
+ "units": [
+  {
+   "group": 2,
+   "total": 6,
+   "cx": -96.3986,
+   "cz": -31.8065,
+   "r": 18.4112,
+   "spawned": true,
+   "list": [
+    {
+     "group": 2,
+     "x": -86,
+     "z": -47,
+     "y": 26.7906,
+     "role": "sniper",
+     "yaw": -2.2482
+    },
+    {
+     "group": 2,
+     "x": -90.5178,
+     "z": -27.4502,
+     "yaw": -1.9034
+    },
+    {
+     "group": 2,
+     "x": -99.2105,
+     "z": -27.1668,
+     "yaw": -1.853
+    },
+    {
+     "group": 2,
+     "x": -106.6633,
+     "z": -27.222,
+     "yaw": -1.8236
+    },
+    {
+     "group": 2,
+     "x": -110,
+     "z": -39,
+     "patrol": [
+      [
+       -110,
+       -39
+      ],
+      [
+       -92,
+       -49
+      ]
+     ]
+    },
+    {
+     "group": 2,
+     "x": -86,
+     "z": -23,
+     "yaw": -1.8462
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [
+  {
+   "id": 160,
+   "group": 2,
+   "role": "sniper",
+   "role2": "hold",
+   "at": 0,
+   "static": true,
+   "fixedY": 26.7906,
+   "garrison": null,
+   "home": {
+    "x": -86,
+    "z": -47,
+    "yaw": -2.2482
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.319,
+    "react": 1.217,
+    "patience": 0.9397
+   },
+   "pos": {
+    "x": -86,
+    "y": 26.7906,
+    "z": -47
+   },
+   "yaw": -2.4684,
+   "health": 100,
+   "grenades": 0,
+   "mag": 5,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 161,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -90.5178,
+    "z": -27.4502,
+    "yaw": -1.9034
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.33,
+    "react": 0.9465,
+    "patience": 1.1545
+   },
+   "pos": {
+    "x": -90.5178,
+    "y": 23.7662,
+    "z": -27.4502
+   },
+   "yaw": -1.2307,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 162,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -99.2105,
+    "z": -27.1668,
+    "yaw": -1.853
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.8622,
+    "react": 1.0245,
+    "patience": 0.9108
+   },
+   "pos": {
+    "x": -99.2105,
+    "y": 27.3447,
+    "z": -27.1668
+   },
+   "yaw": -2.0614,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 163,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -106.6633,
+    "z": -27.222,
+    "yaw": -1.8236
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.2056,
+    "react": 1.2058,
+    "patience": 0.8182
+   },
+   "pos": {
+    "x": -106.6633,
+    "y": 30.654,
+    "z": -27.222
+   },
+   "yaw": -2.3884,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 164,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -110,
+    "z": -39,
+    "yaw": 0
+   },
+   "patrol": [
+    [
+     -110,
+     -39
+    ],
+    [
+     -92,
+     -49
+    ]
+   ],
+   "wave": false,
+   "pers": {
+    "aggr": 0.5188,
+    "react": 1.1846,
+    "patience": 1.0837
+   },
+   "pos": {
+    "x": -110,
+    "y": 31.4705,
+    "z": -39
+   },
+   "yaw": 0.3914,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "patrol",
+   "allyAtk": false
+  },
+  {
+   "id": 165,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -86,
+    "z": -23,
+    "yaw": -1.8462
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.4615,
+    "react": 1.1111,
+    "patience": 0.9696
+   },
+   "pos": {
+    "x": -86,
+    "y": 22.1973,
+    "z": -23
+   },
+   "yaw": -1.81,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  }
+ ],
+ "crates": [
+  {
+   "x": 3.7195,
+   "z": -6.0757,
+   "y": 19.5621,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 3.0945,
+    "minY": 19.2621,
+    "minZ": -6.4507,
+    "maxX": 4.3445,
+    "maxY": 20.2221,
+    "maxZ": -5.7007,
+    "cover": "low",
+    "id": 938,
+    "stamp": 8414758,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 46.6055,
+   "z": -7.9707,
+   "y": 18.0643,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "pack",
+     "lv": 3
+    },
+    {
+     "k": "att",
+     "a": "supp"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 45.9805,
+    "minY": 17.7643,
+    "minZ": -8.3457,
+    "maxX": 47.2305,
+    "maxY": 18.7243,
+    "maxZ": -7.5957,
+    "cover": "low",
+    "id": 939,
+    "stamp": 8301839,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -150,
+   "y": 35.2999,
+   "z": 120,
+   "text": "20 oktyabr Azərbaycanda Zəngilan Şəhəri Günü kimi qeyd olunur.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": -70,
+   "y": 18.7966,
+   "z": 60,
+   "text": "Bəsitçay qoruğundakı Şərq çinarları bəzən 30–35 metr hündürlüyə çatır; işğal illərində meşənin bir hissəsi qırıldı.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -125,
+   "y": 35.595,
+   "z": -55,
+   "text": "Məmmədbəyli kəndindəki Yəhya ibn Məhəmməd türbəsi 1304–1305-ci illərdə tikilib.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": 95,
+   "y": 17.3609,
+   "z": -20,
+   "text": "Zəngilan Beynəlxalq Hava Limanı 20 oktyabr 2022-ci ildə açıldı.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 5,
+   "y": 16.7915,
+   "z": -85,
+   "text": "Ağalı kəndi azad edilmiş ərazilərdə «ağıllı kənd» layihəsi ilə qurulan ilk kənddir; 2022-ci ildə ilk ailələr köçdü.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 4.7741,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {
+  "2": {
+   "rig": {
+    "id": 335,
+    "side": "friend",
+    "role": "rifle",
+    "vis": {
+     "helm": "fast",
+     "beard": true,
+     "glasses": false,
+     "pack": true
+    },
+    "st": {
+     "x": -92,
+     "y": 19.9494,
+     "z": 72,
+     "yaw": 1.2,
+     "vx": 0,
+     "vz": 0,
+     "mode": "relaxed",
+     "aimPitch": 0,
+     "look": 0,
+     "crouch": false,
+     "kneel": false,
+     "lean": 0,
+     "reload": -1,
+     "throwP": -1,
+     "signal": 0,
+     "wounded": 0,
+     "crawl": false,
+     "dead": false,
+     "deathDir": 0,
+     "grab": null,
+     "dragged": false,
+     "static": "lying",
+     "phase": 0,
+     "speedS": 0,
+     "crouchK": 0,
+     "kneelK": 0,
+     "aimK": 0,
+     "readyK": 0,
+     "relaxK": 1,
+     "portK": 0,
+     "leanK": 0,
+     "crawlK": 0,
+     "carryK": 0,
+     "yawS": 0,
+     "turnStep": 0,
+     "springs": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "vsprings": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "deathT": 3,
+     "deathSide": 0.25,
+     "deathBack": 1,
+     "gunDrop": {
+      "M": {
+       "$deep": 1
+      },
+      "t": 0.0167
+     },
+     "breath": 3.2671,
+     "footL": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "footR": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     },
+     "lookS": 0,
+     "headT": 0,
+     "lookTo": 0
+    },
+    "S": [
+     0.9993,
+     -0.0275,
+     0.0249,
+     0.0261,
+     0.0298,
+     0.9946,
+     -0.0998,
+     -0.8248,
+     -0.022,
+     0.1005,
+     0.9947,
+     -0.0955,
+     0.9974,
+     -0.0608,
+     0.0385,
+     0.0614,
+     0.0567,
+     0.9933,
+     0.1003,
+     -0.8235,
+     -0.0443,
+     -0.0979,
+     0.9942,
+     0.1148,
+     0.9947,
+     -0.095,
+     0.0406,
+     0.1041,
+     0.079,
+     0.9529,
+     0.2929,
+     -0.7729,
+     -0.0665,
+     -0.2882,
+     0.9553,
+     0.3527,
+     0.9612,
+     -0.2103,
+     0.1783,
+     0.2761,
+     0.1258,
+     0.91,
+     0.3951,
+     -0.7095,
+     -0.2454,
+     -0.3573,
+     0.9012,
+     0.4568,
+     0.9386,
+     -0.1518,
+     0.3097,
+     0.1825,
+     0.0858,
+     0.9724,
+     0.2168,
+     -0.8094,
+     -0.3341,
+     -0.1769,
+     0.9258,
+     0.1682,
+     0.4783,
+     0.8431,
+     0.2459,
+     -1.3494,
+     -0.0988,
+     0.3299,
+     -0.9388,
+     0.0935,
+     -0.8726,
+     0.4248,
+     0.2411,
+     -0.8307,
+     0.4961,
+     0.8608,
+     -0.1133,
+     -1.3645,
+     -0.3499,
+     0.0788,
+     -0.9335,
+     0.3056,
+     -0.7946,
+     0.5027,
+     0.3403,
+     -0.8966,
+     0.1133,
+     0.2579,
+     0.9595,
+     -0.7473,
+     0.9335,
+     0.3031,
+     -0.1917,
+     0.5924,
+     -0.3403,
+     0.9174,
+     -0.2064,
+     0.0954,
+     0.4333,
+     -0.0976,
+     0.8959,
+     0.2146,
+     -0.3634,
+     0.8908,
+     0.2728,
+     -0.5992,
+     -0.8247,
+     -0.4437,
+     0.3505,
+     0.7216,
+     -0.513,
+     0.8488,
+     -0.1282,
+     -0.585,
+     0.4138,
+     0.1137,
+     -0.9033,
+     0.0573,
+     -0.7521,
+     -0.5164,
+     -0.4095,
+     0.783,
+     -0.1282,
+     0.2374,
+     0.9629,
+     0.0096,
+     -0.9033,
+     0.373,
+     -0.2122,
+     0.418,
+     -0.4095,
+     -0.897,
+     0.1666,
+     -0.1987,
+     0.9745,
+     0.14,
+     0.1753,
+     -0.132,
+     -0.1134,
+     0.9816,
+     -0.1537,
+     -0.8261,
+     -0.1936,
+     0.1299,
+     0.9724,
+     -0.1388,
+     0.9745,
+     0.1218,
+     0.1884,
+     -0.1229,
+     -0.1134,
+     0.992,
+     -0.055,
+     -0.8313,
+     -0.1936,
+     0.0322,
+     0.9806,
+     -0.0899,
+     0.7649,
+     -0.1341,
+     0.63,
+     -0.1213,
+     -0.0732,
+     0.9537,
+     0.2918,
+     -0.8242,
+     -0.64,
+     -0.2693,
+     0.7197,
+     -0.1072,
+     0.4601,
+     -0.4052,
+     -0.79,
+     0.4275,
+     0.0732,
+     0.9041,
+     -0.4211,
+     -0.7447,
+     0.8848,
+     0.1359,
+     0.4457,
+     -0.2127,
+     0.4601,
+     0.199,
+     -0.8653,
+     0.1254,
+     0.0732,
+     0.9627,
+     0.2604,
+     -0.774,
+     0.8848,
+     -0.1832,
+     0.4284,
+     -0.0532,
+     -0.011,
+     0.5649,
+     -0.8251,
+     0.1396,
+     0.1891,
+     0.8114,
+     0.553,
+     -0.7723,
+     0.9819,
+     -0.1499,
+     -0.1158,
+     -0.0654,
+     1,
+     -0.004,
+     0.0007,
+     0.0625,
+     -0.0005,
+     0.0477,
+     0.9989,
+     -0.2997,
+     -0.004,
+     -0.9989,
+     0.0477,
+     -0.0141,
+     1,
+     -0.004,
+     0.0007,
+     0.0625,
+     -0.0005,
+     0.0477,
+     0.9989,
+     -0.2997,
+     -0.004,
+     -0.9989,
+     0.0477,
+     -0.0141,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     -0.004,
+     0.0007,
+     0.0625,
+     -0.0005,
+     0.0477,
+     0.9989,
+     -0.2997,
+     -0.004,
+     -0.9989,
+     0.0477,
+     -0.0141,
+     0.9386,
+     -0.1518,
+     0.3097,
+     0.1825,
+     0.0858,
+     0.9724,
+     0.2168,
+     -0.8094,
+     -0.3341,
+     -0.1769,
+     0.9258,
+     0.1682,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0.9386,
+     -0.1518,
+     0.3097,
+     0.1825,
+     0.0858,
+     0.9724,
+     0.2168,
+     -0.8094,
+     -0.3341,
+     -0.1769,
+     0.9258,
+     0.1682,
+     0.9947,
+     -0.095,
+     0.0406,
+     0.1041,
+     0.079,
+     0.9529,
+     0.2929,
+     -0.7729,
+     -0.0665,
+     -0.2882,
+     0.9553,
+     0.3527,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "visible": true,
+    "tint": [
+     1.0839,
+     1.0557,
+     1.0274,
+     0.9968
+    ],
+    "scale": 0.965,
+    "root": {
+     "elements": [
+      0.4269,
+      0.004,
+      -0.8655,
+      0,
+      0.8644,
+      0.0453,
+      0.4266,
+      0,
+      0.0424,
+      -0.9639,
+      0.0165,
+      0,
+      -92,
+      20.0893,
+      72,
+      1
+     ]
+    },
+    "tilt": 1.5237,
+    "tiltSide": 0.0875,
+    "posed": true,
+    "posedT": 0,
+    "hi": false,
+    "muzzleW": {
+     "x": -92.5576,
+     "y": 21.1177,
+     "z": 71.5256
+    },
+    "headW": {
+     "x": -92.0433,
+     "y": 21.3845,
+     "z": 71.7834
+    },
+    "chestW": {
+     "x": -91.9443,
+     "y": 21.114,
+     "z": 71.9321
+    },
+    "hipsW": {
+     "x": -91.946,
+     "y": 20.739,
+     "z": 71.9432
+    },
+    "kneeW": {
+     "x": -92.3099,
+     "y": 20.3856,
+     "z": 72.0981
+    },
+    "accDt": 0,
+    "gunMD": {
+     "elements": [
+      1,
+      -0.0005,
+      -0.004,
+      0,
+      -0.004,
+      0.0477,
+      -0.9989,
+      0,
+      0.0007,
+      0.9989,
+      0.0477,
+      0,
+      0.0625,
+      -0.2997,
+      -0.0141,
+      1
+     ]
+    },
+    "gunM": {
+     "$ref": "$.2.rig.gunMD"
+    },
+    "HR": {
+     "elements": [
+      -0.1282,
+      -0.9033,
+      -0.4095,
+      0,
+      0.2374,
+      0.373,
+      -0.897,
+      0,
+      0.9629,
+      -0.2122,
+      0.1666,
+      0,
+      0.0096,
+      0.418,
+      -0.1987,
+      1
+     ]
+    },
+    "HL": {
+     "elements": [
+      0.1133,
+      0.9335,
+      -0.3403,
+      0,
+      0.2579,
+      0.3031,
+      0.9174,
+      0,
+      0.9595,
+      -0.1917,
+      -0.2064,
+      0,
+      -0.7473,
+      0.5924,
+      0.0954,
+      1
+     ]
+    },
+    "magM": null,
+    "headP": {
+     "x": -0.0765,
+     "y": 0.827,
+     "z": -0.1392
+    },
+    "chestP": {
+     "x": -0.0241,
+     "y": 0.5134,
+     "z": -0.0364
+    },
+    "hipsP": {
+     "x": 0,
+     "y": 0.12,
+     "z": 0
+    },
+    "kneeP": {
+     "x": 0.057,
+     "y": -0.3051,
+     "z": -0.0581
+    },
+    "muzzleL": {
+     "x": 0.062,
+     "y": -0.908,
+     "z": -0.0632
+    },
+    "__sqf": 673,
+    "__sqd": 14692,
+    "__sqb": {
+     "R": {
+      "$skip": "yi",
+      "name": "sq-body"
+     },
+     "mesh": {
+      "$skip": "y1"
+     },
+     "B": {
+      "LeftToeBase": {
+       "$skip": "yf",
+       "name": "LeftToeBase"
+      },
+      "LeftFoot": {
+       "$skip": "yf",
+       "name": "LeftFoot"
+      },
+      "LeftLeg": {
+       "$skip": "yf",
+       "name": "LeftLeg"
+      },
+      "LeftUpLeg": {
+       "$skip": "yf",
+       "name": "LeftUpLeg"
+      },
+      "RightToeBase": {
+       "$skip": "yf",
+       "name": "RightToeBase"
+      },
+      "RightFoot": {
+       "$skip": "yf",
+       "name": "RightFoot"
+      },
+      "RightLeg": {
+       "$skip": "yf",
+       "name": "RightLeg"
+      },
+      "RightUpLeg": {
+       "$skip": "yf",
+       "name": "RightUpLeg"
+      },
+      "LeftHand": {
+       "$skip": "yf",
+       "name": "LeftHand"
+      },
+      "LeftForeArm": {
+       "$skip": "yf",
+       "name": "LeftForeArm"
+      },
+      "LeftArm": {
+       "$skip": "yf",
+       "name": "LeftArm"
+      },
+      "LeftShoulder": {
+       "$skip": "yf",
+       "name": "LeftShoulder"
+      },
+      "Head": {
+       "$skip": "yf",
+       "name": "Head"
+      },
+      "Neck": {
+       "$skip": "yf",
+       "name": "Neck"
+      },
+      "RightHand": {
+       "$skip": "yf",
+       "name": "RightHand"
+      },
+      "RightForeArm": {
+       "$skip": "yf",
+       "name": "RightForeArm"
+      },
+      "RightArm": {
+       "$skip": "yf",
+       "name": "RightArm"
+      },
+      "RightShoulder": {
+       "$skip": "yf",
+       "name": "RightShoulder"
+      },
+      "Spine2": {
+       "$skip": "yf",
+       "name": "Spine2"
+      },
+      "Spine1": {
+       "$skip": "yf",
+       "name": "Spine1"
+      },
+      "Spine": {
+       "$skip": "yf",
+       "name": "Spine"
+      },
+      "Hips": {
+       "$skip": "yf",
+       "name": "Hips"
+      },
+      "Ch15": {
+       "$skip": "n",
+       "name": "Ch15"
+      },
+      "Armature": {
+       "$skip": "n",
+       "name": "Armature"
+      }
+     },
+     "BQ": {
+      "LeftToeBase": {
+       "$deep": 1
+      },
+      "LeftFoot": {
+       "$deep": 1
+      },
+      "LeftLeg": {
+       "$deep": 1
+      },
+      "LeftUpLeg": {
+       "$deep": 1
+      },
+      "RightToeBase": {
+       "$deep": 1
+      },
+      "RightFoot": {
+       "$deep": 1
+      },
+      "RightLeg": {
+       "$deep": 1
+      },
+      "RightUpLeg": {
+       "$deep": 1
+      },
+      "LeftHand": {
+       "$deep": 1
+      },
+      "LeftForeArm": {
+       "$deep": 1
+      },
+      "LeftArm": {
+       "$deep": 1
+      },
+      "LeftShoulder": {
+       "$deep": 1
+      },
+      "Head": {
+       "$deep": 1
+      },
+      "Neck": {
+       "$deep": 1
+      },
+      "RightHand": {
+       "$deep": 1
+      },
+      "RightForeArm": {
+       "$deep": 1
+      },
+      "RightArm": {
+       "$deep": 1
+      },
+      "RightShoulder": {
+       "$deep": 1
+      },
+      "Spine2": {
+       "$deep": 1
+      },
+      "Spine1": {
+       "$deep": 1
+      },
+      "Spine": {
+       "$deep": 1
+      },
+      "Hips": {
+       "$deep": 1
+      },
+      "Ch15": {
+       "$deep": 1
+      },
+      "Armature": {
+       "$deep": 1
+      }
+     },
+     "JB": [
+      {
+       "$skip": "yf",
+       "name": "Hips"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftUpLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftFoot"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftToeBase"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightUpLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightLeg"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightFoot"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightToeBase"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine1"
+      },
+      {
+       "$skip": "yf",
+       "name": "Spine2"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftShoulder"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftForeArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "LeftHand"
+      },
+      {
+       "$skip": "yf",
+       "name": "Neck"
+      },
+      {
+       "$skip": "yf",
+       "name": "Head"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightShoulder"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightForeArm"
+      },
+      {
+       "$skip": "yf",
+       "name": "RightHand"
+      }
+     ],
+     "UP": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "UPR": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "ARML": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "fl": {
+      "$skip": "Mr"
+     },
+     "knife": {
+      "$skip": "yi"
+     },
+     "gren": {
+      "$skip": "yi"
+     },
+     "kind": "friend",
+     "ST": {
+      "stand": {
+       "$deep": 1
+      },
+      "crouch": {
+       "$deep": 1
+      },
+      "prone": {
+       "$deep": 1
+      },
+      "slung": {
+       "$deep": 1
+      },
+      "slungC": {
+       "$deep": 1
+      }
+     },
+     "sw": {
+      "stand": 1,
+      "crouch": 0,
+      "prone": 0,
+      "slung": 0,
+      "slungC": 0
+     },
+     "st": "stand",
+     "t": 0.4,
+     "pose": {
+      "q": {
+       "$deep": 1
+      },
+      "wq": {
+       "$deep": 1
+      },
+      "p": {
+       "$deep": 1
+      },
+      "wp": 1
+     },
+     "tmp": {
+      "q": {
+       "$deep": 1
+      },
+      "wq": {
+       "$deep": 1
+      },
+      "p": {
+       "$deep": 1
+      },
+      "wp": 1
+     },
+     "act": {
+      "role": "death_R",
+      "c": {
+       "$deep": 1
+      },
+      "t": 3.3333,
+      "w": 0,
+      "full": true,
+      "freeL": false,
+      "mask": null,
+      "tail": 0,
+      "rate": 1,
+      "wt": 1
+     },
+     "trans": null,
+     "ikW": 0.9961,
+     "gunAt": "hand",
+     "hipYaw": 0,
+     "pyaw": 0,
+     "proneOff": 0,
+     "drops": [],
+     "kick": 0,
+     "shotN": 0,
+     "grip": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "lhRel": {
+      "isQuaternion": true,
+      "_x": -0.6484,
+      "_y": -0.3971,
+      "_z": -0.1515,
+      "_w": 0.6316
+     },
+     "marks": {
+      "rifle_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_reload": {
+       "$deep": 1
+      },
+      "rifle_crouch_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_prone_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_grenade": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_grenade": {
+       "$deep": 1
+      },
+      "rifle_crouch_grenade": {
+       "$deep": 1
+      },
+      "rifle_prone_grenade": {
+       "$deep": 1
+      },
+      "dualwield_attack_stab_right": {
+       "$deep": 1
+      },
+      "rifle_holster_shoulder": {
+       "$deep": 1
+      },
+      "rifle_unholster_shoulder": {
+       "$deep": 1
+      }
+     },
+     "gripC": {
+      "rifle_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_reload": {
+       "$deep": 1
+      },
+      "rifle_crouch_aim_reload": {
+       "$deep": 1
+      },
+      "rifle_prone_reload": {
+       "$deep": 1
+      },
+      "rifle_aim_grenade": {
+       "$deep": 1
+      },
+      "rifle_aim_walk_grenade": {
+       "$deep": 1
+      },
+      "rifle_crouch_grenade": {
+       "$deep": 1
+      },
+      "rifle_prone_grenade": {
+       "$deep": 1
+      },
+      "rifle_unholster_shoulder": {
+       "$deep": 1
+      },
+      "rifle_holster_shoulder": {
+       "$deep": 1
+      }
+     },
+     "sling": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "chest": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "knifeL": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "hipH": {
+      "p": {
+       "$deep": 1
+      },
+      "q": {
+       "$deep": 1
+      },
+      "s": {
+       "$deep": 1
+      }
+     },
+     "vf": {
+      "walk_forward": 1.4991,
+      "walk_forward_left": 1.5689,
+      "walk_forward_right": 1.5027,
+      "walk_left": 1.6327,
+      "walk_right": 1.6045,
+      "walk_backward": 1.6552,
+      "walk_backward_left": 1.5615,
+      "walk_backward_right": 1.5661,
+      "rifle_run": 3.4734,
+      "run_forward_left": 3.7096,
+      "run_forward_right": 3.6559,
+      "run_left": 3.7174,
+      "run_right": 3.7832,
+      "run_backward": 3.8179,
+      "run_backward_left": 3.7732,
+      "run_backward_right": 3.6377,
+      "sprint_forward": 5.8779,
+      "sprint_forward_left": 5.3576,
+      "sprint_forward_right": 5.8824,
+      "sprint_left": 6.2091,
+      "sprint_right": 5.6587,
+      "sprint_backward": 6.0346,
+      "sprint_backward_left": 5.9641,
+      "sprint_backward_right": 5.7404,
+      "walk_crouching_forward": 1.7233,
+      "walk_crouching_forward_left": 1.5644,
+      "walk_crouching_forward_right": 1.1554,
+      "walk_crouching_left": 1.4989,
+      "walk_crouching_right": 1.5751,
+      "walk_crouching_backward": 1.527,
+      "walk_crouching_backward_left": 1.4501,
+      "walk_crouching_backward_right": 1.5926,
+      "rifle_crouch_aim_run": 1.7786,
+      "rifle_crouch_aim_run_back": 1.3623,
+      "rifle_crouch_run_left": 1.2278,
+      "rifle_crouch_run_right": 2.2103,
+      "walk_2": 1.3625,
+      "walk_back_1": 0.5086,
+      "walk_left_1": 1.293,
+      "walk_left_1_m": 1.2929,
+      "run_4": 4.1896,
+      "jog_back_1": 2.1013,
+      "jog_left": 2.645,
+      "jog_right_1": 2.134,
+      "crouch_walk_1": 1.2613,
+      "crouch_walk_back_2": 0.8205,
+      "crouch_walk_left_1": 1.2124,
+      "crouch_walk_right_1": 1.1122
+     },
+     "npc": true,
+     "gunKey": "npc",
+     "P": {
+      "pos": {
+       "$deep": 1
+      },
+      "vel": {
+       "$deep": 1
+      },
+      "weapon": {
+       "$deep": 1
+      },
+      "onGround": true,
+      "holstered": false,
+      "knifeT": 0,
+      "grenReady": null,
+      "shotN": 0,
+      "pitch": 0,
+      "leanT": 0,
+      "crouchT": 0,
+      "proneT": 0,
+      "reloadT": 0,
+      "reloadDur": 1,
+      "throwT": 0,
+      "yaw": 1.2,
+      "__aim": false,
+      "dead": true,
+      "__dinst": true,
+      "__hf": {
+       "$deep": 1
+      },
+      "sprinting": false
+     },
+     "acc": 0,
+     "ok": 1,
+     "gunRole": {
+      "geo": {
+       "$skip": "n"
+      },
+      "mat": {
+       "$skip": "nn"
+      },
+      "mz": -0.485
+     },
+     "gun": {
+      "$skip": "yi"
+     },
+     "gunG": {
+      "$skip": "me"
+     },
+     "mag": null,
+     "magC": null,
+     "fore": {
+      "x": 0,
+      "y": -0.045,
+      "z": -0.27
+     },
+     "muzzleZ": -0.485,
+     "rifleSh": {
+      "c": {
+       "$deep": 1
+      },
+      "rh": {
+       "$deep": 1
+      },
+      "lh": {
+       "$deep": 1
+      }
+     },
+     "gunRoleOf": "rifle",
+     "noGun": false,
+     "lite": true,
+     "pcls": null,
+     "lyaw": 1.2,
+     "om": -2.142,
+     "asp": 2.05,
+     "deathR": "death_R",
+     "holSeen": null,
+     "grenT": 0,
+     "grenHeld": false,
+     "feet": [
+      {
+       "$deep": 1
+      },
+      {
+       "$deep": 1
+      }
+     ],
+     "gunEase": 1,
+     "shW": 0,
+     "lx": -92,
+     "ly": 19.9494,
+     "lz": 72,
+     "hold": null,
+     "ath": -1.0935
+    },
+    "__sqlast": 673
+   },
+   "x": -92,
+   "z": 72,
+   "aided": false
+  }
+ },
+ "depots": {},
+ "checkpoint": {
+  "x": 4,
+  "z": -2,
+  "yaw": 1.2635
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "btr1",
+  "btr2"
+ ],
+ "vehicles": [
+  {
+   "id": "v36",
+   "type": "btr",
+   "group": 11,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": -70,
+    "y": 17.1795,
+    "z": 140
+   },
+   "yaw": 3.141592653589793,
+   "tYaw": 0,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.163330117404784,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 3,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 11.020449896221093,
+   "adjust": 0
+  },
+  {
+   "id": "v37",
+   "type": "btr",
+   "group": 11,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": -66,
+    "y": 16.0695,
+    "z": 160
+   },
+   "yaw": 3.141592653589793,
+   "tYaw": 0,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.835328124739465,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 2,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 1,
+   "salvoT": 11.006206950604252,
+   "adjust": 0
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 5.942992664831776,
+   "z": 1.1344504310022057
+  },
+  {
+   "name": "Elvin",
+   "x": 8.77712724965605,
+   "z": -3.449912450832014
+  },
+  {
+   "name": "Ramil",
+   "x": 8.616767463966342,
+   "z": -0.8971164402624451
+  },
+  {
+   "name": "Tural",
+   "x": 9.513731072503814,
+   "z": 3.5935821636021132
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 4,
+   "y": 19.8361,
+   "z": -2
+  },
+  "yaw": 1.2635375114637544,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

@@ -1,0 +1,1011 @@
+{
+ "id": "hava",
+ "name": "Murov silsiləsi",
+ "special": true,
+ "heli": true,
+ "order": 99,
+ "opTitle": "Hava əməliyyatı",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "40.30°N 46.30°E",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 1999,
+ "drones": 0,
+ "rpg": 0,
+ "missions": [
+  {
+   "id": "kolon",
+   "title": "Dağ yolu",
+   "scenario": true,
+   "brief": "Ssenari. Kəndin yaxınlığındakı mövqelərimizə sursat və dərman aparan kolon Murov vadisindən keçməlidir. Yol boyu yamaclarda düşmən pusquları, vadidə isə zenit qurğuları və zirehli texnika var. Mi-35M ilə kolonun üzərində uç: pusquları vaxtında susdur, yolu açıq saxla və kolonu kəndin girişinə çatdır. Sonra bazaya qayıt.",
+   "start": {
+    "x": -2.3278,
+    "z": 351,
+    "yaw": -0.0805
+   },
+   "stages": [
+    {
+     "id": "qalx",
+     "hc": "fly",
+     "at": {
+      "x": 5.1458,
+      "z": 282
+     },
+     "r": 60,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Havaya qalx",
+     "obj": "Qalx və bazadan çıxan kolonun üzərinə uç",
+     "radio": "«Qartal», bura «Baza». Kolon yola çıxmağa hazırdır — onun üzərində ol."
+    },
+    {
+     "id": "kolon1",
+     "type": "escort",
+     "groups": [
+      5
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck",
+       "truck"
+      ],
+      "speed": 4.6,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        9.4099,
+        318
+       ],
+       [
+        7.608,
+        306
+       ],
+       [
+        6.1316,
+        294
+       ],
+       [
+        5.1458,
+        282
+       ],
+       [
+        4.7854,
+        270
+       ],
+       [
+        5.1475,
+        258
+       ],
+       [
+        6.2858,
+        246
+       ],
+       [
+        8.2074,
+        234
+       ],
+       [
+        10.8724,
+        222
+       ],
+       [
+        14.195,
+        210
+       ],
+       [
+        18.0481,
+        198
+       ],
+       [
+        22.2695,
+        186
+       ],
+       [
+        26.6698,
+        174
+       ],
+       [
+        31.0426,
+        162
+       ],
+       [
+        35.1743,
+        150
+       ],
+       [
+        38.8558,
+        138
+       ],
+       [
+        41.8928,
+        126
+       ],
+       [
+        44.116,
+        114
+       ],
+       [
+        45.3901,
+        102
+       ],
+       [
+        45.6401,
+        96
+       ]
+      ]
+     },
+     "waitR": 240,
+     "stopR": 60,
+     "manpads": 1,
+     "failText": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Vadiyə giriş",
+     "obj": "Kolonu vadi boyu müşayiət et",
+     "radio": "Kolon hərəkətə başladı. Yamaclara diqqət et!",
+     "hint": "Kolondan irəlidə uç: pusqu yamaclardadır. Kolon düşməni görəndə dayanır — atıcıları topla vur. Kolondan 240 m-dən çox uzaqlaşma."
+    },
+    {
+     "id": "tixac",
+     "type": "destroy",
+     "targets": [
+      "zu1",
+      "tank3"
+     ],
+     "manpads": 1,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Yolu aç",
+     "obj": "Yolu atəşə tutan ZU-23-ü və tankı məhv et",
+     "radio": "Kolon dayandı — qabaqda zenit qurğusu və tank var!",
+     "hint": "Zenit qurğusu qərb təpəsindədir. Uzaqdan S-8 raketləri ilə vur, bir yerdə asılı qalma."
+    },
+    {
+     "id": "kolon2",
+     "type": "escort",
+     "groups": [
+      6
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck",
+       "truck"
+      ],
+      "speed": 4.6,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        45.6401,
+        96
+       ],
+       [
+        45.328,
+        84
+       ],
+       [
+        43.9183,
+        72
+       ],
+       [
+        41.4362,
+        60
+       ],
+       [
+        37.955,
+        48
+       ],
+       [
+        33.5929,
+        36
+       ],
+       [
+        28.507,
+        24
+       ],
+       [
+        22.8856,
+        12
+       ],
+       [
+        16.9393,
+        0
+       ],
+       [
+        10.8899,
+        -12
+       ],
+       [
+        4.9602,
+        -24
+       ],
+       [
+        -0.6377,
+        -36
+       ],
+       [
+        -5.7121,
+        -48
+       ],
+       [
+        -10.1016,
+        -60
+       ],
+       [
+        -13.6826,
+        -72
+       ],
+       [
+        -16.3751,
+        -84
+       ],
+       [
+        -18.146,
+        -96
+       ],
+       [
+        -19.0106,
+        -108
+       ],
+       [
+        -19.0307,
+        -120
+       ],
+       [
+        -18.3112,
+        -132
+       ],
+       [
+        -16.9935,
+        -144
+       ],
+       [
+        -16.1628,
+        -150
+       ]
+      ]
+     },
+     "waitR": 240,
+     "stopR": 60,
+     "manpads": 1,
+     "failText": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Dərə",
+     "obj": "Kolonu dərədən keçir",
+     "radio": "Yol açıqdır. Kolon dərəyə girir — burada da pusqu ola bilər."
+    },
+    {
+     "id": "serq",
+     "type": "destroy",
+     "targets": [
+      "zu2",
+      "btr3"
+     ],
+     "manpads": 1,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Şərq yamacı",
+     "obj": "İkinci ZU-23-ü və BTR-i məhv et",
+     "radio": "Şərq yamacından zenit atəşi! Kolon gözləyir.",
+     "hint": "BTR yol boyu hərəkət edir. Onu raketlə vur."
+    },
+    {
+     "id": "kolon3",
+     "type": "escort",
+     "groups": [
+      7
+     ],
+     "convoy": {
+      "types": [
+       "btr",
+       "truck",
+       "truck",
+       "truck"
+      ],
+      "speed": 4.6,
+      "gap": 14,
+      "hp": 100,
+      "path": [
+       [
+        -16.1628,
+        -150
+       ],
+       [
+        -14.2738,
+        -162
+       ],
+       [
+        -12.2459,
+        -174
+       ],
+       [
+        -10.278,
+        -186
+       ],
+       [
+        -8.562,
+        -198
+       ],
+       [
+        -7.272,
+        -210
+       ],
+       [
+        -6.5546,
+        -222
+       ],
+       [
+        -6.5211,
+        -234
+       ],
+       [
+        -7.2412,
+        -246
+       ],
+       [
+        -8.7388,
+        -258
+       ],
+       [
+        -10.9908,
+        -270
+       ],
+       [
+        -13.9274,
+        -282
+       ],
+       [
+        -16.8176,
+        -292
+       ]
+      ]
+     },
+     "waitR": 240,
+     "stopR": 60,
+     "manpads": 2,
+     "failText": "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu.",
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Kəndə çatdır",
+     "obj": "Kolonu kəndin girişinə çatdır",
+     "radio": "Son hissə — kəndin kənarında düşmən mövqeləri var."
+    },
+    {
+     "id": "qayit",
+     "hc": "land",
+     "at": {
+      "x": -2.3278,
+      "z": 351
+     },
+     "r": 11,
+     "manpads": 1,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Bazaya qayıt",
+     "obj": "Bazaya qayıt və eniş meydançasına en",
+     "radio": "Kolon yerindədir. Sağ ol, «Qartal» — bazaya qayıt.",
+     "hint": "Eniş meydançası bazanın qərb hissəsindədir. Yavaş en — sürət 2 m/s-dən az olmalıdır."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "drones": 0,
+   "vehicles": [
+    {
+     "key": "tank3",
+     "type": "tank",
+     "x": 4.2716,
+     "z": 28,
+     "yaw": -2.4774,
+     "group": 3,
+     "target": true
+    },
+    {
+     "key": "btr3",
+     "type": "btr",
+     "x": 6.7353,
+     "z": -168,
+     "yaw": 0,
+     "group": 3,
+     "target": true,
+     "path": [
+      [
+       6.7353,
+       -168
+      ],
+      [
+       0.9179,
+       -118
+      ],
+      [
+       6.7353,
+       -168
+      ]
+     ]
+    }
+   ],
+   "tod": [
+    7,
+    7,
+    8,
+    8,
+    10,
+    10,
+    12
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · HAVA ƏMƏLİYYATI",
+    "title": "Kolon çatdı!",
+    "text": "Mi-35M kolonu bütün vadi boyu müşayiət etdi: pusqular susduruldu, zenit qurğuları və zirehli texnika məhv edildi. Sursat və dərman mövqelərə çatdı."
+   }
+  },
+  {
+   "id": "subh",
+   "title": "Sübh zərbəsi",
+   "scenario": true,
+   "brief": "Ssenari. Gecə ərzində düşmən vadinin cənubuna «Qrad» batareyası gətirib və sübh çağı bazamızı atəşə tutmağa hazırlaşır. Dan yeri sökülməmiş qalx: zenit qurğularını susdur, «Qrad»ları yaylım atəşindən əvvəl məhv et, onları qoruyan tankları darmadağın et və bazaya qayıt. Düşmənin PZRK-sı çoxdur — istilik tələlərini vaxtında at.",
+   "start": {
+    "x": -2.3278,
+    "z": 351,
+    "yaw": -0.0805
+   },
+   "stages": [
+    {
+     "id": "qalx",
+     "hc": "fly",
+     "at": {
+      "x": 35.1743,
+      "z": 150
+     },
+     "r": 70,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Havaya qalx",
+     "obj": "Sübh qaranlığında qalx və vadiyə uç",
+     "radio": "«Qartal», bura «Baza». Kəşfiyyat «Qrad»ları vadinin cənubunda gördü. Vaxt azdır!"
+    },
+    {
+     "id": "zenit",
+     "type": "destroy",
+     "targets": [
+      "zu1",
+      "zu2"
+     ],
+     "manpads": 1,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Zenit çətiri",
+     "obj": "İki ZU-23 qurğusunu məhv et",
+     "radio": "Zenit qurğuları «Qrad»ları örtür — əvvəlcə onları susdur!",
+     "hint": "Zenitlər təpələrdədir. Uzaqdan raketlə vur və təpələrin arxasında gizlən."
+    },
+    {
+     "id": "qrad",
+     "type": "destroy",
+     "targets": [
+      "grad1",
+      "grad2",
+      "grad3"
+     ],
+     "timer": 300,
+     "manpads": 2,
+     "failText": "«Qrad»lar bazanı yaylım atəşinə tutdu. Yenidən cəhd et.",
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "«Qrad» batareyası",
+     "obj": "Kəndin şimalındakı üç «Qrad» qurğusunu məhv et",
+     "radio": "«Qrad»lar yaylım atəşinə hazırlaşır! Vaxt az qalıb!",
+     "hint": "«Qrad»lar vadinin qərb hissəsində, yolun kənarındadır. Hər birinə 1–2 raket kifayətdir."
+    },
+    {
+     "id": "tanklar",
+     "type": "destroy",
+     "targets": [
+      "tank1",
+      "tank2"
+     ],
+     "manpads": 1,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Mühafizə",
+     "obj": "«Qrad»ları qoruyan iki tankı məhv et",
+     "radio": "Tanklar mövqedədir — onları buraxma!"
+    },
+    {
+     "id": "qayit",
+     "hc": "land",
+     "at": {
+      "x": -2.3278,
+      "z": 351
+     },
+     "r": 11,
+     "manpads": 2,
+     "cp": [
+      -2.3278,
+      351,
+      -0.0805
+     ],
+     "title": "Bazaya qayıt",
+     "obj": "Bazaya qayıt və eniş meydançasına en",
+     "radio": "Batareya susdu. Əla iş, «Qartal» — bazaya qayıt.",
+     "hint": "Eniş meydançası bazanın qərb hissəsindədir. Yavaş en."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "drones": 0,
+   "vehicles": [
+    {
+     "key": "grad1",
+     "type": "grad",
+     "x": -31.2412,
+     "z": -246,
+     "yaw": -3.0657,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "grad2",
+     "type": "grad",
+     "x": -36.4757,
+     "z": -232,
+     "yaw": -3.0549,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "grad3",
+     "type": "grad",
+     "x": -30.7224,
+     "z": -218,
+     "yaw": -3.0629,
+     "group": 5,
+     "target": true
+    },
+    {
+     "key": "tank1",
+     "type": "tank",
+     "x": 17.604,
+     "z": -40,
+     "yaw": 3.1314,
+     "group": 3,
+     "target": true
+    },
+    {
+     "key": "tank2",
+     "type": "tank",
+     "x": -31.7476,
+     "z": -205,
+     "yaw": -3.0592,
+     "group": 3,
+     "target": true
+    }
+   ],
+   "tod": [
+    15,
+    15,
+    12,
+    12,
+    6
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · HAVA ƏMƏLİYYATI",
+    "title": "«Qrad»lar susduruldu!",
+    "text": "Sübh çağı zərbə ilə «Qrad» batareyası yaylım atəşinə başlamamış məhv edildi. Baza və vadidəki mövqelərimiz təhlükəsizdir."
+   }
+  }
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "tank1",
+   "type": "tank",
+   "x": 17.604,
+   "z": -40,
+   "yaw": 3.1314,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "tank2",
+   "type": "tank",
+   "x": -31.7476,
+   "z": -205,
+   "yaw": -3.0592,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": -3.6542,
+   "z": -250,
+   "yaw": 0,
+   "group": 3,
+   "target": true,
+   "path": [
+    [
+     -3.6542,
+     -250
+    ],
+    [
+     -8.925,
+     -170
+    ],
+    [
+     -14.5328,
+     -100
+    ],
+    [
+     -8.925,
+     -170
+    ]
+   ]
+  }
+ ],
+ "war": {
+  "craters": 40,
+  "wrecks": 3,
+  "burning": 0.6,
+  "ruinFires": 3,
+  "rubble": 30,
+  "burnt": 0.12,
+  "intensity": 0.6
+ },
+ "backdrop": {
+  "y": 40,
+  "k": 1.9
+ },
+ "world": {
+  "minX": -440,
+  "maxX": 440,
+  "minZ": -440,
+  "maxZ": 440
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -720,
+   "x1": 720,
+   "z0": -720,
+   "z1": 720
+  },
+  "hbounds": {
+   "x0": -470,
+   "x1": 470,
+   "z0": -470,
+   "z1": 470
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#6c7341",
+   "grassB": "#7b7a4a",
+   "grassC": "#5c6a39",
+   "rockSlope": 0.62,
+   "rockA": "#86807a",
+   "rockB": "#66615c"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "baza",
+   "name": "Hava bazası",
+   "x": 13.6722,
+   "z": 335,
+   "r": 60,
+   "h": 14,
+   "text": "İrəli hava bazası: iki eniş meydançası, hospital çadırı və yanacaq çənləri. Bazada yerə enəndə helikopter təmir olunur və sursat doldurulur."
+  },
+  {
+   "id": "kend",
+   "name": "Dağ kəndi",
+   "x": -29.7527,
+   "z": -330,
+   "r": 70,
+   "h": 14,
+   "text": "Dağlıq kəndin xarabalıqları. Burada mühasirədə qalan kəşfiyyat dəstəsi helikopter gözləyir."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": []
+ },
+ "brief": "Ssenari. Murov silsiləsinin dərin vadisində kəşfiyyat dəstəmiz mühasirəyə düşüb, yaralıları var. Quru yolu düşmən texnikası və zenit qurğuları ilə bağlıdır. Mi-35M zərbə helikopteri ilə bazadan qalx, vadi boyu ZU-23 qurğularını və tankları məhv et, kəndin ətrafındakı mövqeləri təmizlə, eniş zonasına en və yaralıları götür. Sonra onları bazanın hospital meydançasına çatdır. Diqqət: düşmənin PZRK-sı var — istilik tələlərini vaxtında at.",
+ "facts": [
+  "Mi-35M — Mi-24 ailəsindən olan zərbə helikopteridir; kabinəsində 8 nəfərə qədər desant və ya yaralı daşıya bilir.",
+  "Mi-35M-in burun qurğusunda iki lüləli 23 mm-lik GŞ-23V topu var; qanadaltı bloklardan 80 mm-lik S-8 idarəolunmayan raketləri atılır.",
+  "Murovdağ silsiləsinin ən yüksək zirvəsi Qamışdağdır (3724 m).",
+  "Kəlbəcər rayonu 25 noyabr 2020-ci ildə, üçtərəfli bəyanata əsasən Azərbaycana qaytarıldı."
+ ],
+ "start": {
+  "x": -2.3278,
+  "z": 351,
+  "yaw": -0.0805
+ },
+ "stages": [
+  {
+   "id": "qalx",
+   "hc": "fly",
+   "title": "Havaya qalx",
+   "obj": "Mühərrik işə düşdü. Havaya qalx və vadiyə doğru uç",
+   "at": {
+    "x": 17.3756,
+    "z": 200
+   },
+   "r": 70,
+   "cp": [
+    -2.3278,
+    351,
+    -0.0805
+   ],
+   "radio": "«Qartal», bura «Baza». Mühərrik hazırdır. Qalxışa icazə verilir — vadiyə doğru uç."
+  },
+  {
+   "id": "zenit",
+   "type": "destroy",
+   "title": "Zenit qurğuları",
+   "obj": "ZU-23 zenit qurğularını məhv et",
+   "targets": [
+    "zu1",
+    "zu2"
+   ],
+   "cp": [
+    -2.3278,
+    351,
+    -0.0805
+   ],
+   "hint": "Zenit qurğuları təpələrdədir. Uzaqdan S-8 raketləri ilə vur — dairəvi nişan raketlərin düşəcəyi yeri göstərir.",
+   "radio": "Vadidə iki ZU-23 qurğusu var — onlar susmasa yaralılara çata bilmərik!"
+  },
+  {
+   "id": "texnika",
+   "type": "destroy",
+   "title": "Zirehli texnika",
+   "obj": "Vadidəki tankları və BTR-i məhv et",
+   "targets": [
+    "tank1",
+    "tank2",
+    "btr1"
+   ],
+   "cp": [
+    -2.3278,
+    351,
+    -0.0805
+   ],
+   "hint": "Tankı bir-iki raket məhv edir. Hücumdan sonra dönüb yenidən yaxınlaş — bir yerdə asılı qalma.",
+   "radio": "Yol boyu tanklar mövqe tutub. Onları raketlərlə vur!"
+  },
+  {
+   "id": "temizle",
+   "title": "Eniş zonası",
+   "obj": "Kəndin ətrafındakı düşmən mövqelərini təmizlə",
+   "group": 4,
+   "zone": [
+    -29.7527,
+    -330
+   ],
+   "cp": [
+    -2.3278,
+    351,
+    0.0402
+   ],
+   "manpads": 1,
+   "hint": "Kəndin qərbində və şimalında mövqelər var. Topla (atəş düyməsi) vur — mərmilər partlayır.",
+   "radio": "«Qartal», bura dəstə! Kəndin kənarındayıq, atəş altındayıq. Mövqeləri təmizlə, sonra en!"
+  },
+  {
+   "id": "yukle",
+   "hc": "load",
+   "title": "Yaralıları götür",
+   "obj": "Yaşıl tüstünün yanına en və yaralıları götür",
+   "at": {
+    "x": 6.2473,
+    "z": -288
+   },
+   "r": 34,
+   "from": {
+    "x": -13.7527,
+    "z": -310
+   },
+   "n": 5,
+   "waves": [
+    [
+     -89.7527,
+     -380
+    ],
+    [
+     40.2473,
+     -370
+    ],
+    [
+     -99.7527,
+     -290
+    ]
+   ],
+   "cp": [
+    6.2473,
+    -288,
+    -3.1299
+   ],
+   "manpads": 1,
+   "hint": "Yaşıl tüstünün yanına yavaş en. Helikopter yerdə dayananda yaralılar özləri minəcək — havaya qalxma!",
+   "radio": "Yaşıl tüstü atdıq! Eniş zonası açıqdır, gözləyirik!"
+  },
+  {
+   "id": "hospital",
+   "hc": "land",
+   "title": "Hospitala çatdır",
+   "obj": "Bazaya qayıt və qırmızı xaçlı meydançaya en",
+   "at": {
+    "x": 37.6722,
+    "z": 331
+   },
+   "r": 11,
+   "cp": [
+    6.2473,
+    -288,
+    -3.1299
+   ],
+   "manpads": 2,
+   "hint": "Qırmızı xaçlı meydança bazanın şərqindədir. Yavaş en — sürət 2 m/s-dən az olmalıdır.",
+   "radio": "Hamı göyərtədədir! Hospital hazırdır — qırmızı xaçlı meydançaya en."
+  }
+ ],
+ "tod": [
+  7,
+  7,
+  7,
+  12,
+  12,
+  12
+ ],
+ "menuTod": 12,
+ "menuCam": {
+  "x": 13.6722,
+  "z": 205,
+  "r": 190,
+  "h": 150,
+  "look": [
+   16.9393,
+   60,
+   0
+  ]
+ },
+ "victory": {
+  "eyebrow": "SSENARİ · HAVA ƏMƏLİYYATI",
+  "title": "Yaralılar xilas edildi!",
+  "text": "Zenit qurğuları və tanklar məhv edildi, eniş zonası təmizləndi. Mi-35M mühasirədəki dəstəni götürüb yaralıları hospitala çatdırdı."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ },
+ "hc": {
+  "B": {
+   "x": 13.6722,
+   "z": 345
+  },
+  "P1": {
+   "x": -2.3278,
+   "z": 351
+  },
+  "P2": {
+   "x": 37.6722,
+   "z": 331
+  },
+  "V": {
+   "x": -29.7527,
+   "z": -330
+  },
+  "LZ": {
+   "x": 6.2473,
+   "z": -288
+  },
+  "FR": {
+   "x": -13.7527,
+   "z": -310
+  },
+  "ZU": [
+   {
+    "k": "zu1",
+    "x": -68.4223,
+    "z": 70,
+    "y": null
+   },
+   {
+    "k": "zu2",
+    "x": 100.5108,
+    "z": -140,
+    "y": null
+   }
+  ],
+  "MP": [
+   [
+    -127.6542,
+    -250
+   ],
+   [
+    116.6053,
+    -280
+   ],
+   [
+    -149.0307,
+    -120
+   ],
+   [
+    166.4362,
+    60
+   ],
+   [
+    -95.5401,
+    180
+   ],
+   [
+    168.282,
+    140
+   ]
+  ]
+ }
+}

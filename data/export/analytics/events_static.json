@@ -1,0 +1,227 @@
+{
+ "note": "Analytics event names the release game sends (__ev / __evOnce in the page source) with the parameter names found at the call site. Runtime examples: events_seen.json. Event names and parameter names must stay identical in Unity (GA4 custom dimensions are registered).",
+ "events": {
+  "ad": [],
+  "ad5": [],
+  "bq_ad_offer": [
+   "ad",
+   "id",
+   "k",
+   "kind",
+   "map",
+   "ready"
+  ],
+  "bq_ad_press": [
+   "kind",
+   "n",
+   "ready"
+  ],
+  "bq_app_open": [
+   "done",
+   "length",
+   "load_s",
+   "q",
+   "rank",
+   "touch",
+   "weak"
+  ],
+  "bq_coin": [
+   "bal",
+   "c",
+   "n",
+   "why"
+  ],
+  "bq_crate": [
+   "c"
+  ],
+  "bq_daily_go": [
+   "k",
+   "m",
+   "map",
+   "mid"
+  ],
+  "bq_daily_open": [
+   "n"
+  ],
+  "bq_daily_win": [
+   "map",
+   "mid"
+  ],
+  "bq_day": [
+   "ad",
+   "adays",
+   "days",
+   "rank",
+   "s",
+   "sess"
+  ],
+  "bq_first": [
+   "k",
+   "step"
+  ],
+  "bq_free_revive": [
+   "__frUsed",
+   "map",
+   "n"
+  ],
+  "bq_gift": [
+   "c",
+   "code"
+  ],
+  "bq_js_error": [
+   "P",
+   "col",
+   "frame",
+   "line",
+   "map",
+   "mode",
+   "msg",
+   "st",
+   "v"
+  ],
+  "bq_kill_share": [
+   "id",
+   "map"
+  ],
+  "bq_killcam": [
+   "id",
+   "map",
+   "mid"
+  ],
+  "bq_leaderboard_open": [
+   "from",
+   "kills",
+   "kt",
+   "missions",
+   "mt"
+  ],
+  "bq_mission_end": [],
+  "bq_mission_start": [],
+  "bq_quality": [
+   "fps",
+   "from",
+   "in_mission",
+   "q",
+   "to"
+  ],
+  "bq_rank_up": [
+   "g",
+   "l1",
+   "rank",
+   "xp"
+  ],
+  "bq_ref_in": [],
+  "bq_ref_open": [],
+  "bq_ref_sent": [],
+  "bq_ref_share": [],
+  "bq_screen": [
+   "from",
+   "map",
+   "secs",
+   "step"
+  ],
+  "bq_session": [
+   "a",
+   "ads",
+   "in_mission",
+   "m",
+   "missions",
+   "secs"
+  ],
+  "bq_shop_buy": [
+   "bal",
+   "c",
+   "item",
+   "k",
+   "p",
+   "price"
+  ],
+  "bq_shop_open": [
+   "c"
+  ],
+  "bq_shop_up": [
+   "c",
+   "i",
+   "item",
+   "k",
+   "lv",
+   "price",
+   "stat"
+  ],
+  "bq_skin_earn": [
+   "k"
+  ],
+  "bq_skin_wear": [
+   "k"
+  ],
+  "bq_sq_down": [
+   "id",
+   "map"
+  ],
+  "bq_sq_lost": [
+   "id",
+   "map"
+  ],
+  "bq_squad_ad": [
+   "map",
+   "n",
+   "selMap"
+  ],
+  "bq_stage": [
+   "diff",
+   "diffKey",
+   "id",
+   "map",
+   "mid",
+   "secs",
+   "si",
+   "stage"
+  ],
+  "bq_streak": [
+   "c",
+   "day"
+  ],
+  "bq_streak_rw": [
+   "id",
+   "k",
+   "map"
+  ],
+  "bq_task": [
+   "c",
+   "id"
+  ],
+  "bq_uni_wear": [
+   "k"
+  ],
+  "bq_use": [
+   "id",
+   "map",
+   "nx",
+   "via",
+   "what"
+  ],
+  "bq_wall_name": [
+   "len",
+   "length"
+  ],
+  "bq_weapons": [],
+  "campaign": [],
+  "d1": [],
+  "d14": [],
+  "d3": [],
+  "d30": [],
+  "d7": [],
+  "death": [],
+  "kill": [],
+  "m10": [],
+  "m3": [],
+  "mission": [],
+  "open": [],
+  "quit": [],
+  "s2": [],
+  "s5": [],
+  "settings": [],
+  "shop": [],
+  "win": []
+ }
+}

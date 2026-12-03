@@ -1,0 +1,878 @@
+{
+ "id": "araz",
+ "name": "Araz vadisi",
+ "special": true,
+ "uav": true,
+ "order": 102,
+ "opTitle": "PUA əməliyyatı",
+ "spSub": "SSENARİ · BAYRAKTAR TB2",
+ "spOcc": "<div><small>PUA</small>Bayraktar TB2</div><div class=\"lib\"><small>Silahlar</small>MAM-L · Harop</div>",
+ "date": "Ssenari",
+ "day": 0,
+ "coords": "39.30°N 47.00°E",
+ "occupied": "—",
+ "liberated": "—",
+ "seed": 2093,
+ "drones": 0,
+ "rpg": 0,
+ "missions": [
+  {
+   "id": "harop",
+   "title": "Harop",
+   "scenario": true,
+   "brief": "Ssenari. Gecə. Düşmən vadinin qərbində S-300 zenit-raket sistemi yerləşdirib — onun radarı bütün hava əməliyyatlarını təhlükə altına qoyur. Haropları konteynerdən buraxıb hədəfə apar: əvvəlcə radarı, sonra iki buraxıcı qurğunu məhv et. Harop hədəfə özü şığıyır, sən isə onu kamera ilə idarə edirsən. Cəmi 5 Harop var.",
+   "start": {
+    "x": 420,
+    "z": 350,
+    "yaw": 1.1653
+   },
+   "stages": [
+    {
+     "id": "uc",
+     "dr": "fly",
+     "at": {
+      "x": -330,
+      "z": 28
+     },
+     "r": 300,
+     "cp": [
+      420,
+      350,
+      0
+     ],
+     "title": "Hədəf ərazisi",
+     "obj": "Haropu qərbdəki S-300 mövqeyinə apar",
+     "radio": "«Səma», birinci Harop buraxıldı. Qərbə uç — mövqe çayın şimalındadır.",
+     "hint": "Ekranı sürüşdürərək və ya sol joystiklə idarə et. İQ kamerasında isti maşınlar ağ görünür."
+    },
+    {
+     "id": "radar",
+     "type": "destroy",
+     "targets": [
+      "sr1"
+     ],
+     "cp": [
+      420,
+      350,
+      0
+     ],
+     "title": "Radar",
+     "obj": "S-300 radarını məhv et",
+     "radio": "Mövqe göründü! Əvvəlcə radar — onsuz buraxıcı qurğular kordur.",
+     "hint": "Nişangahı radara tut və HÜCUM düyməsini bas. Şığıyanda da Haropu idarə edə bilərsən."
+    },
+    {
+     "id": "buraxici",
+     "type": "destroy",
+     "targets": [
+      "sl1",
+      "sl2"
+     ],
+     "cp": [
+      420,
+      350,
+      0
+     ],
+     "title": "Buraxıcı qurğular",
+     "obj": "İki buraxıcı qurğunu məhv et",
+     "radio": "Radar susdu! İndi buraxıcı qurğular."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp2"
+   },
+   "vehicles": [],
+   "dr": {
+    "kind": "harop",
+    "harop": 5,
+    "fuel": 170,
+    "ir": 1,
+    "lp": {
+     "x": 420,
+     "z": 350
+    },
+    "tgt": {
+     "x": -330,
+     "z": 28
+    },
+    "ST": [
+     {
+      "k": "sr1",
+      "t": "s300r",
+      "x": -330,
+      "z": 24,
+      "yaw": 0.3
+     },
+     {
+      "k": "sl1",
+      "t": "s300l",
+      "x": -352,
+      "z": 38,
+      "yaw": 1.3
+     },
+     {
+      "k": "sl2",
+      "t": "s300l",
+      "x": -308,
+      "z": 38,
+      "yaw": -1.1
+     }
+    ]
+   },
+   "tod": [
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · PUA ƏMƏLİYYATI",
+    "title": "S-300 məhv edildi!",
+    "text": "Haroplar gecə S-300 mövqeyini tapdı: radar və hər iki buraxıcı qurğu məhv edildi."
+   }
+  },
+  {
+   "id": "gece",
+   "title": "Gecə ovu",
+   "scenario": true,
+   "brief": "Ssenari. Axşam düşür. Kəşfiyyat qrupumuz çayın yanındakı kənddədir, amma qərbdəki meşəlikdən Qrad qurğusu onları atəşə tutur, qərb yolundan isə zirehli texnika yaxınlaşır. TB2-nin istilik kamerası ilə meşəliyi axtar, Qradı məhv et və qrupa hücum edən kolonu dayandır. Diqqət: ərazidə düşmənin Osa kompleksi də var.",
+   "start": {
+    "x": 322,
+    "z": 312,
+    "yaw": 1.6868
+   },
+   "stages": [
+    {
+     "id": "axtar",
+     "dr": "spot",
+     "at": {
+      "x": -150,
+      "z": 300
+     },
+     "r": 32,
+     "zoom": 1,
+     "hold": 2.5,
+     "cp": [
+      322,
+      312,
+      1.6
+     ],
+     "title": "Meşəlik",
+     "obj": "Meşəliyi İQ kamerası ilə axtar və böyüt",
+     "radio": "«Səma», bura «Kəşfiyyat». Bizi qərbdən atəşə tuturlar — meşəlikdə nəsə var!",
+     "hint": "İQ kamerasında isti maşınlar və insanlar ağ görünür. Kameranı meşəliyə yönəlt və böyüt."
+    },
+    {
+     "id": "grad",
+     "type": "destroy",
+     "targets": [
+      "gr2",
+      "tr3"
+     ],
+     "cp": [
+      322,
+      312,
+      1.6
+     ],
+     "title": "Qrad",
+     "obj": "Qrad qurğusunu və yük maşınını məhv et",
+     "radio": "Görürəm — Qrad meşəliyin içindədir!"
+    },
+    {
+     "id": "kolon",
+     "dr": "intercept",
+     "targets": [
+      "bt2",
+      "bt3",
+      "tk4"
+     ],
+     "end": {
+      "x": 20,
+      "z": 212
+     },
+     "failText": "Düşmən kolonu kəndə çatdı — kəşfiyyat qrupu geri çəkilməli oldu.",
+     "cp": [
+      262,
+      252,
+      1.6
+     ],
+     "title": "Zirehli kolon",
+     "obj": "Kəndə hücum edən kolonu dayandır",
+     "radio": "Qərb yolunda zirehli texnika! Kəndə çatmamış dayandırın!",
+     "hint": "Osa kompleksi işə düşdü — qırmızı dairədən uzaq dur."
+    },
+    {
+     "id": "zenit",
+     "type": "destroy",
+     "targets": [
+      "ad3"
+     ],
+     "cp": [
+      262,
+      252,
+      1.6
+     ],
+     "title": "Osa",
+     "obj": "Osa kompleksini məhv et",
+     "radio": "Kolon dayandırıldı! İndi Osa kompleksi — o qalsa, səhər uçuşları təhlükədədir."
+    }
+   ],
+   "spawns": {
+    "$fn": "sp3"
+   },
+   "vehicles": [
+    {
+     "key": "gr2",
+     "type": "grad",
+     "x": -146,
+     "z": 306,
+     "yaw": -1.2723,
+     "group": 3,
+     "target": true
+    },
+    {
+     "key": "tr3",
+     "type": "truck",
+     "name": "Yük maşını",
+     "x": -160,
+     "z": 294,
+     "yaw": 0.5,
+     "group": 7,
+     "target": true
+    },
+    {
+     "key": "bt2",
+     "type": "btr",
+     "x": -520,
+     "z": 160,
+     "yaw": -1.5,
+     "group": 3,
+     "target": true,
+     "stage": 2,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       -520,
+       160
+      ],
+      [
+       -380,
+       142
+      ],
+      [
+       -200,
+       182
+      ],
+      [
+       -40,
+       194
+      ],
+      [
+       20,
+       212
+      ]
+     ]
+    },
+    {
+     "key": "tk4",
+     "type": "tank",
+     "x": -548,
+     "z": 164,
+     "yaw": -1.5,
+     "group": 3,
+     "target": true,
+     "stage": 2,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       -548,
+       164
+      ],
+      {
+       "$ref": "$.missions[1].vehicles[2].path[0]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[1]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[2]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[3]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[4]"
+      }
+     ]
+    },
+    {
+     "key": "bt3",
+     "type": "btr",
+     "x": -576,
+     "z": 168,
+     "yaw": -1.5,
+     "group": 3,
+     "target": true,
+     "stage": 2,
+     "once": 1,
+     "speed": 5,
+     "path": [
+      [
+       -576,
+       168
+      ],
+      [
+       -548,
+       164
+      ],
+      {
+       "$ref": "$.missions[1].vehicles[2].path[0]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[1]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[2]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[3]"
+      },
+      {
+       "$ref": "$.missions[1].vehicles[2].path[4]"
+      }
+     ]
+    }
+   ],
+   "dr": {
+    "R": 190,
+    "alt": 320,
+    "mam": 4,
+    "ir": 1,
+    "ST": [
+     {
+      "k": "ad3",
+      "t": "osa",
+      "x": -372,
+      "z": 104,
+      "yaw": 1.2,
+      "stage": 2,
+      "range": 340
+     }
+    ]
+   },
+   "tod": [
+    15,
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · PUA ƏMƏLİYYATI",
+    "title": "Kəşfiyyat qrupu xilas edildi!",
+    "text": "TB2 gecə Qradı və zirehli kolonu məhv etdi, Osa kompleksi susduruldu. Kəşfiyyat qrupu kənddə mövqeyini saxladı."
+   }
+  }
+ ],
+ "air": {
+  "drone": false,
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "gn1",
+   "type": "artillery",
+   "x": -136,
+   "z": -124,
+   "yaw": -2.3484,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "gn2",
+   "type": "artillery",
+   "x": -114,
+   "z": -134,
+   "yaw": -2.3484,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "gr1",
+   "type": "grad",
+   "x": -126,
+   "z": -150,
+   "yaw": -2.3484,
+   "group": 3,
+   "target": true
+  },
+  {
+   "key": "tk1",
+   "type": "tank",
+   "x": -68,
+   "z": -500,
+   "yaw": 0.05,
+   "group": 3,
+   "target": true,
+   "stage": 3,
+   "once": 1,
+   "speed": 5.2,
+   "path": [
+    [
+     -68,
+     -500
+    ],
+    [
+     -62,
+     -380
+    ],
+    [
+     -22,
+     -250
+    ],
+    [
+     18,
+     -120
+    ],
+    [
+     58,
+     0
+    ],
+    [
+     118,
+     118
+    ],
+    [
+     196,
+     196
+    ]
+   ]
+  },
+  {
+   "key": "tk2",
+   "type": "tank",
+   "x": -70,
+   "z": -530,
+   "yaw": 0.05,
+   "group": 3,
+   "target": true,
+   "stage": 3,
+   "once": 1,
+   "speed": 5.2,
+   "path": [
+    [
+     -70,
+     -530
+    ],
+    {
+     "$ref": "$.vehicles[3].path[0]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[1]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[2]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[3]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[4]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[5]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[6]"
+    }
+   ]
+  },
+  {
+   "key": "bt1",
+   "type": "btr",
+   "x": -72,
+   "z": -560,
+   "yaw": 0.05,
+   "group": 3,
+   "target": true,
+   "stage": 3,
+   "once": 1,
+   "speed": 5.2,
+   "path": [
+    [
+     -72,
+     -560
+    ],
+    [
+     -70,
+     -530
+    ],
+    {
+     "$ref": "$.vehicles[3].path[0]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[1]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[2]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[3]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[4]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[5]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[6]"
+    }
+   ]
+  },
+  {
+   "key": "tk3",
+   "type": "tank",
+   "x": -74,
+   "z": -590,
+   "yaw": 0.05,
+   "group": 3,
+   "target": true,
+   "stage": 3,
+   "once": 1,
+   "speed": 5.2,
+   "path": [
+    [
+     -74,
+     -590
+    ],
+    [
+     -72,
+     -560
+    ],
+    [
+     -70,
+     -530
+    ],
+    {
+     "$ref": "$.vehicles[3].path[0]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[1]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[2]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[3]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[4]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[5]"
+    },
+    {
+     "$ref": "$.vehicles[3].path[6]"
+    }
+   ]
+  },
+  {
+   "key": "cm1",
+   "type": "btr",
+   "x": -296,
+   "z": -384,
+   "yaw": 0.4,
+   "group": 3,
+   "target": true,
+   "name": "Komanda maşını"
+  },
+  {
+   "key": "tr1",
+   "type": "truck",
+   "name": "Yük maşını",
+   "x": -312,
+   "z": -370,
+   "yaw": 1.2,
+   "group": 6,
+   "target": true
+  },
+  {
+   "key": "tr2",
+   "type": "truck",
+   "name": "Yük maşını",
+   "x": -274,
+   "z": -380,
+   "yaw": -0.3,
+   "group": 6,
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 50,
+  "wrecks": 4,
+  "burning": 0.4,
+  "ruinFires": 2,
+  "rubble": 24,
+  "burnt": 0.1,
+  "intensity": 0.5
+ },
+ "backdrop": {
+  "y": 20,
+  "k": 1.2
+ },
+ "world": {
+  "minX": -500,
+  "maxX": 500,
+  "minZ": -500,
+  "maxZ": 500
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -1000,
+   "x1": 1000,
+   "z0": -1000,
+   "z1": 1000
+  },
+  "hbounds": {
+   "x0": -560,
+   "x1": 560,
+   "z0": -560,
+   "z1": 560
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "height": {
+   "$fn": "height"
+  },
+  "palette": {
+   "grassA": "#7a7d45",
+   "grassB": "#8a844e",
+   "grassC": "#6a7240",
+   "rockSlope": 0.78,
+   "rockA": "#8e8579",
+   "rockB": "#6c655d"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  },
+  "noGrass": {
+   "$fn": "noGrass"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "pim",
+   "name": "İdarəetmə məntəqəsi",
+   "x": 400,
+   "z": 372,
+   "r": 50,
+   "h": 12,
+   "text": "Ssenari: PUA operatorlarının məntəqəsi. TB2-nin kamerasından gələn görüntü burada izlənir, hədəflər lazerlə işarələnir. Yanında Harop buraxıcı qurğuları dayanır."
+  },
+  {
+   "id": "araz",
+   "name": "Araz çayı",
+   "x": 120,
+   "z": 444.7767,
+   "r": 40,
+   "h": 8,
+   "text": "Araz çayı Azərbaycanla İran arasında sərhəd boyunca axır. Vadinin cənub kənarı çay boyunca uzanır."
+  },
+  {
+   "id": "kend",
+   "name": "Ön mövqelər",
+   "x": 262,
+   "z": 252,
+   "r": 50,
+   "h": 12,
+   "text": "Bizim bölmələrin tutduğu kənd. Düşmənin müşahidə məntəqəsi şimaldakı təpədədir."
+  }
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": []
+ },
+ "brief": "Ssenari. Araz vadisində hücum hazırlanır, amma düşmənin zenit-raket kompleksləri, top batareyası və şimaldan gələn tank kolonu yolu bağlayır. Bayraktar TB2 ilə vadinin üzərində orbitə gir: əvvəlcə müşahidə məntəqəsini tap, sonra Osa komplekslərini qırmızı dairələrin xaricindən vur, top batareyasını susdur, tank kolonunu ön mövqelərə çatmamış dayandır və komanda məntəqəsini məhv et. TB2 4 MAM-L daşıyır; bitəndə yenidən silahlanma başlayır.",
+ "facts": [
+  "Bayraktar TB2 zərbə PUA-sıdır: qanad açıqlığı 12 m, maksimal uçuş çəkisi 700 kq, faydalı yükü 150 kq-dır.",
+  "TB2 lazerlə idarə olunan MAM-L və MAM-C kiçik ölçülü sursatlarını daşıyır.",
+  "IAI Harop patrul edən sursatdır: konteynerdən buraxılır, döyüş hissəsi 16 kq-dır, hədəfi operator kamera vasitəsilə seçir.",
+  "Araz çayı Azərbaycanla İran arasında sərhəd boyunca axır."
+ ],
+ "start": {
+  "x": 380,
+  "z": 330,
+  "yaw": 0.8162
+ },
+ "stages": [
+  {
+   "id": "kesfiyyat",
+   "dr": "spot",
+   "at": {
+    "x": 112,
+    "z": 78
+   },
+   "r": 26,
+   "zoom": 1,
+   "hold": 2.5,
+   "cp": [
+    380,
+    330,
+    0
+   ],
+   "title": "Kəşfiyyat",
+   "obj": "Kameranı təpədəki müşahidə məntəqəsinə yönəlt və böyüt",
+   "radio": "«Səma», bura «Qərargah». TB2 vadinin üzərindədir. Təpədəki düşmən müşahidə məntəqəsini tap.",
+   "hint": "Ekranı sürüşdürərək kameranı yönəlt və ×3 böyütməyə keç. Sarı dairə hədəfin yerini göstərir."
+  },
+  {
+   "id": "zenit",
+   "type": "destroy",
+   "targets": [
+    "ad1",
+    "ad2"
+   ],
+   "cp": [
+    380,
+    330,
+    0
+   ],
+   "title": "Zenit-raket kompleksləri",
+   "obj": "İki Osa kompleksini məhv et",
+   "radio": "Müşahidə məntəqəsi təsdiqləndi. Vadidə iki Osa zenit-raket kompleksi var — onlar susmasa, vadiyə girə bilmərik.",
+   "hint": "Qırmızı dairə kompleksin təsir zonasıdır. Dairənin xaricindən vur: nişangahı hədəfə tut, kilidlə və MAM-L at. Radar kilidi xəbərdarlığı görünsə, orbiti dərhal uzaqlaşdır."
+  },
+  {
+   "id": "batareya",
+   "type": "destroy",
+   "targets": [
+    "gn1",
+    "gn2",
+    "gr1"
+   ],
+   "cp": [
+    200,
+    120,
+    0
+   ],
+   "title": "Top batareyası",
+   "obj": "Topları və Qrad qurğusunu məhv et",
+   "radio": "Hava təmizdir! Düşmən batareyası bizim mövqeləri atəşə tutur — onu susdur.",
+   "hint": "Bomba yolda olanda nişangahı hədəfdə saxla — MAM-L lazerin göstərdiyi yerə düşür."
+  },
+  {
+   "id": "kolon",
+   "dr": "intercept",
+   "targets": [
+    "tk1",
+    "tk2",
+    "bt1",
+    "tk3"
+   ],
+   "end": {
+    "x": 196,
+    "z": 196
+   },
+   "failText": "Tank kolonu ön mövqelərə çatdı.",
+   "cp": [
+    200,
+    120,
+    0
+   ],
+   "title": "Tank kolonu",
+   "obj": "Kolonu ön mövqelərə çatmamış dayandır",
+   "radio": "Diqqət! Şimal yolu ilə tank kolonu gəlir. Onları ön mövqelərə buraxma!",
+   "hint": "Hərəkət edən hədəfi kilidlə — MAM-L onu özü izləyəcək. Sursat bitsə, yenidən silahlanma 30 saniyə çəkir."
+  },
+  {
+   "id": "qerargah",
+   "type": "destroy",
+   "targets": [
+    "dep1",
+    "cm1",
+    "tr1",
+    "tr2"
+   ],
+   "cp": [
+    -60,
+    -120,
+    0
+   ],
+   "title": "Komanda məntəqəsi",
+   "obj": "Sursat anbarını, komanda maşınını və yük maşınlarını məhv et",
+   "radio": "Kolon dayandırıldı! Kəşfiyyat düşmənin komanda məntəqəsini tapdı — şimal-qərbdədir."
+  }
+ ],
+ "tod": [
+  6,
+  7,
+  7,
+  8,
+  10
+ ],
+ "menuTod": 7,
+ "menuCam": {
+  "x": 280,
+  "z": 332,
+  "r": 220,
+  "h": 120,
+  "look": [
+   60,
+   10,
+   80
+  ]
+ },
+ "victory": {
+  "eyebrow": "SSENARİ · PUA ƏMƏLİYYATI",
+  "title": "Vadi açıqdır!",
+  "text": "TB2 zenit-raket komplekslərini, top batareyasını və tank kolonunu məhv etdi, komanda məntəqəsi susduruldu. Quru qoşunları hücuma keçə bilər."
+ },
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "spawns"
+ },
+ "dr": {
+  "R": 200,
+  "alt": 340,
+  "mam": 4,
+  "ST": [
+   {
+    "k": "ad1",
+    "t": "osa",
+    "x": -60,
+    "z": -40,
+    "yaw": 2.2,
+    "stage": 1,
+    "range": 360
+   },
+   {
+    "k": "ad2",
+    "t": "osa",
+    "x": -262,
+    "z": -186,
+    "yaw": 0.6,
+    "stage": 1,
+    "range": 360
+   },
+   {
+    "k": "dep1",
+    "t": "depot",
+    "x": -310,
+    "z": -400,
+    "yaw": 0.2
+   }
+  ]
+ }
+}

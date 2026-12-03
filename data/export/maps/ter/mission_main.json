@@ -1,0 +1,593 @@
+{
+ "mapId": "ter",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 7,
+ "rain": 0,
+ "start": {
+  "x": -70,
+  "z": 300,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "kecid",
+   "type": "reach",
+   "at": {
+    "x": -118,
+    "z": -42.139
+   },
+   "r": 20,
+   "cp": [
+    -110,
+    -44.1926,
+    4.7124
+   ],
+   "title": "Çayı keç",
+   "obj": "Çayı üzərək keç və şimal sahilinə çıx",
+   "radio": "«Şahin», bura «Qərargah». Körpü partladılıb — çayı üzərək keç. Keçid məntəqəsi görməsin deyə qərbdən keç.",
+   "hint": "BTR-82A üzə bilir: çaya gir, suda yavaş gedir. Sahildən çıxanda dayanma."
+  },
+  {
+   "id": "menteqe",
+   "group": 1,
+   "zone": [
+    20,
+    -22
+   ],
+   "targets": [
+    "btr1"
+   ],
+   "cp": [
+    40,
+    -46,
+    5.4978
+   ],
+   "title": "Keçid məntəqəsi",
+   "obj": "Körpünün şimal ucundakı məntəqəni təmizlə və BTR-i məhv et",
+   "radio": "Şimal sahilindəyik. Keçid məntəqəsi şərqdədir: səngərlər və BTR. Diqqətli ol!",
+   "hint": "Piyadaya qarşı OFZ və PKTM, BTR-ə qarşı BT mərmisi işlət. Atəşi basılı saxla — top növbə ilə vurur."
+  },
+  {
+   "id": "desant",
+   "bt": "drop",
+   "at": {
+    "x": 118,
+    "z": -112
+   },
+   "r": 14,
+   "post": {
+    "x": 150,
+    "z": -172
+   },
+   "pts": [
+    [
+     139.5264,
+     -147.6635
+    ],
+    [
+     134.7397,
+     -144.0458
+    ],
+    [
+     129.2133,
+     -146.3823
+    ],
+    [
+     128.4736,
+     -152.3365
+    ],
+    [
+     133.2603,
+     -155.9542
+    ],
+    [
+     138.7867,
+     -153.6177
+    ]
+   ],
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Desant",
+   "obj": "Desantı təpənin ətəyinə çatdır",
+   "radio": "Məntəqə susduruldu. İndi desantı təpənin ətəyinə apar — postu onlar alacaq.",
+   "hint": "Sarı tüstü ilə işarələnmiş yerdə dayan — dəstə BTR-dən düşəcək."
+  },
+  {
+   "id": "tepe",
+   "group": 2,
+   "zone": [
+    150,
+    -172
+   ],
+   "targets": [
+    "at1"
+   ],
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Müşahidə postu",
+   "obj": "Desanta təpədəki postu almağa kömək et",
+   "radio": "Desant hücuma keçdi! Onları topla dəstəklə — əvvəlcə pulemyotu və qumbaraatanları susdur.",
+   "hint": "Bütün dəstə yaralansa, tapşırıq uğursuz olacaq. Təpədə tankəleyhinə raket də var — tüstüdən istifadə et."
+  },
+  {
+   "id": "geri",
+   "bt": "board",
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Dəstəni götür",
+   "obj": "Dəstəyə yaxınlaş və dayan — desant BTR-ə minsin",
+   "radio": "Post alındı! Dəstəni götür — əks-hücum gözlənilir."
+  },
+  {
+   "id": "eks",
+   "type": "destroy",
+   "targets": [
+    "ca1",
+    "ca2",
+    "ca3"
+   ],
+   "group": 4,
+   "cp": [
+    112,
+    -98,
+    5.4978
+   ],
+   "title": "Əks-hücum",
+   "obj": "Şimaldan gələn BTR-ləri və yük maşınını məhv et",
+   "radio": "Düşmən əks-hücuma keçir! Şimaldan iki BTR və desantlı yük maşını gəlir.",
+   "hint": "BTR-ləri BT mərmisi ilə yandan vur. Onların desantını OFZ ilə dağıt."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -118,
+   "z": -42.139
+  },
+  {
+   "x": 20,
+   "z": -22
+  },
+  {
+   "x": 118,
+   "z": -112
+  },
+  {
+   "x": 150,
+   "z": -172
+  },
+  null,
+  {
+   "x": 24,
+   "z": -316
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · BTR ƏMƏLİYYATI",
+  "title": "Çay keçildi!",
+  "text": "BTR-82A çayı üzərək keçdi və keçid məntəqəsini susdurdu, desant müşahidə postunu aldı, düşmənin əks-hücumu dəf edildi."
+ },
+ "units": [
+  {
+   "group": 6,
+   "total": 3,
+   "cx": -112,
+   "cz": -39.1033,
+   "r": 16.2047,
+   "spawned": false,
+   "list": [
+    {
+     "group": 6,
+     "x": -112,
+     "z": -36.2098,
+     "yaw": 3.1416
+    },
+    {
+     "group": 6,
+     "x": -96,
+     "z": -39.429,
+     "yaw": 3.1416,
+     "at": 1
+    },
+    {
+     "group": 6,
+     "x": -128,
+     "z": -41.6711,
+     "yaw": 3.1416
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 1,
+   "total": 10,
+   "cx": 21.5618,
+   "cz": -14.9956,
+   "r": 39.6506,
+   "spawned": false,
+   "list": [
+    {
+     "group": 1,
+     "x": 4.7692,
+     "z": -11.346,
+     "yaw": 3.0485
+    },
+    {
+     "group": 1,
+     "x": -1.2681,
+     "z": -11.8114,
+     "yaw": 3.1008,
+     "role": "mg"
+    },
+    {
+     "group": 1,
+     "x": -10.1826,
+     "z": -10.1971,
+     "yaw": -3.105
+    },
+    {
+     "group": 1,
+     "x": -17.4403,
+     "z": -7.8532,
+     "yaw": -3.0397
+    },
+    {
+     "group": 1,
+     "x": 56.783,
+     "z": -14.1622,
+     "yaw": 3.0674
+    },
+    {
+     "group": 1,
+     "x": 52.2554,
+     "z": -16.5739,
+     "yaw": 3.1063
+    },
+    {
+     "group": 1,
+     "x": 44.179,
+     "z": -11.7432,
+     "yaw": -3.1086
+    },
+    {
+     "group": 1,
+     "x": 38.5219,
+     "z": -8.2688,
+     "yaw": -3.0574
+    },
+    {
+     "group": 1,
+     "x": 14,
+     "z": -22,
+     "yaw": 3.1416,
+     "at": 1
+    },
+    {
+     "group": 1,
+     "x": 34,
+     "z": -36,
+     "yaw": 3.1416
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 2,
+   "total": 12,
+   "cx": 142.1545,
+   "cz": -159.9557,
+   "r": 25.2496,
+   "spawned": false,
+   "list": [
+    {
+     "group": 2,
+     "x": 138.2243,
+     "z": -152.3865,
+     "yaw": 2.6012,
+     "role": "mg"
+    },
+    {
+     "group": 2,
+     "x": 133.1157,
+     "z": -151.9723,
+     "yaw": 2.6377
+    },
+    {
+     "group": 2,
+     "x": 129.9522,
+     "z": -162.2253,
+     "yaw": 2.7011
+    },
+    {
+     "group": 2,
+     "x": 125.8431,
+     "z": -165.4785,
+     "yaw": 2.7426
+    },
+    {
+     "group": 2,
+     "x": 163.1131,
+     "z": -145.8747,
+     "yaw": 2.9309
+    },
+    {
+     "group": 2,
+     "x": 156.0732,
+     "z": -148.0585,
+     "yaw": 2.9871
+    },
+    {
+     "group": 2,
+     "x": 149.8621,
+     "z": -147.603,
+     "yaw": 3.0393
+    },
+    {
+     "group": 2,
+     "x": 144,
+     "z": -168,
+     "yaw": 2.7069,
+     "role": "mg"
+    },
+    {
+     "group": 2,
+     "x": 154,
+     "z": -164,
+     "yaw": 2.536
+    },
+    {
+     "group": 2,
+     "x": 140,
+     "z": -178,
+     "yaw": 2.8198,
+     "at": 1
+    },
+    {
+     "group": 2,
+     "x": 137.6697,
+     "z": -167.8697,
+     "yaw": 2.6516
+    },
+    {
+     "group": 2,
+     "x": 134,
+     "z": -168,
+     "yaw": 2.6516
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [],
+ "items": [],
+ "flags": [],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -70,
+  "z": 300,
+  "yaw": 0
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [],
+ "lootMarks": [],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.6,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "btr1",
+  "ca1",
+  "ca2",
+  "ca3",
+  "at1"
+ ],
+ "vehicles": [
+  {
+   "id": "v27",
+   "type": "btr",
+   "group": 1,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 36,
+    "y": 1.5182,
+    "z": -42
+   },
+   "yaw": 3.141592653589793,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.2499335684244897,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 8.288444410273222,
+   "adjust": 0,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 0
+  },
+  {
+   "id": "v28",
+   "type": "btr",
+   "group": 4,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 24,
+    "y": 10.7592,
+    "z": -316
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.0167358738294547,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 3,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 5,
+   "salvoT": 9.247261279464404,
+   "adjust": 0
+  },
+  {
+   "id": "v29",
+   "type": "btr",
+   "group": 4,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 64,
+    "y": 15.9469,
+    "z": -318
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.3971002019641063,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 3,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 5,
+   "salvoT": 10.737070191951984,
+   "adjust": 0
+  },
+  {
+   "id": "v30",
+   "type": "truck",
+   "group": 4,
+   "name": "Yük maşını",
+   "maxHp": 500,
+   "hp": 500,
+   "pos": {
+    "x": 2,
+    "y": 8.4456,
+    "z": -312
+   },
+   "yaw": 0,
+   "tYaw": 0,
+   "once": true,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.239315158426077,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 4,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 5,
+   "salvoT": 15.738719550098395,
+   "adjust": 0,
+   "engine": null
+  }
+ ],
+ "air": [],
+ "squad": null,
+ "player": {
+  "pos": {
+   "x": -70,
+   "y": 10.738,
+   "z": 300
+  },
+  "yaw": 0,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

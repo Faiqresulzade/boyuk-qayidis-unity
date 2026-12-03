@@ -1,0 +1,415 @@
+{
+ "mapId": "suqovusan",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 8,
+ "rain": 0,
+ "start": {
+  "x": 40,
+  "z": -48,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    40,
+    -48
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 40,
+   "z": -48
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 43.8,
+   "z": -49.5,
+   "y": 23.4855,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 43.175,
+    "minY": 23.1855,
+    "minZ": -49.875,
+    "maxX": 44.425,
+    "maxY": 24.1455,
+    "maxZ": -49.125,
+    "cover": "low",
+    "id": 619,
+    "stamp": 3396352,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 34.5425,
+   "z": 0.9988,
+   "y": 17.0549,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 33.9175,
+    "minY": 16.7549,
+    "minZ": 0.6238,
+    "maxX": 35.1675,
+    "maxY": 17.7149,
+    "maxZ": 1.3738,
+    "cover": "low",
+    "id": 620,
+    "stamp": 3305980,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 24.1042,
+   "z": -60.1678,
+   "y": 24.1903,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 23.4792,
+    "minY": 23.8903,
+    "minZ": -60.5428,
+    "maxX": 24.7292,
+    "maxY": 24.8503,
+    "maxZ": -59.7928,
+    "cover": "low",
+    "id": 621,
+    "stamp": 3252003,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 45.8929,
+   "z": -46.113,
+   "y": 23.3693,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": 45.2679,
+    "minY": 23.0693,
+    "minZ": -46.488,
+    "maxX": 46.5179,
+    "maxY": 24.0293,
+    "maxZ": -45.738,
+    "cover": "low",
+    "id": 622,
+    "stamp": 3396460,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 130,
+   "y": 37.3626,
+   "z": 150,
+   "text": "29 sentyabr 2020-ci ildə kənddən çıxan düşmən kolonu və artilleriya batareyası məhv edildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 20,
+   "y": 41.2711,
+   "z": 110,
+   "text": "2 oktyabrda Madagiz ətrafındakı hakim yüksəkliklər azad edildi; 3 oktyabrda kənddə bayrağımız qaldırıldı.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -60,
+   "y": 20.9545,
+   "z": -30,
+   "text": "Suqovuşan su anbarı Tərtərçay üzərindədir; həcmi 5,86 milyon kubmetrdir.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": 110,
+   "y": 28.7133,
+   "z": -60,
+   "text": "Müqəddəs Yelisey monastırı (V əsr, Qafqaz Albaniyası) Suqovuşandan təxminən 5 km qərbdə, Tərtərçayın sahilindədir.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -10,
+   "y": 21.6272,
+   "z": -40,
+   "text": "3 oktyabr 2021-ci ildə — azadlığın ildönümündə Suqovuşanda Azərbaycan bayrağı qaldırıldı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 9.0181,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 43.6929,
+  "z": -44.713,
+  "yaw": -1.5125
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 41.972802879553214,
+   "z": -46.94573198113251
+  },
+  {
+   "name": "Elvin",
+   "x": 40.45020919787486,
+   "z": -41.91926342686984
+  },
+  {
+   "name": "Ramil",
+   "x": 38.30208731130262,
+   "z": -44.3982899213691
+  },
+  {
+   "name": "Tural",
+   "x": 37.29364862868221,
+   "z": -47.945549627592314
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 43.6929,
+   "y": 23.2927,
+   "z": -44.713
+  },
+  "yaw": -1.5124859733108436,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

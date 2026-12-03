@@ -1,0 +1,420 @@
+{
+ "mapId": "hadrut",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 8,
+ "rain": 0,
+ "start": {
+  "x": -12,
+  "z": -45,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    -12,
+    -45
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -12,
+   "z": -45
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -8.2,
+   "z": -46.5,
+   "y": 34.0036,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -8.825,
+    "minY": 33.7036,
+    "minZ": -46.875,
+    "maxX": -7.575,
+    "maxY": 34.6636,
+    "maxZ": -46.125,
+    "cover": "low",
+    "id": 1007,
+    "stamp": 5262861,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -32.887,
+   "z": 49.9093,
+   "y": 29.3096,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "laser"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -33.512,
+    "minY": 29.0096,
+    "minZ": 49.5343,
+    "maxX": -32.262,
+    "maxY": 29.9696,
+    "maxZ": 50.2843,
+    "cover": "low",
+    "id": 1008,
+    "stamp": 5194349,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -17.5186,
+   "z": -62.3925,
+   "y": 34.2675,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "helmet",
+     "lv": 2
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -18.1436,
+    "minY": 33.9675,
+    "minZ": -62.7675,
+    "maxX": -16.8936,
+    "maxY": 34.9275,
+    "maxZ": -62.0175,
+    "cover": "low",
+    "id": 1009,
+    "stamp": 5262841,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -6.8,
+   "z": -43.4,
+   "y": 33.9447,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -7.425,
+    "minY": 33.6447,
+    "minZ": -43.775,
+    "maxX": -6.175,
+    "maxY": 34.6047,
+    "maxZ": -43.025,
+    "cover": "low",
+    "id": 1010,
+    "stamp": 5262841,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -70,
+   "y": 62.1,
+   "z": 128,
+   "text": "Hadrut müharibənin 13-cü günündə — 9 oktyabr 2020-ci ildə azad edildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 30,
+   "y": 29.2145,
+   "z": 60,
+   "text": "Azıx mağarası 1960-cı ildə aşkarlanıb.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 40,
+   "y": 32.3634,
+   "z": 5,
+   "text": "1968-ci ildə Azıx mağarasında qədim insanın çənə sümüyü tapıldı; elmdə «azıxantrop» adlanır.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -40,
+   "y": 32.5559,
+   "z": -20,
+   "text": "Azıx mağarasının ən aşağı təbəqələrinin yaşı alimlərin hesablamalarına görə 700 min ildən çoxdur.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 17.75,
+   "y": 35.5745,
+   "z": -95,
+   "text": "Hadrut uğrunda döyüşlər dağlıq ərazidə gedirdi; bölmələr meşəli yamaclarla irəliləyirdi.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 4.0342,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -9,
+  "z": -42,
+  "yaw": -1.5096
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -9.931551045853412,
+   "z": -44.22440630337392
+  },
+  {
+   "name": "Elvin",
+   "x": -12.234759349595041,
+   "z": -39.19708509758012
+  },
+  {
+   "name": "Ramil",
+   "x": -14.38990758125219,
+   "z": -41.670005658290684
+  },
+  {
+   "name": "Tural",
+   "x": -11.691195612201746,
+   "z": -41.93905500566165
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -9,
+   "y": 33.9261,
+   "z": -42
+  },
+  "yaw": -1.5096481641455954,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

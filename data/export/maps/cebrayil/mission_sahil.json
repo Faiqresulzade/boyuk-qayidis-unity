@@ -1,0 +1,876 @@
+{
+ "mapId": "cebrayil",
+ "mid": "sahil",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 10,
+ "rain": 0,
+ "start": {
+  "x": -146,
+  "z": 96,
+  "yaw": -1.7437
+ },
+ "stages": [
+  {
+   "id": "sahil",
+   "title": "Körpünün başı",
+   "obj": "Araz sahilindəki düşmən postunu təmizlə",
+   "group": 1,
+   "zone": [
+    -20,
+    117.8864
+   ],
+   "flagAt": [
+    -26,
+    111.8864
+   ],
+   "cp": [
+    -30,
+    101.8864,
+    0
+   ],
+   "hint": "Tuqay meşəsinin içi ilə yaxınlaş — açıq sahədə pulemyot səni tez görər.",
+   "radio": "Körpünün başını götürün — o, Araz boyunca yolun açarıdır."
+  },
+  {
+   "id": "saxla",
+   "title": "Körpünü saxla",
+   "obj": "Körpünün başını saxla",
+   "type": "hold",
+   "group": 10,
+   "zone": [
+    -20,
+    119.8864
+   ],
+   "r": 24,
+   "time": 100,
+   "cp": [
+    -26,
+    113.8864,
+    0
+   ],
+   "waves": {
+    "from": [
+     {
+      "x": -20,
+      "z": 48,
+      "spread": 8
+     },
+     {
+      "x": 62,
+      "z": 98,
+      "spread": 8
+     },
+     {
+      "x": -104,
+      "z": 66,
+      "spread": 8
+     }
+    ],
+    "n": [
+     3,
+     4,
+     5,
+     5
+    ],
+    "every": 22,
+    "mg": true
+   },
+   "holdObj": "Körpünün başını saxla",
+   "holdBanner": "KÖRPÜNÜ SAXLA",
+   "heldBanner": "ƏKS-HÜCUM DƏF EDİLDİ",
+   "holdHint": "Düşmən körpünü geri almağa çalışacaq — üç tərəfdən. Torbaların arxasında qal."
+  },
+  {
+   "id": "zireh",
+   "title": "Zirehli texnika",
+   "obj": "Körpüyə doğru gələn iki BTR-i məhv et",
+   "type": "destroy",
+   "targets": [
+    "btr1",
+    "btr2"
+   ],
+   "timer": 200,
+   "drone": 1,
+   "cp": [
+    -26,
+    113.8864,
+    3.1416
+   ],
+   "hint": "BTR desant düşürəcək. Qumbaraatanla (3) vur və ya PUA zərbəsi çağır (B).",
+   "radio": "Şəhər tərəfdən iki BTR körpüyə gəlir! Onları körpüyə buraxma.",
+   "failText": "BTR-lər körpünü keçdi. Yenidən cəhd et."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -20,
+   "z": 117.8864
+  },
+  {
+   "x": -20,
+   "z": 119.8864
+  },
+  {
+   "x": -25,
+   "z": -30
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · CƏBRAYIL",
+  "title": "Körpünün başı saxlanıldı!",
+  "text": "Əks-hücumlar dəf edildi, zirehli texnika məhv edildi — Araz boyunca yol açıqdır."
+ },
+ "units": [
+  {
+   "group": 1,
+   "total": 7,
+   "cx": -19.0379,
+   "cz": 118.9418,
+   "r": 21.9496,
+   "spawned": true,
+   "list": [
+    {
+     "group": 1,
+     "x": -29.4373,
+     "z": 118.5878,
+     "yaw": 1.4933,
+     "role": "mg"
+    },
+    {
+     "group": 1,
+     "x": -22.5091,
+     "z": 118.2089,
+     "yaw": 1.501
+    },
+    {
+     "group": 1,
+     "x": -15.4122,
+     "z": 118.337,
+     "yaw": 1.504
+    },
+    {
+     "group": 1,
+     "x": -10.9065,
+     "z": 117.8,
+     "yaw": 1.5159
+    },
+    {
+     "group": 1,
+     "x": -19,
+     "z": 133.8864,
+     "yaw": 1.284
+    },
+    {
+     "group": 1,
+     "x": -38,
+     "z": 107.8864,
+     "patrol": [
+      [
+       -38,
+       107.8864
+      ],
+      [
+       10,
+       107.8864
+      ]
+     ]
+    },
+    {
+     "group": 1,
+     "x": 2,
+     "z": 117.8864,
+     "yaw": 1.3972
+    }
+   ],
+   "reserve": [
+    {
+     "$ref": "$[0].list[6]"
+    }
+   ]
+  }
+ ],
+ "enemies": [
+  {
+   "id": 78,
+   "group": 1,
+   "role": "mg",
+   "role2": "hold",
+   "at": 0,
+   "static": true,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -29.4373,
+    "z": 118.5878,
+    "yaw": 1.4933
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.5752,
+    "react": 0.9756,
+    "patience": 0.9675
+   },
+   "pos": {
+    "x": -29.4373,
+    "y": 8.0079,
+    "z": 118.5878
+   },
+   "yaw": 0.9575,
+   "health": 130,
+   "grenades": 0,
+   "mag": 80,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 79,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -22.5091,
+    "z": 118.2089,
+    "yaw": 1.501
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.662,
+    "react": 1.0262,
+    "patience": 1.0164
+   },
+   "pos": {
+    "x": -22.5091,
+    "y": 10.0312,
+    "z": 118.2089
+   },
+   "yaw": 2.2907,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 80,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -15.4122,
+    "z": 118.337,
+    "yaw": 1.504
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.8026,
+    "react": 0.8868,
+    "patience": 1.1911
+   },
+   "pos": {
+    "x": -15.4122,
+    "y": 9.8563,
+    "z": 118.337
+   },
+   "yaw": 1.3222,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 81,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -10.9065,
+    "z": 117.8,
+    "yaw": 1.5159
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.4866,
+    "react": 0.9176,
+    "patience": 1.177
+   },
+   "pos": {
+    "x": -10.9065,
+    "y": 9.3462,
+    "z": 117.8
+   },
+   "yaw": 2.2805,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 82,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -19,
+    "z": 133.8864,
+    "yaw": 1.284
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.3984,
+    "react": 1.0307,
+    "patience": 1.2931
+   },
+   "pos": {
+    "x": -19,
+    "y": 12.9465,
+    "z": 133.8864
+   },
+   "yaw": 1.9608,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 83,
+   "group": 1,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -38,
+    "z": 107.8864,
+    "yaw": 0
+   },
+   "patrol": [
+    [
+     -38,
+     107.8864
+    ],
+    [
+     10,
+     107.8864
+    ]
+   ],
+   "wave": false,
+   "pers": {
+    "aggr": 0.5277,
+    "react": 1.0357,
+    "patience": 0.7525
+   },
+   "pos": {
+    "x": -38,
+    "y": 11.2777,
+    "z": 107.8864
+   },
+   "yaw": 0.4636,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "patrol",
+   "allyAtk": false
+  }
+ ],
+ "crates": [
+  {
+   "x": -145.176,
+   "z": 100.0014,
+   "y": 17.145,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -145.801,
+    "minY": 16.845,
+    "minZ": 99.6264,
+    "maxX": -144.551,
+    "maxY": 17.805,
+    "maxZ": 100.3764,
+    "cover": "low",
+    "id": 1219,
+    "stamp": 4003932,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 39.8517,
+   "z": -3.454,
+   "y": 23.0455,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 39.2267,
+    "minY": 22.7455,
+    "minZ": -3.829,
+    "maxX": 40.4767,
+    "maxY": 23.7055,
+    "maxZ": -3.079,
+    "cover": "low",
+    "id": 1220,
+    "stamp": 3888206,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -86.0646,
+   "z": -39.5832,
+   "y": 20.8658,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "pack",
+     "lv": 2
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -86.6896,
+    "minY": 20.5658,
+    "minZ": -39.9582,
+    "maxX": -85.4396,
+    "maxY": 21.5258,
+    "maxZ": -39.2082,
+    "cover": "low",
+    "id": 1221,
+    "stamp": 3871769,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -58.2004,
+   "z": -22.8371,
+   "y": 22.1541,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -58.8254,
+    "minY": 21.8541,
+    "minZ": -23.2121,
+    "maxX": -57.5754,
+    "maxY": 22.8141,
+    "maxZ": -22.4621,
+    "cover": "low",
+    "id": 1222,
+    "stamp": 3873848,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 118,
+   "y": 25.7208,
+   "z": 4,
+   "text": "44 günlük Vətən müharibəsi 27 sentyabr 2020-ci ildə başladı. Bu gün Azərbaycanda Anım Günü kimi qeyd olunur.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 78,
+   "y": 25.4404,
+   "z": -60,
+   "text": "Cəbrayıl 1993-cü ildən 2020-ci ilə qədər — 27 ildən çox işğal altında qaldı; şəhər boş və dağıdılmış vəziyyətdə idi.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -90,
+   "y": 20.2701,
+   "z": -62,
+   "text": "İşğal illərində şəhərin tarix muzeyi talan edildi, yaşayış binaları, məktəblər və mədəniyyət ocaqları dağıdıldı.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -130,
+   "y": 20.1023,
+   "z": 70,
+   "text": "Xudafərin körpülərindən biri 15, digəri 11 aşırımlıdır. Qaynaqlarda ilk dəfə XIV əsrdə xatırlanır.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 20,
+   "y": 22.8086,
+   "z": 60,
+   "text": "Azadlıqdan sonra şəhər yeni baş plan əsasında yenidən qurulur; 2024-cü ilin sentyabrında Cəbrayıla ilk sakinlər qayıtdı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 4.5024,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -146,
+  "z": 96,
+  "yaw": -1.7437
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "btr1",
+  "btr2"
+ ],
+ "vehicles": [
+  {
+   "id": "v14",
+   "type": "btr",
+   "group": 11,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": -25,
+    "y": 22.128,
+    "z": -30
+   },
+   "yaw": 3.141592653589793,
+   "tYaw": 0,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.486897150270779,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 3,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 2,
+   "salvoT": 12.451167654503587,
+   "adjust": 0
+  },
+  {
+   "id": "v15",
+   "type": "btr",
+   "group": 11,
+   "name": "BTR",
+   "maxHp": 1500,
+   "hp": 1500,
+   "pos": {
+    "x": 100,
+    "y": 24.5764,
+    "z": 30
+   },
+   "yaw": 2.356194490192345,
+   "tYaw": 0,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.5424064190258147,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 2,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": false,
+   "dormant": true,
+   "wakeAt": 2,
+   "salvoT": 9.352100043828083,
+   "adjust": 0
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -148.34546850200286,
+   "z": 93.15416488423652
+  },
+  {
+   "name": "Elvin",
+   "x": -149.79653168190862,
+   "z": 97.9764481243544
+  },
+  {
+   "name": "Ramil",
+   "x": -151.3195225625425,
+   "z": 95.07119447320687
+  },
+  {
+   "name": "Tural",
+   "x": -151.4883962946867,
+   "z": 91.38724527939438
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -146,
+   "y": 18.8302,
+   "z": 96
+  },
+  "yaw": -1.7436569335820415,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

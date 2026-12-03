@@ -1,0 +1,817 @@
+{
+ "mapId": "r8",
+ "mid": "s1mina",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 6,
+ "rain": 0,
+ "start": {
+  "x": -77.6665,
+  "z": -215,
+  "yaw": -3.1416
+ },
+ "stages": [
+  {
+   "id": "zolaq1",
+   "xt": "demine",
+   "type": "minefield",
+   "title": "Zolaq 1",
+   "obj": "Yoldakı minaları detektorla tap və zərərsizləşdir",
+   "zone": {
+    "x0": -81.6665,
+    "x1": -73.6665,
+    "z0": -207,
+    "z1": -158
+   },
+   "axis": "x",
+   "exit": {
+    "x": -77.6665,
+    "z": -153,
+    "r": 4
+   },
+   "mines": 20,
+   "n": 8,
+   "cp": [
+    -77.6665,
+    -215,
+    -3.1416
+   ],
+   "hint": "Detektor səsi tezləşirsə — mina yaxındadır. Yavaş yeri, mina görünəndə yanında [F] saxla.",
+   "radio": "Yol minalanıb. Zolağı təmizlə, mühəndis kolonu gözləyir.",
+   "done": "İşğaldan azad edilən ərazilər minalarla ağır çirklənib; minatəmizləməni ANAMA aparır."
+  },
+  {
+   "id": "zolaq2",
+   "xt": "demine",
+   "type": "minefield",
+   "title": "Zolaq 2",
+   "obj": "Yolun növbəti hissəsini minalardan təmizlə",
+   "zone": {
+    "x0": -71.6665,
+    "x1": 5.6204,
+    "z0": -154,
+    "z1": -146
+   },
+   "exit": {
+    "x": 10.6204,
+    "z": -150,
+    "r": 4
+   },
+   "mines": 20,
+   "n": 9,
+   "cp": [
+    -77.6665,
+    -158,
+    -2.4981
+   ],
+   "radio": "Döngədən sonra da minalar var. Diqqətli ol — tələ minaları ola bilər."
+  },
+  {
+   "id": "pusqu",
+   "title": "Pusqu",
+   "obj": "Yol kənarından atəş açanları zərərsizləşdir",
+   "group": 2,
+   "zone": [
+    33.6204,
+    -130
+   ],
+   "cp": [
+    5.6204,
+    -150,
+    -2.191
+   ],
+   "radio": "Yolun kənarından atəş açırlar! Onları sustur."
+  },
+  {
+   "id": "kolon",
+   "type": "escort",
+   "title": "Mühəndis kolonu",
+   "obj": "Kolonu Yenipalıd kəndinə qədər müşayiət et",
+   "groups": [
+    6
+   ],
+   "convoy": {
+    "types": [
+     "btr",
+     "truck",
+     "truck"
+    ],
+    "path": [
+     [
+      -77.6665,
+      -215
+     ],
+     [
+      -77.6665,
+      -202
+     ],
+     [
+      -77.6665,
+      -189
+     ],
+     [
+      -77.6665,
+      -176
+     ],
+     [
+      -77.6665,
+      -163
+     ],
+     [
+      -77.6665,
+      -150
+     ],
+     [
+      -62.7853,
+      -150
+     ],
+     [
+      -47.9042,
+      -150
+     ],
+     [
+      -33.023,
+      -150
+     ],
+     [
+      -18.1419,
+      -150
+     ],
+     [
+      -3.2607,
+      -150
+     ],
+     [
+      11.6204,
+      -150
+     ],
+     [
+      11.6204,
+      -135.3477
+     ],
+     [
+      11.6204,
+      -120.6954
+     ],
+     [
+      11.6204,
+      -106.0431
+     ],
+     [
+      11.6204,
+      -91.3908
+     ],
+     [
+      11.6204,
+      -75.3908
+     ],
+     [
+      11.6204,
+      -59.3908
+     ],
+     [
+      11.6204,
+      -43.3908
+     ]
+    ],
+    "speed": 4.2,
+    "gap": 13,
+    "hp": 100
+   },
+   "cp": [
+    11.6204,
+    -150,
+    -3.1416
+   ],
+   "hint": "Kolon pusqu yaxınlığında dayanır — atıcıları zərərsizləşdir.",
+   "radio": "Yol təmizdir! Kolon yola çıxır."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -77.6665,
+   "z": -153
+  },
+  {
+   "x": 10.6204,
+   "z": -150
+  },
+  {
+   "x": 33.6204,
+   "z": -130
+  },
+  {
+   "x": 11.6204,
+   "z": -43.3908
+  }
+ ],
+ "victory": {
+  "eyebrow": "XÜSUSİ TAPŞIRIQ · İSTEHKAMÇI",
+  "title": "Keçid təhlükəsizdir!",
+  "text": "Yol minalardan təmizləndi, mühəndis kolonu Yenipalıd kəndinə itkisiz çatdı."
+ },
+ "units": [
+  {
+   "group": 2,
+   "total": 4,
+   "cx": 35.1003,
+   "cz": -128.6547,
+   "r": 6.3246,
+   "spawned": false,
+   "list": [
+    {
+     "group": 2,
+     "x": 33.6204,
+     "z": -130,
+     "yaw": 0.833
+    },
+    {
+     "group": 2,
+     "x": 37.6564,
+     "z": -134.4396,
+     "yaw": 1.0321,
+     "role": "mg"
+    },
+    {
+     "group": 2,
+     "x": 29.5844,
+     "z": -125.5604,
+     "yaw": 0.6339
+    },
+    {
+     "group": 2,
+     "x": 39.5399,
+     "z": -124.6186,
+     "yaw": 0.833
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 6,
+   "total": 3,
+   "cx": 5.8785,
+   "cz": -55.4025,
+   "r": 16.2161,
+   "spawned": false,
+   "list": [
+    {
+     "group": 6,
+     "x": 0.1381,
+     "z": -53.4218,
+     "yaw": -0.2937,
+     "role": "mg"
+    },
+    {
+     "group": 6,
+     "x": 21.958,
+     "z": -57.5035,
+     "yaw": 0.2757
+    },
+    {
+     "group": 6,
+     "x": -4.4605,
+     "z": -55.2822,
+     "yaw": 0,
+     "patrol": [
+      [
+       -4.4605,
+       -55.2822
+      ],
+      [
+       24.4851,
+       -33.8777
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -81.4665,
+   "z": -213.5,
+   "y": 43.8856,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -82.0915,
+    "minY": 43.5856,
+    "minZ": -213.875,
+    "maxX": -80.8415,
+    "maxY": 44.5456,
+    "maxZ": -213.125,
+    "cover": "low",
+    "id": 1102,
+    "stamp": 14340540,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -0.7679,
+   "z": -39.4681,
+   "y": 41.2894,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -1.3929,
+    "minY": 40.9894,
+    "minZ": -39.8431,
+    "maxX": -0.1429,
+    "maxY": 41.9494,
+    "maxZ": -39.0931,
+    "cover": "low",
+    "id": 1103,
+    "stamp": 14200544,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -16.2714,
+   "z": 109.6404,
+   "y": 38.5523,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -16.8964,
+    "minY": 38.2523,
+    "minZ": 109.2654,
+    "maxX": -15.6464,
+    "maxY": 39.2123,
+    "maxZ": 110.0154,
+    "cover": "low",
+    "id": 1104,
+    "stamp": 14243622,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 2.6494,
+   "z": -33.7875,
+   "y": 41.3271,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 2.0244,
+    "minY": 41.0271,
+    "minZ": -34.1625,
+    "maxX": 3.2744,
+    "maxY": 41.9871,
+    "maxZ": -33.4125,
+    "cover": "low",
+    "id": 1105,
+    "stamp": 14200558,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 6.8592,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [
+  {
+   "x": -80.2947,
+   "z": -159.5671,
+   "y": 44.2893,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -76.4723,
+   "z": -168.648,
+   "y": 43.3571,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -78.2333,
+   "z": -173.3782,
+   "y": 43.3593,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -79.2269,
+   "z": -179.3341,
+   "y": 43.4209,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -76.2875,
+   "z": -185.7258,
+   "y": 43.4583,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -79.7308,
+   "z": -190.9458,
+   "y": 43.8187,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -77.556,
+   "z": -198.6213,
+   "y": 43.8235,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -78.4587,
+   "z": -203.01,
+   "y": 43.832,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -68.9126,
+   "z": -148.2321,
+   "y": 43.8726,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -57.4373,
+   "z": -149.5885,
+   "y": 42.701,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -48.1433,
+   "z": -148.7998,
+   "y": 42.5316,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -42.2376,
+   "z": -152.3385,
+   "y": 42.6018,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -31.9445,
+   "z": -147.9865,
+   "y": 42.459,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -25.58,
+   "z": -152.2402,
+   "y": 42.4711,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -13.9753,
+   "z": -150.0229,
+   "y": 42.1775,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": -8.0353,
+   "z": -150.9382,
+   "y": 42.1622,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  },
+  {
+   "x": 1.6428,
+   "z": -152.4872,
+   "y": 42.2163,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 1
+  }
+ ],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -77.6665,
+  "z": -215,
+  "yaw": -3.1416
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": {
+  "P": {
+   "L": 260.896,
+   "pts": null
+  },
+  "s": 0
+ },
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.6,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -75.79781554141962,
+   "z": -217.8
+  },
+  {
+   "name": "Elvin",
+   "x": -80.79781554141962,
+   "z": -218.4
+  },
+  {
+   "name": "Ramil",
+   "x": -78.19781554141963,
+   "z": -220.4
+  },
+  {
+   "name": "Tural",
+   "x": -74.59781554141964,
+   "z": -221.2
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -79.4665,
+   "y": 43.781,
+   "z": -215
+  },
+  "yaw": -3.141592653589793,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

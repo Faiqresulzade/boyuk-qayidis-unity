@@ -1,0 +1,470 @@
+{
+ "mapId": "mincivan",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 12,
+ "rain": 0,
+ "start": {
+  "x": -66,
+  "z": -46,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    -66,
+    -46
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -66,
+   "z": -46
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -62.2,
+   "z": -47.5,
+   "y": 18.0754,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -62.825,
+    "minY": 17.7754,
+    "minZ": -47.875,
+    "maxX": -61.575,
+    "maxY": 18.7354,
+    "maxZ": -47.125,
+    "cover": "low",
+    "id": 481,
+    "stamp": 506405,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 47.7258,
+   "z": -46.2605,
+   "y": 18.7803,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 47.1008,
+    "minY": 18.4803,
+    "minZ": -46.6355,
+    "maxX": 48.3508,
+    "maxY": 19.4403,
+    "maxZ": -45.8855,
+    "cover": "low",
+    "id": 482,
+    "stamp": 358030,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -6.964,
+   "z": -18.0421,
+   "y": 18.8567,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -7.589,
+    "minY": 18.5567,
+    "minZ": -18.4171,
+    "maxX": -6.339,
+    "maxY": 19.5167,
+    "maxZ": -17.6671,
+    "cover": "low",
+    "id": 483,
+    "stamp": 361160,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -75.2548,
+   "z": -56.7293,
+   "y": 18.025,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -75.8798,
+    "minY": 17.725,
+    "minZ": -57.1043,
+    "maxX": -74.6298,
+    "maxY": 18.685,
+    "maxZ": -56.3543,
+    "cover": "low",
+    "id": 484,
+    "stamp": 506379,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -60.8,
+   "z": -44.4,
+   "y": 18.0791,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -61.425,
+    "minY": 17.7791,
+    "minZ": -44.775,
+    "maxX": -60.175,
+    "maxY": 18.7391,
+    "maxZ": -44.025,
+    "cover": "low",
+    "id": 485,
+    "stamp": 506405,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 140,
+   "y": 17.8082,
+   "z": -20,
+   "text": "Mincivanın əsasını 1795–1798-ci illərdə Cənubi Azərbaycandakı eyniadlı kənddən aclıq səbəbindən köçən ailələr qoyub.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 60,
+   "y": 18.4519,
+   "z": 80,
+   "text": "1989-cu ildə Mincivan qəsəbəsinin əhalisi 5506 nəfər idi.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -130,
+   "y": 17.6865,
+   "z": 70,
+   "text": "Zəngilan rayonu 1993-cü ilin oktyabr ayının sonunda işğal edildi. Mühasirədə qalan sakinlərin bir hissəsi Arazı keçərək xilas oldu.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -140,
+   "y": 21.3574,
+   "z": -130,
+   "text": "Azad edildikdən sonra, 2020-ci il noyabrın 8-də Mincivanda Dövlət Sərhəd Xidmətinin sərhəd zastavası açıldı.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": 20,
+   "y": 21.6601,
+   "z": -130,
+   "text": "Yeni Horadiz–Ağbənd dəmir yolunun stansiyalarından biri Mincivandır. 2024-cü il mayın 18-də yeni Mincivan qəsəbəsinin təməli qoyuldu.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 0.6822,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -63,
+  "z": -43,
+  "yaw": -1.795
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 1.4,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -63.981470583633524,
+   "z": -45.96234990762951
+  },
+  {
+   "name": "Elvin",
+   "x": -60.953274465916465,
+   "z": -40.98046963646105
+  },
+  {
+   "name": "Ramil",
+   "x": -68.26490367848658,
+   "z": -44.20032881172557
+  },
+  {
+   "name": "Tural",
+   "x": -68.24467020081569,
+   "z": -47.8880910880093
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -63,
+   "y": 18.0688,
+   "z": -43
+  },
+  "yaw": -1.7949518721637856,
+  "health": 100,
+  "maxHealth": 100
+ }
+}
