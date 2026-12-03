@@ -1,0 +1,36 @@
+name: Assets (Poly Haven fetch + cache)
+# Downloads tools/assets/polyhaven.json into Assets/_Game/Art/PolyHaven and keeps it in the Actions cache
+# (key = manifest hash) for unity.yml. Binaries never enter git (.gitignore); this job only checks and caches.
+on:
+  push:
+    paths:
+      - "tools/assets/**"
+      - ".github/workflows/assets.yml"
+  workflow_dispatch:
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/cache@v4
+        with:
+          path: Assets/_Game/Art/PolyHaven
+          key: polyhaven-${{ hashFiles('tools/assets/polyhaven.json', 'tools/assets/fetch_polyhaven.py') }}
+          restore-keys: polyhaven-
+      - name: Fetch
+        run: python3 tools/assets/fetch_polyhaven.py
+      - name: Summary
+        if: always()
+        run: |
+          cd Assets/_Game/Art/PolyHaven 2>/dev/null || exit 0
+          du -sh . Textures HDRI Models 2>/dev/null
+          for d in Models/*/; do echo "$(du -sh "$d" | cut -f1) $d"; done | sort -h | tail -15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polyhaven-manifest
+          path: Assets/_Game/Art/PolyHaven/polyhaven_manifest.json
+          if-no-files-found: ignore

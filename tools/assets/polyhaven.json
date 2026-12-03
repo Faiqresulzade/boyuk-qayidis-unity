@@ -1,0 +1,26 @@
+{
+  "_note": "Poly Haven (CC0, attribution not required) assets, wave 1 = Faz 3 (Şuşa / Füzuli / Murovdağ look target). Fetched by tools/assets/fetch_polyhaven.py (CI: unity.yml, cached; Editor: menu 'Böyük Qayıdış/4. Poly Haven assetlərini yüklə'). Binaries are NOT in git (.gitignore) — only their .meta files, so GUIDs stay stable. Ids checked against api.polyhaven.com (4 Dec 2026).",
+  "res": "2k",
+  "textures": {
+    "walls_stone": ["large_sandstone_blocks_01", "sandstone_blocks_05", "white_sandstone_bricks", "castle_brick_02_white", "medieval_blocks_03", "rough_block_wall", "stone_brick_wall_001", "castle_brick_broken_06"],
+    "walls_brick_plaster": ["red_brick_03", "red_bricks_04", "plaster_brick_01", "wall_bricks_plaster", "damaged_plaster", "cracked_concrete_wall", "painted_worn_brick", "broken_brick_wall"],
+    "roofs_metal": ["corrugated_iron", "rusty_corrugated_iron", "worn_corrugated_iron", "rusty_metal_02"],
+    "ground": ["aerial_grass_rock", "grass_path_2", "forrest_ground_01", "brown_mud_leaves_01", "dirt_floor", "dry_ground_rocks", "gravel_road", "asphalt_02", "burned_ground_01", "aerial_rocks_02", "gray_rocks", "mossy_rock", "patterned_cobblestone", "brick_pavement"]
+  },
+  "hdris": {
+    "dawn": ["bell_park_dawn"],
+    "clear_morning": ["drakensberg_solitary_mountain_puresky"],
+    "midday": ["fouriesburg_mountain_midday"],
+    "overcast": ["fouriesburg_mountain_cloudy", "farmland_overcast"],
+    "storm": ["approaching_storm"],
+    "sunset": ["hilly_terrain_01_puresky"],
+    "night": ["clarens_night_02"]
+  },
+  "models": {
+    "trees": ["fir_tree_01", "pine_tree_01", "fir_sapling_medium", "pine_sapling_medium", "island_tree_01", "island_tree_02", "tree_small_02", "dead_tree_trunk", "tree_stump_01"],
+    "plants": ["shrub_01", "shrub_02", "shrub_03", "shrub_04", "grass_medium_01", "grass_medium_02"],
+    "rocks": ["boulder_01", "rock_07", "rock_09", "rock_face_01", "rock_moss_set_01", "mountainside", "stone_01"],
+    "military_props": ["concrete_road_barrier", "concrete_road_barrier_02", "old_military_crate", "ammo_box", "metal_jerrycan_green", "cement_bag", "Barrel_01", "barrel_03", "old_tyre", "rusted_wheel_rim_01"],
+    "street": ["modular_electricity_poles", "modular_chainlink_fence", "street_lamp_01", "utility_box_01"]
+  }
+}

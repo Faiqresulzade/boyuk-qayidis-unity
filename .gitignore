@@ -48,3 +48,13 @@ data/export/maps/*/geo.glb
 data/export/maps/_log_*.json
 tools/dotnet/**/bin/
 tools/dotnet/**/obj/
+
+# Poly Haven assets (tools/assets/polyhaven.json): binaries are fetched by CI / the editor menu, only .meta + manifest in git
+Assets/_Game/Art/PolyHaven/**/*.jpg
+Assets/_Game/Art/PolyHaven/**/*.png
+Assets/_Game/Art/PolyHaven/**/*.hdr
+Assets/_Game/Art/PolyHaven/**/*.exr
+Assets/_Game/Art/PolyHaven/**/*.bin
+Assets/_Game/Art/PolyHaven/**/*.gltf
+Assets/_Game/Art/PolyHaven/**/*.part
+Assets/_Game/Art/Generated/**/*.png
