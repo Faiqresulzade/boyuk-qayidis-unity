@@ -30,7 +30,8 @@ namespace BQ.Tests
             Assert.AreEqual(-2, Js.Round(-2.5));
             Assert.AreEqual(1, Js.Round(0.5));
             Assert.AreEqual(0, Js.Round(-0.5));   // JS gives -0, equal to 0
-            Assert.AreEqual(2, Js.Round(1.4999999));
+            Assert.AreEqual(1, Js.Round(1.4999999));
+            Assert.AreEqual(2, Js.Round(1.5));
         }
 
         [Test]

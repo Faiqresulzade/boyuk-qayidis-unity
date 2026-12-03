@@ -21,7 +21,7 @@ const { open, write } = require('./lib.js');
     // squad / waves / more
     const kinds = [['campaign', {}], ['heli', { heli: true }], ['tank', { tank: true }], ['uav', { uav: true }], ['sniper', { variant: 'sniper' }]];
     for (const [kind, fl] of kinds) for (const n of [2, 4, 6, 8, 10]) for (const coop of [false, true]) for (const diff of ['easy', 'normal', 'hard']) for (const lv of [0, 1, 2]) {
-      S.map = Object.assign(Object.create(dl.shusha), fl); S.coop = coop; S.diffKey = diff; NB.lv = lv;
+      S.map = Object.assign(Object.create(dl.shusha), fl); S.coop = coop; S.diffKey = diff; NB.lv = coop ? 0 : lv;   // __nbSet: 0 in co-op
       S.__sqPaid = n > 4 ? { key: (S.map.id) + ':main', n } : null; S.selMap = 'shusha'; S.selMission = 'main';
       try { localStorage.setItem('bq_squadn', String(n <= 4 ? n : 4)); } catch (e) {}
       const F = sqF(), k = ({ easy: .4, normal: .65, hard: .9 }[diff]) * nbMore();
