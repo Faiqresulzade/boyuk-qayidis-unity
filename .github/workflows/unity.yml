@@ -32,6 +32,9 @@ jobs:
         run: |
           ok=1
           for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do [ -n "${!v}" ] || { echo "::warning::$v secret yoxdur (Settings > Secrets and variables > Actions). Unity addımları buraxıldı."; ok=0; }; done
+          # diagnostics: only whether something exists where (never the values)
+          echo "Variables tabında: LICENSE=${{ vars.UNITY_LICENSE != '' }} EMAIL=${{ vars.UNITY_EMAIL != '' }} PASSWORD=${{ vars.UNITY_PASSWORD != '' }}"
+          [ -n "$UNITY_LICENSE" ] && echo "UNITY_LICENSE uzunluğu: ${#UNITY_LICENSE}" || true
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
 
       - name: Disk yeri boşalt
