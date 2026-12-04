@@ -71,7 +71,7 @@ r1–r30 generator test vektorları, istinad kadrları + kamera nöqtələri, 90
 - [-] ~~T2.4 Ortaq nüvə paketi:~~ **Ləğv (Q28)** — ümumi sistemlər `BQ.Kit`-də. Karantinlə birlikdə `fps-core` repo + submodule; Karantindən çıxarılan ilk hissələr (giriş, kamera,
       keyfiyyət səviyyələri, save çərçivəsi, platforma interfeysləri).
 - [~] T2.5 (4.12) Data importerləri: `data/export/*.json` → ScriptableObject-lər (silah, texnika, düşmən, mağaza, rütbə, missiya).
-- [~] T2.6 (4.12) Xəritə importeri v1: heightfield → Terrain, yollar, evlərin yer tutanları (boz qutular), spawn/mərhələ nöqtələri.
+- [x] T2.6 (4.12) Xəritə importeri v1: heightfield → Terrain, yollar, evlərin yer tutanları (boz qutular), spawn/mərhələ nöqtələri.
       Qəbul: Şuşa redaktorda açılır, plan köhnə ilə üst-üstə düşür (T1.2 PNG ilə). Kod: `MapImporter` (terrain, açılışlı divarlar,
       mərtəbə/dam, qutular, ağaclar, missiya markerləri, `MapInfo`); divar alqoritmi 3028 divarda test olunub. Unity-də qəbul — secret-lərdən sonra.
 - [x] T2.7 (4.12) Platforma qatının saxta (fake) implementasiyaları + Android implementasiyası üçün boş siniflər.
