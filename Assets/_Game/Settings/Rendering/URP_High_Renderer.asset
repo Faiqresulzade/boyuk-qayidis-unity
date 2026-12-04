@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-3201522613203646604
+--- !u!114 &-3191460043816897807
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -51,9 +51,9 @@ MonoBehaviour:
     probeSamplingDebugTexture: {fileID: 0}
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
-  - {fileID: -3201522613203646604}
-  - {fileID: 409172789377662216}
-  m_RendererFeatureMap: 74c79d4b25e891d3087d9cea7bacad05
+  - {fileID: -3191460043816897807}
+  - {fileID: 6674784601171465809}
+  m_RendererFeatureMap: f1f270cdffa7b5d3519612f13a99a15c
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
   m_AssetVersion: 3
@@ -81,7 +81,7 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 1
---- !u!114 &409172789377662216
+--- !u!114 &6674784601171465809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
