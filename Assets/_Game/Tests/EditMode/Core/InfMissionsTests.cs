@@ -64,6 +64,33 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void VehicleVersions_AsOldGame([Values("az", "en")] string lang)
+        {
+            var errs = new List<string>(); int n = 0;
+            foreach (var x in (JArray)TestData.Json("vectors/inf_vehicle.json")[lang])
+            {
+                int k = (int)x["k"]; string id = (string)x["id"], own = (string)x["own"];
+                var mm = InfMissions.Make(InfRegion.Make(k, lang == "en"));
+                Assert.IsTrue(mm.VehicleVersions.ContainsKey(id), lang + " r" + k + " " + id);
+                var exp = (JObject)x["v"].DeepClone(); exp.Remove("sp");   // spawns: closures over the built world
+                Same(exp, mm.VehicleVersions[id](own), lang + " r" + k + " " + id + ":" + own, errs);
+                n++;
+            }
+            Assert.AreEqual(30, n);
+            Assert.IsEmpty(errs, string.Join("\n", errs));
+        }
+
+        [Test]
+        public void Comparer_CatchesDifferences()
+        {
+            var errs = new List<string>();
+            Same(JToken.Parse("{\"a\":1.23456,\"b\":[1,2],\"c\":{\"$fn\":\"f\"}}"), JToken.Parse("{\"a\":1.2346,\"b\":[1,2]}"), "ok", errs);
+            Assert.IsEmpty(errs);
+            Same(JToken.Parse("{\"a\":1,\"b\":\"x\"}"), JToken.Parse("{\"a\":1.001,\"b\":\"y\",\"d\":0}"), "bad", errs);
+            Assert.AreEqual(3, errs.Count, string.Join("\n", errs));
+        }
+
+        [Test]
         public void SidePick_NeverRepeatsRawPairs()
         {
             var pool = new List<string> { "snayper", "mina", "gozcu", "xilas", "basqin", "pusqu", "mudafie", "ortuk", "kolon", "tank", "btr" };

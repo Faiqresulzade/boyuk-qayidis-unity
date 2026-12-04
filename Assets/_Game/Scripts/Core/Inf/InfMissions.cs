@@ -197,7 +197,12 @@ namespace BQ.Core.Inf
             if (reg.Biome != "mtn") { pool.Add("tank"); pool.Add("btr"); }
             x.Pick = PickSides(reg.K, pool);
             x.Main = x.MainMission();
-            for (int i = 0; i < x.Pick.Count; i++) x.Sides.Add(x.Mk(x.Side(x.Pick[i]), "s" + (i + 1) + x.Pick[i]));
+            for (int i = 0; i < x.Pick.Count; i++)
+            {
+                string id = "s" + (i + 1) + x.Pick[i]; var o = x.Side(x.Pick[i]);
+                x.Sides.Add(x.Mk(o, id));
+                if (o.VehV != null) x.VehicleVersions[id] = o.VehV;
+            }
             x.Facts = x.MakeFacts();
             return x;
         }
@@ -235,7 +240,7 @@ namespace BQ.Core.Inf
         sealed class Mission
         {
             public JArray St, Veh; public JObject Start; public JArray Tod; public string Title, Brief, Wx; public string[] Victory; public bool Xt; public string XtW; public int XtSq;
-            public JArray Card; public JObject Lend; public int? Drones, Rpg; public JArray Vown;
+            public JArray Card; public JObject Lend; public int? Drones, Rpg; public JArray Vown; public Func<string, JObject> VehV;
         }
 
         JObject Mk(Mission o, string id) => O("id", id, "title", o.Title, "scenario", true, "brief", o.Brief, "start", o.Start, "stages", o.St, "vehicles", o.Veh ?? new JArray(), "tod", o.Tod,
@@ -605,8 +610,55 @@ namespace BQ.Core.Inf
             if (kind == "tank") { Spot("v1", Toward(V1, A3, 9), A3, cnt, 20); Spot("arA", Toward(AR, H2, 14), H2, cnt2, 18, O("wire", false, "props", false)); }
             else { Spot("v1", Toward(V1, A3, 9), A3, cnt, 20); Spot("h2", Toward(H2, V1, 9), V1, cnt2, 18); }
             o.Vown = vown; o.Card = new JArray(T("Zirehli texnika", "Armour"), "flag");
+            o.VehV = kind == "tank" ? TankVersion() : BtrVersion();
             return o;
         }
+
+        static JObject With(JObject a, JObject b) { var o = (JObject)a.DeepClone(); foreach (var p in b.Properties()) o[p.Name] = p.Value.DeepClone(); return o; }
+        List<double[]> Pth(XZ a, XZ b) => IPath(new List<double[]> { new[] { a.x, a.z }, new[] { (a.x + b.x) / 2, (a.z + b.z) / 2 }, new[] { b.x, b.z } }, 12);
+
+        /// <summary>SIDE.tank's veh_(own): the tank-platoon version for a player who owns a tank (vk "t90" for the T-90).</summary>
+        Func<string, JObject> TankVersion()
+        {
+            XZ A2 = Wp("A2"), A3 = Wp("A3"), e1 = Side(H2, V1, 20), e2 = Side(H2, V1, -20), t1 = Toward(V1, A3, -30), b0 = Toward(H2, V1, 10);
+            JObject Tv(string type, string key, XZ p, double yaw, JObject o) => With(O("key", key, "type", type, "x", p.x, "z", p.z, "yaw", yaw, "group", 1, "target", true), o);
+            var veh = new JArray(
+                Tv("tank", "a1", e1, Yaw(e1, V1), O("stage", 1, "once", 1, "speed", 3, "path", Path(Pth(e1, Side(V1, A3, 16))))),
+                Tv("tank", "a2", e2, Yaw(e2, V1), O("stage", 1, "once", 1, "speed", 3, "path", Path(Pth(e2, Side(V1, A3, -16))))),
+                Tv("btr", "b1", b0, Yaw(H2, V1), O("stage", 1, "once", 1, "speed", 3.4, "path", Path(Pth(b0, t1)))),
+                Tv("btr", "vb1", new XZ(V1.x + 6, V1.z + 4), Yaw(V1, A3), O("group", 2)));
+            foreach (var v in VArt(4)) veh.Add(v);
+            var st = new JArray(
+                O("id", "xett", "type", "reach", "title", T("Atəş xətti", "Firing line"), "obj", T("Kəndin qarşısında mövqe tut", "Take up position in front of the village"), "at", Pt(A2), "r", 18, "cp", Cpt(B, A2), "radio", T("Düşmən tankları kəndə doğru gəlir. Mövqe tut.", "Enemy tanks are heading for the village. Take up position.")),
+                O("id", "hucum", "type", "destroy", "title", T("Zirehli hücum", "Armoured attack"), "obj", T("Hücum edən tankları və BTR-i məhv et", "Destroy the attacking tanks and the BTR"), "targets", new JArray("a1", "a2", "b1"), "group", 1, "cp", Cpt(A2, V1), "radio", T("İki tank və BTR gəlir! Əvvəlcə tankları zirehdələn mərmi ilə vur.", "Two tanks and a BTR coming! Hit the tanks first, with armour-piercing.")),
+                O("id", "kend", "title", nm.V1n, "obj", T("Kəndi təmizlə, raket qurğularını məhv et", "Clear the village and the ATGM teams"), "group", 2, "zone", Zone(V1), "targets", new JArray("vb1"), "cp", Cpt(A3, V1), "hint", T("Raket atanlara diqqət — tüstü (G) ilə özünü gizlət.", "Watch out for the missile teams — hide in smoke (G).")),
+                O("id", "top", "type", "destroy", "title", T("Toplar", "The guns"), "obj", T("Yayladakı topları məhv et", "Destroy the guns on the plateau"), "targets", Targets("g1", "g2"), "group", 4, "cp", Cpt(V1, AR), "radio", T("Yayladakı toplar kəndi atəşə tutur. Onları məhv et!", "The guns on the plateau are shelling the village. Destroy them!")));
+            XZ sp = Toward(B, A2, -12);
+            string brief = T("Ssenari. Tank bölüyü. Düşmən zirehli texnikası " + nm.V1n + " kəndinə hücuma keçib. Kəndin qarşısında mövqe tut, hücum edən tankları məhv et, kəndi raket qurğularından təmizlə və yayladakı topları sustur.",
+                "Scenario. A tank platoon. Enemy armour is attacking " + nm.V1n + ". Take up position in front of the village, destroy the attacking tanks, clear the village of missile teams and silence the guns on the plateau.");
+            return own => O("st", st.DeepClone(), "veh", veh.DeepClone(), "tank", true, "tk", O("B", Pt(B), "SP", O("x", sp.x, "z", sp.z, "r", 24), "AT", new JArray()), "vk", own == "t90" ? "t90" : null,
+                "drones", 0, "rpg", 0, "start", O("x", B.x, "z", B.z, "yaw", Yaw(B, A2)), "wx", "clear", "tod", new JArray(7, 7, 8, 8), "brief", brief);
+        }
+
+        /// <summary>SIDE.btr's veh_(own): the armoured-carrier version (vk "bmp3" for the BMP-3).</summary>
+        Func<string, JObject> BtrVersion()
+        {
+            XZ A2 = Wp("A2"), A3 = Wp("A3");
+            var veh = new JArray(O("key", "vb1", "type", "btr", "x", V1.x + 8, "z", V1.z - 6, "yaw", Yaw(V1, A3), "group", 1, "target", true),
+                O("key", "hb1", "type", "btr", "x", H2.x + 6, "z", H2.z + 4, "yaw", Yaw(H2, V1), "group", 2, "target", true));
+            var st = new JArray(
+                O("id", "yol", "type", "reach", "title", T("Yol", "The road"), "obj", T("Kəndin girişinə çat", "Reach the village entrance"), "at", Pt(A3), "r", 16, "cp", Cpt(B, A3), "radio", T("«Şimşək», kəndə gir. Piyadaya 14,5 mm-lik pulemyotla atəş aç.", "\"Lightning\", go into the village. Fire on the infantry with the 14.5 mm machine gun.")),
+                O("id", "kend", "title", nm.V1n, "obj", T("Kəndi və BTR-i təmizlə", "Clear the village and the BTR"), "group", 1, "zone", Zone(V1), "targets", new JArray("vb1"), "cp", Cpt(A3, V1), "hint", T("Raket atanlara diqqət — tüstü (G) ilə özünü gizlət.", "Watch out for the missile teams — hide in smoke (G).")),
+                O("id", "kend2", "title", nm.H2n, "obj", T(nm.H2n + " kəndini təmizlə", "Clear " + nm.H2n), "group", 2, "zone", Zone(H2), "targets", new JArray("hb1"), "cp", Cpt(V1, H2), "radio", T("Növbəti hədəf yolun sonundakı kənddir.", "Next target: the village at the end of the road.")));
+            XZ sp = Toward(B, A2, -12);
+            string brief = T("Ssenari. Zirehli transportyor. " + nm.V1n + " və " + nm.H2n + " kəndlərindəki düşmən postlarını təmizlə. Zirehli texnikanı və raket qurğularını birinci məhv et.",
+                "Scenario. An armoured personnel carrier. Clear the enemy posts in " + nm.V1n + " and " + nm.H2n + ". Destroy the armour and the missile teams first.");
+            return own => O("st", st.DeepClone(), "veh", veh.DeepClone(), "tank", true, "apc", true, "tk", O("B", Pt(B), "SP", O("x", sp.x, "z", sp.z, "r", 24), "AT", new JArray()), "vk", own == "bmp3" ? "bmp3" : null,
+                "drones", 0, "rpg", 0, "start", O("x", B.x, "z", B.z, "yaw", Yaw(B, A2)), "wx", "clear", "tod", new JArray(7, 7, 8), "brief", brief);
+        }
+
+        /// <summary>Vehicle versions by side-mission id (only armour missions have one).</summary>
+        public readonly Dictionary<string, Func<string, JObject>> VehicleVersions = new Dictionary<string, Func<string, JObject>>();
 
         List<string> MakeFacts()
         {
