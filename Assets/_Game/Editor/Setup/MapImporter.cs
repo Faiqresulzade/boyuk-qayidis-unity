@@ -215,6 +215,7 @@ namespace BQ.EditorTools
             var grass = PolyHavenSetup.Layer(GrassLayer); var rock = PolyHavenSetup.Layer(RockLayer);
             if (grass == null || rock == null) { Debug.LogWarning("[BQ] terrain qatları yoxdur (Poly Haven) — boz terrain qalır"); return; }
             grass.tileSize = new Vector2(12, 12); rock.tileSize = new Vector2(8, 8);
+            grass.diffuseRemapMin = Vector4.zero; grass.diffuseRemapMax = new Vector4(0.62f, 0.85f, 0.5f, 1f);   // greener, like the old grass
             EditorUtility.SetDirty(grass); EditorUtility.SetDirty(rock);
             td.terrainLayers = new[] { grass, rock };
             int r = 512; td.alphamapResolution = r;
@@ -282,13 +283,14 @@ namespace BQ.EditorTools
             if (tables != null && idx >= 0 && idx < tables.tod.Count)
             {
                 var p = tables.tod[idx];
-                sun.color = p.sunColor; sun.intensity = p.sun;
+                float k = LightScale(idx);
+                sun.color = p.sunColor; sun.intensity = p.sun * k;
                 var dir = p.SunDirUnity.normalized;
                 sunGo.transform.rotation = Quaternion.LookRotation(-dir, Vector3.up);
                 RenderSettings.ambientMode = AmbientMode.Trilight;
-                RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f;
-                RenderSettings.ambientEquatorColor = p.horizon * 0.5f;
-                RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f;
+                RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f * k;
+                RenderSettings.ambientEquatorColor = p.horizon * 0.5f * k;
+                RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f * k;
                 RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
                 RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.35f; RenderSettings.fogEndDistance = p.far * 4f;
             }
@@ -308,6 +310,10 @@ namespace BQ.EditorTools
 
         /// <summary>Which Poly Haven sky stands in for an old time-of-day preset (dc index): night, dawn, rain, clear, midday,
         /// overcast, sunset. Look only — the old colours still drive sun, ambient and fog.</summary>
+        /// <summary>Light calibration against the old frames (Shots luma, old vs Unity at the same camera points). Night (0, 1, 14)
+        /// measured on Shusha: Unity ≈ 2× the old luma at 1.0 → 0.3. Other presets: 1 until measured on a day map.</summary>
+        public static float LightScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.3f : 1f;
+
         public static float SkyExposure(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : 1f;
 
         public static string SkyFor(int tod)
