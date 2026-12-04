@@ -107,9 +107,10 @@ namespace BQ.EditorTools
             if (Directory.Exists(Root + "/animations"))
                 foreach (var f in Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories))
                     AssetDatabase.ImportAsset(f.Replace('\\', '/'), ImportAssetOptions.ForceUpdate);
+            int nv = VegetationPacks();
             int nc = Characters(), np = Pines(), na = Directory.Exists(Root + "/animations") ? Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories).Length : 0;
             AssetDatabase.SaveAssets();
-            Debug.Log($"[BQ] Lisenziyalı: {nc} personaj, {na} animasiya, {np} şam prefabı.");
+            Debug.Log($"[BQ] Lisenziyalı: {nc} personaj, {na} animasiya, {np} şam prefabı, {nv} bitki prefabı (GLB paketlər).");
         }
 
         static int Characters()
@@ -132,6 +133,71 @@ namespace BQ.EditorTools
             }
             return n;
         }
+
+        // ---------------------------------------------------------------- GLB tree / bush packs (glTFast) → one prefab per variant with a LODGroup
+        static readonly string[] SkipNodes = { "ground", "man ref", "seasons example", "back", "ref_plane", "plane", "13" };
+
+        static int VegetationPacks()
+        {
+            string vd = Root + "/vegetation";
+            if (!Directory.Exists(vd)) return 0;
+            int n = 0;
+            foreach (var glb in Directory.GetFiles(vd, "*.glb", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/')).OrderBy(f => f))
+            {
+                string pack = Path.GetFileNameWithoutExtension(glb);
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(glb);
+                if (model == null) { Debug.LogWarning("[BQ] GLB yüklənmədi (glTFast?): " + glb); continue; }
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+                PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                // the variant level: walk down single-child chains
+                var lvl = inst.transform;
+                while (lvl.childCount == 1 && lvl.GetChild(0).GetComponent<Renderer>() == null) lvl = lvl.GetChild(0);
+                var variants = lvl.Cast<Transform>().Where(t => !SkipNodes.Contains(t.name.ToLowerInvariant()) && t.GetComponentInChildren<Renderer>() != null).ToList();
+                bool single = variants.Count == 0 || variants.All(v => v.GetComponent<Renderer>() != null);   // one tree split into parts (bark / branch)
+                if (single) variants = new List<Transform> { lvl };
+                foreach (var v in variants)
+                {
+                    string vn = single ? pack : $"{pack}_{Safe(v.name)}";
+                    var go = UnityEngine.Object.Instantiate(v.gameObject);
+                    go.name = vn;
+                    go.transform.position = Vector3.zero;
+                    var rs = go.GetComponentsInChildren<Renderer>();
+                    // LODs by name (…LOD0…, _LOD1, …); without names: everything is LOD0
+                    var byLod = rs.GroupBy(r => LodOf(r.transform)).OrderBy(g => g.Key).ToList();
+                    var lod0 = byLod.First().ToArray();
+                    var b = lod0[0].bounds; foreach (var r in lod0) b.Encapsulate(r.bounds);
+                    var root = new GameObject(vn);
+                    go.transform.SetParent(root.transform, true);
+                    go.transform.position -= new Vector3(b.center.x, b.min.y, b.center.z);
+                    foreach (var r in rs) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true; }
+                    if (byLod.Count > 1)
+                    {
+                        var lg = root.AddComponent<LODGroup>();
+                        float[] h = { 0.30f, 0.10f, 0.035f, 0.012f };
+                        lg.SetLODs(byLod.Select((g, i) => new LOD(h[Math.Min(i, h.Length - 1)] * (i == byLod.Count - 1 ? 0.4f : 1f), g.ToArray())).ToArray());
+                        lg.RecalculateBounds();
+                    }
+                    PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/Veg_{vn}.prefab");
+                    Debug.Log($"[BQ] Veg_{vn}: {b.size.y:0.0} m, LOD {byLod.Count}, {rs.Length} renderer");
+                    UnityEngine.Object.DestroyImmediate(root);
+                    n++;
+                }
+                UnityEngine.Object.DestroyImmediate(inst);
+            }
+            return n;
+        }
+
+        static int LodOf(Transform t)
+        {
+            for (var p = t; p != null; p = p.parent)
+            {
+                var m = System.Text.RegularExpressions.Regex.Match(p.name, @"LOD_?(\d)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+                if (m.Success) return int.Parse(m.Groups[1].Value);
+            }
+            return 0;
+        }
+
+        static string Safe(string n) => new string(n.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray()).Trim('_');
 
         // ---------------------------------------------------------------- Scots pine (colour + alpha → RGBA, cutout, prefabs)
         static int Pines()

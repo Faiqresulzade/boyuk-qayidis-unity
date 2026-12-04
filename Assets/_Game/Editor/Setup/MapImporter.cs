@@ -80,23 +80,29 @@ namespace BQ.EditorTools
 
             // ---- trees [x, z, scale, colour, conifer]
             var treesGo = Child(root, "Trees");
-            var pines = Directory.Exists(LicensedSetup.PrefabDir)
-                ? Directory.GetFiles(LicensedSetup.PrefabDir, "Pine_*.prefab").OrderBy(f => f).Select(f => AssetDatabase.LoadAssetAtPath<GameObject>(f.Replace('\\', '/'))).Where(g => g != null).ToList()
+            List<GameObject> Pf(params string[] patterns) => Directory.Exists(LicensedSetup.PrefabDir)
+                ? patterns.SelectMany(p => Directory.GetFiles(LicensedSetup.PrefabDir, p)).Distinct().OrderBy(f => f).Select(f => AssetDatabase.LoadAssetAtPath<GameObject>(f.Replace('\\', '/'))).Where(g => g != null).ToList()
                 : new List<GameObject>();
+            // T3.4: licensed trees — conifers: pine + fir packs (Scots pines as fallback); broadleaf: oak, linden, maple, poplar
+            var pines = Pf("Veg_pine_pack_Pine_big*.prefab", "Veg_pine_pack_Pine_large*.prefab", "Veg_pine_pack_Pine_medium*.prefab", "Veg_fir_pack_Large*.prefab", "Veg_fir_pack_Medium*.prefab");
+            if (pines.Count == 0) pines = Pf("Pine_*.prefab");
+            var broad = Pf("Veg_oak_pack_Big*.prefab", "Veg_oak_pack_Large*.prefab", "Veg_oak_pack_Medium*.prefab", "Veg_linden.prefab", "Veg_maple_pack_Acer_large*.prefab", "Veg_maple_pack_Acer_medium*.prefab", "Veg_poplar.prefab");
+            Debug.Log($"[BQ] ağac prefabları: {pines.Count} iynəyarpaq, {broad.Count} enliyarpaq");
             foreach (JArray tr in (JArray)world["trees"])
             {
                 float x = (float)(double)tr[0], z = (float)(double)tr[1], s = (float)(double)tr[2];
                 bool con = tr.Count > 4 && tr[4].Type == JTokenType.Boolean && (bool)tr[4];
                 float y = terrain.SampleHeight(U(x, 0, z)) + terrain.transform.position.y;
-                if (con && pines.Count > 0)
+                var set = con ? pines : broad;
+                if (set.Count > 0)
                 {
-                    // licensed Scots pines (T3.4): variant by position, height ≈ the old conifer (8.6·s m), random yaw
-                    var pf = pines[(int)(Mathf.Abs(x * 7.13f + z * 3.71f)) % pines.Count];
+                    // variant by position, height ≈ the old tree (conifer 9·s m, broadleaf 7.5·s m), yaw from position
+                    var pf = set[(int)(Mathf.Abs(x * 7.13f + z * 3.71f)) % set.Count];
                     var pi = (GameObject)PrefabUtility.InstantiatePrefab(pf, treesGo.transform);
-                    float ph = PrefabHeight(pf);
+                    float ph = PrefabHeight(pf), target = (con ? 9f : 7.5f) * s;
                     pi.transform.position = U(x, y - 0.1f, z);
                     pi.transform.rotation = Quaternion.Euler(0, Mathf.Abs(x * 13.7f + z * 7.9f) % 360f, 0);
-                    pi.transform.localScale = Vector3.one * (ph > 0.1f ? 8.6f * s / ph : s);
+                    pi.transform.localScale = Vector3.one * (ph > 0.1f ? Mathf.Clamp(target / ph, 0.5f, 2f) : s);
                     GameObjectUtility.SetStaticEditorFlags(pi, StaticEditorFlags.BatchingStatic);
                     continue;
                 }
