@@ -33,8 +33,6 @@ jobs:
           ok=1
           for v in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do [ -n "${!v}" ] || { echo "::warning::$v secret yoxdur (Settings > Secrets and variables > Actions). Unity addımları buraxıldı."; ok=0; }; done
           # diagnostics: only whether something exists where (never the values)
-          echo "Variables tabında: LICENSE=${{ vars.UNITY_LICENSE != '' }} EMAIL=${{ vars.UNITY_EMAIL != '' }} PASSWORD=${{ vars.UNITY_PASSWORD != '' }}"
-          [ -n "$UNITY_LICENSE" ] && echo "UNITY_LICENSE uzunluğu: ${#UNITY_LICENSE}" || true
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
 
       - name: Disk yeri boşalt
@@ -81,8 +79,19 @@ jobs:
         id: img
         run: |
           VER=$(grep -oP 'm_EditorVersion: \K\S+' ProjectSettings/ProjectVersion.txt); MINOR=$(echo "$VER" | cut -d. -f1-2)
-          TOK=$(curl -s "https://auth.docker.io/token?service=registry.docker.io&scope=repository:unityci/editor:pull" | jq -r .token)
-          TAGS=$(curl -s -H "Authorization: Bearer $TOK" "https://registry-1.docker.io/v2/unityci/editor/tags/list?n=100000" | jq -r '.tags[]?' | grep "^ubuntu-$MINOR\.")
+          TAGS=""
+          URL="https://hub.docker.com/v2/repositories/unityci/editor/tags?page_size=100&name=ubuntu-$MINOR."
+          while [ -n "$URL" ] && [ "$URL" != "null" ]; do
+            J=$(curl -s "$URL")
+            echo "$J" | jq -e '.results' >/dev/null 2>&1 || { echo "Docker Hub API cavabı: $(echo "$J" | head -c 300)"; break; }
+            TAGS="$TAGS"$'\n'"$(echo "$J" | jq -r '.results[].name')"; URL=$(echo "$J" | jq -r '.next')
+          done
+          if ! echo "$TAGS" | grep -q "android"; then
+            echo "Ehtiyat: registry tags/list"
+            TOK=$(curl -s "https://auth.docker.io/token?service=registry.docker.io&scope=repository:unityci/editor:pull" | jq -r .token)
+            TAGS=$(curl -s -H "Authorization: Bearer $TOK" "https://registry-1.docker.io/v2/unityci/editor/tags/list?n=100000" | jq -r '.tags[]?' | grep "^ubuntu-$MINOR\." || true)
+          fi
+          echo "Tapılan Android tag sayı: $(echo "$TAGS" | grep -c android || true)"
           TAG=$(echo "$TAGS" | grep -E "^ubuntu-$MINOR\.[0-9]+f[0-9]+-android-[0-9.]+$" | sort -V | tail -1)
           [ -n "$TAG" ] || { echo "::error::$MINOR üçün Android image tapılmadı"; exit 1; }
           UV=$(echo "$TAG" | sed -E 's/^ubuntu-(.*)-android-.*/\1/')
