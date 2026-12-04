@@ -1,0 +1,110 @@
+// Map screenshots from the old game's own camera points (data/export/shots/points.json: start + every stage, eye at
+// ground + 1.65, the old FOV), side by side with the old game's frame from the same spot (left old, right Unity).
+// CI: xvfb-run unity-editor -batchmode -force-glcore -executeMethod BQ.EditorTools.ShotCapture.RunBatch -quit
+// Maps: BQ_MAPS (comma list, default shusha). Output: Shots/<map>_<tag>.jpg (2560×720) at the project root.
+// Coordinates: old (x, y, z) → Unity (x, y, −z); yaw → −yaw, pitch → −pitch (three.js looks down −Z).
+using System;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace BQ.EditorTools
+{
+    public static class ShotCapture
+    {
+        const int W = 1280, H = 720;
+        public const string OutDir = "Shots";
+
+        [MenuItem("Böyük Qayıdış/Ekran şəkilləri (Shots/)")]
+        public static void Run() => Capture();
+
+        public static void RunBatch()
+        {
+            try { Capture(); EditorApplication.Exit(0); }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        static void Capture()
+        {
+            Debug.Log($"[BQ-SHOT] GPU: {SystemInfo.graphicsDeviceName} / {SystemInfo.graphicsDeviceType} / {SystemInfo.graphicsDeviceVersion}");
+            Directory.CreateDirectory(OutDir);
+            foreach (var f in Directory.GetFiles(OutDir)) File.Delete(f);
+            var pts = JObject.Parse(File.ReadAllText(Path.Combine(DataImporter.ExportDir, "shots", "points.json")));
+            string env = Environment.GetEnvironmentVariable("BQ_MAPS");
+            var maps = string.IsNullOrWhiteSpace(env) ? new[] { "shusha" } : env.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            int n = 0;
+            foreach (var id in maps)
+            {
+                string scene = $"{MapImporter.MapsDir}/{id}/{id}.unity";
+                if (!File.Exists(scene)) { Debug.LogWarning("[BQ-SHOT] səhnə yoxdur: " + scene); continue; }
+                if (!(pts[id] is JObject mp)) { Debug.LogWarning("[BQ-SHOT] kamera nöqtələri yoxdur: " + id); continue; }
+                n += CaptureMap(id, scene, mp);
+                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                EditorUtility.UnloadUnusedAssetsImmediate(); GC.Collect();
+            }
+            Debug.Log($"[BQ-SHOT] {n} şəkil");
+        }
+
+        static int CaptureMap(string id, string scenePath, JObject mp)
+        {
+            EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            var cam = new GameObject("ShotCamera").AddComponent<Camera>();
+            cam.fieldOfView = (float)(double)mp["fov"]; cam.nearClipPlane = 0.1f; cam.farClipPlane = 1500f;
+            var acd = cam.GetUniversalAdditionalCameraData();
+            acd.renderPostProcessing = true; acd.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+            int n = 0;
+            foreach (var p in (JArray)mp["points"])
+            {
+                string tag = (string)p["tag"];
+                cam.transform.position = new Vector3((float)p["x"], (float)p["y"], -(float)p["z"]);
+                cam.transform.rotation = Quaternion.Euler(-(float)p["pitch"] * Mathf.Rad2Deg, -(float)p["yaw"] * Mathf.Rad2Deg, 0f);
+                var tex = Render(cam);
+                string oldPath = Path.Combine(DataImporter.ExportDir, "shots", id, tag + ".jpg");
+                var outTex = SideBySide(oldPath, tex);
+                string path = $"{OutDir}/{id}_{tag}.jpg";
+                File.WriteAllBytes(path, outTex.EncodeToJPG(86));
+                if (outTex != tex) UnityEngine.Object.DestroyImmediate(outTex);
+                UnityEngine.Object.DestroyImmediate(tex);
+                Debug.Log("[BQ-SHOT] " + path);
+                n++;
+            }
+            UnityEngine.Object.DestroyImmediate(cam.gameObject);
+            return n;
+        }
+
+        static Texture2D Render(Camera cam)
+        {
+            var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32) { antiAliasing = 1 };
+            cam.targetTexture = rt;
+            cam.Render(); cam.Render();
+            var prev = RenderTexture.active; RenderTexture.active = rt;
+            var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, W, H), 0, 0); tex.Apply();
+            RenderTexture.active = prev; cam.targetTexture = null;
+            rt.Release(); UnityEngine.Object.DestroyImmediate(rt);
+            return tex;
+        }
+
+        /// <summary>Old frame on the left, the Unity frame on the right; just the Unity frame when the old one is missing.</summary>
+        static Texture2D SideBySide(string oldPath, Texture2D now)
+        {
+            if (!File.Exists(oldPath)) return now;
+            var old = new Texture2D(2, 2);
+            if (!old.LoadImage(File.ReadAllBytes(oldPath))) return now;
+            var o = new Texture2D(W * 2, H, TextureFormat.RGB24, false);
+            var px = new Color32[W * H];
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                    px[y * W + x] = old.GetPixelBilinear((x + .5f) / W, (y + .5f) / H);
+            o.SetPixels32(0, 0, W, H, px);
+            o.SetPixels32(W, 0, W, H, now.GetPixels32());
+            o.Apply();
+            UnityEngine.Object.DestroyImmediate(old);
+            return o;
+        }
+    }
+}

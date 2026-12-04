@@ -58,7 +58,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then LINE="${{ github.event.inputs.line }}"; else LINE=$(grep -v '^#' ci/unity.trigger | tr '\n' ' '); fi
           get() { echo " $LINE " | grep -oP "(^|\s)$1=\K\S+" | tail -1; }
-          for k in compile tests setup build; do v=$(get $k); echo "BQ_$(echo $k | tr a-z A-Z)=${v:-0}" >> $GITHUB_ENV; done
+          for k in compile tests setup build shots; do v=$(get $k); echo "BQ_$(echo $k | tr a-z A-Z)=${v:-0}" >> $GITHUB_ENV; done
           B=$(get backend); echo "BQ_BACKEND=${B:-mono}" >> $GITHUB_ENV
           M=$(get maps); echo "BQ_MAPS=${M:-shusha}" >> $GITHUB_ENV
           echo "Rejim: $LINE"
@@ -136,9 +136,17 @@ jobs:
           fi
           if [ "${BQ_COMPILE:-0}" = "1" ] && [ "${BQ_SETUP:-0}" != "1" ] && [ "${BQ_BUILD:-0}" != "1" ]; then echo "===== yalnız kompilyasiya/test: OK"; exit 0; fi
           if [ "${BQ_SETUP:-0}" = "1" ]; then run 4_setup -executeMethod BQ.EditorTools.ProjectSetup.RunAllBatch; fi
+          if [ "${BQ_SHOTS:-0}" = "1" ]; then
+            echo "===== 4b_shots (xvfb + OpenGL proqram renderi)"
+            (apt-get update -qq && apt-get install -y -qq xvfb xauth libgl1-mesa-dri libglx-mesa0 >/dev/null 2>&1) || echo "apt xətası"
+            xvfb-run -a -s "-screen 0 1280x720x24" unity-editor -batchmode -force-glcore -projectPath /project \
+              -executeMethod BQ.EditorTools.ShotCapture.RunBatch -quit -logFile /project/ci-logs/4b_shots.log; SHC=$?
+            grep -E "\[BQ-SHOT\]|Exception|error CS" /project/ci-logs/4b_shots.log | head -40
+            echo "shots kod: $SHC"
+          fi
           if [ "${BQ_BUILD:-0}" = "1" ]; then run 5_build -executeMethod BQ.EditorBootstrap.CiEntry.BuildAndroid; fi
           EOS
-          docker run --rm -e UNITY_LICENSE -e UNITY_EMAIL -e UNITY_PASSWORD -e BQ_COMPILE -e BQ_TESTS -e BQ_SETUP -e BQ_BUILD -e BQ_BACKEND -e BQ_MAPS \
+          docker run --rm -e UNITY_LICENSE -e UNITY_EMAIL -e UNITY_PASSWORD -e BQ_COMPILE -e BQ_TESTS -e BQ_SETUP -e BQ_SHOTS -e BQ_BUILD -e BQ_BACKEND -e BQ_MAPS \
             -v "$PWD":/project -v /tmp/run.sh:/run.sh "$IMG" bash /run.sh
 
       - name: Loglar
@@ -148,6 +156,17 @@ jobs:
           name: unity-logs
           path: ci-logs/
           if-no-files-found: ignore
+
+      - name: Ekran şəkillərini "shots" budağına yaz
+        if: always() && steps.sec.outputs.ok == '1' && env.BQ_SHOTS == '1'
+        run: |
+          [ -d Shots ] && ls Shots/*.jpg >/dev/null 2>&1 || { echo "şəkil yoxdur"; exit 0; }
+          rm -rf /tmp/shb && mkdir -p /tmp/shb && cp Shots/*.jpg /tmp/shb/ && cd /tmp/shb
+          git init -q && git checkout -q -b shots
+          echo "${{ github.sha }}" > COMMIT
+          git add . && git -c user.name=shot-bot -c user.email=shot-bot@users.noreply.github.com commit -qm "shots @ ${GITHUB_SHA::7}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots
+          ls
 
       - name: APK
         if: success() && steps.sec.outputs.ok == '1' && env.BQ_BUILD == '1'
