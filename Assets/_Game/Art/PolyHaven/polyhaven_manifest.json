@@ -1,0 +1,396 @@
+{
+ "hdris": {
+  "approaching_storm": {
+   "group": "storm",
+   "hdr": "HDRI/approaching_storm_2k.hdr"
+  },
+  "bell_park_dawn": {
+   "group": "dawn",
+   "hdr": "HDRI/bell_park_dawn_2k.hdr"
+  },
+  "clarens_night_02": {
+   "group": "night",
+   "hdr": "HDRI/clarens_night_02_2k.hdr"
+  },
+  "drakensberg_solitary_mountain_puresky": {
+   "group": "clear_morning",
+   "hdr": "HDRI/drakensberg_solitary_mountain_puresky_2k.hdr"
+  },
+  "farmland_overcast": {
+   "group": "overcast",
+   "hdr": "HDRI/farmland_overcast_2k.hdr"
+  },
+  "fouriesburg_mountain_cloudy": {
+   "group": "overcast",
+   "hdr": "HDRI/fouriesburg_mountain_cloudy_2k.hdr"
+  },
+  "fouriesburg_mountain_midday": {
+   "group": "midday",
+   "hdr": "HDRI/fouriesburg_mountain_midday_2k.hdr"
+  },
+  "hilly_terrain_01_puresky": {
+   "group": "sunset",
+   "hdr": "HDRI/hilly_terrain_01_puresky_2k.hdr"
+  }
+ },
+ "licence": "CC0 (Poly Haven)",
+ "models": {
+  "Barrel_01": {
+   "gltf": "Models/Barrel_01/Barrel_01_2k.gltf",
+   "group": "military_props"
+  },
+  "ammo_box": {
+   "gltf": "Models/ammo_box/ammo_box_2k.gltf",
+   "group": "military_props"
+  },
+  "barrel_03": {
+   "gltf": "Models/barrel_03/barrel_03_2k.gltf",
+   "group": "military_props"
+  },
+  "boulder_01": {
+   "gltf": "Models/boulder_01/boulder_01_2k.gltf",
+   "group": "rocks"
+  },
+  "cement_bag": {
+   "gltf": "Models/cement_bag/cement_bag_2k.gltf",
+   "group": "military_props"
+  },
+  "concrete_road_barrier": {
+   "gltf": "Models/concrete_road_barrier/concrete_road_barrier_2k.gltf",
+   "group": "military_props"
+  },
+  "concrete_road_barrier_02": {
+   "gltf": "Models/concrete_road_barrier_02/concrete_road_barrier_02_2k.gltf",
+   "group": "military_props"
+  },
+  "dead_tree_trunk": {
+   "gltf": "Models/dead_tree_trunk/dead_tree_trunk_2k.gltf",
+   "group": "trees"
+  },
+  "grass_medium_01": {
+   "gltf": "Models/grass_medium_01/grass_medium_01_2k.gltf",
+   "group": "plants"
+  },
+  "grass_medium_02": {
+   "gltf": "Models/grass_medium_02/grass_medium_02_2k.gltf",
+   "group": "plants"
+  },
+  "metal_jerrycan_green": {
+   "gltf": "Models/metal_jerrycan_green/metal_jerrycan_green_2k.gltf",
+   "group": "military_props"
+  },
+  "modular_chainlink_fence": {
+   "gltf": "Models/modular_chainlink_fence/modular_chainlink_fence_2k.gltf",
+   "group": "street"
+  },
+  "modular_electricity_poles": {
+   "gltf": "Models/modular_electricity_poles/modular_electricity_poles_2k.gltf",
+   "group": "street"
+  },
+  "mountainside": {
+   "gltf": "Models/mountainside/mountainside_2k.gltf",
+   "group": "rocks"
+  },
+  "old_military_crate": {
+   "gltf": "Models/old_military_crate/old_military_crate_2k.gltf",
+   "group": "military_props"
+  },
+  "old_tyre": {
+   "gltf": "Models/old_tyre/old_tyre_2k.gltf",
+   "group": "military_props"
+  },
+  "rock_07": {
+   "gltf": "Models/rock_07/rock_07_2k.gltf",
+   "group": "rocks"
+  },
+  "rock_09": {
+   "gltf": "Models/rock_09/rock_09_2k.gltf",
+   "group": "rocks"
+  },
+  "rock_face_01": {
+   "gltf": "Models/rock_face_01/rock_face_01_2k.gltf",
+   "group": "rocks"
+  },
+  "rock_moss_set_01": {
+   "gltf": "Models/rock_moss_set_01/rock_moss_set_01_2k.gltf",
+   "group": "rocks"
+  },
+  "rusted_wheel_rim_01": {
+   "gltf": "Models/rusted_wheel_rim_01/rusted_wheel_rim_01_2k.gltf",
+   "group": "military_props"
+  },
+  "shrub_01": {
+   "gltf": "Models/shrub_01/shrub_01_2k.gltf",
+   "group": "plants"
+  },
+  "shrub_02": {
+   "gltf": "Models/shrub_02/shrub_02_2k.gltf",
+   "group": "plants"
+  },
+  "shrub_03": {
+   "gltf": "Models/shrub_03/shrub_03_2k.gltf",
+   "group": "plants"
+  },
+  "shrub_04": {
+   "gltf": "Models/shrub_04/shrub_04_2k.gltf",
+   "group": "plants"
+  },
+  "stone_01": {
+   "gltf": "Models/stone_01/stone_01_2k.gltf",
+   "group": "rocks"
+  },
+  "street_lamp_01": {
+   "gltf": "Models/street_lamp_01/street_lamp_01_2k.gltf",
+   "group": "street"
+  },
+  "tree_stump_01": {
+   "gltf": "Models/tree_stump_01/tree_stump_01_2k.gltf",
+   "group": "trees"
+  },
+  "utility_box_01": {
+   "gltf": "Models/utility_box_01/utility_box_01_2k.gltf",
+   "group": "street"
+  }
+ },
+ "res": "2k",
+ "textures": {
+  "aerial_grass_rock": {
+   "ao": "Textures/aerial_grass_rock/aerial_grass_rock_ao_2k.jpg",
+   "diff": "Textures/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/aerial_grass_rock/aerial_grass_rock_nor_gl_2k.jpg",
+   "rough": "Textures/aerial_grass_rock/aerial_grass_rock_rough_2k.jpg"
+  },
+  "aerial_rocks_02": {
+   "ao": "Textures/aerial_rocks_02/aerial_rocks_02_ao_2k.jpg",
+   "diff": "Textures/aerial_rocks_02/aerial_rocks_02_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/aerial_rocks_02/aerial_rocks_02_nor_gl_2k.jpg",
+   "rough": "Textures/aerial_rocks_02/aerial_rocks_02_rough_2k.jpg"
+  },
+  "asphalt_02": {
+   "ao": "Textures/asphalt_02/asphalt_02_ao_2k.jpg",
+   "diff": "Textures/asphalt_02/asphalt_02_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+   "rough": "Textures/asphalt_02/asphalt_02_rough_2k.jpg"
+  },
+  "brick_pavement": {
+   "ao": "Textures/brick_pavement/brick_pavement_ao_2k.jpg",
+   "diff": "Textures/brick_pavement/brick_pavement_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/brick_pavement/brick_pavement_nor_gl_2k.jpg",
+   "rough": "Textures/brick_pavement/brick_pavement_rough_2k.jpg"
+  },
+  "broken_brick_wall": {
+   "ao": "Textures/broken_brick_wall/broken_brick_wall_ao_2k.jpg",
+   "diff": "Textures/broken_brick_wall/broken_brick_wall_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/broken_brick_wall/broken_brick_wall_nor_gl_2k.jpg",
+   "rough": "Textures/broken_brick_wall/broken_brick_wall_rough_2k.jpg"
+  },
+  "brown_mud_leaves_01": {
+   "ao": "Textures/brown_mud_leaves_01/brown_mud_leaves_01_ao_2k.jpg",
+   "diff": "Textures/brown_mud_leaves_01/brown_mud_leaves_01_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_2k.jpg",
+   "rough": "Textures/brown_mud_leaves_01/brown_mud_leaves_01_rough_2k.jpg"
+  },
+  "burned_ground_01": {
+   "ao": "Textures/burned_ground_01/burned_ground_01_ao_2k.jpg",
+   "diff": "Textures/burned_ground_01/burned_ground_01_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/burned_ground_01/burned_ground_01_nor_gl_2k.jpg",
+   "rough": "Textures/burned_ground_01/burned_ground_01_rough_2k.jpg"
+  },
+  "castle_brick_02_white": {
+   "ao": "Textures/castle_brick_02_white/castle_brick_02_white_ao_2k.jpg",
+   "diff": "Textures/castle_brick_02_white/castle_brick_02_white_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/castle_brick_02_white/castle_brick_02_white_nor_gl_2k.jpg",
+   "rough": "Textures/castle_brick_02_white/castle_brick_02_white_rough_2k.jpg"
+  },
+  "castle_brick_broken_06": {
+   "ao": "Textures/castle_brick_broken_06/castle_brick_broken_06_ao_2k.jpg",
+   "diff": "Textures/castle_brick_broken_06/castle_brick_broken_06_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/castle_brick_broken_06/castle_brick_broken_06_nor_gl_2k.jpg",
+   "rough": "Textures/castle_brick_broken_06/castle_brick_broken_06_rough_2k.jpg"
+  },
+  "corrugated_iron": {
+   "ao": "Textures/corrugated_iron/corrugated_iron_ao_2k.jpg",
+   "diff": "Textures/corrugated_iron/corrugated_iron_diff_2k.jpg",
+   "group": "roofs_metal",
+   "nor_gl": "Textures/corrugated_iron/corrugated_iron_nor_gl_2k.jpg",
+   "rough": "Textures/corrugated_iron/corrugated_iron_rough_2k.jpg"
+  },
+  "cracked_concrete_wall": {
+   "ao": "Textures/cracked_concrete_wall/cracked_concrete_wall_ao_2k.jpg",
+   "diff": "Textures/cracked_concrete_wall/cracked_concrete_wall_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/cracked_concrete_wall/cracked_concrete_wall_nor_gl_2k.jpg",
+   "rough": "Textures/cracked_concrete_wall/cracked_concrete_wall_rough_2k.jpg"
+  },
+  "damaged_plaster": {
+   "ao": "Textures/damaged_plaster/damaged_plaster_ao_2k.jpg",
+   "diff": "Textures/damaged_plaster/damaged_plaster_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/damaged_plaster/damaged_plaster_nor_gl_2k.jpg",
+   "rough": "Textures/damaged_plaster/damaged_plaster_rough_2k.jpg"
+  },
+  "dirt_floor": {
+   "ao": "Textures/dirt_floor/dirt_floor_ao_2k.jpg",
+   "diff": "Textures/dirt_floor/dirt_floor_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/dirt_floor/dirt_floor_nor_gl_2k.jpg",
+   "rough": "Textures/dirt_floor/dirt_floor_rough_2k.jpg"
+  },
+  "dry_ground_rocks": {
+   "ao": "Textures/dry_ground_rocks/dry_ground_rocks_ao_2k.jpg",
+   "diff": "Textures/dry_ground_rocks/dry_ground_rocks_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/dry_ground_rocks/dry_ground_rocks_nor_gl_2k.jpg",
+   "rough": "Textures/dry_ground_rocks/dry_ground_rocks_rough_2k.jpg"
+  },
+  "forrest_ground_01": {
+   "ao": "Textures/forrest_ground_01/forrest_ground_01_ao_2k.jpg",
+   "diff": "Textures/forrest_ground_01/forrest_ground_01_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/forrest_ground_01/forrest_ground_01_nor_gl_2k.jpg",
+   "rough": "Textures/forrest_ground_01/forrest_ground_01_rough_2k.jpg"
+  },
+  "grass_path_2": {
+   "ao": "Textures/grass_path_2/grass_path_2_ao_2k.jpg",
+   "diff": "Textures/grass_path_2/grass_path_2_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/grass_path_2/grass_path_2_nor_gl_2k.jpg",
+   "rough": "Textures/grass_path_2/grass_path_2_rough_2k.jpg"
+  },
+  "gravel_road": {
+   "ao": "Textures/gravel_road/gravel_road_ao_2k.jpg",
+   "diff": "Textures/gravel_road/gravel_road_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/gravel_road/gravel_road_nor_gl_2k.jpg",
+   "rough": "Textures/gravel_road/gravel_road_rough_2k.jpg"
+  },
+  "gray_rocks": {
+   "ao": "Textures/gray_rocks/gray_rocks_ao_2k.jpg",
+   "diff": "Textures/gray_rocks/gray_rocks_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/gray_rocks/gray_rocks_nor_gl_2k.jpg",
+   "rough": "Textures/gray_rocks/gray_rocks_rough_2k.jpg"
+  },
+  "large_sandstone_blocks_01": {
+   "ao": "Textures/large_sandstone_blocks_01/large_sandstone_blocks_01_ao_2k.jpg",
+   "diff": "Textures/large_sandstone_blocks_01/large_sandstone_blocks_01_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/large_sandstone_blocks_01/large_sandstone_blocks_01_nor_gl_2k.jpg",
+   "rough": "Textures/large_sandstone_blocks_01/large_sandstone_blocks_01_rough_2k.jpg"
+  },
+  "medieval_blocks_03": {
+   "ao": "Textures/medieval_blocks_03/medieval_blocks_03_ao_2k.jpg",
+   "diff": "Textures/medieval_blocks_03/medieval_blocks_03_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/medieval_blocks_03/medieval_blocks_03_nor_gl_2k.jpg",
+   "rough": "Textures/medieval_blocks_03/medieval_blocks_03_rough_2k.jpg"
+  },
+  "mossy_rock": {
+   "ao": "Textures/mossy_rock/mossy_rock_ao_2k.jpg",
+   "diff": "Textures/mossy_rock/mossy_rock_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/mossy_rock/mossy_rock_nor_gl_2k.jpg",
+   "rough": "Textures/mossy_rock/mossy_rock_rough_2k.jpg"
+  },
+  "painted_worn_brick": {
+   "ao": "Textures/painted_worn_brick/painted_worn_brick_ao_2k.jpg",
+   "diff": "Textures/painted_worn_brick/painted_worn_brick_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/painted_worn_brick/painted_worn_brick_nor_gl_2k.jpg",
+   "rough": "Textures/painted_worn_brick/painted_worn_brick_rough_2k.jpg"
+  },
+  "patterned_cobblestone": {
+   "ao": "Textures/patterned_cobblestone/patterned_cobblestone_ao_2k.jpg",
+   "diff": "Textures/patterned_cobblestone/patterned_cobblestone_diff_2k.jpg",
+   "group": "ground",
+   "nor_gl": "Textures/patterned_cobblestone/patterned_cobblestone_nor_gl_2k.jpg",
+   "rough": "Textures/patterned_cobblestone/patterned_cobblestone_rough_2k.jpg"
+  },
+  "plaster_brick_01": {
+   "ao": "Textures/plaster_brick_01/plaster_brick_01_ao_2k.jpg",
+   "diff": "Textures/plaster_brick_01/plaster_brick_01_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/plaster_brick_01/plaster_brick_01_nor_gl_2k.jpg",
+   "rough": "Textures/plaster_brick_01/plaster_brick_01_rough_2k.jpg"
+  },
+  "red_brick_03": {
+   "ao": "Textures/red_brick_03/red_brick_03_ao_2k.jpg",
+   "diff": "Textures/red_brick_03/red_brick_03_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/red_brick_03/red_brick_03_nor_gl_2k.jpg",
+   "rough": "Textures/red_brick_03/red_brick_03_rough_2k.jpg"
+  },
+  "red_bricks_04": {
+   "ao": "Textures/red_bricks_04/red_bricks_04_ao_2k.jpg",
+   "diff": "Textures/red_bricks_04/red_bricks_04_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/red_bricks_04/red_bricks_04_nor_gl_2k.jpg",
+   "rough": "Textures/red_bricks_04/red_bricks_04_rough_2k.jpg"
+  },
+  "rough_block_wall": {
+   "ao": "Textures/rough_block_wall/rough_block_wall_ao_2k.jpg",
+   "diff": "Textures/rough_block_wall/rough_block_wall_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/rough_block_wall/rough_block_wall_nor_gl_2k.jpg",
+   "rough": "Textures/rough_block_wall/rough_block_wall_rough_2k.jpg"
+  },
+  "rusty_corrugated_iron": {
+   "ao": "Textures/rusty_corrugated_iron/rusty_corrugated_iron_ao_2k.jpg",
+   "diff": "Textures/rusty_corrugated_iron/rusty_corrugated_iron_diff_2k.jpg",
+   "group": "roofs_metal",
+   "nor_gl": "Textures/rusty_corrugated_iron/rusty_corrugated_iron_nor_gl_2k.jpg",
+   "rough": "Textures/rusty_corrugated_iron/rusty_corrugated_iron_rough_2k.jpg"
+  },
+  "rusty_metal_02": {
+   "ao": "Textures/rusty_metal_02/rusty_metal_02_ao_2k.jpg",
+   "diff": "Textures/rusty_metal_02/rusty_metal_02_diff_2k.jpg",
+   "group": "roofs_metal",
+   "nor_gl": "Textures/rusty_metal_02/rusty_metal_02_nor_gl_2k.jpg",
+   "rough": "Textures/rusty_metal_02/rusty_metal_02_rough_2k.jpg"
+  },
+  "sandstone_blocks_05": {
+   "ao": "Textures/sandstone_blocks_05/sandstone_blocks_05_ao_2k.jpg",
+   "diff": "Textures/sandstone_blocks_05/sandstone_blocks_05_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/sandstone_blocks_05/sandstone_blocks_05_nor_gl_2k.jpg",
+   "rough": "Textures/sandstone_blocks_05/sandstone_blocks_05_rough_2k.jpg"
+  },
+  "stone_brick_wall_001": {
+   "ao": "Textures/stone_brick_wall_001/stone_brick_wall_001_ao_2k.jpg",
+   "diff": "Textures/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/stone_brick_wall_001/stone_brick_wall_001_nor_gl_2k.jpg",
+   "rough": "Textures/stone_brick_wall_001/stone_brick_wall_001_rough_2k.jpg"
+  },
+  "wall_bricks_plaster": {
+   "ao": "Textures/wall_bricks_plaster/wall_bricks_plaster_ao_2k.jpg",
+   "diff": "Textures/wall_bricks_plaster/wall_bricks_plaster_diff_2k.jpg",
+   "group": "walls_brick_plaster",
+   "nor_gl": "Textures/wall_bricks_plaster/wall_bricks_plaster_nor_gl_2k.jpg",
+   "rough": "Textures/wall_bricks_plaster/wall_bricks_plaster_rough_2k.jpg"
+  },
+  "white_sandstone_bricks": {
+   "ao": "Textures/white_sandstone_bricks/white_sandstone_bricks_ao_2k.jpg",
+   "diff": "Textures/white_sandstone_bricks/white_sandstone_bricks_diff_2k.jpg",
+   "group": "walls_stone",
+   "nor_gl": "Textures/white_sandstone_bricks/white_sandstone_bricks_nor_gl_2k.jpg",
+   "rough": "Textures/white_sandstone_bricks/white_sandstone_bricks_rough_2k.jpg"
+  },
+  "worn_corrugated_iron": {
+   "ao": "Textures/worn_corrugated_iron/worn_corrugated_iron_ao_2k.jpg",
+   "diff": "Textures/worn_corrugated_iron/worn_corrugated_iron_diff_2k.jpg",
+   "group": "roofs_metal",
+   "nor_gl": "Textures/worn_corrugated_iron/worn_corrugated_iron_nor_gl_2k.jpg",
+   "rough": "Textures/worn_corrugated_iron/worn_corrugated_iron_rough_2k.jpg"
+  }
+ }
+}

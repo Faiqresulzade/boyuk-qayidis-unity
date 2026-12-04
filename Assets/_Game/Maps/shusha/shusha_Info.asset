@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5343cf925eeacccb1b6dbf31412f0a05, type: 3}
+  m_Name: shusha_Info
+  m_EditorClassIdentifier: BQ.Data::BQ.Data.MapInfo
+  id: shusha
+  nameAz: "\u015Eu\u015Fa"
+  nameEn: 
+  kind: 0
+  order: 14
+  coords: "39.76\xB0N 46.75\xB0E"
+  date: 8 noyabr 2020
+  occupied: 8 may 1992
+  liberated: 8 noyabr 2020
+  heli: 0
+  tank: 0
+  uav: 0
+  xt: 0
+  jet: 0
+  br: 0
+  scenePath: 
+  missions:
+  - id: endless
+    title: "M\xF6vqeni saxla"
+    tod: 5
+    rain: 0.12
+    stageCount: 1
+    enemySpawns: 0
+    json: {fileID: 4900000, guid: 4b4c31cb8d748742d97c4278bd3c21c3, type: 3}
+  - id: gece
+    title: "Da\u015Falt\u0131 qayalar\u0131"
+    tod: 14
+    rain: 0
+    stageCount: 3
+    enemySpawns: 20
+    json: {fileID: 4900000, guid: 2e41f8aeb1dfca0ef811d78b283b39d8, type: 3}
+  - id: main
+    title: "Da\u015Falt\u0131 qayalar\u0131"
+    tod: 0
+    rain: 1
+    stageCount: 7
+    enemySpawns: 39
+    json: {fileID: 4900000, guid: af53863cb7023d31cb41cc5707e4b290, type: 3}
+  - id: main@night
+    title: "Da\u015Falt\u0131 qayalar\u0131"
+    tod: 14
+    rain: 0
+    stageCount: 7
+    enemySpawns: 39
+    json: {fileID: 4900000, guid: 7da17f4bb30eefb6ca854f60bac2fd0f, type: 3}
+  - id: main@sniper
+    title: "Da\u015Falt\u0131 qayalar\u0131"
+    tod: 0
+    rain: 1
+    stageCount: 7
+    enemySpawns: 39
+    json: {fileID: 4900000, guid: a7ff60ffd327ba1eda598be06e59f14d, type: 3}
+  - id: qapi
+    title: "G\u0259nc\u0259 qap\u0131s\u0131"
+    tod: 5
+    rain: 0.12
+    stageCount: 5
+    enemySpawns: 23
+    json: {fileID: 4900000, guid: 17bbe36795db285d09d8c1b79a72133e, type: 3}
+  - id: vaqif
+    title: "Xan q\u0131z\u0131 bula\u011F\u0131"
+    tod: 6
+    rain: 0
+    stageCount: 3
+    enemySpawns: 10
+    json: {fileID: 4900000, guid: 4eb42c92d646e4f3bb94416b5f052936, type: 3}
+  defJson: {fileID: 4900000, guid: 7e0a5f81f90886677bf157df7961fcb2, type: 3}
+  worldJson: {fileID: 4900000, guid: 2e52fdcc942f4991b83390a94cd90d7f, type: 3}

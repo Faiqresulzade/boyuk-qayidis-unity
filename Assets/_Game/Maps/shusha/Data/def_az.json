@@ -1,0 +1,785 @@
+{
+ "id": "shusha",
+ "name": "Şuşa",
+ "order": 14,
+ "date": "8 noyabr 2020",
+ "day": 43,
+ "coords": "39.76°N 46.75°E",
+ "occupied": "8 may 1992",
+ "liberated": "8 noyabr 2020",
+ "seed": 1992,
+ "war": {
+  "craters": 35,
+  "wrecks": 4,
+  "burning": 0.7,
+  "ruinFires": 4,
+  "rubble": 40,
+  "burnt": 0.1,
+  "intensity": 0.9,
+  "night": true
+ },
+ "world": {
+  "minX": -165,
+  "maxX": 165,
+  "minZ": -250,
+  "maxZ": 128
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -200,
+   "x1": 200,
+   "z0": -262,
+   "z1": 150
+  },
+  "height": {
+   "$fn": "rF"
+  },
+  "blocked": {
+   "$fn": "blocked"
+  },
+  "isWater": {
+   "$fn": "isWater"
+  },
+  "meshAxes": {
+   "$fn": "meshAxes"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "dashalti",
+   "name": "Daşaltı",
+   "x": 86,
+   "z": 44,
+   "r": 22,
+   "text": "Şuşanın cənubundakı dərədə yerləşən kənd. 2020-ci ilin noyabrında xüsusi təyinatlılar şəhərə bu tərəfdən — sıldırım qayalara dırmaşaraq yaxınlaşdılar."
+  },
+  {
+   "id": "cidir",
+   "name": "Cıdır düzü",
+   "x": -112,
+   "z": -38,
+   "r": 26,
+   "text": "Şəhərin cənub-qərbində, dik qayaların üstündəki düzənlik. Qədimdən burada at yarışları — cıdır keçirilib. Xarıbülbül çiçəyi də bu yerlərdə bitir."
+  },
+  {
+   "id": "vaqif",
+   "name": "Molla Pənah Vaqifin məqbərəsi",
+   "x": -84,
+   "z": -100,
+   "r": 18,
+   "text": "XVIII əsrin böyük şairi, Qarabağ xanlığının vəziri Molla Pənah Vaqifin xatirəsinə 1982-ci ildə ucaldılmış məqbərə."
+  },
+  {
+   "id": "bulaq",
+   "name": "Xan qızı bulağı",
+   "x": -44,
+   "z": -68,
+   "r": 14,
+   "text": "Şairə Xurşidbanu Natəvanın 1873-cü ildə şəhərə çəkdirdiyi su kəməri ilə yaranan bulaq. Xalq onu «Xan qızı bulağı» adlandırır."
+  },
+  {
+   "id": "natavan",
+   "name": "Natəvanın evi",
+   "x": -44,
+   "z": -86,
+   "r": 12,
+   "text": "Qarabağ xanlarının nəslindən olan şairə Xurşidbanu Natəvanın (1832–1897) yaşadığı ev."
+  },
+  {
+   "id": "heykel",
+   "name": "Güllələnmiş heykəllər",
+   "x": -12,
+   "z": -78,
+   "r": 14,
+   "text": "Natəvan, Üzeyir Hacıbəyov və Bülbülün büstləri 1992-ci ildə işğalçılar tərəfindən güllələnmişdi. Azadlıqdan sonra, 2021-ci ilin yanvarında güllə izləri ilə birlikdə Şuşaya qaytarıldılar."
+  },
+  {
+   "id": "bulbul",
+   "name": "Bülbülün ev-muzeyi",
+   "x": 26,
+   "z": -84,
+   "r": 11,
+   "text": "Böyük xanəndə Bülbülün (Murtuza Məmmədov, 1897–1961) xatirəsinə yaradılmış ev-muzeyi."
+  },
+  {
+   "id": "uzeyir",
+   "name": "Üzeyir Hacıbəyovun ev-muzeyi",
+   "x": -6,
+   "z": -116,
+   "r": 11,
+   "text": "Müsəlman Şərqinin ilk operası «Leyli və Məcnun»un (1908) müəllifi Üzeyir Hacıbəyovun uşaqlığının keçdiyi ev."
+  },
+  {
+   "id": "saatli",
+   "name": "Saatlı məscidi",
+   "x": 20,
+   "z": -110,
+   "r": 16,
+   "text": "Saat qülləsi ilə tanınan XIX əsr məscidi. Memarı Kərbəlayi Səfixan Qarabağidir."
+  },
+  {
+   "id": "ashagi",
+   "name": "Aşağı Gövhər Ağa məscidi",
+   "x": 84,
+   "z": -110,
+   "r": 15,
+   "text": "İbrahimxəlil xanın qızı Gövhər Ağanın adını daşıyan, XIX əsrdə tikilmiş məscid."
+  },
+  {
+   "id": "mehmandar",
+   "name": "Mehmandarovların malikanəsi",
+   "x": 116,
+   "z": -142,
+   "r": 15,
+   "text": "XIX əsrə aid malikanə kompleksi. Artilleriya generalı Səməd bəy Mehmandarovun nəslinə məxsus olub."
+  },
+  {
+   "id": "govhar",
+   "name": "Yuxarı Gövhər Ağa məscidi",
+   "x": 52,
+   "z": -172,
+   "r": 20,
+   "text": "İki minarəsi ilə Şuşanın ən tanınmış simvollarından biri. Memarı Kərbəlayi Səfixan Qarabağidir."
+  },
+  {
+   "id": "panah",
+   "name": "Pənahəli xanın sarayı",
+   "x": -44,
+   "z": -174,
+   "r": 16,
+   "text": "Qarabağ xanlığının banisi və Şuşa qalasının qurucusu Pənahəli xanın sarayı."
+  },
+  {
+   "id": "gence",
+   "name": "Gəncə qapısı",
+   "x": 52,
+   "z": -214,
+   "r": 16,
+   "text": "XVIII əsrin ortalarında Pənahəli xanın əsasını qoyduğu Şuşa qalasının qapılarından biri."
+  }
+ ],
+ "brief": "Şuşa uca qayaların üstündə qurulmuş qala-şəhərdir. Düşmən əsas yolları nəzarətdə saxlayır. Xüsusi təyinatlılar yüngül silahlarla, gecə, duman və yağışın altında Daşaltı dərəsindən sıldırım qayalara dırmaşırlar.",
+ "facts": [
+  "Şuşa 1752-ci ildə Pənahəli xan tərəfindən Qarabağ xanlığının paytaxtı kimi salınıb; əvvəlcə Pənahabad adlanıb.",
+  "Şuşa 1992-ci il mayın 8-də işğal edilmiş, 28 il sonra — 2020-ci il noyabrın 8-də azad edilmişdir. 8 noyabr Azərbaycanda Zəfər Günüdür.",
+  "Şuşa 2021-ci ildə Azərbaycanın mədəniyyət paytaxtı elan edildi."
+ ],
+ "collect": {
+  "kind": "flower",
+  "name": "Xarıbülbül",
+  "label": "Xarıbülbül tapıldı",
+  "first": "Qarabağın və Şuşanın rəmzi olan çiçək. Təbiətdə əsasən Cıdır düzü ətrafında bitir. Xəritədə daha 6 çiçək gizlənib.",
+  "items": [
+   {
+    "x": -142,
+    "z": -18
+   },
+   {
+    "x": -126,
+    "z": -62
+   },
+   {
+    "x": -96,
+    "z": -12
+   },
+   {
+    "x": -8,
+    "z": 11.1826
+   },
+   {
+    "x": -94,
+    "z": -112
+   },
+   {
+    "x": -58,
+    "z": -92
+   },
+   {
+    "x": 74,
+    "z": -196
+   }
+  ]
+ },
+ "start": {
+  "x": 68,
+  "z": 32,
+  "yaw": 1.5708
+ },
+ "stages": [
+  {
+   "id": "dashalti",
+   "title": "Daşaltı qayaları",
+   "obj": "Cığırla qayaya qalx, yuxarıdakı gözətçiləri zərərsizləşdir",
+   "group": 1,
+   "zone": [
+    -116,
+    -8
+   ],
+   "flagAt": [
+    -110,
+    -3
+   ],
+   "cp": [
+    -112,
+    -6,
+    0
+   ]
+  },
+  {
+   "id": "cidir",
+   "title": "Cıdır düzü",
+   "obj": "Cıdır düzündəki düşmən mövqelərini təmizlə",
+   "group": 2,
+   "zone": [
+    -108,
+    -45
+   ],
+   "flagAt": [
+    -112,
+    -42
+   ],
+   "cp": [
+    -106,
+    -40,
+    0.3
+   ]
+  },
+  {
+   "id": "vaqif",
+   "title": "Vaqifin məqbərəsi",
+   "obj": "Məqbərənin ətrafını düşməndən təmizlə",
+   "group": 3,
+   "zone": [
+    -84,
+    -100
+   ],
+   "flagAt": [
+    -86,
+    -93
+   ],
+   "cp": [
+    -84,
+    -90,
+    -0.8
+   ]
+  },
+  {
+   "id": "bulaq",
+   "title": "Xan qızı bulağı",
+   "obj": "Bulağı və Natəvanın evini azad et",
+   "group": 4,
+   "zone": [
+    -44,
+    -72
+   ],
+   "flagAt": [
+    -38,
+    -63
+   ],
+   "cp": [
+    -40,
+    -62,
+    -1.2
+   ]
+  },
+  {
+   "id": "saatli",
+   "title": "Saatlı məscidi",
+   "obj": "Saat qülləsindəki snayperi və mühafizəni zərərsizləşdir",
+   "group": 5,
+   "zone": [
+    18,
+    -108
+   ],
+   "flagAt": [
+    8,
+    -97
+   ],
+   "cp": [
+    4,
+    -96,
+    -0.9
+   ]
+  },
+  {
+   "id": "govhar",
+   "title": "Yuxarı Gövhər Ağa məscidi",
+   "obj": "Məscidin önündəki meydanı təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 52,
+    "z": -146
+   },
+   "group": 6,
+   "zone": [
+    52,
+    -148
+   ],
+   "cp": [
+    48,
+    -130,
+    0
+   ],
+   "raisedBanner": [
+    "ŞUŞADA BAYRAĞIMIZ DALĞALANIR",
+    "Amma döyüş hələ bitməyib"
+   ]
+  },
+  {
+   "id": "defend",
+   "title": "Əks-hücum",
+   "obj": "Düşmən Gəncə qapısından hücuma keçdi — meydanı qoru",
+   "type": "defend",
+   "group": 7,
+   "zone": [
+    52,
+    -150
+   ],
+   "cp": [
+    52,
+    -140,
+    0
+   ],
+   "waves": [
+    4,
+    5,
+    6
+   ],
+   "waveFrom": {
+    "x": 52,
+    "z": -241,
+    "spread": 5,
+    "depth": 12
+   },
+   "target": {
+    "x": 52,
+    "z": -215
+   },
+   "hint": "Düşmən əks-hücuma keçir! Onlar Gəncə qapısından gələcək — sığınacaq tut."
+  }
+ ],
+ "tod": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "todRaise": 6,
+ "menuTod": 5,
+ "menuCam": {
+  "x": 52,
+  "z": -120,
+  "r": 140,
+  "h": 92,
+  "look": [
+   30,
+   40,
+   -120
+  ]
+ },
+ "victory": {
+  "eyebrow": "8 NOYABR 2020",
+  "title": "Əziz Şuşa, sən azadsan!",
+  "text": "Şuşa 28 illik işğaldan sonra azad edildi. 8 noyabr Azərbaycanda Zəfər Günü kimi qeyd olunur."
+ },
+ "missions": [
+  {
+   "id": "qapi",
+   "title": "Gəncə qapısı",
+   "scenario": true,
+   "brief": "Ssenari. Səhər açılır. Şəhərin şimalında — Gəncə qapısının önündəsən. Qala divarının içindəki postları təmizlə, Yuxarı Gövhər Ağa məscidinin meydanını, Saatlı məscidini və Xan qızı bulağını azad et, sonra Cıdır düzündə dərədən qalxan düşməni dəf et.",
+   "start": {
+    "x": -25,
+    "z": -240,
+    "yaw": -1.8847
+   },
+   "stages": [
+    {
+     "id": "qapi",
+     "title": "Gəncə qapısı",
+     "obj": "Qapının içindəki postları təmizlə",
+     "group": 1,
+     "zone": [
+      52,
+      -198
+     ],
+     "flagAt": [
+      46,
+      -200
+     ],
+     "cp": [
+      56,
+      -200,
+      3.1416
+     ],
+     "hint": "Qapı dar keçiddir — pulemyot onu nişan alıb. Qumbara at və ya divar boyunca yaxınlaş."
+    },
+    {
+     "id": "govhar",
+     "title": "Gövhər Ağa məscidi",
+     "obj": "Məscidin önündəki meydanı təmizlə",
+     "group": 2,
+     "zone": [
+      52,
+      -148
+     ],
+     "flagAt": [
+      46,
+      -142
+     ],
+     "cp": [
+      48,
+      -130,
+      3.1416
+     ]
+    },
+    {
+     "id": "saatli",
+     "title": "Saatlı məscidi",
+     "obj": "Saat qülləsindəki snayperi və mühafizəni zərərsizləşdir",
+     "group": 3,
+     "zone": [
+      18,
+      -108
+     ],
+     "flagAt": [
+      8,
+      -97
+     ],
+     "cp": [
+      4,
+      -96,
+      1.5708
+     ],
+     "hint": "Saat qülləsində snayper var. Linzanın parıltısını görəndə sığınacağa keç!"
+    },
+    {
+     "id": "bulaq",
+     "title": "Xan qızı bulağı",
+     "obj": "Bulağı və Natəvanın evini azad et",
+     "group": 4,
+     "zone": [
+      -44,
+      -72
+     ],
+     "flagAt": [
+      -38,
+      -63
+     ],
+     "cp": [
+      -40,
+      -62,
+      1.5708
+     ]
+    },
+    {
+     "id": "cidir",
+     "title": "Cıdır düzü",
+     "obj": "Dərədən qalxan düşməni dəf et — Cıdır düzünü saxla",
+     "type": "defend",
+     "group": 7,
+     "zone": [
+      -108,
+      -45
+     ],
+     "cp": [
+      -106,
+      -40,
+      3.1416
+     ],
+     "waves": [
+      4,
+      5,
+      5
+     ],
+     "waveFrom": {
+      "x": -116,
+      "z": -4,
+      "spread": 12,
+      "depth": 4
+     },
+     "target": {
+      "x": -108,
+      "z": -40
+     },
+     "hint": "Düşmən qayalardan — Daşaltı tərəfdən qalxır. Düzün kənarındakı daşların arxasında mövqe tut.",
+     "radio": "Kəşfiyyat: düşmən Daşaltı dərəsindən Cıdır düzünə qalxır!"
+    }
+   ],
+   "spawns": {
+    "$fn": "fF"
+   },
+   "hints": null,
+   "tod": [
+    5,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · ŞUŞA",
+    "title": "Şuşa qorundu!",
+    "text": "Gəncə qapısından Cıdır düzünə qədər şəhər düşməndən təmizləndi, dərədən qalxan hücum dəf edildi."
+   }
+  },
+  {
+   "id": "gece",
+   "title": "Gecə: qala divarları",
+   "scenario": true,
+   "brief": "Ssenari. Quru, qaranlıq gecə. Kəşfiyyat-təxribat qrupu Daşaltı dərəsindən qaya cığırı ilə yuxarı qalxır. Qayanın başındakı gözətçiləri səssiz götür, Cıdır düzündəki sursat anbarını partlat, sonra şəhərdən keçib qala divarının içindəki ikinci anbarı da partlat və Gəncə qapısından çıx. Aşkar olunsan, yaxındakı dəstələr köməyə gələcək. Bu missiyada avtomatın lüləsində səsboğucu var.",
+   "start": {
+    "x": 68,
+    "z": 32,
+    "yaw": 1.5708
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "dashalti",
+     "title": "Daşaltı qayaları",
+     "obj": "Cığırla qalx, qayanın başındakı gözətçiləri səssiz götür",
+     "group": 1,
+     "zone": [
+      -116,
+      -8
+     ],
+     "flagAt": [
+      -110,
+      -3
+     ],
+     "cp": [
+      -112,
+      -6,
+      0
+     ],
+     "hint": "Qayaya oyulmuş cığırla qalx. Çömbəl — gözətçilər səni gec görər.",
+     "radio": "Cığır boşdur. Yuxarıda üç gözətçi var — səs-küy salma."
+    },
+    {
+     "id": "anbar1",
+     "title": "Cıdır düzündəki anbar",
+     "obj": "Cıdır düzündəki anbara partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -120,
+      "z": -70
+     },
+     "atYaw": 0.2,
+     "group": 2,
+     "alarm": {
+      "group": 3,
+      "hint": "Həyəcan! Vaqifin məqbərəsindən dəstə gəlir."
+     },
+     "fuse": 8,
+     "cp": [
+      -112,
+      -6,
+      3.1416
+     ],
+     "hint": "Düzdə pulemyot var. Daşların və kolların arxası ilə get.",
+     "radio": "Anbar Cıdır düzünün ortasındadır."
+    },
+    {
+     "id": "anbar2",
+     "title": "Qala divarının içində",
+     "obj": "Divarın içindəki anbarı partlat və Gəncə qapısından çıx",
+     "type": "stealth",
+     "at": {
+      "x": 106,
+      "z": -198
+     },
+     "atYaw": 0,
+     "group": 5,
+     "alarm": {
+      "group": 6,
+      "hint": "Meydandakı dəstə oyandı!"
+     },
+     "fuse": 8,
+     "exit": {
+      "x": 52,
+      "z": -233,
+      "r": 8
+     },
+     "exitObj": "Gəncə qapısından çıx",
+     "exitHint": "İkinci anbar partladı! Gəncə qapısından çıx.",
+     "cp": [
+      -60,
+      -126,
+      -1.1616
+     ],
+     "hint": "Şəhərin şərq küçələri ilə get — meydandan uzaq dur.",
+     "radio": "İkinci anbar şimal-şərqdə, qala divarının yanındadır."
+    }
+   ],
+   "spawns": {
+    "$fn": "mF"
+   },
+   "hints": null,
+   "tod": [
+    14,
+    14,
+    14
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · ŞUŞA",
+    "title": "Anbarlar məhv edildi!",
+    "text": "Kəşfiyyat-təxribat qrupu qala-şəhərdəki iki sursat anbarını məhv etdi və Gəncə qapısından çıxdı."
+   }
+  },
+  {
+   "id": "vaqif",
+   "title": "Məqbərənin müdafiəsi",
+   "scenario": true,
+   "brief": "Ssenari. Səhər. Şəhərin mərkəzi bizimdir, amma qərb məhəllələrində düşmən qalıb və dərədən kömək gözləyir. Xan qızı bulağını və Natəvanın evini azad et, Molla Pənah Vaqifin məqbərəsini götür və əks-hücumlara qarşı saxla. Sonra Cıdır düzündə qalmış yaralı döyüşçünü xilas et — düşmən qayalardan qalxacaq.",
+   "start": {
+    "x": 36,
+    "z": -126,
+    "yaw": 2.1645
+   },
+   "stages": [
+    {
+     "id": "bulaq",
+     "title": "Xan qızı bulağı",
+     "obj": "Bulağı və Natəvanın evini azad et",
+     "group": 4,
+     "zone": [
+      -44,
+      -72
+     ],
+     "flagAt": [
+      -38,
+      -63
+     ],
+     "cp": [
+      -28,
+      -94,
+      2.5128
+     ],
+     "hint": "Natəvanın evinin eyvanında atıcı var. Küçələrin tinlərindən istifadə et.",
+     "radio": "Qərb məhəllələrini təmizləyirik. Əvvəlcə bulaq."
+    },
+    {
+     "id": "vaqif",
+     "title": "Vaqifin məqbərəsi",
+     "obj": "Məqbərənin ətrafını təmizlə",
+     "type": "hold",
+     "group": 3,
+     "zone": [
+      -84,
+      -100
+     ],
+     "r": 22,
+     "time": 100,
+     "cp": [
+      -60,
+      -100,
+      -1.5708
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -136,
+        "z": -120,
+        "spread": 6
+       },
+       {
+        "x": -116,
+        "z": -66,
+        "spread": 8
+       },
+       {
+        "x": -110,
+        "z": -170,
+        "spread": 8
+       }
+      ],
+      "n": [
+       3,
+       4,
+       4,
+       5
+      ],
+      "every": 24,
+      "mg": true
+     },
+     "hint": "Məqbərənin ətrafında pulemyot var. Daş hasarın arxası ilə yaxınlaş.",
+     "holdObj": "Məqbərəni saxla",
+     "holdBanner": "MƏQBƏRƏNİ SAXLA",
+     "heldBanner": "MƏQBƏRƏ SAXLANILDI",
+     "holdHint": "Düşmən qayaların kənarından və Cıdır düzündən gələcək."
+    },
+    {
+     "id": "yarali",
+     "title": "Cıdır düzündə yaralı",
+     "obj": "Yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+     "type": "rescue",
+     "at": {
+      "x": -102,
+      "z": -47,
+      "yaw": 0.4
+     },
+     "group": 9,
+     "waves": [
+      4,
+      5
+     ],
+     "waveFrom": {
+      "x": -116,
+      "z": -4,
+      "spread": 12,
+      "depth": 4
+     },
+     "cp": [
+      -96,
+      -58,
+      3.1416
+     ],
+     "radio": "Cıdır düzündə döyüşçümüz yaralanıb! Ona çat — düşmən qayalardan qalxır.",
+     "done": "Yaralı döyüşçü təhlükəsiz yerə çatdırıldı."
+    }
+   ],
+   "spawns": {
+    "$fn": "xF"
+   },
+   "hints": null,
+   "tod": [
+    6,
+    7,
+    7
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · ŞUŞA",
+    "title": "Qərb məhəllələri bizimdir!",
+    "text": "Bulaq və məqbərə azad edildi, əks-hücumlar dəf edildi, yaralı döyüşçü xilas olundu."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "cF"
+ },
+ "spawns": {
+  "$fn": "hF"
+ },
+ "hints": {
+  "$fn": "dF"
+ },
+ "drawMap": {
+  "$fn": "uF"
+ }
+}

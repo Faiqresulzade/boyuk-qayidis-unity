@@ -1,0 +1,894 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dcb5ffa5d293390ab723a6b4ae1deb2, type: 3}
+  m_Name: GameTables
+  m_EditorClassIdentifier: BQ.Data::BQ.Data.GameTables
+  sourceVersion: 2.9.16 (versionCode 96)
+  weapons:
+  - id: rifle
+    name: AK-74M
+    source: Hr
+    magSize: 30
+    reserveMax: 240
+    res0: 0
+    pellets: 0
+    rate: 0.092
+    dmg: 34
+    hip: 0.032
+    ads: 0.0035
+    recoil: 0.013
+    reload: 2.3
+    noise: 90
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 0
+    rawJson: '{"id":"rifle","name":"AK-74M","magSize":30,"reserveMax":240,"rate":0.092,"dmg":34,"auto":true,"hip":0.032,"ads":0.0035,"recoil":0.013,"reload":2.3,"noise":90,"zoom":52}'
+  - id: pistol
+    name: "S\u0259sbo\u011Fuculu tapan\xE7a"
+    source: Hr
+    magSize: 12
+    reserveMax: 84
+    res0: 0
+    pellets: 0
+    rate: 0.16
+    dmg: 46
+    hip: 0.02
+    ads: 0.006
+    recoil: 0.022
+    reload: 1.6
+    noise: 9
+    zoom: 60
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 0
+    rawJson: "{\"id\":\"pistol\",\"name\":\"S\u0259sbo\u011Fuculu tapan\xE7a\",\"magSize\":12,\"reserveMax\":84,\"rate\":0.16,\"dmg\":46,\"auto\":false,\"hip\":0.02,\"ads\":0.006,\"recoil\":0.022,\"reload\":1.6,\"noise\":9,\"zoom\":60}"
+  - id: rpg
+    name: RPG-7 qumbaraatan
+    source: Hr
+    magSize: 1
+    reserveMax: 4
+    res0: 0
+    pellets: 0
+    rate: 1
+    dmg: 0
+    hip: 0.012
+    ads: 0.003
+    recoil: 0.06
+    reload: 2.8
+    noise: 110
+    zoom: 28
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 0
+    rawJson: '{"id":"rpg","name":"RPG-7 qumbaraatan","magSize":1,"reserveMax":4,"rate":1,"dmg":0,"auto":false,"hip":0.012,"ads":0.003,"recoil":0.06,"reload":2.8,"noise":110,"zoom":28,"projectile":true}'
+  - id: sam
+    name: "PZRK \xAB\u0130qla\xBB"
+    source: Hr
+    magSize: 1
+    reserveMax: 2
+    res0: 0
+    pellets: 0
+    rate: 1
+    dmg: 0
+    hip: 0.02
+    ads: 0.004
+    recoil: 0.05
+    reload: 3.4
+    noise: 100
+    zoom: 48
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 0
+    rawJson: "{\"id\":\"sam\",\"name\":\"PZRK \xAB\u0130qla\xBB\",\"magSize\":1,\"reserveMax\":2,\"rate\":1,\"dmg\":0,\"auto\":false,\"hip\":0.02,\"ads\":0.004,\"recoil\":0.05,\"reload\":3.4,\"noise\":100,\"zoom\":48,\"projectile\":true,\"guided\":true}"
+  - id: pkm
+    name: PKM pulemyotu
+    source: PWS
+    magSize: 100
+    reserveMax: 300
+    res0: 0
+    pellets: 0
+    rate: 0.1
+    dmg: 40
+    hip: 0.05
+    ads: 0.0075
+    recoil: 0.017
+    reload: 4.6
+    noise: 110
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: mg
+    pool: 762
+    price: 1500
+    rawJson: '{"id":"rifle","pw":"pkm","name":"PKM pulemyotu","magSize":100,"reserveMax":300,"rate":0.1,"dmg":40,"auto":true,"hip":0.05,"ads":0.0075,"recoil":0.017,"reload":4.6,"noise":110,"zoom":52,"pool":"762","snd":"mg"}'
+  - id: svd
+    name: "SVD snayper t\xFCf\u0259ngi"
+    source: PWS
+    magSize: 10
+    reserveMax: 60
+    res0: 0
+    pellets: 0
+    rate: 0.34
+    dmg: 100
+    hip: 0.06
+    ads: 0.0008
+    recoil: 0.05
+    reload: 2.8
+    noise: 120
+    zoom: 52
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 762
+    price: 1600
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"svd\",\"name\":\"SVD snayper t\xFCf\u0259ngi\",\"magSize\":10,\"reserveMax\":60,\"rate\":0.34,\"dmg\":100,\"auto\":false,\"hip\":0.06,\"ads\":0.0008,\"recoil\":0.05,\"reload\":2.8,\"noise\":120,\"zoom\":52,\"pool\":\"762\"}"
+  - id: m762
+    name: M762
+    source: PWS
+    magSize: 30
+    reserveMax: 240
+    res0: 180
+    pellets: 0
+    rate: 0.086
+    dmg: 38
+    hip: 0.034
+    ads: 0.0038
+    recoil: 0.017
+    reload: 2.4
+    noise: 95
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1200
+    rawJson: '{"id":"rifle","pw":"m762","magSize":30,"reserveMax":240,"res0":180,"rate":0.086,"dmg":38,"auto":true,"hip":0.034,"ads":0.0038,"recoil":0.017,"reload":2.4,"noise":95,"zoom":52,"name":"M762"}'
+  - id: groza
+    name: Groza
+    source: PWS
+    magSize: 20
+    reserveMax: 200
+    res0: 140
+    pellets: 0
+    rate: 0.085
+    dmg: 40
+    hip: 0.028
+    ads: 0.0042
+    recoil: 0.015
+    reload: 2.6
+    noise: 90
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1400
+    rawJson: '{"id":"rifle","pw":"groza","magSize":20,"reserveMax":200,"res0":140,"rate":0.085,"dmg":40,"auto":true,"hip":0.028,"ads":0.0042,"recoil":0.015,"reload":2.6,"noise":90,"zoom":52,"name":"Groza"}'
+  - id: uzi
+    name: UZI
+    source: PWS
+    magSize: 32
+    reserveMax: 256
+    res0: 192
+    pellets: 0
+    rate: 0.055
+    dmg: 22
+    hip: 0.026
+    ads: 0.009
+    recoil: 0.008
+    reload: 1.9
+    noise: 80
+    zoom: 60
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 600
+    rawJson: '{"id":"rifle","pw":"uzi","magSize":32,"reserveMax":256,"res0":192,"rate":0.055,"dmg":22,"auto":true,"hip":0.026,"ads":0.009,"recoil":0.008,"reload":1.9,"noise":80,"zoom":60,"name":"UZI"}'
+  - id: pump
+    name: "Pompa ov t\xFCf\u0259ngi"
+    source: PWS
+    magSize: 6
+    reserveMax: 48
+    res0: 36
+    pellets: 9
+    rate: 0.85
+    dmg: 18
+    hip: 0.02
+    ads: 0.012
+    recoil: 0.06
+    reload: 3.6
+    noise: 115
+    zoom: 60
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 800
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"pump\",\"magSize\":6,\"reserveMax\":48,\"res0\":36,\"rate\":0.85,\"dmg\":18,\"pellets\":9,\"pspread\":0.05,\"auto\":false,\"hip\":0.02,\"ads\":0.012,\"recoil\":0.06,\"reload\":3.6,\"noise\":115,\"zoom\":60,\"name\":\"Pompa
+      ov t\xFCf\u0259ngi\"}"
+  - id: up762
+    name: UP-7.62 pulemyotu
+    source: PWS
+    magSize: 100
+    reserveMax: 300
+    res0: 0
+    pellets: 0
+    rate: 0.09
+    dmg: 42
+    hip: 0.05
+    ads: 0.007
+    recoil: 0.016
+    reload: 4.4
+    noise: 110
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: mg
+    pool: 762
+    price: 1800
+    rawJson: '{"id":"rifle","pw":"up762","pool":"762","magSize":100,"reserveMax":300,"rate":0.09,"dmg":42,"auto":true,"hip":0.05,"ads":0.007,"recoil":0.016,"reload":4.4,"noise":110,"zoom":52,"snd":"mg","name":"UP-7.62
+      pulemyotu"}'
+  - id: m24
+    name: "M24 snayper t\xFCf\u0259ngi"
+    source: PWS
+    magSize: 5
+    reserveMax: 40
+    res0: 30
+    pellets: 0
+    rate: 1.3
+    dmg: 120
+    hip: 0.07
+    ads: 0.0006
+    recoil: 0.06
+    reload: 3.2
+    noise: 125
+    zoom: 52
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 2000
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"m24\",\"magSize\":5,\"reserveMax\":40,\"res0\":30,\"rate\":1.3,\"dmg\":120,\"auto\":false,\"hip\":0.07,\"ads\":0.0006,\"recoil\":0.06,\"reload\":3.2,\"noise\":125,\"zoom\":52,\"name\":\"M24
+      snayper t\xFCf\u0259ngi\"}"
+  - id: vashag
+    name: "Va\u015Faq snayper t\xFCf\u0259ngi"
+    source: PWS
+    magSize: 1
+    reserveMax: 30
+    res0: 24
+    pellets: 0
+    rate: 0.5
+    dmg: 170
+    hip: 0.08
+    ads: 0.0005
+    recoil: 0.08
+    reload: 1.7
+    noise: 130
+    zoom: 52
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 2400
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"vashag\",\"magSize\":1,\"reserveMax\":30,\"res0\":24,\"rate\":0.5,\"dmg\":170,\"auto\":false,\"hip\":0.08,\"ads\":0.0005,\"recoil\":0.08,\"reload\":1.7,\"noise\":130,\"zoom\":52,\"name\":\"Va\u015Faq
+      snayper t\xFCf\u0259ngi\"}"
+  - id: istiqlal
+    name: "\u0130stiqlal IST-14.5"
+    source: PWS
+    magSize: 5
+    reserveMax: 25
+    res0: 20
+    pellets: 0
+    rate: 1.6
+    dmg: 260
+    hip: 0.09
+    ads: 0.0005
+    recoil: 0.12
+    reload: 4.2
+    noise: 135
+    zoom: 52
+    auto: 0
+    ap: 0.6
+    sound: 
+    pool: 
+    price: 3000
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"istiqlal\",\"magSize\":5,\"reserveMax\":25,\"res0\":20,\"rate\":1.6,\"dmg\":260,\"ap\":0.6,\"auto\":false,\"hip\":0.09,\"ads\":0.0005,\"recoil\":0.12,\"reload\":4.2,\"noise\":135,\"zoom\":52,\"name\":\"\u0130stiqlal
+      IST-14.5\"}"
+  - id: m416
+    name: M416
+    source: PWS
+    magSize: 30
+    reserveMax: 240
+    res0: 180
+    pellets: 0
+    rate: 0.075
+    dmg: 34
+    hip: 0.03
+    ads: 0.0035
+    recoil: 0.013
+    reload: 2.3
+    noise: 95
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1500
+    rawJson: '{"id":"rifle","pw":"m416","name":"M416","magSize":30,"res0":180,"reserveMax":240,"rate":0.075,"dmg":34,"auto":true,"hip":0.03,"ads":0.0035,"recoil":0.013,"reload":2.3,"noise":95,"zoom":52}'
+  - id: scar
+    name: SCAR-L
+    source: PWS
+    magSize: 30
+    reserveMax: 240
+    res0: 180
+    pellets: 0
+    rate: 0.085
+    dmg: 37
+    hip: 0.03
+    ads: 0.0034
+    recoil: 0.014
+    reload: 2.5
+    noise: 98
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1600
+    rawJson: '{"id":"rifle","pw":"scar","name":"SCAR-L","magSize":30,"res0":180,"reserveMax":240,"rate":0.085,"dmg":37,"auto":true,"hip":0.03,"ads":0.0034,"recoil":0.014,"reload":2.5,"noise":98,"zoom":52}'
+  - id: aug
+    name: AUG A3
+    source: PWS
+    magSize: 30
+    reserveMax: 240
+    res0: 180
+    pellets: 0
+    rate: 0.078
+    dmg: 35
+    hip: 0.03
+    ads: 0.003
+    recoil: 0.012
+    reload: 2.6
+    noise: 95
+    zoom: 40
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1700
+    rawJson: '{"id":"rifle","pw":"aug","name":"AUG A3","magSize":30,"res0":180,"reserveMax":240,"rate":0.078,"dmg":35,"auto":true,"hip":0.03,"ads":0.003,"recoil":0.012,"reload":2.6,"noise":95,"zoom":40}'
+  - id: tavor
+    name: Tavor TAR-21
+    source: PWS
+    magSize: 30
+    reserveMax: 240
+    res0: 180
+    pellets: 0
+    rate: 0.07
+    dmg: 34
+    hip: 0.028
+    ads: 0.0035
+    recoil: 0.012
+    reload: 2.4
+    noise: 95
+    zoom: 44
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1700
+    rawJson: '{"id":"rifle","pw":"tavor","name":"Tavor TAR-21","magSize":30,"res0":180,"reserveMax":240,"rate":0.07,"dmg":34,"auto":true,"hip":0.028,"ads":0.0035,"recoil":0.012,"reload":2.4,"noise":95,"zoom":44}'
+  - id: aks74u
+    name: AKS-74U
+    source: PWS
+    magSize: 30
+    reserveMax: 240
+    res0: 180
+    pellets: 0
+    rate: 0.07
+    dmg: 30
+    hip: 0.03
+    ads: 0.006
+    recoil: 0.013
+    reload: 2.2
+    noise: 98
+    zoom: 56
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 900
+    rawJson: '{"id":"rifle","pw":"aks74u","name":"AKS-74U","magSize":30,"res0":180,"reserveMax":240,"rate":0.07,"dmg":30,"auto":true,"hip":0.03,"ads":0.006,"recoil":0.013,"reload":2.2,"noise":98,"zoom":56}'
+  - id: ump
+    name: UMP45
+    source: PWS
+    magSize: 25
+    reserveMax: 250
+    res0: 175
+    pellets: 0
+    rate: 0.085
+    dmg: 28
+    hip: 0.024
+    ads: 0.007
+    recoil: 0.009
+    reload: 2
+    noise: 85
+    zoom: 58
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1000
+    rawJson: '{"id":"rifle","pw":"ump","name":"UMP45","magSize":25,"res0":175,"reserveMax":250,"rate":0.085,"dmg":28,"auto":true,"hip":0.024,"ads":0.007,"recoil":0.009,"reload":2,"noise":85,"zoom":58}'
+  - id: vector
+    name: Vector
+    source: PWS
+    magSize: 19
+    reserveMax: 228
+    res0: 152
+    pellets: 0
+    rate: 0.045
+    dmg: 24
+    hip: 0.022
+    ads: 0.008
+    recoil: 0.008
+    reload: 1.8
+    noise: 80
+    zoom: 58
+    auto: 1
+    ap: 0
+    sound: 
+    pool: 
+    price: 1300
+    rawJson: '{"id":"rifle","pw":"vector","name":"Vector","magSize":19,"res0":152,"reserveMax":228,"rate":0.045,"dmg":24,"auto":true,"hip":0.022,"ads":0.008,"recoil":0.008,"reload":1.8,"noise":80,"zoom":58}'
+  - id: m249
+    name: M249 pulemyotu
+    source: PWS
+    magSize: 100
+    reserveMax: 400
+    res0: 200
+    pellets: 0
+    rate: 0.07
+    dmg: 32
+    hip: 0.05
+    ads: 0.007
+    recoil: 0.014
+    reload: 5
+    noise: 110
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: mg
+    pool: 
+    price: 2000
+    rawJson: '{"id":"rifle","pw":"m249","name":"M249 pulemyotu","magSize":100,"res0":200,"reserveMax":400,"rate":0.07,"dmg":32,"auto":true,"hip":0.05,"ads":0.007,"recoil":0.014,"reload":5,"noise":110,"zoom":52,"snd":"mg"}'
+  - id: negev
+    name: Negev pulemyotu
+    source: PWS
+    magSize: 150
+    reserveMax: 450
+    res0: 300
+    pellets: 0
+    rate: 0.065
+    dmg: 32
+    hip: 0.05
+    ads: 0.007
+    recoil: 0.013
+    reload: 4.8
+    noise: 110
+    zoom: 52
+    auto: 1
+    ap: 0
+    sound: mg
+    pool: 
+    price: 2100
+    rawJson: '{"id":"rifle","pw":"negev","name":"Negev pulemyotu","magSize":150,"res0":300,"reserveMax":450,"rate":0.065,"dmg":32,"auto":true,"hip":0.05,"ads":0.007,"recoil":0.013,"reload":4.8,"noise":110,"zoom":52,"snd":"mg"}'
+  - id: sks
+    name: SKS
+    source: PWS
+    magSize: 10
+    reserveMax: 100
+    res0: 60
+    pellets: 0
+    rate: 0.25
+    dmg: 62
+    hip: 0.04
+    ads: 0.0015
+    recoil: 0.03
+    reload: 2.8
+    noise: 110
+    zoom: 50
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 1500
+    rawJson: '{"id":"rifle","pw":"sks","name":"SKS","magSize":10,"res0":60,"reserveMax":100,"rate":0.25,"dmg":62,"auto":false,"hip":0.04,"ads":0.0015,"recoil":0.03,"reload":2.8,"noise":110,"zoom":50}'
+  - id: kar98
+    name: Kar98k
+    source: PWS
+    magSize: 5
+    reserveMax: 40
+    res0: 30
+    pellets: 0
+    rate: 1.4
+    dmg: 150
+    hip: 0.07
+    ads: 0.0006
+    recoil: 0.07
+    reload: 3.4
+    noise: 125
+    zoom: 52
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 1900
+    rawJson: '{"id":"rifle","pw":"kar98","name":"Kar98k","magSize":5,"res0":30,"reserveMax":40,"rate":1.4,"dmg":150,"auto":false,"hip":0.07,"ads":0.0006,"recoil":0.07,"reload":3.4,"noise":125,"zoom":52}'
+  - id: galil
+    name: "Galil snayper t\xFCf\u0259ngi"
+    source: PWS
+    magSize: 10
+    reserveMax: 80
+    res0: 50
+    pellets: 0
+    rate: 0.4
+    dmg: 85
+    hip: 0.05
+    ads: 0.0008
+    recoil: 0.04
+    reload: 2.8
+    noise: 120
+    zoom: 52
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 2300
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"galil\",\"name\":\"Galil snayper t\xFCf\u0259ngi\",\"magSize\":10,\"res0\":50,\"reserveMax\":80,\"rate\":0.4,\"dmg\":85,\"auto\":false,\"hip\":0.05,\"ads\":0.0008,\"recoil\":0.04,\"reload\":2.8,\"noise\":120,\"zoom\":52}"
+  - id: awm
+    name: "AWM snayper t\xFCf\u0259ngi"
+    source: PWS
+    magSize: 5
+    reserveMax: 35
+    res0: 25
+    pellets: 0
+    rate: 1.6
+    dmg: 220
+    hip: 0.08
+    ads: 0.0004
+    recoil: 0.09
+    reload: 3.8
+    noise: 135
+    zoom: 52
+    auto: 0
+    ap: 0
+    sound: 
+    pool: 
+    price: 3200
+    rawJson: "{\"id\":\"rifle\",\"pw\":\"awm\",\"name\":\"AWM snayper t\xFCf\u0259ngi\",\"magSize\":5,\"res0\":25,\"reserveMax\":35,\"rate\":1.6,\"dmg\":220,\"auto\":false,\"hip\":0.08,\"ads\":0.0004,\"recoil\":0.09,\"reload\":3.8,\"noise\":135,\"zoom\":52}"
+  difficulties:
+  - key: easy
+    name: Asan
+    acc: 0.56
+    dmg: 6.5
+    react: 1.25
+    detect: 1.3
+    hp: 120
+    atk: 3
+  - key: normal
+    name: Normal
+    acc: 0.88
+    dmg: 9
+    react: 0.88
+    detect: 0.95
+    hp: 100
+    atk: 4
+  - key: hard
+    name: "\xC7\u0259tin"
+    acc: 1.45
+    dmg: 16
+    react: 0.55
+    detect: 0.7
+    hp: 80
+    atk: 5
+  ranks:
+  - name: "\u018Fsg\u0259r"
+    xp: 0
+    reward: 
+    coins: 0
+  - name: "Ba\u015F \u0259sg\u0259r"
+    xp: 700
+    reward: +200 coin
+    coins: 200
+  - name: "Ki\xE7ik \xE7avu\u015F"
+    xp: 1600
+    reward: "2\xD7 optik d\xFCrb\xFCn"
+    coins: 0
+  - name: "\xC7avu\u015F"
+    xp: 4000
+    reward: "+1 qumbara v\u0259 +1 t\xFCst\xFC qumbaras\u0131"
+    coins: 0
+  - name: "Ba\u015F \xE7avu\u015F"
+    xp: 8000
+    reward: +500 coin
+    coins: 500
+  - name: "Ki\xE7ik gizir"
+    xp: 11000
+    reward: +300 coin
+    coins: 300
+  - name: Gizir
+    xp: 14000
+    reward: "3\xD7 optik d\xFCrb\xFCn"
+    coins: 0
+  - name: "Ba\u015F gizir"
+    xp: 18000
+    reward: +500 coin
+    coins: 500
+  - name: "Ki\xE7ik leytenant"
+    xp: 22000
+    reward: +500 coin
+    coins: 500
+  - name: Leytenant
+    xp: 27000
+    reward: +700 coin
+    coins: 700
+  - name: "Ba\u015F leytenant"
+    xp: 32000
+    reward: "+60 patron v\u0259 +1 RPG raketi"
+    coins: 0
+  - name: Kapitan
+    xp: 46000
+    reward: +1000 coin
+    coins: 1000
+  - name: Mayor
+    xp: 64000
+    reward: "+1 PUA z\u0259rb\u0259si"
+    coins: 0
+  - name: Polkovnik-leytenant
+    xp: 88000
+    reward: +15% can
+    coins: 0
+  - name: Polkovnik
+    xp: 120000
+    reward: +25% can
+    coins: 0
+  - name: General-mayor
+    xp: 160000
+    reward: +2000 coin
+    coins: 2000
+  - name: General-leytenant
+    xp: 210000
+    reward: +3000 coin
+    coins: 3000
+  - name: General-polkovnik
+    xp: 270000
+    reward: +4000 coin
+    coins: 4000
+  - name: "Ordu general\u0131"
+    xp: 350000
+    reward: +5000 coin
+    coins: 5000
+  tod:
+  - sky: {r: 0.08235294, g: 0.13333334, b: 0.21568628, a: 1}
+    horizon: {r: 0.21568628, g: 0.28235295, b: 0.36862746, a: 1}
+    fog: {r: 0.1882353, g: 0.25490198, b: 0.3372549, a: 1}
+    sunColor: {r: 0.654902, g: 0.7411765, b: 0.8901961, a: 1}
+    hemiSky: {r: 0.6745098, g: 0.76862746, b: 0.9372549, a: 1}
+    hemiGround: {r: 0.25882354, g: 0.27058825, b: 0.22352941, a: 1}
+    far: 108
+    sun: 0.7875
+    hemi: 1.6625
+    rain: 1
+    sunDirOld: {x: -0.3, y: 0.75, z: -0.55}
+  - sky: {r: 0.09803922, g: 0.14901961, b: 0.22352941, a: 1}
+    horizon: {r: 0.23529412, g: 0.29411766, b: 0.3764706, a: 1}
+    fog: {r: 0.20784314, g: 0.27058825, b: 0.3529412, a: 1}
+    sunColor: {r: 0.654902, g: 0.7411765, b: 0.8901961, a: 1}
+    hemiSky: {r: 0.7019608, g: 0.79607844, b: 0.9529412, a: 1}
+    hemiGround: {r: 0.27058825, g: 0.28235295, b: 0.23529412, a: 1}
+    far: 117
+    sun: 0.875
+    hemi: 1.75
+    rain: 0.95
+    sunDirOld: {x: -0.3, y: 0.75, z: -0.55}
+  - sky: {r: 0.14509805, g: 0.19215687, b: 0.27058825, a: 1}
+    horizon: {r: 0.34509805, g: 0.37254903, b: 0.44313726, a: 1}
+    fog: {r: 0.30980393, g: 0.3372549, b: 0.4, a: 1}
+    sunColor: {r: 0.7411765, g: 0.7254902, b: 0.80784315, a: 1}
+    hemiSky: {r: 0.7058824, g: 0.75686276, b: 0.85490197, a: 1}
+    hemiGround: {r: 0.2784314, g: 0.28235295, b: 0.23137255, a: 1}
+    far: 128
+    sun: 0.935
+    hemi: 1.7
+    rain: 0.8
+    sunDirOld: {x: 0.5, y: 0.25, z: -0.8}
+  - sky: {r: 0.21568628, g: 0.25882354, b: 0.34509805, a: 1}
+    horizon: {r: 0.57254905, g: 0.49803922, b: 0.50980395, a: 1}
+    fog: {r: 0.47058824, g: 0.44313726, b: 0.47058824, a: 1}
+    sunColor: {r: 0.9490196, g: 0.6901961, b: 0.5686275, a: 1}
+    hemiSky: {r: 0.6901961, g: 0.7137255, b: 0.7921569, a: 1}
+    hemiGround: {r: 0.28235295, g: 0.28235295, b: 0.22745098, a: 1}
+    far: 136
+    sun: 1.085
+    hemi: 1.55
+    rain: 0.6
+    sunDirOld: {x: 0.75, y: 0.18, z: -0.6}
+  - sky: {r: 0.2627451, g: 0.3254902, b: 0.43137255, a: 1}
+    horizon: {r: 0.7019608, g: 0.6117647, b: 0.5529412, a: 1}
+    fog: {r: 0.58431375, g: 0.54901963, b: 0.53333336, a: 1}
+    sunColor: {r: 0.9882353, g: 0.75686276, b: 0.5921569, a: 1}
+    hemiSky: {r: 0.69411767, g: 0.7294118, b: 0.8, a: 1}
+    hemiGround: {r: 0.27450982, g: 0.26666668, b: 0.21568628, a: 1}
+    far: 149
+    sun: 1.17
+    hemi: 1.235
+    rain: 0.35
+    sunDirOld: {x: 0.75, y: 0.25, z: -0.55}
+  - sky: {r: 0.3254902, g: 0.44705883, b: 0.58431375, a: 1}
+    horizon: {r: 0.75686276, g: 0.6784314, b: 0.5882353, a: 1}
+    fog: {r: 0.64705884, g: 0.62352943, b: 0.5921569, a: 1}
+    sunColor: {r: 1, g: 0.8666667, b: 0.6901961, a: 1}
+    hemiSky: {r: 0.63529414, g: 0.6862745, b: 0.75686276, a: 1}
+    hemiGround: {r: 0.24705882, g: 0.24705882, b: 0.2, a: 1}
+    far: 160
+    sun: 1.232
+    hemi: 0.896
+    rain: 0.12
+    sunDirOld: {x: 0.7, y: 0.35, z: -0.5}
+  - sky: {r: 0.3647059, g: 0.5254902, b: 0.7019608, a: 1}
+    horizon: {r: 0.79607844, g: 0.7607843, b: 0.6901961, a: 1}
+    fog: {r: 0.7058824, g: 0.69803923, b: 0.65882355, a: 1}
+    sunColor: {r: 1, g: 0.8784314, b: 0.72156864, a: 1}
+    hemiSky: {r: 0.6627451, g: 0.72156864, b: 0.78431374, a: 1}
+    hemiGround: {r: 0.22745098, g: 0.22745098, b: 0.18039216, a: 1}
+    far: 200
+    sun: 1.35
+    hemi: 0.85
+    rain: 0
+    sunDirOld: {x: 0.6, y: 0.45, z: -0.45}
+  - sky: {r: 0.37254903, g: 0.5764706, b: 0.8, a: 1}
+    horizon: {r: 0.8509804, g: 0.8666667, b: 0.8235294, a: 1}
+    fog: {r: 0.7647059, g: 0.78431374, b: 0.7607843, a: 1}
+    sunColor: {r: 1, g: 0.9411765, b: 0.83137256, a: 1}
+    hemiSky: {r: 0.7019608, g: 0.76862746, b: 0.8392157, a: 1}
+    hemiGround: {r: 0.24313726, g: 0.24313726, b: 0.1882353, a: 1}
+    far: 250
+    sun: 1.55
+    hemi: 0.9
+    rain: 0
+    sunDirOld: {x: 0.55, y: 0.55, z: -0.4}
+  - sky: {r: 0.43529412, g: 0.56078434, b: 0.7019608, a: 1}
+    horizon: {r: 0.827451, g: 0.8039216, b: 0.7411765, a: 1}
+    fog: {r: 0.7529412, g: 0.7411765, b: 0.6901961, a: 1}
+    sunColor: {r: 1, g: 0.95686275, b: 0.8784314, a: 1}
+    hemiSky: {r: 0.72156864, g: 0.78431374, b: 0.84705883, a: 1}
+    hemiGround: {r: 0.27058825, g: 0.25490198, b: 0.18431373, a: 1}
+    far: 230
+    sun: 1.6
+    hemi: 0.95
+    rain: 0
+    sunDirOld: {x: 0.3, y: 0.85, z: -0.3}
+  - sky: {r: 0.49019608, g: 0.5529412, b: 0.6117647, a: 1}
+    horizon: {r: 0.76862746, g: 0.7294118, b: 0.6509804, a: 1}
+    fog: {r: 0.6509804, g: 0.6313726, b: 0.5882353, a: 1}
+    sunColor: {r: 1, g: 0.8862745, b: 0.7372549, a: 1}
+    hemiSky: {r: 0.6431373, g: 0.6784314, b: 0.72156864, a: 1}
+    hemiGround: {r: 0.22745098, g: 0.22352941, b: 0.1764706, a: 1}
+    far: 120
+    sun: 0.95
+    hemi: 0.9
+    rain: 0
+    sunDirOld: {x: 0.8, y: 0.3, z: -0.4}
+  - sky: {r: 0.47058824, g: 0.5372549, b: 0.6392157, a: 1}
+    horizon: {r: 0.8627451, g: 0.7490196, b: 0.57254905, a: 1}
+    fog: {r: 0.7490196, g: 0.65882355, b: 0.5372549, a: 1}
+    sunColor: {r: 1, g: 0.83137256, b: 0.6039216, a: 1}
+    hemiSky: {r: 0.6666667, g: 0.7058824, b: 0.7607843, a: 1}
+    hemiGround: {r: 0.27450982, g: 0.2509804, b: 0.18039216, a: 1}
+    far: 200
+    sun: 1.5
+    hemi: 0.85
+    rain: 0
+    sunDirOld: {x: -0.7, y: 0.35, z: -0.5}
+  - sky: {r: 0.4392157, g: 0.47058824, b: 0.5019608, a: 1}
+    horizon: {r: 0.654902, g: 0.6509804, b: 0.6156863, a: 1}
+    fog: {r: 0.5882353, g: 0.5921569, b: 0.59607846, a: 1}
+    sunColor: {r: 0.8901961, g: 0.9098039, b: 0.92156863, a: 1}
+    hemiSky: {r: 0.6627451, g: 0.69803923, b: 0.73333335, a: 1}
+    hemiGround: {r: 0.26666668, g: 0.27450982, b: 0.22745098, a: 1}
+    far: 147
+    sun: 0.75
+    hemi: 1.25
+    rain: 0.35
+    sunDirOld: {x: 0.2, y: 0.8, z: -0.4}
+  - sky: {r: 0.29411766, g: 0.3254902, b: 0.42745098, a: 1}
+    horizon: {r: 0.9529412, g: 0.6313726, b: 0.41568628, a: 1}
+    fog: {r: 0.69411767, g: 0.5411765, b: 0.4862745, a: 1}
+    sunColor: {r: 1, g: 0.7254902, b: 0.4627451, a: 1}
+    hemiSky: {r: 0.6156863, g: 0.627451, b: 0.72156864, a: 1}
+    hemiGround: {r: 0.29411766, g: 0.24705882, b: 0.20392157, a: 1}
+    far: 184
+    sun: 1.485
+    hemi: 1.08
+    rain: 0
+    sunDirOld: {x: -0.85, y: 0.12, z: -0.3}
+  - sky: {r: 0.49019608, g: 0.5372549, b: 0.58431375, a: 1}
+    horizon: {r: 0.6784314, g: 0.69411767, b: 0.69803923, a: 1}
+    fog: {r: 0.6156863, g: 0.6392157, b: 0.65882355, a: 1}
+    sunColor: {r: 0.9019608, g: 0.92156863, b: 0.9411765, a: 1}
+    hemiSky: {r: 0.654902, g: 0.69411767, b: 0.73333335, a: 1}
+    hemiGround: {r: 0.22352941, g: 0.23137255, b: 0.2, a: 1}
+    far: 110
+    sun: 0.85
+    hemi: 1
+    rain: 0
+    sunDirOld: {x: 0.6, y: 0.4, z: -0.5}
+  - sky: {r: 0.078431375, g: 0.12156863, b: 0.20392157, a: 1}
+    horizon: {r: 0.1882353, g: 0.25490198, b: 0.34509805, a: 1}
+    fog: {r: 0.16470589, g: 0.22352941, b: 0.30588236, a: 1}
+    sunColor: {r: 0.67058825, g: 0.7490196, b: 0.88235295, a: 1}
+    hemiSky: {r: 0.6901961, g: 0.78039217, b: 0.9490196, a: 1}
+    hemiGround: {r: 0.2509804, g: 0.2627451, b: 0.22352941, a: 1}
+    far: 119
+    sun: 0.875
+    hemi: 1.75
+    rain: 0
+    sunDirOld: {x: -0.3, y: 0.75, z: -0.55}
+  - sky: {r: 0.21960784, g: 0.27450982, b: 0.36862746, a: 1}
+    horizon: {r: 0.58431375, g: 0.5254902, b: 0.5372549, a: 1}
+    fog: {r: 0.44313726, g: 0.43137255, b: 0.46666667, a: 1}
+    sunColor: {r: 0.92941177, g: 0.7058824, b: 0.6, a: 1}
+    hemiSky: {r: 0.6862745, g: 0.7137255, b: 0.7921569, a: 1}
+    hemiGround: {r: 0.27450982, g: 0.28235295, b: 0.22745098, a: 1}
+    far: 132
+    sun: 1.085
+    hemi: 1.55
+    rain: 0
+    sunDirOld: {x: 0.75, y: 0.18, z: -0.6}
+  adLimits:
+  - kind: revive
+    perMission: 5
+  - kind: endless
+    perMission: 1000000000
+  - kind: drone
+    perMission: 1
+  - kind: double
+    perMission: 1
+  - kind: supply
+    perMission: 1
+  - kind: heli
+    perMission: 2
+  - kind: tank
+    perMission: 2
+  - kind: btr
+    perMission: 2
+  - kind: uav
+    perMission: 3
+  - kind: squad
+    perMission: 1000000000
+  - kind: coins
+    perMission: 1000000000
+  - kind: brrev
+    perMission: 1000000000
+  - kind: crate
+    perMission: 1000000000

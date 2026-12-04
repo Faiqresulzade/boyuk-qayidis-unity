@@ -1,0 +1,458 @@
+{
+ "mapId": "shusha",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 5,
+ "rain": 0.12,
+ "start": {
+  "x": 52,
+  "z": -150,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    52,
+    -150
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 52,
+   "z": -150
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 55.8,
+   "z": -151.5,
+   "y": 40.8757,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 55.175,
+    "minY": 40.5757,
+    "minZ": -151.875,
+    "maxX": 56.425,
+    "maxY": 41.5357,
+    "maxZ": -151.125,
+    "cover": "low",
+    "id": 1570,
+    "stamp": 3802705,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": -125.7378,
+   "z": -58.0486,
+   "y": 40.8744,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -126.3628,
+    "minY": 40.5744,
+    "minZ": -58.4236,
+    "maxX": -125.1128,
+    "maxY": 41.5344,
+    "maxZ": -57.6736,
+    "cover": "low",
+    "id": 1571,
+    "stamp": 3537910,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -99.5309,
+   "z": -104.5588,
+   "y": 40.8003,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "vest",
+     "lv": 3
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -100.1559,
+    "minY": 40.5003,
+    "minZ": -104.9338,
+    "maxX": -98.9059,
+    "maxY": 41.4603,
+    "maxZ": -104.1838,
+    "cover": "low",
+    "id": 1572,
+    "stamp": 3552638,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 70.4784,
+   "z": -164.934,
+   "y": 40.5364,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 69.8534,
+    "minY": 40.2364,
+    "minZ": -165.309,
+    "maxX": 71.1034,
+    "maxY": 41.1964,
+    "maxZ": -164.559,
+    "cover": "low",
+    "id": 1573,
+    "stamp": 3495399,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 56.6697,
+   "z": -147.8697,
+   "y": 40.812,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 56.0447,
+    "minY": 40.512,
+    "minZ": -148.2447,
+    "maxX": 57.2947,
+    "maxY": 41.472,
+    "maxZ": -147.4947,
+    "cover": "low",
+    "id": 1574,
+    "stamp": 0,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": -142,
+   "y": 40.3154,
+   "z": -18,
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": -126,
+   "y": 40.8648,
+   "z": -62,
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": -96,
+   "y": 40.7155,
+   "z": -12,
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -8,
+   "y": 15.4316,
+   "z": 11.1826,
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -94,
+   "y": 40.6807,
+   "z": -112,
+   "taken": false
+  },
+  {
+   "i": 5,
+   "x": -58,
+   "y": 40.6711,
+   "z": -92,
+   "taken": false
+  },
+  {
+   "i": 6,
+   "x": 75.1481,
+   "y": 39.9372,
+   "z": -193.2284,
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 2.537,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": 54.4697,
+  "z": -146.4697,
+  "yaw": -1.4996
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 51.4690884561849,
+   "z": -148.98893093387238
+  },
+  {
+   "name": "Elvin",
+   "x": 51.2631226141196,
+   "z": -143.6345236369449
+  },
+  {
+   "name": "Ramil",
+   "x": 49.08333464341005,
+   "z": -146.08575279855953
+  },
+  {
+   "name": "Tural",
+   "x": 50.64571696857521,
+   "z": -148.31100876669254
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 54.4697,
+   "y": 40.8041,
+   "z": -146.4697
+  },
+  "yaw": -1.4996405344848862,
+  "health": 100,
+  "maxHealth": 100
+ }
+}
