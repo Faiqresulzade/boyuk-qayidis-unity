@@ -291,6 +291,9 @@ namespace BQ.EditorTools
                 RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f * k;
                 RenderSettings.ambientEquatorColor = p.horizon * 0.5f * k;
                 RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f * k;
+                var ml = sunGo.AddComponent<BQ.World.MapLighting>();
+                ml.sky = RenderSettings.ambientSkyColor; ml.equator = RenderSettings.ambientEquatorColor; ml.ground = RenderSettings.ambientGroundColor;
+                ml.reflections = Mathf.Clamp01(k); ml.Apply();
                 RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
                 RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.35f; RenderSettings.fogEndDistance = p.far * 4f;
             }

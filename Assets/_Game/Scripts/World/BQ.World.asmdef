@@ -1,0 +1,17 @@
+{
+    "name": "BQ.World",
+    "rootNamespace": "BQ.World",
+    "references": [
+        "BQ.Core",
+        "BQ.Data"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

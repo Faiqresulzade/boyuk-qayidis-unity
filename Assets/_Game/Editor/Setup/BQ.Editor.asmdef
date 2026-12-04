@@ -6,7 +6,8 @@
         "BQ.Core",
         "BQ.Data",
         "Unity.RenderPipelines.Core.Runtime",
-        "Unity.RenderPipelines.Universal.Runtime"
+        "Unity.RenderPipelines.Universal.Runtime",
+        "BQ.World"
     ],
     "includePlatforms": [
         "Editor"
