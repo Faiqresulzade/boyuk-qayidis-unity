@@ -39,6 +39,19 @@ namespace BQ.Core
         }
 
         public static double MaxHealthFactor(int level) => level >= 14 ? 1.25 : level >= 13 ? 1.15 : 1;
+
+        /// <summary>__rkMig: XP of the old 11-rank system (bq_rank v&lt;2) -> 19-rank XP, keeping the position inside the
+        /// rank. oldXp = __RKO (thresholds), oldMap = __RKOM (old rank -> new rank index).</summary>
+        public static int MigrateOldXp(int xp, int[] oldXp, int[] oldMap, IReadOnlyList<Rank> ranks)
+        {
+            int l = 0;
+            for (int i = 0; i < oldXp.Length; i++) if (xp >= oldXp[i]) l = i;
+            double a = oldXp[l], b = l + 1 < oldXp.Length ? oldXp[l + 1] : a + 8000;
+            double f = Math.Min(0.999, Math.Max(0, (xp - a) / (b - a)));
+            int n = oldMap[l];
+            double A = ranks[n].Xp, B = n + 1 < ranks.Count ? ranks[n + 1].Xp : A + 50000;
+            return Js.RoundInt(A + f * (B - A));
+        }
     }
 
     /// <summary>The weapon numbers upgrades touch (a subset of the old weapon objects).</summary>
