@@ -186,7 +186,7 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 ## Faz 12 — Platforma və köçürmə
 - [ ] T12.1 Reklam: AdMob rewarded + Unity Ads mediation, bütün növlər və limitlər, offline/backoff — L1, L2
 - [ ] T12.2 UMP razılığı + Parametrlərdə "Reklam razılığı" — L2
-- [ ] T12.3 Firebase Analytics (bütün `bq_*` hadisələri + user properties), Crashlytics — L3, L4
+- [~] T12.3 Firebase Analytics (bütün `bq_*` hadisələri + user properties), Crashlytics — L3, L4 (qaydalar: `BQ.Core.AnalyticsCore` — bq_ax, ilk addımlar, qayıdış pəncərələri, bucket-lər, FPS ölçən; SDK qoşulması qalır)
 - [ ] T12.4 Push (FCM topic-lər) + lokal bildirişlər — L5, L6
 - [ ] T12.5 Install Referrer + paylaşma (mətn, şəkil) — L7
 - [ ] T12.6 Play Games: giriş + 5 reytinq — L8
