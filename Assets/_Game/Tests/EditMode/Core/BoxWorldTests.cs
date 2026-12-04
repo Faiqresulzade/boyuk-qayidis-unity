@@ -26,15 +26,20 @@ namespace BQ.Tests
         }
 
         [Test]
-        public void Start_WalkOnTheGround()
+        public void Start_WalkOnTheGround_StopAtTheStagingPosts()
         {
+            // the main mission's start (68, 32) looking west: the arc of sandbag posts 7 m ahead (x 60.5…61.8) stops the walk
             var w = Shusha(out _);
             var m = new PlayerMotor(); m.Spawn(68, 32, 1.5708, w);
             Walk(m, w, 3);
-            double moved = Math.Sqrt((m.X - 68) * (m.X - 68) + (m.Z - 32) * (m.Z - 32));
-            Assert.Greater(moved, 8, "walked"); Assert.Less(moved, 15.1, "not faster than walking");
+            Assert.Less(m.X, 62.5, "walked to the posts"); Assert.Greater(m.X, 61.0 + PlayerMotor.Radius - 0.05, "stopped at the posts");
+            Assert.AreEqual(32, m.Z, 0.5, "straight");
             Assert.That(m.OnGround, "on the ground");
             Assert.AreEqual(w.Support(m.X, m.Z, m.Y, PlayerMotor.Radius), m.Y, 0.05, "feet on the support");
+            // north is open: a full walk
+            var n = new PlayerMotor(); n.Spawn(68, 32, 0, w);
+            Walk(n, w, 2);
+            Assert.Greater(32 - n.Z, 8, "walked north"); Assert.Less(32 - n.Z, 10.1, "not faster than walking");
         }
 
         [Test]
