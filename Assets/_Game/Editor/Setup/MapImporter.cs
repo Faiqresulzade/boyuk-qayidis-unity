@@ -214,7 +214,31 @@ namespace BQ.EditorTools
             go.transform.position = new Vector3((float)x0, hmin, (float)-(z0 + d - 1));
             var t = go.GetComponent<Terrain>();
             t.materialTemplate = M("terrain");
+            PaintTerrain(td);
             return t;
+        }
+
+        // Blockout ground (T2.6): grass everywhere, rock on steep slopes (Poly Haven CC0 layers). The real per-map painting
+        // (roads, paths, mud, the old game's paint rules) comes with T3.3.
+        public const string GrassLayer = "aerial_grass_rock", RockLayer = "gray_rocks";
+
+        static void PaintTerrain(TerrainData td)
+        {
+            var grass = PolyHavenSetup.Layer(GrassLayer); var rock = PolyHavenSetup.Layer(RockLayer);
+            if (grass == null || rock == null) { Debug.LogWarning("[BQ] terrain qatları yoxdur (Poly Haven) — boz terrain qalır"); return; }
+            grass.tileSize = new Vector2(12, 12); rock.tileSize = new Vector2(8, 8);
+            EditorUtility.SetDirty(grass); EditorUtility.SetDirty(rock);
+            td.terrainLayers = new[] { grass, rock };
+            int r = 512; td.alphamapResolution = r;
+            var a = new float[r, r, 2];
+            for (int y = 0; y < r; y++)
+                for (int x = 0; x < r; x++)
+                {
+                    float st = td.GetSteepness((x + .5f) / r, (y + .5f) / r);   // degrees
+                    float w = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(30f, 42f, st));
+                    a[y, x, 0] = 1f - w; a[y, x, 1] = w;
+                }
+            td.SetAlphamaps(0, 0, a);
         }
 
         static float Bilinear(float[] H, int w, int d, double x, double z)
@@ -282,6 +306,26 @@ namespace BQ.EditorTools
             }
             else sunGo.transform.rotation = Quaternion.Euler(50, -30, 0);
             RenderSettings.sun = sun;
+            var sky = PolyHavenSetup.Sky(SkyFor(idx));
+            if (sky != null) RenderSettings.skybox = sky;
+        }
+
+        /// <summary>Which Poly Haven sky stands in for an old time-of-day preset (dc index): night, dawn, rain, clear, midday,
+        /// overcast, sunset. Look only — the old colours still drive sun, ambient and fog.</summary>
+        public static string SkyFor(int tod)
+        {
+            switch (tod)
+            {
+                case 0: case 1: case 14: return "clarens_night_02";
+                case 2: case 3: case 15: return "bell_park_dawn";
+                case 4: case 5: return "approaching_storm";
+                case 6: case 7: case 10: return "drakensberg_solitary_mountain_puresky";
+                case 8: return "fouriesburg_mountain_midday";
+                case 9: case 13: return "fouriesburg_mountain_cloudy";
+                case 11: return "farmland_overcast";
+                case 12: return "hilly_terrain_01_puresky";
+                default: return "fouriesburg_mountain_midday";
+            }
         }
 
         // ------------------------------------------------------------------ helpers
