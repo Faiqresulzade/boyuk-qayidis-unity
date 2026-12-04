@@ -166,9 +166,9 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T9.8 Parametrlər ekranı (bütün seçimlər), dil, keyfiyyət — K5, K6
 
 ## Faz 10 — Müharibədən sonra (sonsuz bölgələr)
-- [ ] T10.1 Generator C# portu (PRNG eyni, T1.7 testləri keçir) — G3
+- [~] T10.1 Generator C# portu (PRNG eyni, T1.7 testləri keçir) — G3 (`BQ.Core.Inf`: adlar, rayon, plan, relyef hündürlüyü/su, əlamətdar yerlər, 3 missiya + 11 yan şablon, texnika versiyaları, faktlar — 30 bölgə × az/en paritet testli; qalır: spawn siyahıları — dünya qurulması ilə, T10.2)
 - [ ] T10.2 Biomlar (dağ/düzən/çay), kəndlər/ferma/anbar/yüksəklik/snayper yuvası, real vaxt işıq + hava
-- [ ] T10.3 Missiya şablonları (3 əsas + 11 yan növ, hər 5-ci ağır), mükafat əmsalları
+- [~] T10.3 Missiya şablonları (3 əsas + 11 yan növ, hər 5-ci ağır), mükafat əmsalları (məlumat hissəsi və əmsallar hazırdır; oyun içi icrası Faz 5–7 missiya sistemi ilə)
 - [ ] T10.4 Kampaniya ekranında fəsil II, kilidli bölgələr (+7), "ən uzaq əməliyyat"
 
 ## Faz 11 — Onlayn və Döyüş meydanı
