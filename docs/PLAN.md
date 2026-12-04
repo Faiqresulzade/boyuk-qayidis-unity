@@ -82,11 +82,11 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [x] T3.1 (4.12) Asset siyahısının 1-ci dalğası Faiqə (ASSETLER.md §1): ev dəstləri, daş/suvaq teksturları, bitki, səma, Şuşa landmark istinadları.
       Poly Haven (CC0, 60 asset) CI ilə avtomatik (`tools/assets`, `assets.yml`, cache, git-də binar yox) + `PolyHavenSetup` (material, terrain qatı, səma);
       ağaclar: pulsuz paketlər Faiqə (B1/B2) — gözlənilir.
-- [ ] T3.2 Modulyar ev sistemi: ixracdakı ölçü/açılışlardan real ev yığmaq (daş, suvaq, kərpic, dam növləri, pəncərə/qapı, balkon),
+- [~] T3.2 Modulyar ev sistemi (v1 4.12: `HouseBuilder` — daş divarlar dünya UV ilə, çərçivəli pəncərə + şüşə, qapı çərçivəsi, taxta döşəmə, kirəmit dam; qalır: balkon, dam növləri, dağıntı variantları): ixracdakı ölçü/açılışlardan real ev yığmaq (daş, suvaq, kərpic, dam növləri, pəncərə/qapı, balkon),
       müharibə dağıntısı variantları.
 - [ ] T3.3 Terrain materialları, yollar (spline mesh), qayalar, uzaq dağlar.
 - [ ] T3.4 Bitki örtüyü: ağac/kol/ot, LOD + impostor, külək.
-- [ ] T3.5 İşıq: 16 vaxt presetinin hamısı (səma, günəş, duman, ambient, gecə), bişmiş işıq sınağı (APV scenario və ya lightmap set),
+- [~] T3.5 İşıq (4.12: kadr parlaqlığı köhnə ilə ölçülür — `[BQ-SHOT] luma`; gecə kalibrə olundu): 16 vaxt presetinin hamısı (səma, günəş, duman, ambient, gecə), bişmiş işıq sınağı (APV scenario və ya lightmap set),
       runtime xəritə üçün real vaxt variantı — vizual uyğunluq.
 - [ ] T3.6 Post-processing və keyfiyyət səviyyələri (Low/Medium/High/Ultra) — hər biri üçün skrinşot və perf.
 - [ ] T3.7 Şuşa landmark-ları (Gəncə qapısı, Yuxarı/Aşağı Gövhər Ağa, Saatlı məscidi, Vaqif türbəsi, Natəvan evi, Bülbül evi, Üzeyir
