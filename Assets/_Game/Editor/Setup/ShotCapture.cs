@@ -74,8 +74,52 @@ namespace BQ.EditorTools
                 Debug.Log("[BQ-SHOT] " + path);
                 n++;
             }
+            n += Lineup(id, cam, (JObject)((JArray)mp["points"])[0]);
             UnityEngine.Object.DestroyImmediate(cam.gameObject);
             return n;
+        }
+
+        /// <summary>The licensed characters in a row in front of the start camera, posed with the rifle idle (T3.9 check).</summary>
+        static int Lineup(string id, Camera cam, JObject p)
+        {
+            var prefabs = Directory.Exists(LicensedSetup.PrefabDir)
+                ? Directory.GetFiles(LicensedSetup.PrefabDir, "Char_*.prefab").OrderBy(f => f).Select(f => AssetDatabase.LoadAssetAtPath<GameObject>(f.Replace('\\', '/'))).Where(g => g != null).ToList()
+                : new System.Collections.Generic.List<GameObject>();
+            if (prefabs.Count == 0) return 0;
+            var clip = AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/animations/rifle/idle aiming.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"))
+                ?? AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/animations/rifle/idle.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
+            var t = cam.transform;
+            var fwd = Vector3.ProjectOnPlane(t.forward, Vector3.up).normalized; var right = Vector3.Cross(Vector3.up, fwd);
+            var made = new System.Collections.Generic.List<GameObject>();
+            var graphs = new System.Collections.Generic.List<UnityEngine.Playables.PlayableGraph>();
+            for (int i = 0; i < prefabs.Count; i++)
+            {
+                var g = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[i]);
+                var pos = t.position + fwd * 4.5f + right * ((i - (prefabs.Count - 1) / 2f) * 1.1f);
+                pos.y = GroundY(pos) ;
+                g.transform.position = pos; g.transform.rotation = Quaternion.LookRotation(-fwd, Vector3.up);
+                var an = g.GetComponent<Animator>();
+                if (an != null && clip != null)
+                {
+                    UnityEngine.Animations.AnimationPlayableUtilities.PlayClip(an, clip, out var graph);
+                    graph.Evaluate(0.5f); graphs.Add(graph);
+                }
+                made.Add(g);
+            }
+            var tex = Render(cam);
+            File.WriteAllBytes($"{OutDir}/{id}_lineup.jpg", tex.EncodeToJPG(88));
+            UnityEngine.Object.DestroyImmediate(tex);
+            foreach (var gr in graphs) gr.Destroy();
+            foreach (var g in made) UnityEngine.Object.DestroyImmediate(g);
+            Debug.Log($"[BQ-SHOT] {OutDir}/{id}_lineup.jpg ({prefabs.Count} personaj, klip: {(clip != null ? clip.name : "yox")})");
+            return 1;
+        }
+
+        static float GroundY(Vector3 p)
+        {
+            var t = Terrain.activeTerrain;
+            if (t != null) return t.SampleHeight(p) + t.transform.position.y;
+            return Physics.Raycast(p + Vector3.up * 50, Vector3.down, out var h, 200) ? h.point.y : p.y - 1.65f;
         }
 
         static Texture2D Render(Camera cam)

@@ -1,0 +1,239 @@
+// Licensed assets (private repo boyuk-qayidis-assets, Q31; CI copies them to Assets/_Game/Art/Licensed): import rules and
+// first prefabs.
+//   characters/<name>/<name>.fbx  Mixamo, textures next to it (moved out of the FBX by tools/fbx_strip.py) → Humanoid, prefab
+//   animations/<set>/*.fbx         Mixamo clips on the SWAT rig → Humanoid (avatar copied from characters/swat), loops by name
+//   vegetation/scots_pine          Sketchfab CC BY → foliage textures packed (colour + separate alpha → RGBA), cutout material,
+//                                  one prefab per tree in the set (Prefabs/Pine_<n>)
+//   weapons/ak74m/textures         AK-74M PBR textures (mesh pending)
+// Binaries never go to the public repo (.gitignore); generated textures go to Licensed/_Gen (ignored), materials/prefabs are
+// committed (references only).
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+
+namespace BQ.EditorTools
+{
+    public sealed class LicensedImportRules : AssetPostprocessor
+    {
+        static bool Lic(string p) => p.Replace('\\', '/').StartsWith(LicensedSetup.Root + "/", StringComparison.Ordinal);
+
+        void OnPreprocessTexture()
+        {
+            if (!Lic(assetPath)) return;
+            var ti = (TextureImporter)assetImporter;
+            string n = Path.GetFileNameWithoutExtension(assetPath).ToLowerInvariant();
+            if (n.Contains("normal")) ti.textureType = TextureImporterType.NormalMap;
+            if (n.Contains("gloss") || n.Contains("specular") || n.Contains("roughness") || n.Contains("metallic") || n.EndsWith("_ao") || n.Contains("alpha"))
+                ti.sRGBTexture = false;
+            ti.maxTextureSize = 2048;
+            ti.mipmapEnabled = true;
+            if (assetPath.Contains("/_Gen/")) { ti.alphaIsTransparency = true; ti.isReadable = false; }
+        }
+
+        void OnPreprocessModel()
+        {
+            if (!Lic(assetPath)) return;
+            var mi = (ModelImporter)assetImporter;
+            string p = assetPath.Replace('\\', '/');
+            mi.importBlendShapes = false; mi.importCameras = false; mi.importLights = false;
+            if (p.Contains("/characters/"))
+            {
+                mi.animationType = ModelImporterAnimationType.Human;
+                mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                mi.importAnimation = false;
+                mi.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+                mi.materialLocation = ModelImporterMaterialLocation.InPrefab;
+            }
+            else if (p.Contains("/animations/"))
+            {
+                mi.animationType = ModelImporterAnimationType.Human;
+                var src = AssetDatabase.LoadAssetAtPath<GameObject>(LicensedSetup.Root + "/characters/swat/swat.fbx");
+                var av = src != null ? AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/characters/swat/swat.fbx").OfType<Avatar>().FirstOrDefault() : null;
+                if (av != null) { mi.avatarSetup = ModelImporterAvatarSetup.CopyFromOther; mi.sourceAvatar = av; }
+                else mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                mi.importAnimation = true;
+                mi.materialImportMode = ModelImporterMaterialImportMode.None;
+            }
+            else
+            {
+                mi.animationType = ModelImporterAnimationType.None;
+                mi.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
+            }
+        }
+
+        void OnPreprocessAnimation()
+        {
+            if (!Lic(assetPath) || !assetPath.Contains("/animations/")) return;
+            var mi = (ModelImporter)assetImporter;
+            string name = Path.GetFileNameWithoutExtension(assetPath);
+            bool loop = LicensedSetup.IsLoop(name);
+            var clips = mi.defaultClipAnimations;
+            foreach (var c in clips)
+            {
+                c.name = name;
+                c.loopTime = loop; c.loopPose = loop;
+                c.lockRootRotation = true; c.keepOriginalOrientation = true;
+                c.lockRootHeightY = true; c.keepOriginalPositionY = true;
+                c.lockRootPositionXZ = false;   // locomotion keeps its forward motion (root motion), the controller decides
+            }
+            mi.clipAnimations = clips;
+        }
+    }
+
+    public static class LicensedSetup
+    {
+        public const string Root = "Assets/_Game/Art/Licensed";
+        public const string Gen = Root + "/_Gen";
+        public const string PrefabDir = "Assets/_Game/Art/Prefabs/Licensed";
+
+        public static bool Available => Directory.Exists(Root + "/characters") || Directory.Exists(Root + "/vegetation");
+
+        public static bool IsLoop(string clip)
+        {
+            string n = clip.ToLowerInvariant();
+            if (n.Contains("death") || n.Contains("turn") || n.Contains("jump") || n.Contains("to kneel") || n.Contains("to stand") || n.Contains("put") || n.Contains("grab")) return false;
+            return n.Contains("idle") || n.Contains("walk") || n.Contains("run") || n.Contains("sprint") || n.Contains("strafe") || n.Contains("loop");
+        }
+
+        public static void Run()
+        {
+            if (!Available) { Debug.LogWarning("[BQ] Lisenziyalı assetlər yoxdur (ASSETS_TOKEN / boyuk-qayidis-assets) — buraxıldı"); return; }
+            Directory.CreateDirectory(Gen); Directory.CreateDirectory(PrefabDir);
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            // the SWAT avatar must exist before the animation clips copy it: reimport animations after the characters
+            if (Directory.Exists(Root + "/animations"))
+                foreach (var f in Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories))
+                    AssetDatabase.ImportAsset(f.Replace('\\', '/'), ImportAssetOptions.ForceUpdate);
+            int nc = Characters(), np = Pines(), na = Directory.Exists(Root + "/animations") ? Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories).Length : 0;
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[BQ] Lisenziyalı: {nc} personaj, {na} animasiya, {np} şam prefabı.");
+        }
+
+        static int Characters()
+        {
+            if (!Directory.Exists(Root + "/characters")) return 0;
+            int n = 0;
+            foreach (var dir in Directory.GetDirectories(Root + "/characters"))
+            {
+                string id = Path.GetFileName(dir), fbx = $"{Root}/characters/{id}/{id}.fbx";
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
+                if (model == null) { Debug.LogWarning("[BQ] personaj yüklənmədi: " + fbx); continue; }
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+                var anim = inst.GetComponent<Animator>() ?? inst.AddComponent<Animator>();
+                anim.applyRootMotion = false;
+                foreach (var r in inst.GetComponentsInChildren<Renderer>())
+                    foreach (var m in r.sharedMaterials) if (m != null && m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", Mathf.Min(m.GetFloat("_Smoothness"), 0.35f));
+                PrefabUtility.SaveAsPrefabAsset(inst, $"{PrefabDir}/Char_{id}.prefab");
+                UnityEngine.Object.DestroyImmediate(inst);
+                n++;
+            }
+            return n;
+        }
+
+        // ---------------------------------------------------------------- Scots pine (colour + alpha → RGBA, cutout, prefabs)
+        static int Pines()
+        {
+            string d = Root + "/vegetation/scots_pine";
+            string fbx = $"{d}/source/1234.fbx";
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
+            if (model == null) return 0;
+            Texture2D Tex(string n) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{d}/textures/{n}.jpeg");
+            var sh = Shader.Find("Universal Render Pipeline/Lit");
+            Material Mat(string name, Texture2D col, Texture2D nor, bool leaves)
+            {
+                string p = $"{PrefabDir}/M_Pine_{name}.mat";
+                var m = AssetDatabase.LoadAssetAtPath<Material>(p);
+                if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, p); }
+                m.SetTexture("_BaseMap", col); m.SetColor("_BaseColor", Color.white);
+                if (nor != null) { m.SetTexture("_BumpMap", nor); m.EnableKeyword("_NORMALMAP"); }
+                m.SetFloat("_Smoothness", 0.1f);
+                if (leaves)
+                {
+                    m.SetFloat("_AlphaClip", 1); m.SetFloat("_Cutoff", 0.45f); m.EnableKeyword("_ALPHATEST_ON");
+                    m.SetFloat("_Cull", 0); m.doubleSidedGI = true;
+                }
+                m.enableInstancing = true;
+                EditorUtility.SetDirty(m);
+                return m;
+            }
+            var trunk = Mat("Trunk", Tex("Trunk_Diffuse"), Tex("Trunk_Normal"), false);
+            var f1 = Mat("Foliage1", Pack("Foliage_1", Tex("Foliage_1_Duffuse"), Tex("Foliage_1_Alpha")), Tex("Foliage_1_Normal"), true);
+            var f2 = Mat("Foliage2", Pack("Foliage_2", Tex("Foliage_2_Duffuse"), Tex("Foliage_2_Alpha")), Tex("Foliage_2_Normal"), true);
+            Material For(Material orig)
+            {
+                string n = orig != null ? orig.name.ToLowerInvariant() : "";
+                if (n.Contains("trunk") || n.Contains("bark") || n.Contains("wood")) return trunk;
+                if (n.Contains("2")) return f2;
+                return n.Contains("foliage") || n.Contains("leaf") || n.Contains("needle") || n.Contains("branch") ? f1 : trunk;
+            }
+            // one prefab per top-level child (the set holds several trees); the whole set as a fallback
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            var mats = new List<string>();
+            foreach (var r in inst.GetComponentsInChildren<Renderer>())
+            {
+                mats.AddRange(r.sharedMaterials.Where(m => m != null).Select(m => m.name));
+                r.sharedMaterials = r.sharedMaterials.Select(For).ToArray();
+            }
+            Debug.Log("[BQ] şam materialları: " + string.Join(", ", mats.Distinct()));
+            int n = 0;
+            var kids = inst.transform.Cast<Transform>().Where(t => t.GetComponentInChildren<Renderer>() != null).ToList();
+            if (kids.Count <= 1) { PrefabUtility.SaveAsPrefabAsset(inst, $"{PrefabDir}/Pine_0.prefab"); n = 1; }
+            else
+                foreach (var k in kids)
+                {
+                    var go = UnityEngine.Object.Instantiate(k.gameObject);
+                    go.transform.position = Vector3.zero; go.transform.rotation = k.rotation; go.transform.localScale = k.lossyScale;
+                    var b = new Bounds(); bool first = true;
+                    foreach (var r in go.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); }
+                    var root = new GameObject($"Pine_{n}");
+                    go.transform.SetParent(root.transform, true);
+                    go.transform.position -= new Vector3(b.center.x, b.min.y, b.center.z);   // pivot at the base of the trunk
+                    PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/Pine_{n}.prefab");
+                    Debug.Log($"[BQ] Pine_{n}: hündürlük {b.size.y:0.0} m, en {Mathf.Max(b.size.x, b.size.z):0.0} m");
+                    UnityEngine.Object.DestroyImmediate(root);
+                    n++;
+                }
+            UnityEngine.Object.DestroyImmediate(inst);
+            return n;
+        }
+
+        static Texture2D Pack(string name, Texture2D col, Texture2D alpha)
+        {
+            if (col == null) return null;
+            string p = $"{Gen}/{name}_RGBA.png";
+            var c = Readable(col); var a = alpha != null ? Readable(alpha) : null;
+            var o = new Texture2D(c.width, c.height, TextureFormat.RGBA32, true);
+            var px = c.GetPixels32();
+            if (a != null)
+            {
+                var ap = a.width == c.width && a.height == c.height ? a.GetPixels32() : Resize(a, c.width, c.height).GetPixels32();
+                for (int i = 0; i < px.Length; i++) px[i].a = ap[i].r;
+            }
+            o.SetPixels32(px); o.Apply();
+            File.WriteAllBytes(p, o.EncodeToPNG());
+            AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceSynchronousImport);
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(p);
+        }
+
+        /// <summary>The texture's file decoded on the CPU (no GPU needed in batch mode).</summary>
+        static Texture2D Readable(Texture2D t)
+        {
+            var o = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            o.LoadImage(File.ReadAllBytes(AssetDatabase.GetAssetPath(t)));
+            return o;
+        }
+
+        static Texture2D Resize(Texture2D t, int w, int h)
+        {
+            var o = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) px[y * w + x] = t.GetPixelBilinear((x + .5f) / w, (y + .5f) / h);
+            o.SetPixels32(px); o.Apply();
+            return o;
+        }
+    }
+}

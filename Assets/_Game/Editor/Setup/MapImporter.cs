@@ -80,11 +80,26 @@ namespace BQ.EditorTools
 
             // ---- trees [x, z, scale, colour, conifer]
             var treesGo = Child(root, "Trees");
+            var pines = Directory.Exists(LicensedSetup.PrefabDir)
+                ? Directory.GetFiles(LicensedSetup.PrefabDir, "Pine_*.prefab").OrderBy(f => f).Select(f => AssetDatabase.LoadAssetAtPath<GameObject>(f.Replace('\\', '/'))).Where(g => g != null).ToList()
+                : new List<GameObject>();
             foreach (JArray tr in (JArray)world["trees"])
             {
                 float x = (float)(double)tr[0], z = (float)(double)tr[1], s = (float)(double)tr[2];
                 bool con = tr.Count > 4 && tr[4].Type == JTokenType.Boolean && (bool)tr[4];
                 float y = terrain.SampleHeight(U(x, 0, z)) + terrain.transform.position.y;
+                if (con && pines.Count > 0)
+                {
+                    // licensed Scots pines (T3.4): variant by position, height ≈ the old conifer (8.6·s m), random yaw
+                    var pf = pines[(int)(Mathf.Abs(x * 7.13f + z * 3.71f)) % pines.Count];
+                    var pi = (GameObject)PrefabUtility.InstantiatePrefab(pf, treesGo.transform);
+                    float ph = PrefabHeight(pf);
+                    pi.transform.position = U(x, y - 0.1f, z);
+                    pi.transform.rotation = Quaternion.Euler(0, Mathf.Abs(x * 13.7f + z * 7.9f) % 360f, 0);
+                    pi.transform.localScale = Vector3.one * (ph > 0.1f ? 8.6f * s / ph : s);
+                    GameObjectUtility.SetStaticEditorFlags(pi, StaticEditorFlags.BatchingStatic);
+                    continue;
+                }
                 Prim(PrimitiveType.Cylinder, treesGo.transform, "Tree", U(x, y + 1.5f * s, z), new Vector3(0.35f, 1.5f, 0.35f) * s, M("wood"));
                 Prim(con ? PrimitiveType.Capsule : PrimitiveType.Sphere, treesGo.transform, "Crown", U(x, y + (con ? 5f : 4.2f) * s, z),
                     con ? new Vector3(2.4f, 3.6f, 2.4f) * s : new Vector3(4.2f, 3.6f, 4.2f) * s, M("leaves"), true);
@@ -228,6 +243,13 @@ namespace BQ.EditorTools
                     a[y, x, 0] = 1f - w; a[y, x, 1] = w;
                 }
             td.SetAlphamaps(0, 0, a);
+        }
+
+        static float PrefabHeight(GameObject pf)
+        {
+            var b = new Bounds(); bool first = true;
+            foreach (var r in pf.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); }
+            return first ? 0 : b.size.y;
         }
 
         static float Bilinear(float[] H, int w, int d, double x, double z)

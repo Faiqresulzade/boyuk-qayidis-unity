@@ -58,3 +58,14 @@ Assets/_Game/Art/PolyHaven/**/*.bin
 Assets/_Game/Art/PolyHaven/**/*.gltf
 Assets/_Game/Art/PolyHaven/**/*.part
 Assets/_Game/Art/Generated/**/*.png
+
+# Licensed assets (private repo boyuk-qayidis-assets, Q31): copied in by CI, never committed here — only .meta (stable GUIDs)
+Assets/_Game/Art/Licensed/**/*.fbx
+Assets/_Game/Art/Licensed/**/*.FBX
+Assets/_Game/Art/Licensed/**/*.glb
+Assets/_Game/Art/Licensed/**/*.png
+Assets/_Game/Art/Licensed/**/*.jpg
+Assets/_Game/Art/Licensed/**/*.jpeg
+Assets/_Game/Art/Licensed/**/*.tga
+Assets/_Game/Art/Licensed/**/*.txt
+Assets/_Game/Art/Licensed/**/*.md

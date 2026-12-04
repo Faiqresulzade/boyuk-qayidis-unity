@@ -74,6 +74,18 @@ jobs:
         if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
         run: python3 tools/assets/fetch_polyhaven.py
 
+      - name: Lisenziyalı assetlər (private boyuk-qayidis-assets, ASSETS_TOKEN)
+        if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
+        env:
+          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
+        run: |
+          if [ -z "$ASSETS_TOKEN" ]; then echo "::warning::ASSETS_TOKEN yoxdur — lisenziyalı assetlər (personajlar, animasiyalar, ağaclar) buraxıldı"; exit 0; fi
+          rm -rf /tmp/lic && git clone -q --depth 1 "https://x-access-token:${ASSETS_TOKEN}@github.com/${{ github.repository_owner }}/boyuk-qayidis-assets" /tmp/lic
+          mkdir -p Assets/_Game/Art/Licensed
+          for d in characters animations vegetation weapons props; do [ -d /tmp/lic/$d ] && cp -r /tmp/lic/$d Assets/_Game/Art/Licensed/; done
+          cp /tmp/lic/CREDITS.md Assets/_Game/Art/Licensed/CREDITS.txt
+          du -sh Assets/_Game/Art/Licensed/*; echo "ASSETS_OK=1" >> $GITHUB_ENV
+
       - name: Unity image (ProjectVersion-dakı 6000.x üçün ən son Android image)
         if: steps.sec.outputs.ok == '1'
         id: img
