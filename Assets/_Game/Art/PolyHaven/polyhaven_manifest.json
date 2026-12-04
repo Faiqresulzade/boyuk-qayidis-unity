@@ -217,6 +217,13 @@
    "nor_gl": "Textures/castle_brick_broken_06/castle_brick_broken_06_nor_gl_2k.jpg",
    "rough": "Textures/castle_brick_broken_06/castle_brick_broken_06_rough_2k.jpg"
   },
+  "clay_roof_tiles_02": {
+   "ao": "Textures/clay_roof_tiles_02/clay_roof_tiles_02_ao_2k.jpg",
+   "diff": "Textures/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg",
+   "group": "roofs_tile",
+   "nor_gl": "Textures/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg",
+   "rough": "Textures/clay_roof_tiles_02/clay_roof_tiles_02_rough_2k.jpg"
+  },
   "corrugated_iron": {
    "ao": "Textures/corrugated_iron/corrugated_iron_ao_2k.jpg",
    "diff": "Textures/corrugated_iron/corrugated_iron_diff_2k.jpg",
@@ -301,6 +308,13 @@
    "nor_gl": "Textures/mossy_rock/mossy_rock_nor_gl_2k.jpg",
    "rough": "Textures/mossy_rock/mossy_rock_rough_2k.jpg"
   },
+  "old_planks_02": {
+   "ao": "Textures/old_planks_02/old_planks_02_ao_2k.jpg",
+   "diff": "Textures/old_planks_02/old_planks_02_diff_2k.jpg",
+   "group": "wood",
+   "nor_gl": "Textures/old_planks_02/old_planks_02_nor_gl_2k.jpg",
+   "rough": "Textures/old_planks_02/old_planks_02_rough_2k.jpg"
+  },
   "painted_worn_brick": {
    "ao": "Textures/painted_worn_brick/painted_worn_brick_ao_2k.jpg",
    "diff": "Textures/painted_worn_brick/painted_worn_brick_diff_2k.jpg",
@@ -335,6 +349,20 @@
    "group": "walls_brick_plaster",
    "nor_gl": "Textures/red_bricks_04/red_bricks_04_nor_gl_2k.jpg",
    "rough": "Textures/red_bricks_04/red_bricks_04_rough_2k.jpg"
+  },
+  "red_slate_roof_tiles_01": {
+   "ao": "Textures/red_slate_roof_tiles_01/red_slate_roof_tiles_01_ao_2k.jpg",
+   "diff": "Textures/red_slate_roof_tiles_01/red_slate_roof_tiles_01_diff_2k.jpg",
+   "group": "roofs_tile",
+   "nor_gl": "Textures/red_slate_roof_tiles_01/red_slate_roof_tiles_01_nor_gl_2k.jpg",
+   "rough": "Textures/red_slate_roof_tiles_01/red_slate_roof_tiles_01_rough_2k.jpg"
+  },
+  "roof_tiles_14": {
+   "ao": "Textures/roof_tiles_14/roof_tiles_14_ao_2k.jpg",
+   "diff": "Textures/roof_tiles_14/roof_tiles_14_diff_2k.jpg",
+   "group": "roofs_tile",
+   "nor_gl": "Textures/roof_tiles_14/roof_tiles_14_nor_gl_2k.jpg",
+   "rough": "Textures/roof_tiles_14/roof_tiles_14_rough_2k.jpg"
   },
   "rough_block_wall": {
    "ao": "Textures/rough_block_wall/rough_block_wall_ao_2k.jpg",
@@ -377,6 +405,13 @@
    "group": "walls_brick_plaster",
    "nor_gl": "Textures/wall_bricks_plaster/wall_bricks_plaster_nor_gl_2k.jpg",
    "rough": "Textures/wall_bricks_plaster/wall_bricks_plaster_rough_2k.jpg"
+  },
+  "weathered_brown_planks": {
+   "ao": "Textures/weathered_brown_planks/weathered_brown_planks_ao_2k.jpg",
+   "diff": "Textures/weathered_brown_planks/weathered_brown_planks_diff_2k.jpg",
+   "group": "wood",
+   "nor_gl": "Textures/weathered_brown_planks/weathered_brown_planks_nor_gl_2k.jpg",
+   "rough": "Textures/weathered_brown_planks/weathered_brown_planks_rough_2k.jpg"
   },
   "white_sandstone_bricks": {
    "ao": "Textures/white_sandstone_bricks/white_sandstone_bricks_ao_2k.jpg",
