@@ -285,14 +285,14 @@ namespace BQ.EditorTools
             if (idx >= 0 && idx < tods.Count)
             {
                 var p = tods[idx];
-                float k = LightScale(idx);
+                float k = LightScale(idx), ka = AmbientScale(idx);
                 sun.color = p.sunColor; sun.intensity = p.sun * k;
                 var dir = p.SunDirUnity.normalized;
                 sunGo.transform.rotation = Quaternion.LookRotation(-dir, Vector3.up);
                 RenderSettings.ambientMode = AmbientMode.Trilight;
-                RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f * k;
-                RenderSettings.ambientEquatorColor = p.horizon * 0.5f * k;
-                RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f * k;
+                RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f * ka;
+                RenderSettings.ambientEquatorColor = p.horizon * 0.5f * ka;
+                RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f * ka;
                 var ml = sunGo.AddComponent<BQ.World.MapLighting>();
                 ml.sky = RenderSettings.ambientSkyColor; ml.equator = RenderSettings.ambientEquatorColor; ml.ground = RenderSettings.ambientGroundColor;
                 ml.reflections = Mathf.Clamp01(k); ml.Apply();
@@ -316,8 +316,10 @@ namespace BQ.EditorTools
         /// <summary>Which Poly Haven sky stands in for an old time-of-day preset (dc index): night, dawn, rain, clear, midday,
         /// overcast, sunset. Look only — the old colours still drive sun, ambient and fog.</summary>
         /// <summary>Light calibration against the old frames (Shots luma, old vs Unity at the same camera points). Night (0, 1, 14)
-        /// measured on Shusha: Unity ≈ 2× the old luma at 1.0 → 0.3. Other presets: 1 until measured on a day map.</summary>
-        public static float LightScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.3f : 1f;
+        /// measured on Shusha with the real preset (4.12): sun 0.3 / ambient 0.3 gave mean 0.144 vs old 0.156 with black shadows → sun 0.4, ambient 0.6. Other presets: 1 until measured on a day map.</summary>
+        public static float LightScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.4f : 1f;
+        /// <summary>Ambient part of the same calibration: shadows were black at 0.3 (start frame 0.085 vs old 0.171).</summary>
+        public static float AmbientScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.6f : 1f;
 
         public static float SkyExposure(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : 1f;
 
