@@ -159,7 +159,7 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [~] T9.1 Coin, XP, 19 rütbə + çiyin nişanları + mükafatlar — I1, I2 (qaydalar: `BQ.Core.Ranks`, `Upgrades`, `__rkMig` — paritet testli)
 - [ ] T9.2 Mağaza: silahlar, upgrade, texnika (missiya kilidi), formalar, rənglər — I3
 - [~] T9.3 Gündəlik: seriya, qayıdış, günün missiyası, tapşırıqlar, sandıq — I4 (qaydalar: `BQ.Core.Daily` — 120 gün paritet testli; UI qalır)
-- [ ] T9.4 Adın divarda + hədiyyə kodları — I5
+- [~] T9.4 Adın divarda + hədiyyə kodları — I5 (qaydalar: `BQ.Core.Walls` — həftə açarı köhnə oyunla ortaq, ad filtri; paritet testli)
 - [ ] T9.5 Dostunu çağır — I6
 - [ ] T9.6 Reytinq sayğacları (Play Games-ə Faz 12-də bağlanır) — I8
 - [ ] T9.7 Test build-i (sonsuz coin, hamısı açıq) — I9
