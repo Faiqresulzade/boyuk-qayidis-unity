@@ -52,6 +52,7 @@ namespace BQ.EditorTools
         static int CaptureMap(string id, string scenePath, JObject mp)
         {
             EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            foreach (var ml in UnityEngine.Object.FindObjectsByType<BQ.World.MapLighting>(FindObjectsSortMode.None)) ml.Apply();
             var cam = new GameObject("ShotCamera").AddComponent<Camera>();
             cam.fieldOfView = (float)(double)mp["fov"]; cam.nearClipPlane = 0.1f; cam.farClipPlane = 1500f;
             var acd = cam.GetUniversalAdditionalCameraData();

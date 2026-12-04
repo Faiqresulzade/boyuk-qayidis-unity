@@ -280,9 +280,11 @@ namespace BQ.EditorTools
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.shadows = LightShadows.Soft;
-            if (tables != null && idx >= 0 && idx < tables.tod.Count)
+            var tods = tables != null && tables.tod != null && tables.tod.Count > 0 ? tables.tod : DataImporter.LoadTod();
+            Debug.Log($"[BQ] işıq: vaxt preseti {idx} ({(tables != null && tables.tod != null && tables.tod.Count > 0 ? "GameTables" : "export")}), {tods.Count} preset");
+            if (idx >= 0 && idx < tods.Count)
             {
-                var p = tables.tod[idx];
+                var p = tods[idx];
                 float k = LightScale(idx);
                 sun.color = p.sunColor; sun.intensity = p.sun * k;
                 var dir = p.SunDirUnity.normalized;

@@ -17,6 +17,19 @@ namespace BQ.EditorTools
         public const string TablesAsset = DataDir + "/GameTables.asset";
 
         [MenuItem("Böyük Qayıdış/2. Cədvəlləri import et")]
+        /// <summary>The 16 time-of-day presets straight from the export (also used by MapImporter, so lighting never depends on the asset).</summary>
+        public static List<TodPreset> LoadTod()
+        {
+            var T = Load("tables/tod_az.json");
+            return ((JArray)T["dc"]).Select(d => new TodPreset
+            {
+                sky = C(d["sky"]), horizon = C(d["hor"]), fog = C(d["fog"]), sunColor = C(d["sunCol"]),
+                hemiSky = C(d["hemiSky"]), hemiGround = C(d["hemiGr"]),
+                far = F(d["far"]), sun = F(d["sun"]), hemi = F(d["hemi"]), rain = F(d["rain"]),
+                sunDirOld = d["sd"] is JArray sd ? new Vector3(F(sd[0]), F(sd[1]), F(sd[2])) : Vector3.up,
+            }).ToList();
+        }
+
         public static void ImportAll()
         {
             if (!Directory.Exists(ExportDir)) { Debug.LogError("[BQ] data/export yoxdur (Faz 1)."); return; }
@@ -44,14 +57,7 @@ namespace BQ.EditorTools
                 name = (string)r[0], xp = (int)r[1], reward = (string)r[2], coins = rkc?[i.ToString()] != null ? (int)rkc[i.ToString()] : 0,
             }).ToList();
 
-            var T = Load("tables/tod_az.json");
-            t.tod = ((JArray)T["dc"]).Select(d => new TodPreset
-            {
-                sky = C(d["sky"]), horizon = C(d["hor"]), fog = C(d["fog"]), sunColor = C(d["sunCol"]),
-                hemiSky = C(d["hemiSky"]), hemiGround = C(d["hemiGr"]),
-                far = F(d["far"]), sun = F(d["sun"]), hemi = F(d["hemi"]), rain = F(d["rain"]),
-                sunDirOld = d["sd"] is JArray sd ? new Vector3(F(sd[0]), F(sd[1]), F(sd[2])) : Vector3.up,
-            }).ToList();
+            t.tod = LoadTod();
 
             var A = Load("tables/ads_az.json");
             t.adLimits = ((JObject)A["IH"]).Properties().Select(p => new AdLimit
