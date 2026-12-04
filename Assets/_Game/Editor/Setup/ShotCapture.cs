@@ -101,7 +101,7 @@ namespace BQ.EditorTools
                 var an = g.GetComponent<Animator>();
                 if (an != null && clip != null)
                 {
-                    UnityEngine.Animations.AnimationPlayableUtilities.PlayClip(an, clip, out var graph);
+                    UnityEngine.Playables.AnimationPlayableUtilities.PlayClip(an, clip, out var graph);
                     graph.Evaluate(0.5f); graphs.Add(graph);
                 }
                 made.Add(g);
