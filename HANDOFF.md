@@ -37,9 +37,9 @@
 | | |
 |---|---|
 | Faz | **Faz 1 bitib** (data ixracı). **Faz 2 kodu hazır** (Unity skeleti, importerlər, CI); Unity-də yoxlama CI secret-ləri gələndə (Q30) |
-| Növbəti | Faiq secret-ləri əlavə edəndə: `ci/unity.trigger`-də `compile=1 tests=1 setup=1 maps=shusha` → push → xətaları düzəlt → Şuşa blokautunun kadrları. Paralel: mühərriksiz qaydaların C# portu davam edir (növbəti: killstreak `__ks*`, dirilmə `__rv*`, reklam limitləri `M3`, dostunu çağır, sonra inf generatoru — Faz 10). Faiqdən: secret-lər, ağac paketləri |
+| Növbəti | Faiq secret-ləri əlavə edəndə: `ci/unity.trigger`-də `compile=1 tests=1 setup=1 maps=shusha` → push → xətaları düzəlt → Şuşa blokautunun kadrları. Paralel: mühərriksiz qaydaların C# portu davam edir (killstreak, dirilmə, reklam limitləri, dəvət, iqtisadiyyat hazırdır; növbəti: inf generatoru — Faz 10). Faiqdən: secret-lər, ağac paketləri |
 | Unity | 6.3 LTS (`6000.3.30f1`), min API 25, target 36 (Q27). Karantinlə ortaq paket yoxdur (Q28) |
-| Testlər | `logic.yml` (Unity-siz `dotnet test`): 24/24 — çətinlik 612 hal, dəstə 450, rütbələr, təkmilləşdirmələr, 256 radio açarı, 3028 divar, platforma, gündəlik (120 gün), kilidlər (60 profil × 128 missiya), köçürmə + `__rkMig`, divar (6 il həftə açarı, 121 ad) |
+| Testlər | `logic.yml` (Unity-siz `dotnet test`): 34/34 — çətinlik 612 hal, dəstə 450, rütbələr, təkmilləşdirmələr, 256 radio açarı, 3028 divar, platforma, gündəlik (120 gün), kilidlər (60 profil × 128 missiya), köçürmə + `__rkMig`, divar (6 il həftə açarı, 121 ad), killstreak/hava zərbəsi/dirilmə/reklam/dəvət, iqtisadiyyat (sonsuz əmsal 40 bölgə, yeni mağaza 30 hal) |
 | Assetlər | Poly Haven wave 1 (60, CC0) CI ilə avtomatik (`tools/assets`, `assets.yml`); binarlar git-də deyil. Ağaclar: Faiq pulsuz paketləri yükləyəcək (ASSETLER §1 B1/B2) |
 | Köhnə oyun | 2.9.16, versionCode 96, Play-də canlı, dondurulub. Export yeniləməsi (T1.10, vc 97) Unity hazır olmağa yaxın (Q25). Unity versionCode 100-dən başlayır |
 | Repo | public (Q29). Keystore/parol/secret yazılmır |
