@@ -4,7 +4,7 @@
 //   animations/<set>/*.fbx         Mixamo clips on the SWAT rig → Humanoid (avatar copied from characters/swat), loops by name
 //   vegetation/scots_pine          Sketchfab CC BY → foliage textures packed (colour + separate alpha → RGBA), cutout material,
 //                                  one prefab per tree in the set (Prefabs/Pine_<n>)
-//   weapons/ak74m/textures         AK-74M PBR textures (mesh pending)
+//   weapons/<id>/**/*.gltf          glTF guns (glTFast) → Weapon_<id>.prefab: real size, muzzle +Z, pivot = grip, hand marks
 // Binaries never go to the public repo (.gitignore); generated textures go to Licensed/_Gen (ignored), materials/prefabs are
 // committed (references only).
 using System;
@@ -108,9 +108,9 @@ namespace BQ.EditorTools
                 foreach (var f in Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories))
                     AssetDatabase.ImportAsset(f.Replace('\\', '/'), ImportAssetOptions.ForceUpdate);
             int nv = VegetationPacks();
-            int nc = Characters(), np = Pines(), na = Directory.Exists(Root + "/animations") ? Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories).Length : 0;
+            int nc = Characters(), np = Pines(), nw = Weapons(), na = Directory.Exists(Root + "/animations") ? Directory.GetFiles(Root + "/animations", "*.fbx", SearchOption.AllDirectories).Length : 0;
             AssetDatabase.SaveAssets();
-            Debug.Log($"[BQ] Lisenziyalı: {nc} personaj, {na} animasiya, {np} şam prefabı, {nv} bitki prefabı (GLB paketlər).");
+            Debug.Log($"[BQ] Lisenziyalı: {nc} personaj, {na} animasiya, {np} şam prefabı, {nv} bitki prefabı (GLB paketlər), {nw} silah.");
         }
 
         static int Characters()
@@ -129,6 +129,58 @@ namespace BQ.EditorTools
                     foreach (var m in r.sharedMaterials) if (m != null && m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", Mathf.Min(m.GetFloat("_Smoothness"), 0.35f));
                 PrefabUtility.SaveAsPrefabAsset(inst, $"{PrefabDir}/Char_{id}.prefab");
                 UnityEngine.Object.DestroyImmediate(inst);
+                n++;
+            }
+            return n;
+        }
+
+        // ---------------------------------------------------------------- weapons (glTF, glTFast) → Weapon_<id>.prefab
+        // Real size (the packs come in cm), muzzle along +Z, upright, pivot = the pistol grip; empty children mark the hands
+        // and the muzzle: Grip (right hand, origin), Fore (left hand on the handguard), Muzzle (barrel tip), Sight (rear sight).
+        static readonly Dictionary<string, float> WeaponLength = new Dictionary<string, float> { { "ak74m", 0.943f } };
+
+        static int Weapons()
+        {
+            string d = Root + "/weapons";
+            if (!Directory.Exists(d)) return 0;
+            int n = 0;
+            foreach (var dir in Directory.GetDirectories(d))
+            {
+                string id = Path.GetFileName(dir);
+                var file = Directory.GetFiles(dir, "*.gltf", SearchOption.AllDirectories).Concat(Directory.GetFiles(dir, "*.glb", SearchOption.AllDirectories)).FirstOrDefault();
+                if (file == null) continue;
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(file.Replace('\', '/'));
+                if (model == null) { Debug.LogWarning("[BQ] silah yüklənmədi (glTFast?): " + file); continue; }
+                var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+                PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                var rs = inst.GetComponentsInChildren<Renderer>();
+                Bounds B(IEnumerable<Renderer> list) { var l = list.ToList(); var b = l[0].bounds; foreach (var r in l) b.Encapsulate(r.bounds); return b; }
+                Renderer[] Part(params string[] keys) => rs.Where(r => keys.Any(k => r.name.StartsWith(k, StringComparison.OrdinalIgnoreCase))).ToArray();
+                var all = B(rs);
+                float len = Mathf.Max(all.size.x, all.size.y, all.size.z);
+                float want = WeaponLength.TryGetValue(id, out var L) ? L : len > 10 ? len * 0.01f : len;
+                inst.transform.localScale *= want / len;
+                var barrel = Part("Barrel_", "Barrel"); var grip = Part("Handle_", "Grip", "Handle"); var fore = Part("Forend_", "Forend", "Handguard");
+                var sight = Part("SightBlock_", "Sight");
+                if (barrel.Length == 0 || grip.Length == 0) { Debug.LogWarning($"[BQ] {id}: lülə/tutacaq hissələri tapılmadı — prefab yoxdur"); UnityEngine.Object.DestroyImmediate(inst); continue; }
+                // muzzle → +Z (turn about the grip), then the grip to the origin
+                Vector3 gc = B(grip).center, bc = B(barrel).center, f = bc - gc; f.y = 0;
+                inst.transform.RotateAround(gc, Vector3.up, Vector3.SignedAngle(f, Vector3.forward, Vector3.up));
+                gc = B(grip).center;
+                var root = new GameObject("Weapon_" + id);
+                inst.transform.SetParent(root.transform, true);
+                inst.transform.position -= gc;
+                Transform Mark(string name, Vector3 at) { var t = new GameObject(name).transform; t.SetParent(root.transform, false); t.position = at; return t; }
+                var bb = B(barrel);
+                Mark("Grip", Vector3.zero);
+                Mark("Muzzle", new Vector3(bb.center.x, bb.center.y, bb.max.z));
+                if (fore.Length > 0) Mark("Fore", B(fore).center);
+                if (sight.Length > 0) { var sb = B(sight); Mark("Sight", new Vector3(sb.center.x, sb.max.y, sb.center.z)); }
+                foreach (var r in rs) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true; }
+                PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/Weapon_{id}.prefab");
+                var fb = B(rs);
+                Debug.Log($"[BQ] Weapon_{id}: {fb.size.z:0.000} m uzun, {rs.Length} renderer, lülə ucu z={bb.max.z:0.00}");
+                UnityEngine.Object.DestroyImmediate(root);
                 n++;
             }
             return n;

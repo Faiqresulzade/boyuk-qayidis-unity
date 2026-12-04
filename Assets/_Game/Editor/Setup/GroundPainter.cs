@@ -16,7 +16,8 @@ namespace BQ.EditorTools
 {
     public static class GroundPainter
     {
-        public const string GrassL = "aerial_grass_rock", DirtL = "brown_mud_leaves_01", RoadL = "gravel_road", RockL = "gray_rocks";
+        // road = paved (the old grey streets and squares), dirt = country roads, paths, craters, banks (brown / dark paint)
+        public const string GrassL = "aerial_grass_rock", DirtL = "brown_mud_leaves_01", RoadL = "patterned_cobblestone", RockL = "gray_rocks";
         public const string GenDir = "Assets/_Game/Art/Generated/Ground";
         static int Res = 512;   // per map: ~1 m a texel up to 2 km (roads are 4–6 m wide), 512–2048
 
@@ -48,7 +49,8 @@ namespace BQ.EditorTools
                 Debug.Log("[BQ] torpaq: köhnə rəng xəritəsi yoxdur (tools/export/ground.js) — ot + qaya (yamac)");
                 return gw;
             }
-            dirt.tileSize = new Vector2(4, 4); road.tileSize = new Vector2(5, 5);
+            dirt.tileSize = new Vector2(4, 4); road.tileSize = new Vector2(3.5f, 3.5f);
+            road.diffuseRemapMin = Vector4.zero; road.diffuseRemapMax = new Vector4(0.92f, 0.9f, 0.88f, 1f);   // a cool, slightly darker grey
             EditorUtility.SetDirty(dirt); EditorUtility.SetDirty(road);
             td.terrainLayers = new[] { grass, dirt, road, rock };
 
@@ -77,8 +79,8 @@ namespace BQ.EditorTools
                     var col = S(C, ox, oz); var aux = S(A, ox, oz);
                     Color.RGBToHSV(new Color(col.x, col.y, col.z), out _, out float sat, out float val);
                     float paint = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.08f, 0.55f, aux.z));
-                    float grey = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 0.26f, sat));
-                    if (val < 0.22f) grey *= 0.3f;                                          // dark craters / burnt ground: dirt
+                    // grey and not dark = paved street / square; brownish or dark = dirt road, path, crater
+                    float grey = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.10f, 0.24f, sat))) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.26f, 0.38f, val));
                     float rk = Mathf.Max(aux.x, Steep(td, x, y, 40f, 52f));
                     float wr = paint * grey, wd = paint * (1 - grey), wg = 1 - paint;
                     float k = 1 - rk;
@@ -107,7 +109,7 @@ namespace BQ.EditorTools
             var dp = new DetailPrototype
             {
                 usePrototypeMesh = true, prototype = proto, renderMode = DetailRenderMode.VertexLit, useInstancing = true,
-                minWidth = 0.75f, maxWidth = 1.35f, minHeight = 0.45f, maxHeight = 0.95f, noiseSpread = 0.35f,
+                minWidth = 0.6f, maxWidth = 1.1f, minHeight = 0.3f, maxHeight = 0.62f, noiseSpread = 0.35f,
                 healthyColor = Color.white, dryColor = new Color(0.86f, 0.8f, 0.62f),
             };
             td.detailPrototypes = new[] { dp };
@@ -150,7 +152,8 @@ namespace BQ.EditorTools
                     }
                     float wx = tp.x + u * td.size.x, wz = tp.z + v * td.size.z;
                     float patch = Mathf.PerlinNoise(wx * 0.045f + 13.1f, wz * 0.045f + 7.7f), fine = Mathf.PerlinNoise(wx * 0.31f, wz * 0.31f);
-                    float dens = g * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.25f, 0.7f, patch)) * (0.6f + 0.8f * fine);
+                    // meadow: thinner and thicker patches, never bare
+                    float dens = g * (0.35f + 0.65f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.2f, 0.75f, patch))) * (0.6f + 0.8f * fine);
                     int c = Mathf.Clamp(Mathf.RoundToInt(dens * 3.2f), 0, 4);
                     map[j, i] = c; total += c;
                 }
@@ -179,7 +182,7 @@ namespace BQ.EditorTools
             var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
             var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
             if (mat == null) { mat = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(mat, matPath); }
-            mat.SetTexture("_BaseMap", tex); mat.SetColor("_BaseColor", new Color(0.86f, 0.92f, 0.78f));
+            mat.SetTexture("_BaseMap", tex); mat.SetColor("_BaseColor", new Color(0.72f, 0.8f, 0.64f));
             mat.SetFloat("_AlphaClip", 1); mat.SetFloat("_Cutoff", 0.45f); mat.EnableKeyword("_ALPHATEST_ON");
             mat.SetFloat("_Cull", 0); mat.SetFloat("_Smoothness", 0.05f); mat.SetFloat("_SpecularHighlights", 0); mat.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
             mat.SetFloat("_EnvironmentReflections", 0); mat.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");

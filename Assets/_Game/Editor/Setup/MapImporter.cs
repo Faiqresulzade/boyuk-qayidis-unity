@@ -186,6 +186,9 @@ namespace BQ.EditorTools
                 }
             }
             EditorUtility.SetDirty(info);
+            // the main mission's start staging (PropBuilder) belongs to that mission's group
+            var staging = root.transform.Find("Staging"); var mainMis = misGo.transform.Find("Mission_main");
+            if (staging != null && mainMis != null) staging.SetParent(mainMis, true);
 
             // ---- camera at the main start
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
@@ -317,6 +320,7 @@ namespace BQ.EditorTools
                 var p = tods[idx];
                 float k = LightScale(idx), ka = AmbientScale(idx);
                 sun.color = p.sunColor; sun.intensity = p.sun * k;
+                sun.shadowStrength = k < 1f ? 0.72f : 0.9f;   // night: moon shadows were nearly black against the old frames
                 var dir = p.SunDirUnity.normalized;
                 sunGo.transform.rotation = Quaternion.LookRotation(-dir, Vector3.up);
                 RenderSettings.ambientMode = AmbientMode.Trilight;
@@ -349,7 +353,7 @@ namespace BQ.EditorTools
         /// measured on Shusha with the real preset (4.12): sun 0.3 / ambient 0.3 gave mean 0.144 vs old 0.156 with black shadows → sun 0.4, ambient 0.6. Other presets: 1 until measured on a day map.</summary>
         public static float LightScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.4f : 1f;
         /// <summary>Ambient part of the same calibration: shadows were black at 0.3 (start frame 0.085 vs old 0.171).</summary>
-        public static float AmbientScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.6f : 1f;
+        public static float AmbientScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.7f : 1f;
 
         public static float SkyExposure(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : 1f;
 

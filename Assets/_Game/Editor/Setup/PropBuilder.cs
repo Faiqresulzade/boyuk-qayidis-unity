@@ -81,11 +81,16 @@ namespace BQ.EditorTools
             if (h > 0.09f && h < 0.17f && s > 0.45f && v > 0.5f) return new Spec { Col = c, Smooth = 0.65f, Metal = 0.9f }; // gold finials
             if ((h < 0.04f || h > 0.96f) && s > 0.5f || s < 0.15f && v > 0.82f) return new Spec { Col = c, Smooth = 0.45f }; // paint
             if (k == "car" || k == "truck" || k == "z7") return new Spec { Tex = "rusty_metal_02", Col = c, Tile = 2f, TintK = 0.75f };
+            // landmarks and other buildings: grey pieces are masonry, not metal
+            if (Building(k) && s < 0.14f) return new Spec { Tex = v >= 0.45f ? "white_sandstone_bricks" : "stone_brick_wall_001", Col = c, Tile = 2.5f };
             if (h > 0.04f && h < 0.15f && s >= 0.16f && v <= 0.6f) return new Spec { Tex = "weathered_brown_planks", Col = c, Tile = 1.6f, TintK = 0.6f };
             if (s < 0.12f) return v >= 0.3f ? new Spec { Tex = "cracked_concrete_wall", Col = c, Tile = 3f }
                                             : new Spec { Tex = "rusty_metal_02", Col = c, Tile = 2f, TintK = 0.75f };
             return new Spec { Col = c, Smooth = 0.25f };
         }
+
+        static bool Building(string k) => k == "map" || k == "minaret" || k == "mausoleum" || k == "mosqueHall" || k == "caravanserai" ||
+                                          k == "fortRuin" || k == "bridge" || k == "ruin" || k == "block" || k == "townGrid";
 
         static readonly Dictionary<string, Color> AvgCache = new Dictionary<string, Color>();
         static readonly Dictionary<string, Material> MatCache = new Dictionary<string, Material>();
@@ -463,12 +468,13 @@ namespace BQ.EditorTools
                 return colGo[mat] = go;
             }
             int nCol = 0, nRocks = 0;
+            var staging = new List<(JObject, string)>();
             for (int i = 0; i < boxes.Count; i++)
             {
                 var b = (JObject)boxes[i]; var pb = (JObject)pboxes[i];
                 if (b["house"] != null && b["house"].Type != JTokenType.Null) continue;
                 string kind = (string)pb["k"];
-                if (MissionKinds.Contains(kind)) continue;
+                if (MissionKinds.Contains(kind)) { staging.Add((b, kind)); continue; }
                 var mn = (JArray)b["min"]; var mx = (JArray)b["max"];
                 Vector3 lo = U((double)mn[0], (double)mn[1], (double)mn[2]), hi = U((double)mx[0], (double)mx[1], (double)mx[2]);
                 var c = (lo + hi) / 2; var size = new Vector3(Mathf.Abs(hi.x - lo.x), Mathf.Abs(hi.y - lo.y), Mathf.Abs(hi.z - lo.z));
@@ -513,6 +519,49 @@ namespace BQ.EditorTools
                     float hgt = Mathf.Max(0.3f, hi.y - gy);
                     var want = same ? new Vector3(size.x, hgt, size.z) : new Vector3(size.z, hgt, size.x);
                     if (Place(barrier, modelsGo.transform, new Vector3(c.x, gy, c.z), same ? 0 : 90, want, uniform: false) != null) nModels++;
+                }
+            }
+
+            // ---- the main mission's start staging (sandbag posts, the supply crate): visuals + colliders in their own group,
+            //      MapImporter moves it under Missions/Mission_main (mission objects, not the static map)
+            if (staging.Count > 0)
+            {
+                var stGo = new GameObject("Staging"); stGo.transform.SetParent(root, false);
+                var bagSpec = SpecFor("bag", "bagWall", null, new Color(0.69f, 0.6f, 0.42f));
+                string bkey = Resolve(bagSpec, out var bmat, out float btile);
+                var bagAcc = new MeshAcc(btile);
+                foreach (var (b, kind) in staging)
+                {
+                    var mn = (JArray)b["min"]; var mx = (JArray)b["max"];
+                    Vector3 lo = U((double)mn[0], (double)mn[1], (double)mn[2]), hi = U((double)mx[0], (double)mx[1], (double)mx[2]);
+                    var c = (lo + hi) / 2; var size = new Vector3(Mathf.Abs(hi.x - lo.x), Mathf.Abs(hi.y - lo.y), Mathf.Abs(hi.z - lo.z));
+                    var bc = stGo.AddComponent<BoxCollider>(); bc.center = c; bc.size = size;
+                    float gy = Ground(c.x, -c.z);
+                    if (kind == "showCrate" && crate != null)
+                    {
+                        Place(crate, stGo.transform, new Vector3(c.x, gy, c.z), size.x >= size.z ? 0 : 90, new Vector3(Mathf.Max(size.x, size.z), 0, 0), uniform: true);
+                        continue;
+                    }
+                    // a sandbag post: two bags a row across the box, rows turned 90° in turn, up to the box top
+                    float top = Mathf.Max(lo.y, hi.y), h = Mathf.Max(0.3f, top - gy);
+                    int rows = Mathf.Clamp(Mathf.RoundToInt(h / 0.29f), 2, 6);
+                    var hsh = Hash(c.x, c.z);
+                    for (int row = 0; row < rows; row++)
+                        for (int k2 = 0; k2 < 2; k2++)
+                        {
+                            bool along = (row & 1) == 0;
+                            float off = (k2 - 0.5f) * Mathf.Min(size.x, size.z) * 0.5f, jit = ((hsh >> (row * 3 + k2)) & 7) / 7f - 0.5f;
+                            var pos = new Vector3(c.x + (along ? 0 : off), gy + 0.15f + row * 0.27f, c.z + (along ? off : 0));
+                            var xb = Xf.Of(new JObject { ["x"] = pos.x, ["y"] = pos.y, ["z"] = -pos.z, ["ry"] = (along ? 0f : Mathf.PI / 2) + jit * 0.12f,
+                                ["sx"] = Mathf.Max(size.x, size.z) * 0.95f, ["sy"] = 0.31f, ["sz"] = Mathf.Min(size.x, size.z) * 0.5f });
+                            Bag(bagAcc, xb);
+                        }
+                }
+                if (!bagAcc.Empty)
+                {
+                    var bm = bagAcc.Build($"{id}_staging_bags"); pendingMeshes.Add(bm);
+                    var g = new GameObject("Staging_bags"); g.transform.SetParent(stGo.transform, false);
+                    g.AddComponent<MeshFilter>().sharedMesh = bm; g.AddComponent<MeshRenderer>().sharedMaterial = bmat;
                 }
             }
 
