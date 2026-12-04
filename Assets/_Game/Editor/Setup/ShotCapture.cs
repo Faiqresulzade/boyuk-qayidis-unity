@@ -91,27 +91,37 @@ namespace BQ.EditorTools
             var t = cam.transform;
             var fwd = Vector3.ProjectOnPlane(t.forward, Vector3.up).normalized; var right = Vector3.Cross(Vector3.up, fwd);
             var made = new System.Collections.Generic.List<GameObject>();
-            var graphs = new System.Collections.Generic.List<UnityEngine.Playables.PlayableGraph>();
-            for (int i = 0; i < prefabs.Count; i++)
+            var diag = new System.Collections.Generic.List<string>();
+            // pose with the editor's own animation sampling (the Animation window's path; a PlayableGraph evaluated
+            // outside play mode left the characters in their bind pose)
+            AnimationMode.StartAnimationMode();
+            try
             {
-                var g = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[i]);
-                var pos = t.position + fwd * 4.5f + right * ((i - (prefabs.Count - 1) / 2f) * 1.1f);
-                pos.y = GroundY(pos) ;
-                g.transform.position = pos; g.transform.rotation = Quaternion.LookRotation(-fwd, Vector3.up);
-                var an = g.GetComponent<Animator>();
-                if (an != null && clip != null)
+                for (int i = 0; i < prefabs.Count; i++)
                 {
-                    UnityEngine.Playables.AnimationPlayableUtilities.PlayClip(an, clip, out var graph);
-                    graph.Evaluate(0.5f); graphs.Add(graph);
+                    var g = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[i]);
+                    var pos = t.position + fwd * 4.5f + right * ((i - (prefabs.Count - 1) / 2f) * 1.1f);
+                    pos.y = GroundY(pos);
+                    g.transform.position = pos; g.transform.rotation = Quaternion.LookRotation(-fwd, Vector3.up);
+                    var an = g.GetComponent<Animator>();
+                    diag.Add($"{g.name.Replace("Char_", "")}: " + (an == null ? "animator yox" : an.avatar == null ? "avatar yox"
+                        : (an.avatar.isHuman ? "human" : "generic") + (an.avatar.isValid ? "" : " (etibarsız)")));
+                    if (an != null && clip != null)
+                    {
+                        an.Rebind();
+                        AnimationMode.BeginSampling();
+                        AnimationMode.SampleAnimationClip(g, clip, Mathf.Min(0.5f, clip.length * 0.5f));
+                        AnimationMode.EndSampling();
+                    }
+                    made.Add(g);
                 }
-                made.Add(g);
+                var tex = Render(cam);
+                File.WriteAllBytes($"{OutDir}/{id}_lineup.jpg", tex.EncodeToJPG(88));
+                UnityEngine.Object.DestroyImmediate(tex);
             }
-            var tex = Render(cam);
-            File.WriteAllBytes($"{OutDir}/{id}_lineup.jpg", tex.EncodeToJPG(88));
-            UnityEngine.Object.DestroyImmediate(tex);
-            foreach (var gr in graphs) gr.Destroy();
+            finally { AnimationMode.StopAnimationMode(); }
             foreach (var g in made) UnityEngine.Object.DestroyImmediate(g);
-            Debug.Log($"[BQ-SHOT] {OutDir}/{id}_lineup.jpg ({prefabs.Count} personaj, klip: {(clip != null ? clip.name : "yox")})");
+            Debug.Log($"[BQ-SHOT] {OutDir}/{id}_lineup.jpg ({prefabs.Count} personaj, klip: {(clip != null ? $"{clip.name} human={clip.isHumanMotion} {clip.length:0.00}s" : "yox")}; {string.Join(", ", diag)})");
             return 1;
         }
 

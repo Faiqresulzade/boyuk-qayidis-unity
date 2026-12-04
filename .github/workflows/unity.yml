@@ -173,9 +173,18 @@ jobs:
 
       - name: Ekran şəkillərini "shots" budağına yaz
         if: always() && steps.sec.outputs.ok == '1' && env.BQ_SHOTS == '1'
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
         run: |
           [ -d Shots ] && ls Shots/*.jpg >/dev/null 2>&1 || { echo "şəkil yoxdur"; exit 0; }
-          rm -rf /tmp/shb && mkdir -p /tmp/shb && cp Shots/*.jpg /tmp/shb/ && cd /tmp/shb
+          rm -rf /tmp/shb && mkdir -p /tmp/shb/logs && cp Shots/*.jpg /tmp/shb/
+          # filtered Unity logs next to the shots (the artifact store is not reachable from the dev sessions);
+          # no licensing lines, the account e-mail redacted
+          for f in ci-logs/*.log; do [ -f "$f" ] || continue
+            grep -iE "\[BQ|warn|error|exception|avatar|humanoid|gltf|missing|failed|shader" "$f" | grep -viE "licens|serial|entitlement|token" \
+              | sed "s|${UNITY_EMAIL:-@@none@@}|***|g" | head -4000 > "/tmp/shb/logs/$(basename "$f" .log).txt" || true
+          done
+          cd /tmp/shb
           git init -q && git checkout -q -b shots
           echo "${{ github.sha }}" > COMMIT
           git add . && git -c user.name=shot-bot -c user.email=shot-bot@users.noreply.github.com commit -qm "shots @ ${GITHUB_SHA::7}"

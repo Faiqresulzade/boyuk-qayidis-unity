@@ -158,9 +158,12 @@ namespace BQ.EditorTools
                 foreach (var v in variants)
                 {
                     string vn = single ? pack : $"{pack}_{Safe(v.name)}";
+                    // Instantiate keeps the world position/rotation but only the LOCAL scale: the packs' root carries the
+                    // unit scale (cm → m, Sketchfab 0.01), so the variant gets its world (lossy) scale back.
                     var go = UnityEngine.Object.Instantiate(v.gameObject);
                     go.name = vn;
-                    go.transform.position = Vector3.zero;
+                    go.transform.SetPositionAndRotation(Vector3.zero, v.rotation);
+                    go.transform.localScale = v.lossyScale;
                     var rs = go.GetComponentsInChildren<Renderer>();
                     // LODs by name (…LOD0…, _LOD1, …); without names: everything is LOD0
                     var byLod = rs.GroupBy(r => LodOf(r.transform)).OrderBy(g => g.Key).ToList();

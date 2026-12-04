@@ -148,6 +148,15 @@ namespace BQ.EditorTools
         }
 
         public static Material Mat(string id) => AssetDatabase.LoadAssetAtPath<Material>($"{MatDir}/{id}.mat");
+
+        /// <summary>A Poly Haven model (glTF, imported by glTFast) by id, or null when it was not fetched.</summary>
+        public static GameObject Model(string id)
+        {
+            string dir = $"{Root}/Models/{id}";
+            if (!Directory.Exists(dir)) return null;
+            var f = Directory.GetFiles(dir, "*.gltf").Concat(Directory.GetFiles(dir, "*.glb")).OrderBy(x => x).FirstOrDefault();
+            return f == null ? null : AssetDatabase.LoadAssetAtPath<GameObject>(f.Replace('\\', '/'));
+        }
         public static TerrainLayer Layer(string id) => AssetDatabase.LoadAssetAtPath<TerrainLayer>($"{LayerDir}/{id}.terrainlayer");
         public static Material Sky(string id) => AssetDatabase.LoadAssetAtPath<Material>($"{SkyDir}/{id}.mat");
         public static string[] SkyIds() => Directory.Exists(SkyDir) ? Directory.GetFiles(SkyDir, "*.mat").Select(Path.GetFileNameWithoutExtension).ToArray() : new string[0];

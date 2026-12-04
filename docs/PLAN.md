@@ -84,8 +84,16 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       ağaclar: pulsuz paketlər Faiqə (B1/B2) — gözlənilir.
 - [~] T3.2 Modulyar ev sistemi (v1 4.12: `HouseBuilder` — daş divarlar dünya UV ilə, çərçivəli pəncərə + şüşə, qapı çərçivəsi, taxta döşəmə, kirəmit dam; qalır: balkon, dam növləri, dağıntı variantları): ixracdakı ölçü/açılışlardan real ev yığmaq (daş, suvaq, kərpic, dam növləri, pəncərə/qapı, balkon),
       müharibə dağıntısı variantları.
-- [ ] T3.3 Terrain materialları, yollar (spline mesh), qayalar, uzaq dağlar.
-- [ ] T3.4 Bitki örtüyü: ağac/kol/ot, LOD + impostor, külək.
+- [~] T3.2b (5.12) Proplar — `PropBuilder` (`tools/export/props.js` → `props.json`, 34 xəritə): köhnə qurucunun evdən başqa hər
+      parçası (səngər, bunker, gözətçi qülləsi, keçid məntəqəsi, maşın/BTR/tank qalıqları, alçaq divar, xarabalıq, landmark kütlələri,
+      bayraq dirəyi…) dəqiq yerində/formasında, PBR materialla (Poly Haven, köhnə rəngə doğru tint); kisələr — köhnə yastıq forması +
+      hessian; yeşik, beton blok, çəllək, kanistr, təkər — real modellər; toqquşma = köhnə qutular (görünməz, səth üzrə qruplu).
+- [~] T3.3 (5.12) Torpaq — `tools/export/ground.js` köhnə rəng funksiyasını (palitra + xəritənin paint(): küçə, yol, cığır, krater,
+      sahil) 1 m tor ilə çıxarır → 4 qat (ot · torpaq · yol · qaya); su müstəviləri (çay) — `props.json`; qayalar — Poly Haven
+      modelləri köhnə ellipsoidlərdə. Qalır: uzaq dağlar, yol kənarı detalları, daha yaxşı su şeyderi.
+- [~] T3.4 (5.12) Bitki örtüyü: lisenziyalı ağaclar (miqyas düzəldildi: GLB kökünün 0.01 miqyası itirdi → 100× böyük idi; hündürlüyə ən
+      yaxın variant), ot — yaradılan ot kolu teksturu + çarpaz kvadratlar, terrain detail (GPU instancing), evlər/qutular/su kənarda.
+      Qalır: kollar, külək, impostor, payız rəngləri (köhnə ağac rəngləri).
 - [~] T3.5 İşıq (4.12: kadr parlaqlığı köhnə ilə ölçülür — `[BQ-SHOT] luma`; gecə kalibrə olundu): 16 vaxt presetinin hamısı (səma, günəş, duman, ambient, gecə), bişmiş işıq sınağı (APV scenario və ya lightmap set),
       runtime xəritə üçün real vaxt variantı — vizual uyğunluq.
 - [ ] T3.6 Post-processing və keyfiyyət səviyyələri (Low/Medium/High/Ultra) — hər biri üçün skrinşot və perf.

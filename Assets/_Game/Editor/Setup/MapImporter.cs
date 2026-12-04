@@ -56,17 +56,19 @@ namespace BQ.EditorTools
             var root = new GameObject("Map_" + id);
 
             // ---- terrain
-            var terrain = BuildTerrain(id, src, dst, (JObject)world["height"]);
+            var terrain = BuildTerrain(id, src, dst, (JObject)world["height"], out var grassW);
             terrain.transform.SetParent(root.transform, true);
 
             // ---- houses (T3.2): textured walls with framed openings, plank floors, hip roofs — HouseBuilder
             var housesGo = Child(root, "Houses");
             HouseBuilder.Build(id, world, housesGo.transform, $"{dst}/{id}_Houses.asset", M);
 
-            // ---- collision boxes that are not house volumes (walls of stone, sandbags, rocks, props...)
+            // ---- props (T3.5): every other piece of the old builder rebuilt in PBR + real models, collision = the old boxes
+            //      (PropBuilder, from props.json); a map exported without props.json keeps the blockout cubes below
+            bool propsBuilt = PropBuilder.Build(id, src, world, terrain, root.transform, $"{dst}/{id}_Props.asset");
             var boxesGo = Child(root, "Boxes");
             int nb = 0;
-            foreach (JObject b in (JArray)world["boxes"])
+            if (!propsBuilt) foreach (JObject b in (JArray)world["boxes"])
             {
                 if (b["house"] != null && b["house"].Type != JTokenType.Null) continue;
                 var mn = (JArray)b["min"]; var mx = (JArray)b["max"];
@@ -78,6 +80,9 @@ namespace BQ.EditorTools
                 if (b["solid"] != null && !(bool)b["solid"]) UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
             }
 
+            // ---- grass clumps on the grass layer (T3.4), off houses / boxes / water
+            GroundPainter.Grass(terrain, grassW, world, src);
+
             // ---- trees [x, z, scale, colour, conifer]
             var treesGo = Child(root, "Trees");
             List<GameObject> Pf(params string[] patterns) => Directory.Exists(LicensedSetup.PrefabDir)
@@ -87,7 +92,8 @@ namespace BQ.EditorTools
             var pines = Pf("Veg_pine_pack_Pine_big*.prefab", "Veg_pine_pack_Pine_large*.prefab", "Veg_pine_pack_Pine_medium*.prefab", "Veg_fir_pack_Large*.prefab", "Veg_fir_pack_Medium*.prefab");
             if (pines.Count == 0) pines = Pf("Pine_*.prefab");
             var broad = Pf("Veg_oak_pack_Big*.prefab", "Veg_oak_pack_Large*.prefab", "Veg_oak_pack_Medium*.prefab", "Veg_linden.prefab", "Veg_maple_pack_Acer_large*.prefab", "Veg_maple_pack_Acer_medium*.prefab", "Veg_poplar.prefab");
-            Debug.Log($"[BQ] ağac prefabları: {pines.Count} iynəyarpaq, {broad.Count} enliyarpaq");
+            var hgt = pines.Concat(broad).Distinct().ToDictionary(g => g, PrefabHeight);
+            Debug.Log($"[BQ] ağac prefabları: {pines.Count} iynəyarpaq ({Range(pines, hgt)}), {broad.Count} enliyarpaq ({Range(broad, hgt)})");
             foreach (JArray tr in (JArray)world["trees"])
             {
                 float x = (float)(double)tr[0], z = (float)(double)tr[1], s = (float)(double)tr[2];
@@ -96,13 +102,17 @@ namespace BQ.EditorTools
                 var set = con ? pines : broad;
                 if (set.Count > 0)
                 {
-                    // variant by position, height ≈ the old tree (conifer 9·s m, broadleaf 7.5·s m), yaw from position
-                    var pf = set[(int)(Mathf.Abs(x * 7.13f + z * 3.71f)) % set.Count];
+                    // height ≈ the old tree (conifer 9·s m, broadleaf 7.5·s m): one of the 3 variants whose own height is
+                    // closest (natural proportions, scale 0.6–1.6), picked and turned by a hash of the position
+                    float target = (con ? 9f : 7.5f) * s;
+                    var near = set.Where(g => hgt[g] > 0.5f).OrderBy(g => Mathf.Abs(Mathf.Log(hgt[g] / target))).Take(3).ToList();
+                    if (near.Count == 0) near = set;
+                    var pf = near[(int)(Mathf.Abs(x * 7.13f + z * 3.71f)) % near.Count];
                     var pi = (GameObject)PrefabUtility.InstantiatePrefab(pf, treesGo.transform);
-                    float ph = PrefabHeight(pf), target = (con ? 9f : 7.5f) * s;
+                    float ph = hgt[pf];
                     pi.transform.position = U(x, y - 0.1f, z);
                     pi.transform.rotation = Quaternion.Euler(0, Mathf.Abs(x * 13.7f + z * 7.9f) % 360f, 0);
-                    pi.transform.localScale = Vector3.one * (ph > 0.1f ? Mathf.Clamp(target / ph, 0.5f, 2f) : s);
+                    pi.transform.localScale = Vector3.one * (ph > 0.5f ? Mathf.Clamp(target / ph, 0.6f, 1.6f) : s);
                     GameObjectUtility.SetStaticEditorFlags(pi, StaticEditorFlags.BatchingStatic);
                     continue;
                 }
@@ -191,7 +201,7 @@ namespace BQ.EditorTools
         }
 
         // ------------------------------------------------------------------ terrain
-        static Terrain BuildTerrain(string id, string src, string dst, JObject h)
+        static Terrain BuildTerrain(string id, string src, string dst, JObject h, out float[,] grassW)
         {
             int w = (int)h["w"], d = (int)h["d"]; double x0 = (double)h["x0"], z0 = (double)h["z0"];
             var raw = File.ReadAllBytes(Path.Combine(src, "height.f32"));
@@ -223,39 +233,31 @@ namespace BQ.EditorTools
             go.transform.position = new Vector3((float)x0, hmin, (float)-(z0 + d - 1));
             var t = go.GetComponent<Terrain>();
             t.materialTemplate = M("terrain");
-            PaintTerrain(td);
+            grassW = GroundPainter.Paint(td, src, h);   // T3.3: the old ground colours → grass / dirt / road / rock layers
             return t;
         }
 
-        // Blockout ground (T2.6): grass everywhere, rock on steep slopes (Poly Haven CC0 layers). The real per-map painting
-        // (roads, paths, mud, the old game's paint rules) comes with T3.3.
-        public const string GrassLayer = "aerial_grass_rock", RockLayer = "gray_rocks";
+        static string Range(List<GameObject> set, Dictionary<GameObject, float> h) =>
+            set.Count == 0 ? "-" : $"{set.Min(g => h[g]):0.#}–{set.Max(g => h[g]):0.#} m";
 
-        static void PaintTerrain(TerrainData td)
-        {
-            var grass = PolyHavenSetup.Layer(GrassLayer); var rock = PolyHavenSetup.Layer(RockLayer);
-            if (grass == null || rock == null) { Debug.LogWarning("[BQ] terrain qatları yoxdur (Poly Haven) — boz terrain qalır"); return; }
-            grass.tileSize = new Vector2(12, 12); rock.tileSize = new Vector2(8, 8);
-            grass.diffuseRemapMin = Vector4.zero; grass.diffuseRemapMax = new Vector4(0.62f, 0.85f, 0.5f, 1f);   // greener, like the old grass
-            EditorUtility.SetDirty(grass); EditorUtility.SetDirty(rock);
-            td.terrainLayers = new[] { grass, rock };
-            int r = 512; td.alphamapResolution = r;
-            var a = new float[r, r, 2];
-            for (int y = 0; y < r; y++)
-                for (int x = 0; x < r; x++)
-                {
-                    float st = td.GetSteepness((x + .5f) / r, (y + .5f) / r);   // degrees
-                    float w = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(30f, 42f, st));
-                    a[y, x, 0] = 1f - w; a[y, x, 1] = w;
-                }
-            td.SetAlphamaps(0, 0, a);
-        }
+        /// <summary>Height of a prefab asset from its meshes (Renderer.bounds is not reliable on assets outside a scene).</summary>
+        public static float PrefabHeight(GameObject pf) => PrefabBounds(pf).size.y;
 
-        static float PrefabHeight(GameObject pf)
+        public static Bounds PrefabBounds(GameObject pf)
         {
             var b = new Bounds(); bool first = true;
-            foreach (var r in pf.GetComponentsInChildren<Renderer>()) { if (first) { b = r.bounds; first = false; } else b.Encapsulate(r.bounds); }
-            return first ? 0 : b.size.y;
+            var root = pf.transform.worldToLocalMatrix;
+            foreach (var mf in pf.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (mf.sharedMesh == null || mf.GetComponent<Renderer>() == null) continue;
+                var mb = mf.sharedMesh.bounds; var m = root * mf.transform.localToWorldMatrix;
+                for (int k = 0; k < 8; k++)
+                {
+                    var c = m.MultiplyPoint3x4(mb.center + Vector3.Scale(mb.extents, new Vector3((k & 1) == 0 ? -1 : 1, (k & 2) == 0 ? -1 : 1, (k & 4) == 0 ? -1 : 1)));
+                    if (first) { b = new Bounds(c, Vector3.zero); first = false; } else b.Encapsulate(c);
+                }
+            }
+            return b;
         }
 
         static float Bilinear(float[] H, int w, int d, double x, double z)

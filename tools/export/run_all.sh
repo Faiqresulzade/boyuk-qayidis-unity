@@ -31,8 +31,11 @@ wait
 VARIANTS_ONLY=1 node maps.js murovdag mercanli talis suqovusan cebrayil hadrut xocavend fuzuli xudaferin zengilan \
   mincivan agbend qubadli shusha azix agdam gedebey
 
-# 4. geometry -> glb, top views, reference shots (serial: shots/points.json is shared)
+# 4. geometry -> glb, props (every builder piece + box kinds, water), ground colour map, top views, reference shots
+#    (serial: shots/points.json is shared)
 node geo.js
+node props.js
+node ground.js
 python3 topview.py
 node shots.js
 

@@ -46,6 +46,15 @@ namespace BQ.EditorTools
             if (top) F(hy, hx, hz); if (bottom) F(-hy, hx, hz);
         }
 
+        /// <summary>A triangle with its own normals and UVs in metres (divided by Tile here); winding follows the normals.</summary>
+        public void Tri(Vector3 a, Vector3 b, Vector3 c, Vector3 na, Vector3 nb, Vector3 nc, Vector2 ua, Vector2 ub, Vector2 uc)
+        {
+            int i = V.Count;
+            V.Add(a); V.Add(b); V.Add(c); N.Add(na); N.Add(nb); N.Add(nc); UV.Add(ua / Tile); UV.Add(ub / Tile); UV.Add(uc / Tile);
+            if (Vector3.Dot(Vector3.Cross(b - a, c - a), na + nb + nc) > 0) { T.Add(i); T.Add(i + 1); T.Add(i + 2); }
+            else { T.Add(i); T.Add(i + 2); T.Add(i + 1); }
+        }
+
         public bool Empty => V.Count == 0;
 
         public Mesh Build(string name)
