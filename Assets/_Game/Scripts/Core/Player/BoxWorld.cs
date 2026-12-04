@@ -71,6 +71,61 @@ namespace BQ.Core.Player
             return bw;
         }
 
+        /// <summary>The runtime form (map Data/collision.json): just what the queries need, from world.json + props.json + def.
+        /// {v, h:{x0,z0,w,d}, bounds:[minX,maxX,minZ,maxZ], boxes:[[minX,minY,minZ,maxX,maxY,maxZ,solid,kid0,kidN]],
+        /// kids:[[minX,minY,minZ,maxX,maxY,maxZ,solid]], wire:[[x0,z0,x1,z1]]}</summary>
+        public static JObject CollisionJson(JObject world, JObject props, JObject def)
+        {
+            var hh = (JObject)world["height"]; var b = def?["world"] as JObject;
+            double x0 = (double)hh["x0"], z0 = (double)hh["z0"]; int w = (int)hh["w"], d = (int)hh["d"];
+            var boxes = new JArray(); var kids = new JArray();
+            var pb = props?["boxes"] as JArray; var wb = (JArray)world["boxes"];
+            for (int i = 0; i < wb.Count; i++)
+            {
+                var o = (JObject)wb[i]; var mn = (JArray)o["min"]; var mx = (JArray)o["max"];
+                int k0 = kids.Count, kn = 0;
+                if (pb != null && i < pb.Count && pb[i]["kids"] is JArray ks) foreach (var q in ks) { kids.Add(q); kn++; }
+                boxes.Add(new JArray(mn[0], mn[1], mn[2], mx[0], mx[1], mx[2], o["solid"] == null || (bool)o["solid"] ? 1 : 0, k0, kn));
+            }
+            return new JObject
+            {
+                ["v"] = 1, ["h"] = new JObject { ["x0"] = x0, ["z0"] = z0, ["w"] = w, ["d"] = d },
+                ["bounds"] = new JArray(b?["minX"] ?? x0, b?["maxX"] ?? (x0 + w - 1), b?["minZ"] ?? z0, b?["maxZ"] ?? (z0 + d - 1)),
+                ["boxes"] = boxes, ["kids"] = kids, ["wire"] = world["wire"] is JArray wa ? wa : new JArray(),
+            };
+        }
+
+        /// <summary>The runtime loader: collision.json + height.f32 bytes + water.u8 bytes (may be null).</summary>
+        public static BoxWorld FromCollision(JObject col, byte[] heightF32, byte[] waterU8)
+        {
+            var hh = (JObject)col["h"]; int w = (int)hh["w"], d = (int)hh["d"];
+            var H = new float[w * d];
+            Buffer.BlockCopy(heightF32, 0, H, 0, Math.Min(heightF32.Length, H.Length * 4));
+            var wires = new List<double[]>();
+            foreach (var s in (JArray)col["wire"] ?? new JArray()) if (s is JArray q && q.Count >= 4) wires.Add(new[] { (double)q[0], (double)q[1], (double)q[2], (double)q[3] });
+            var bd = (JArray)col["bounds"];
+            var bw = new BoxWorld(H, w, d, (double)hh["x0"], (double)hh["z0"], waterU8 != null && waterU8.Length >= w * d ? waterU8 : null, wires.ToArray(),
+                                  (double)bd[0], (double)bd[1], (double)bd[2], (double)bd[3]);
+            var kids = (JArray)col["kids"];
+            foreach (JArray o in (JArray)col["boxes"])
+            {
+                var box = new Box { MinX = (double)o[0], MinY = (double)o[1], MinZ = (double)o[2], MaxX = (double)o[3], MaxY = (double)o[4], MaxZ = (double)o[5], Solid = (int)o[6] != 0 };
+                int k0 = (int)o[7], kn = (int)o[8];
+                if (kn > 0)
+                {
+                    box.Kids = new int[kn];
+                    for (int k = 0; k < kn; k++)
+                    {
+                        var q = (JArray)kids[k0 + k];
+                        box.Kids[k] = bw.AddRaw(new Box { MinX = (double)q[0], MinY = (double)q[1], MinZ = (double)q[2], MaxX = (double)q[3], MaxY = (double)q[4], MaxZ = (double)q[5],
+                                                          Solid = q.Count < 7 || (int)q[6] != 0 }, false);
+                    }
+                }
+                bw.AddRaw(box, true);
+            }
+            return bw;
+        }
+
         /// <summary>Adds a box; indexed boxes are found by the grid (kids are reached through their parent).</summary>
         public int AddRaw(Box b, bool index)
         {

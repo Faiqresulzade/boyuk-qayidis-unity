@@ -160,6 +160,23 @@ namespace BQ.EditorTools
             info.heli = Flag(def, "heli"); info.tank = Flag(def, "tank"); info.uav = Flag(def, "uav"); info.xt = Flag(def, "xt"); info.jet = Flag(def, "jet"); info.br = Flag(def, "br");
             info.defJson = CopyText(Path.Combine(src, "def_az.json"), $"{dst}/Data/def_az.json");
             info.worldJson = CopyText(Path.Combine(src, "world.json"), $"{dst}/Data/world.json");
+            // runtime collision world (T4.1): BoxWorld's own compact form + the height grid and water mask as bytes
+            {
+                var pjPath = Path.Combine(src, "props.json");
+                var col = BQ.Core.Player.BoxWorld.CollisionJson(world, File.Exists(pjPath) ? JObject.Parse(File.ReadAllText(pjPath)) : null, def);
+                File.WriteAllText($"{dst}/Data/collision.json", col.ToString(Newtonsoft.Json.Formatting.None));
+                AssetDatabase.ImportAsset($"{dst}/Data/collision.json");
+                info.collisionJson = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dst}/Data/collision.json");
+                File.Copy(Path.Combine(src, "height.f32"), $"{dst}/Data/height.bytes", true);
+                AssetDatabase.ImportAsset($"{dst}/Data/height.bytes");
+                info.heightBytes = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dst}/Data/height.bytes");
+                if (File.Exists(Path.Combine(src, "water.u8")))
+                {
+                    File.Copy(Path.Combine(src, "water.u8"), $"{dst}/Data/water.bytes", true);
+                    AssetDatabase.ImportAsset($"{dst}/Data/water.bytes");
+                    info.waterBytes = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dst}/Data/water.bytes");
+                }
+            }
             info.missions.Clear();
             var misGo = Child(root, "Missions");
             foreach (var f in missionFiles)
@@ -203,11 +220,23 @@ namespace BQ.EditorTools
             var staging = root.transform.Find("Staging"); var mainMis = misGo.transform.Find("Mission_main");
             if (staging != null && mainMis != null) staging.SetParent(mainMis, true);
 
-            // ---- camera at the main start
-            var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+            // ---- runtime: the map's collision world (MapRuntime) and the player at the main start (T4.1/T4.2);
+            //      without the Player prefab a plain camera stands there
+            var rt = root.AddComponent<BQ.Gameplay.MapRuntime>(); rt.info = info;
             var start = misGo.transform.Find("Mission_main/Start");
-            if (start != null) { cam.transform.position = start.position + Vector3.up * 1.65f; cam.transform.rotation = start.rotation; }
-            cam.GetComponent<Camera>().farClipPlane = 4000;   // the far mountains reach ~3 km
+            var playerPf = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerSetup.PrefabPath);
+            if (playerPf != null)
+            {
+                var pl = (GameObject)PrefabUtility.InstantiatePrefab(playerPf);
+                if (start != null) pl.transform.SetPositionAndRotation(start.position, start.rotation);
+                pl.GetComponent<BQ.Gameplay.PlayerController>().map = rt;
+            }
+            else
+            {
+                var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+                if (start != null) { cam.transform.position = start.position + Vector3.up * 1.65f; cam.transform.rotation = start.rotation; }
+                cam.GetComponent<Camera>().farClipPlane = 4000;   // the far mountains reach ~3 km
+            }
 
             string scenePath = $"{dst}/{id}.unity";
             EditorSceneManager.SaveScene(scene, scenePath);

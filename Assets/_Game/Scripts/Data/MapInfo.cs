@@ -33,6 +33,10 @@ namespace BQ.Data
         public List<MissionInfo> missions = new List<MissionInfo>();
         public TextAsset defJson;         // def_az.json
         public TextAsset worldJson;       // world.json
+        // runtime collision world for the player / AI (BQ.Core.Player.BoxWorld): boxes + house pieces, height grid, water
+        public TextAsset collisionJson;   // Data/collision.json (BoxWorld.CollisionJson)
+        public TextAsset heightBytes;     // Data/height.bytes (height.f32: w × d float32, 1 m, row = z)
+        public TextAsset waterBytes;      // Data/water.bytes (water.u8 on the height grid), may be null
 
         public MissionInfo Mission(string mid) => missions.Find(m => m.id == mid);
     }
