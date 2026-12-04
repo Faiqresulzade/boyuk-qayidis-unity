@@ -79,7 +79,9 @@ r1–r30 generator test vektorları, istinad kadrları + kamera nöqtələri, 90
 
 ## Faz 3 — Qrafika hədəfi (look-dev): Şuşa, sonra Füzuli (düzən) və Murovdağ (dağ/meşə)
 Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsalına (Faz 7) keçilmir.
-- [ ] T3.1 Asset siyahısının 1-ci dalğası Faiqə (ASSETLER.md §1): ev dəstləri, daş/suvaq teksturları, bitki, səma, Şuşa landmark istinadları.
+- [x] T3.1 (4.12) Asset siyahısının 1-ci dalğası Faiqə (ASSETLER.md §1): ev dəstləri, daş/suvaq teksturları, bitki, səma, Şuşa landmark istinadları.
+      Poly Haven (CC0, 60 asset) CI ilə avtomatik (`tools/assets`, `assets.yml`, cache, git-də binar yox) + `PolyHavenSetup` (material, terrain qatı, səma);
+      ağaclar: pulsuz paketlər Faiqə (B1/B2) — gözlənilir.
 - [ ] T3.2 Modulyar ev sistemi: ixracdakı ölçü/açılışlardan real ev yığmaq (daş, suvaq, kərpic, dam növləri, pəncərə/qapı, balkon),
       müharibə dağıntısı variantları.
 - [ ] T3.3 Terrain materialları, yollar (spline mesh), qayalar, uzaq dağlar.
@@ -154,9 +156,9 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T8.9 Texnika modelləri: pulsuz model + Blender (bayraqlar, nömrələr, Azərbaycan rəngləri; brend adı yox — HO §2.4.1)
 
 ## Faz 9 — Meta
-- [ ] T9.1 Coin, XP, 19 rütbə + çiyin nişanları + mükafatlar — I1, I2
+- [~] T9.1 Coin, XP, 19 rütbə + çiyin nişanları + mükafatlar — I1, I2 (qaydalar: `BQ.Core.Ranks`, `Upgrades`, `__rkMig` — paritet testli)
 - [ ] T9.2 Mağaza: silahlar, upgrade, texnika (missiya kilidi), formalar, rənglər — I3
-- [ ] T9.3 Gündəlik: seriya, qayıdış, günün missiyası, tapşırıqlar, sandıq — I4
+- [~] T9.3 Gündəlik: seriya, qayıdış, günün missiyası, tapşırıqlar, sandıq — I4 (qaydalar: `BQ.Core.Daily` — 120 gün paritet testli; UI qalır)
 - [ ] T9.4 Adın divarda + hədiyyə kodları — I5
 - [ ] T9.5 Dostunu çağır — I6
 - [ ] T9.6 Reytinq sayğacları (Play Games-ə Faz 12-də bağlanır) — I8
@@ -188,7 +190,9 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T12.4 Push (FCM topic-lər) + lokal bildirişlər — L5, L6
 - [ ] T12.5 Install Referrer + paylaşma (mətn, şəkil) — L7
 - [ ] T12.6 Play Games: giriş + 5 reytinq — L8
-- [ ] T12.7 Proqres köçürmə: `bq_migrate.json` oxuyucu + LevelDB ehtiyat yolu + hadisə; test: köhnə APK → oyna → Unity APK üstündən quraşdır — L10
+- [~] T12.7 Proqres köçürmə: `bq_migrate.json` oxuyucu + LevelDB ehtiyat yolu + hadisə; test: köhnə APK → oyna → Unity APK üstündən quraşdır — L10
+      Hazır: `BQ.Core.SaveStore` (köhnə açar→JSON quruluşu olduğu kimi) + `Migration.FromOld` (bq_shusha, __rkMig, coin bərpası) + kilid qaydaları
+      (`ProgressRules`, 60 profil paritet testi). Qalır: Android oxuyucu (fayl/LevelDB), cihazda test.
 - [ ] T12.8 Immersive, notch, aşağı yaddaş, şəbəkə izləmə — L9
 
 ## Faz 13 — QA və buraxılış
