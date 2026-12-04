@@ -38,9 +38,9 @@ namespace BQ.Tests
             {
                 var up = ((JObject)c["up"]).Properties().ToDictionary(p => p.Name, p => p.Value.Select(x => (int)x).ToArray());
                 up.TryGetValue("rifle", out var ur);
-                Same(c["hr"][0], WeaponUpgrades.Apply(rifle, ur), "rifle #" + n);
-                Same(c["hr"][1], WeaponUpgrades.Pistol(pistol, zaf, zafName, (string)c["pi"], (bool)c["ownZafar"], up), "pistol #" + n);
-                foreach (var p in ((JObject)c["pw"]).Properties()) { up.TryGetValue(p.Name, out var u); Same(p.Value, WeaponUpgrades.Apply(pws[p.Name], u), p.Name + " #" + n); }
+                Same(c["hr"][0], Upgrades.Apply(rifle, ur), "rifle #" + n);
+                Same(c["hr"][1], Upgrades.Pistol(pistol, zaf, zafName, (string)c["pi"], (bool)c["ownZafar"], up), "pistol #" + n);
+                foreach (var p in ((JObject)c["pw"]).Properties()) { up.TryGetValue(p.Name, out var u); Same(p.Value, Upgrades.Apply(pws[p.Name], u), p.Name + " #" + n); }
                 n++;
             }
             Assert.AreEqual(40, n);

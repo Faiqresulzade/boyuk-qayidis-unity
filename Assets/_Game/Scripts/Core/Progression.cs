@@ -57,9 +57,9 @@ namespace BQ.Core
     /// <summary>The weapon numbers upgrades touch (a subset of the old weapon objects).</summary>
     public sealed class WeaponStats
     {
-        public string Id;
-        public double Dmg, Hip, Ads, Recoil, Reload;
-        public int MagSize;
+        public string Id, Name;
+        public double Dmg, Hip, Ads, Recoil, Reload, Rate;
+        public int MagSize, ReserveMax, Noise;
         public WeaponStats Clone() => (WeaponStats)MemberwiseClone();
     }
 
@@ -79,6 +79,20 @@ namespace BQ.Core
             o.Hip *= a; o.Ads *= a; o.Recoil *= a;
             o.Reload *= 1 - 0.07 * u[3];
             return o;
+        }
+
+        /// <summary>The sidearm: the Zəfər pistol (__ZAF) replaces the suppressed pistol when chosen (pi) and owned; it has its own upgrades.</summary>
+        public static WeaponStats Pistol(WeaponStats pistol, WeaponStats zafar, string zafarName, string pi, bool ownZafar, IDictionary<string, int[]> up)
+        {
+            bool z = pi == "zafar" && ownZafar;
+            var b = pistol.Clone();
+            if (z)
+            {
+                b.Noise = zafar.Noise; b.MagSize = zafar.MagSize; b.ReserveMax = zafar.ReserveMax; b.Rate = zafar.Rate; b.Dmg = zafar.Dmg;
+                b.Hip = zafar.Hip; b.Ads = zafar.Ads; b.Recoil = zafar.Recoil; b.Reload = zafar.Reload; b.Name = zafarName;
+            }
+            up.TryGetValue(z ? "zafar" : "pistol", out var u);
+            return Apply(b, u);
         }
     }
 }
