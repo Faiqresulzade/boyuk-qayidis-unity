@@ -394,7 +394,7 @@ namespace BQ.EditorTools
             float Ground(float x, float z) => terrain.SampleHeight(U(x, 0, z)) + terrain.transform.position.y;
             var crate = PolyHavenSetup.Model("old_military_crate"); var barrier = PolyHavenSetup.Model("concrete_road_barrier");
             var rocks = Rocks.Select(PolyHavenSetup.Model).Where(m => m != null).ToList();
-            var skipKinds = new HashSet<string> { "house" };                       // houses: HouseBuilder
+            var skipKinds = new HashSet<string>();                                 // houses: HouseBuilder, except below
             if (crate != null) skipKinds.Add("crate");                             // crates / concrete blocks: real models below
             if (barrier != null) skipKinds.Add("concrete");
             int nPieces = 0, nBags = 0, nModels = 0, nRaw = 0, nWater = 0;
@@ -406,6 +406,9 @@ namespace BQ.EditorTools
                 string b = (string)r["b"], k = (string)r["k"], g = (string)r["g"];
                 if (b == "water") { Water(propsGo.transform, r); nWater++; continue; }
                 if (b == "inner" || skipKinds.Contains(k) || MissionKinds.Contains(k)) continue;
+                // houses are HouseBuilder's; from the old house builder only the stone socles (the foundation below the ground
+                // floor on slopes), door steps and the brick chimneys are taken — trims and frames would double HouseBuilder's
+                if (k == "house" && b != "stone" && b != "brick") continue;
                 var x = Xf.Of(r);
                 if (b == "mdl")
                 {

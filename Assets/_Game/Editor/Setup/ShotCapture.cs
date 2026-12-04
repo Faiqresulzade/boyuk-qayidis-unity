@@ -54,7 +54,7 @@ namespace BQ.EditorTools
             EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             foreach (var ml in UnityEngine.Object.FindObjectsByType<BQ.World.MapLighting>(FindObjectsSortMode.None)) ml.Apply();
             var cam = new GameObject("ShotCamera").AddComponent<Camera>();
-            cam.fieldOfView = (float)(double)mp["fov"]; cam.nearClipPlane = 0.1f; cam.farClipPlane = 1500f;
+            cam.fieldOfView = (float)(double)mp["fov"]; cam.nearClipPlane = 0.1f; cam.farClipPlane = 4000f;
             var acd = cam.GetUniversalAdditionalCameraData();
             acd.renderPostProcessing = true; acd.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             cam.nearClipPlane = 0.04f;

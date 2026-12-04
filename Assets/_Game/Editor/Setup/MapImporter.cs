@@ -113,6 +113,14 @@ namespace BQ.EditorTools
                     pi.transform.position = U(x, y - 0.1f, z);
                     pi.transform.rotation = Quaternion.Euler(0, Mathf.Abs(x * 13.7f + z * 7.9f) % 360f, 0);
                     pi.transform.localScale = Vector3.one * (ph > 0.5f ? Mathf.Clamp(target / ph, 0.6f, 1.6f) : s);
+                    // the old tree colour: broadleaf trees turn yellow / orange / red-brown like the old autumn ones
+                    if (!con && tr.Count > 3 && tr[3].Type == JTokenType.String)
+                        foreach (var r in pi.GetComponentsInChildren<Renderer>())
+                        {
+                            var ms = r.sharedMaterials; bool ch = false;
+                            for (int i = 0; i < ms.Length; i++) { var a = LicensedSetup.Autumn(ms[i], (string)tr[3]); if (a != ms[i]) { ms[i] = a; ch = true; } }
+                            if (ch) r.sharedMaterials = ms;
+                        }
                     GameObjectUtility.SetStaticEditorFlags(pi, StaticEditorFlags.BatchingStatic);
                     continue;
                 }
@@ -135,7 +143,12 @@ namespace BQ.EditorTools
             int mainTod = 0;
             var mainFile = missionFiles.FirstOrDefault(f => Path.GetFileName(f) == "mission_main.json");
             if (mainFile != null) mainTod = DataImporter.I(JObject.Parse(File.ReadAllText(mainFile))["tod"]);
-            ApplyTod(tables, mainTod, $"{dst}/{id}_Sky.mat");
+            var tod = ApplyTod(tables, mainTod, $"{dst}/{id}_Sky.mat");
+
+            // ---- far mountains around the map (T3.3), in the time-of-day colours, fog-free like the old rings
+            Backdrop(id, terrain, root.transform, $"{dst}/{id}_Backdrop.asset", tod);
+            // ---- post-processing (T3.6): one global volume per map, tuned to its main time of day
+            PostFx(id, root.transform, $"{dst}/{id}_PostFx.asset", mainTod);
 
             // ---- missions: markers + MapInfo
             var info = AssetDatabase.LoadAssetAtPath<MapInfo>($"{dst}/{id}_Info.asset");
@@ -194,7 +207,7 @@ namespace BQ.EditorTools
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
             var start = misGo.transform.Find("Mission_main/Start");
             if (start != null) { cam.transform.position = start.position + Vector3.up * 1.65f; cam.transform.rotation = start.rotation; }
-            cam.GetComponent<Camera>().farClipPlane = 2000;
+            cam.GetComponent<Camera>().farClipPlane = 4000;   // the far mountains reach ~3 km
 
             string scenePath = $"{dst}/{id}.unity";
             EditorSceneManager.SaveScene(scene, scenePath);
@@ -307,8 +320,9 @@ namespace BQ.EditorTools
         }
 
         // ------------------------------------------------------------------ lighting
-        static void ApplyTod(GameTables tables, int idx, string skyPath)
+        static TodPreset ApplyTod(GameTables tables, int idx, string skyPath)
         {
+            TodPreset used = null;
             var sunGo = new GameObject("Sun");
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -317,7 +331,7 @@ namespace BQ.EditorTools
             Debug.Log($"[BQ] işıq: vaxt preseti {idx} ({(tables != null && tables.tod != null && tables.tod.Count > 0 ? "GameTables" : "export")}), {tods.Count} preset");
             if (idx >= 0 && idx < tods.Count)
             {
-                var p = tods[idx];
+                var p = tods[idx]; used = p;
                 float k = LightScale(idx), ka = AmbientScale(idx);
                 sun.color = p.sunColor; sun.intensity = p.sun * k;
                 sun.shadowStrength = k < 1f ? 0.72f : 0.9f;   // night: moon shadows were nearly black against the old frames
@@ -345,6 +359,102 @@ namespace BQ.EditorTools
                 AssetDatabase.CreateAsset(m, skyPath);
                 RenderSettings.skybox = m;
             }
+            return used;
+        }
+
+        // ------------------------------------------------------------------ post-processing
+        /// <summary>Neutral tonemapping (keeps the old frames' brightness), soft bloom, a little contrast, a light vignette;
+        /// night: cooler white balance, less saturation. The quality tiers decide HDR / SSAO; this only sets the look.</summary>
+        static void PostFx(string id, Transform parent, string path, int tod)
+        {
+            AssetDatabase.DeleteAsset(path);
+            var profile = ScriptableObject.CreateInstance<UnityEngine.Rendering.VolumeProfile>();
+            AssetDatabase.CreateAsset(profile, path);
+            bool night = tod == 0 || tod == 1 || tod == 14;
+            var tm = profile.Add<UnityEngine.Rendering.Universal.Tonemapping>(); tm.mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.Neutral);
+            var bl = profile.Add<UnityEngine.Rendering.Universal.Bloom>();
+            bl.threshold.Override(0.95f); bl.intensity.Override(night ? 0.35f : 0.22f); bl.scatter.Override(0.65f);
+            var ca = profile.Add<UnityEngine.Rendering.Universal.ColorAdjustments>();
+            ca.contrast.Override(night ? 6f : 10f); ca.saturation.Override(night ? -12f : 6f); ca.postExposure.Override(night ? 0.15f : 0f);
+            var vg = profile.Add<UnityEngine.Rendering.Universal.Vignette>(); vg.intensity.Override(0.2f); vg.smoothness.Override(0.45f);
+            if (night) { var wb = profile.Add<UnityEngine.Rendering.Universal.WhiteBalance>(); wb.temperature.Override(-12f); }
+            foreach (var c in profile.components) { c.name = c.GetType().Name; AssetDatabase.AddObjectToAsset(c, profile); }
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
+            var go = new GameObject("PostFX");
+            go.transform.SetParent(parent, false);
+            var vol = go.AddComponent<UnityEngine.Rendering.Volume>();
+            vol.isGlobal = true; vol.priority = 0; vol.sharedProfile = profile;
+        }
+
+        // ------------------------------------------------------------------ far mountains
+        /// <summary>A square of hills (6 km, 60 m cells) around the playable terrain: under the terrain inside it, from the
+        /// terrain's own edge height outward, rising to fBm mountains (up to ~420 m) past ~700 m. BQ/Backdrop shader.</summary>
+        static void Backdrop(string id, Terrain t, Transform parent, string assetPath, TodPreset p)
+        {
+            var sh = Shader.Find("BQ/Backdrop");
+            if (sh == null) { Debug.LogWarning("[BQ] BQ/Backdrop şeyderi yoxdur — uzaq dağlar buraxıldı"); return; }
+            var tp = t.transform.position; var sz = t.terrainData.size;
+            float x0 = tp.x, x1 = tp.x + sz.x, z0 = tp.z, z1 = tp.z + sz.z, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+            float half = Mathf.Max(sz.x, sz.z) / 2 + 2800f, cell = 60f;
+            int n = Mathf.CeilToInt(2 * half / cell) + 1;
+            var v = new Vector3[n * n];
+            int hs = 17; foreach (char ch in id) hs = hs * 31 + ch;                    // deterministic per map
+            float seed = (hs & 1023) * 0.37f, hmin = float.MaxValue, hmax = float.MinValue;
+            float Fbm(float x, float z)
+            {
+                float a = 0, amp = 1, f = 1 / 900f, norm = 0;
+                for (int o = 0; o < 5; o++) { a += amp * Mathf.PerlinNoise(x * f + seed, z * f - seed); norm += amp; amp *= 0.5f; f *= 2.03f; }
+                return a / norm;
+            }
+            for (int j = 0; j < n; j++)
+                for (int i = 0; i < n; i++)
+                {
+                    float x = cx - half + i * cell, z = cz - half + j * cell;
+                    float qx = Mathf.Clamp(x, x0, x1), qz = Mathf.Clamp(z, z0, z1);
+                    float d = Mathf.Sqrt((x - qx) * (x - qx) + (z - qz) * (z - qz));
+                    float edge = t.SampleHeight(new Vector3(qx, 0, qz)) + tp.y;
+                    float y;
+                    if (d <= 0) y = tp.y - 40f;                                            // under the playable terrain
+                    else
+                    {
+                        float m = Mathf.Pow(Fbm(x, z), 1.6f) * 1.9f;                      // 0 … ~1.4, ridged a little
+                        y = edge - 6f * (1 - Mathf.SmoothStep(0, 1, d / 80f)) + m * 300f * Mathf.SmoothStep(0, 1, (d - 40f) / 900f);
+                    }
+                    v[j * n + i] = new Vector3(x, y, z);
+                    if (d > 0) { hmin = Mathf.Min(hmin, y); hmax = Mathf.Max(hmax, y); }
+                }
+            var tri = new List<int>();
+            for (int j = 0; j < n - 1; j++)
+                for (int i = 0; i < n - 1; i++)
+                {
+                    int a = j * n + i, b = a + 1, c = a + n, d = c + 1;
+                    tri.AddRange(new[] { a, c, b, b, c, d });
+                }
+            var mesh = new Mesh { name = id + "_Backdrop", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.SetVertices(v); mesh.SetTriangles(tri, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+            // facing up: the winding above gives normals pointing up in Unity (clockwise seen from above)
+            if (mesh.normals.Length > 0 && mesh.normals[n * n / 2].y < 0) { tri.Reverse(); mesh.SetTriangles(tri, 0); mesh.RecalculateNormals(); }
+            AssetDatabase.DeleteAsset(assetPath);
+            AssetDatabase.CreateAsset(mesh, assetPath);
+            string mp = Path.ChangeExtension(assetPath, null) + "_Mat.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(mp);
+            if (mat == null) { mat = new Material(sh); AssetDatabase.CreateAsset(mat, mp); }
+            mat.shader = sh;
+            var det = PolyHavenSetup.Mat("aerial_rocks_02") ?? PolyHavenSetup.Mat(GroundPainter.GrassL);
+            if (det != null) mat.SetTexture("_BaseMap", det.GetTexture("_BaseMap"));
+            Color fog = p != null ? p.fog : new Color(0.6f, 0.65f, 0.7f), sky = p != null ? p.sky : new Color(0.5f, 0.6f, 0.75f);
+            mat.SetColor("_Low", fog * 0.9f); mat.SetColor("_High", Color.Lerp(fog, sky, 0.4f) * 0.8f);
+            mat.SetVector("_H", new Vector4(hmin, Mathf.Max(hmin + 50, hmax), 0, 0));
+            mat.SetFloat("_Detail", 0.3f); mat.SetFloat("_Tile", 180f);
+            EditorUtility.SetDirty(mat);
+            var go = new GameObject("Backdrop");
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; mr.receiveShadows = false;
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
+            Debug.Log($"[BQ] uzaq dağlar: {n}×{n} tor, hündürlük {hmin:0}–{hmax:0} m");
         }
 
         /// <summary>Which Poly Haven sky stands in for an old time-of-day preset (dc index): night, dawn, rain, clear, midday,

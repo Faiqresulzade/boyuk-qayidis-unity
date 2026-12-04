@@ -224,7 +224,14 @@ namespace BQ.EditorTools
                     var root = new GameObject(vn);
                     go.transform.SetParent(root.transform, true);
                     go.transform.position -= new Vector3(b.center.x, b.min.y, b.center.z);
-                    foreach (var r in rs) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true; }
+                    foreach (var r in rs)
+                    {
+                        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true;
+                        // leaves / needles / billboards come alpha-blended (no shadows, sorting, overdraw): URP Lit cutout instead
+                        var ms = r.sharedMaterials;
+                        for (int i = 0; i < ms.Length; i++) if (IsLeaf(ms[i])) ms[i] = LeafCutout(pack, ms[i]);
+                        r.sharedMaterials = ms;
+                    }
                     if (byLod.Count > 1)
                     {
                         var lg = root.AddComponent<LODGroup>();
@@ -250,6 +257,62 @@ namespace BQ.EditorTools
                 if (m.Success) return int.Parse(m.Groups[1].Value);
             }
             return 0;
+        }
+
+        // ---------------------------------------------------------------- leaf materials (cutout, autumn tints)
+        static readonly System.Text.RegularExpressions.Regex LeafRx = new System.Text.RegularExpressions.Regex(
+            "cluster|brunch|branch|leaf|leaves|foliage|billboard|needle|crown", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        public static bool IsLeaf(Material m) => m != null && LeafRx.IsMatch(m.name);
+        static readonly Dictionary<string, Material> LeafCache = new Dictionary<string, Material>();
+
+        static Texture FindTex(Material m, params string[] keys)
+        {
+            foreach (var n in m.GetTexturePropertyNames())
+                if (keys.Any(k => n.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0) && m.GetTexture(n) != null) return m.GetTexture(n);
+            return null;
+        }
+
+        static Material LeafCutout(string pack, Material src)
+        {
+            string key = $"VegMat_{Safe(pack)}_{Safe(src.name)}";
+            if (LeafCache.TryGetValue(key, out var m) && m != null) return m;
+            string path = $"{PrefabDir}/{key}.mat";
+            m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
+            var bc = FindTex(src, "baseColor", "_BaseMap", "_MainTex", "diffuse", "albedo");
+            var nr = FindTex(src, "normal", "_BumpMap");
+            m.SetTexture("_BaseMap", bc); m.SetColor("_BaseColor", Color.white);
+            if (nr != null) { m.SetTexture("_BumpMap", nr); m.EnableKeyword("_NORMALMAP"); }
+            m.SetFloat("_AlphaClip", 1); m.SetFloat("_Cutoff", 0.42f); m.EnableKeyword("_ALPHATEST_ON");
+            m.SetFloat("_Surface", 0); m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+            m.SetOverrideTag("RenderType", "TransparentCutout");
+            m.SetFloat("_Cull", 0); m.doubleSidedGI = true;
+            m.SetFloat("_Smoothness", 0.18f); m.SetFloat("_Metallic", 0f);
+            m.enableInstancing = true;
+            EditorUtility.SetDirty(m);
+            return LeafCache[key] = m;
+        }
+
+        /// <summary>The old trees' colours (Shusha in November: a third autumn-coloured) as leaf tints: green → none,
+        /// olive-yellow, ochre-orange, red-brown. Returns the tinted copy of a leaf material (cached asset).</summary>
+        public static Material Autumn(Material leaf, string oldHex)
+        {
+            if (leaf == null || !IsLeaf(leaf) || !ColorUtility.TryParseHtmlString(oldHex ?? "", out var c)) return leaf;
+            Color.RGBToHSV(c, out float h, out float sat, out _);
+            string tag; Color tint;
+            float hd = h * 360f;
+            if (hd >= 75f || sat < 0.25f) return leaf;                                     // green / grey-green: as modelled
+            if (hd >= 50f) { tag = "y"; tint = new Color(1.12f, 1.02f, 0.55f); }
+            else if (hd >= 34f) { tag = "o"; tint = new Color(1.25f, 0.82f, 0.42f); }
+            else { tag = "r"; tint = new Color(1.15f, 0.62f, 0.38f); }
+            string key = leaf.name + "__" + tag;
+            if (LeafCache.TryGetValue(key, out var m) && m != null) return m;
+            string path = $"{PrefabDir}/{Safe(leaf.name)}__{tag}.mat";
+            m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(leaf); AssetDatabase.CreateAsset(m, path); } else m.CopyPropertiesFromMaterial(leaf);
+            m.SetColor("_BaseColor", tint);
+            EditorUtility.SetDirty(m);
+            return LeafCache[key] = m;
         }
 
         static string Safe(string n) => new string(n.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray()).Trim('_');
