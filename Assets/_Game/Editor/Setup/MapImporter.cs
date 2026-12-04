@@ -116,7 +116,7 @@ namespace BQ.EditorTools
             int mainTod = 0;
             var mainFile = missionFiles.FirstOrDefault(f => Path.GetFileName(f) == "mission_main.json");
             if (mainFile != null) mainTod = DataImporter.I(JObject.Parse(File.ReadAllText(mainFile))["tod"]);
-            ApplyTod(tables, mainTod);
+            ApplyTod(tables, mainTod, $"{dst}/{id}_Sky.mat");
 
             // ---- missions: markers + MapInfo
             var info = AssetDatabase.LoadAssetAtPath<MapInfo>($"{dst}/{id}_Info.asset");
@@ -285,7 +285,7 @@ namespace BQ.EditorTools
         }
 
         // ------------------------------------------------------------------ lighting
-        static void ApplyTod(GameTables tables, int idx)
+        static void ApplyTod(GameTables tables, int idx, string skyPath)
         {
             var sunGo = new GameObject("Sun");
             var sun = sunGo.AddComponent<Light>();
@@ -307,11 +307,21 @@ namespace BQ.EditorTools
             else sunGo.transform.rotation = Quaternion.Euler(50, -30, 0);
             RenderSettings.sun = sun;
             var sky = PolyHavenSetup.Sky(SkyFor(idx));
-            if (sky != null) RenderSettings.skybox = sky;
+            if (sky != null)
+            {
+                // the map's own copy: the HDRI's brightness is matched to the old preset (night skies are much darker)
+                AssetDatabase.DeleteAsset(skyPath);
+                var m = new Material(sky);
+                m.SetFloat("_Exposure", SkyExposure(idx));
+                AssetDatabase.CreateAsset(m, skyPath);
+                RenderSettings.skybox = m;
+            }
         }
 
         /// <summary>Which Poly Haven sky stands in for an old time-of-day preset (dc index): night, dawn, rain, clear, midday,
         /// overcast, sunset. Look only — the old colours still drive sun, ambient and fog.</summary>
+        public static float SkyExposure(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : 1f;
+
         public static string SkyFor(int tod)
         {
             switch (tod)
