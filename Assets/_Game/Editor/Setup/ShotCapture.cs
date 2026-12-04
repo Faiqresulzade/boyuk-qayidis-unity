@@ -65,6 +65,7 @@ namespace BQ.EditorTools
                 var tex = Render(cam);
                 string oldPath = Path.Combine(DataImporter.ExportDir, "shots", id, tag + ".jpg");
                 var outTex = SideBySide(oldPath, tex);
+                if (outTex != tex) Debug.Log($"[BQ-SHOT] luma {id}_{tag}: old={Luma(outTex, 0):0.000} new={Luma(outTex, W):0.000}");
                 string path = $"{OutDir}/{id}_{tag}.jpg";
                 File.WriteAllBytes(path, outTex.EncodeToJPG(86));
                 if (outTex != tex) UnityEngine.Object.DestroyImmediate(outTex);
@@ -87,6 +88,19 @@ namespace BQ.EditorTools
             RenderTexture.active = prev; cam.targetTexture = null;
             rt.Release(); UnityEngine.Object.DestroyImmediate(rt);
             return tex;
+        }
+
+        /// <summary>Mean luminance (sRGB values, Rec.709 weights) of one half, sampled on a 64×36 grid — for matching the light.</summary>
+        static float Luma(Texture2D t, int x0)
+        {
+            double s = 0; int n = 0;
+            for (int j = 0; j < 36; j++)
+                for (int i = 0; i < 64; i++)
+                {
+                    var c = t.GetPixel(x0 + (int)((i + .5f) * W / 64), (int)((j + .5f) * H / 36));
+                    s += .2126 * c.r + .7152 * c.g + .0722 * c.b; n++;
+                }
+            return (float)(s / n);
         }
 
         /// <summary>Old frame on the left, the Unity frame on the right; just the Unity frame when the old one is missing.</summary>
