@@ -80,7 +80,9 @@ jobs:
           ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
         run: |
           if [ -z "$ASSETS_TOKEN" ]; then echo "::warning::ASSETS_TOKEN yoxdur — lisenziyalı assetlər (personajlar, animasiyalar, ağaclar) buraxıldı"; exit 0; fi
-          rm -rf /tmp/lic && git clone -q --depth 1 "https://x-access-token:${ASSETS_TOKEN}@github.com/${{ github.repository_owner }}/boyuk-qayidis-assets" /tmp/lic
+          rm -rf /tmp/lic
+          if ! git clone -q --depth 1 "https://x-access-token:${ASSETS_TOKEN}@github.com/${{ github.repository_owner }}/boyuk-qayidis-assets" /tmp/lic; then
+            echo "::warning::ASSETS_TOKEN boyuk-qayidis-assets-ə çıxış vermir (403) — tokenin 'Repository access' siyahısında bu repo və 'Contents: Read-only' olmalıdır. Lisenziyalı assetlər buraxıldı."; exit 0; fi
           mkdir -p Assets/_Game/Art/Licensed
           for d in characters animations vegetation weapons props; do [ -d /tmp/lic/$d ] && cp -r /tmp/lic/$d Assets/_Game/Art/Licensed/; done
           cp /tmp/lic/CREDITS.md Assets/_Game/Art/Licensed/CREDITS.txt
