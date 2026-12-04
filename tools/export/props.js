@@ -4,7 +4,7 @@
 // Needs the export pages with the prop hooks (python3 mkpage.py). Output: data/export/maps/<id>/props.json
 //   kinds : builder names, from the old builder's own table (let ui={house:W,sandbags:ft,...}): minified name -> kind
 //   boxes : one per world.json box (same order): {k: kind (innermost builder), c: context (outermost builder), s: src}
-//           rocks also carry their ellipsoid ray {x,y,z,rx,ry,rz}
+//           rocks also carry their ellipsoid ray {x,y,z,rx,ry,rz}; house volumes their pieces: kids [[minX,minY,minZ,maxX,maxY,maxZ,solid]]
 //   props : batch adds in build order: {b: batch, k, c, s, g: geometry type, p: geometry params, n: verts, bb: local bbox,
 //           x,y,z, col, rx,ry,rz (Euler XYZ), sx,sy,sz, grad}; geometry that is not its canonical primitive (pre-rotated,
 //           edited, custom BufferGeometry) also carries v (local positions, flat xyz) and ix (index) — except houses,
@@ -62,6 +62,8 @@ function inPage(KT) {
   const boxes = (E.wl || []).map(b => {
     const t = tag(__KSTM.get(b));
     if (b.ray && b.ray.k === 2) t.ray = W({ x: b.ray.x, y: b.ray.y, z: b.ray.z, rx: b.ray.rx, ry: b.ray.ry, rz: b.ray.rz }, 4);
+    // a house volume's own pieces (walls, floors, stairs): the collision queries use them instead of the volume
+    if (b.kids && b.kids.length) t.kids = b.kids.map(q => [q.minX, q.minY, q.minZ, q.maxX, q.maxY, q.maxZ].map(R4).concat([q.solid === false ? 0 : 1]));
     return t;
   });
   const props = (window.__PROPS || []).map(r => {
