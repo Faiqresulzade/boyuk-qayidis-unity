@@ -6,6 +6,7 @@ const { open, write, start } = require('./lib.js');
 
 const SCEN = [
   { id: 'auto_hip', frames: 90, wi: 0, fire: [0, 90] },
+  { id: 'auto_hip_touch', frames: 90, wi: 0, fire: [0, 90], touch: 1 },
   { id: 'auto_walk', frames: 90, wi: 0, fire: [0, 90], keys: { KeyW: 1 } },
   { id: 'auto_crouch', frames: 90, wi: 0, fire: [0, 90], crouch: 1 },
   { id: 'auto_prone', frames: 150, wi: 0, fire: [60, 150], prone: 1 },
@@ -40,6 +41,7 @@ const SCEN = [
     const res = {};
     for (const sc of SCEN) {
       Math.random = fn(12345);
+      S.touch = !!sc.touch;                       // desktop unless the scenario says phone (recoil x.5 there)
       window.__SHOTS = [];
       P.spawn(0, 0, 0);
       P.keys = {}; P.mouse = { l: false, r: false }; P.analog = null; P.crouch = !!sc.crouch; P.prone = !!sc.prone;
@@ -68,7 +70,7 @@ const SCEN = [
       }
       res[sc.id] = { input: sc, frames };
     }
-    Math.random = rnd0;
+    Math.random = rnd0; S.touch = true;
     return res;
   }, SCEN);
   write('vectors/player_gun.json', { dt: 1 / 60, seed: 12345, note: 'old player.update() + fire() on a flat empty world, Math.random = fn(12345) (vectors_gun.js)', scenarios: out });

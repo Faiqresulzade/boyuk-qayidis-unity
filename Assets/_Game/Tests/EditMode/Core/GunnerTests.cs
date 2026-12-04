@@ -1,5 +1,5 @@
 // The gun handling vs the old game's own updateWeapons() + fire() (vectors/player_gun.json, tools/export/vectors_gun.js):
-// 12 scenarios with Math.random = fn(12345): every frame's ammo, timers, heat, recoil, view pitch / yaw and each shot's
+// 13 scenarios (one with the phone's touch controls) with Math.random = fn(12345): every frame's ammo, timers, heat, recoil, view pitch / yaw and each shot's
 // direction.
 using System.Linq;
 using BQ.Core.Player;
@@ -36,7 +36,7 @@ namespace BQ.Tests
                 var m = new PlayerMotor(); m.Spawn(0, 0, 0, w);
                 m.Crouch = inp["crouch"] != null; m.Prone = inp["prone"] != null; m.Holstered = inp["holster"] != null;
                 m.CrouchT = m.Crouch ? 1 : 0; m.ProneT = m.Prone ? 1 : 0;
-                var g = new Gunner(GunDef.Ak74m(), GunDef.Pistol()) { Wi = (int)inp["wi"] };
+                var g = new Gunner(GunDef.Ak74m(), GunDef.Pistol()) { Wi = (int)inp["wi"], Touch = inp["touch"] != null && (int)inp["touch"] == 1 };
                 if (inp["mag"] != null) g.Ammo[g.Wi].Mag = (int)inp["mag"];
                 var fire = inp["fire"] as JArray; var taps = inp["taps"] as JArray; var keys = inp["keys"] as JObject;
                 int jump = inp["jump"] != null ? (int)inp["jump"] : -1, reloadAt = inp["reloadAt"] != null ? (int)inp["reloadAt"] : -1, switchAt = inp["switchAt"] != null ? (int)inp["switchAt"] : -1;

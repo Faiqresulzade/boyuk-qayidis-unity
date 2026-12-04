@@ -50,6 +50,8 @@ namespace BQ.Core.Player
         public double FireCd, ReloadT, ReloadDur, SwitchT, SpreadHeat, Kick, KickRoll, RecoilP;
         public int ReloadStage; public bool ReloadEmpty, FiredThisPress, FireLock;
         public int ShotN;
+        /// <summary>Touch controls (phones): the old game halves the recoil kick there (x.touch).</summary>
+        public bool Touch;
         public GunDef Gun => Guns[Wi];
         public Ammo Am => Ammo[Wi];
 
@@ -156,7 +158,7 @@ namespace BQ.Core.Player
                 }
             Kick = 1; KickRoll = rnd.Next() - .5;
             SpreadHeat = Math.Min(1.5, SpreadHeat + .22 * t.HeatMul);
-            double p = t.Recoil * t.RecoilMul * (1 - m.AdsT * .35) * (m.CrouchT > .5 ? .8 : 1) * (m.ProneT > .5 ? .6 : 1);
+            double p = t.Recoil * t.RecoilMul * (1 - m.AdsT * .35) * (m.CrouchT > .5 ? .8 : 1) * (m.ProneT > .5 ? .6 : 1) * (Touch ? .5 : 1);
             m.Pitch += p * Rt(rnd, .7, 1.1); m.Yaw += p * Rt(rnd, -.35, .35); RecoilP += p;
             rnd.Next();                                   // muzzle flash rotation
             if (t.Id == "rifle") rnd.Next();             // rifle flash size
