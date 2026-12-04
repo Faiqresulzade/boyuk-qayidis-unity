@@ -166,7 +166,7 @@ namespace BQ.EditorTools
             EditorSceneManager.SaveScene(scene, scenePath);
             info.scenePath = scenePath;
             AssetDatabase.SaveAssets();
-            Debug.Log($"[BQ] Xəritə {id}: {walls.Count} divar, {hi} ev, {nb} qutu, {((JArray)world["trees"]).Count} ağac, {info.missions.Count} missiya — {(DateTime.Now - t0).TotalSeconds:0.0} s");
+            Debug.Log($"[BQ] Xəritə {id}: {((JArray)world["walls"]).Count} divar, {((JArray)world["houses"]).Count} ev, {nb} qutu, {((JArray)world["trees"]).Count} ağac, {info.missions.Count} missiya — {(DateTime.Now - t0).TotalSeconds:0.0} s");
         }
 
         // ------------------------------------------------------------------ terrain
