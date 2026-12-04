@@ -26,19 +26,31 @@
 | Wikimedia Commons | landmark-lar üçün **istinad şəkilləri** (modelləmək üçün, oyuna qoyulmur) | — |
 
 ## Dalğalar (Faza görə)
-### §1 — Faz 3 (qrafika hədəfi, Şuşa + Füzuli + Murovdağ)
-- [ ] Ev dəstləri: Qafqaz/Qarabağ tipli daş evlər (yonma daş, çay daşı), suvaqlı evlər, kərpic evlər, dəmir/kirəmit damlar,
-      taxta balkon/eyvan, pəncərə/qapı variantları — modulyar
-- [ ] Dağılmış ev hissələri, daş qalaqları, yanmış divar decal-ları
-- [ ] PBR teksturlar: yonma qum daşı (köhnə: `large_sandstone_blocks_01`), köhnə daş divar, qırmızı kərpic, suvaq (təmiz/zədəli),
-      sinklənmiş dəmir dam, asfalt, torpaq yol, ot, qaya, palçıq
-- [ ] Səma: HDRI-lər (səhər, gün, buludlu, qürub, gecə) — 16 preset üçün baza
-- [ ] Bitki: küknar/şam, palıd, vələs, qovaq, meyvə bağı, üzüm bağı, kollar, ot (külək animasiyası ilə)
-- [ ] Qayalar, dağ siluetləri
-- [ ] Hərbi proplar: qum torbaları, səngər, bunker, beton blok, tikanlı məftil, qutular, yanmış maşınlar, bayraq dirəyi
-- [ ] Şuşa landmark-ları üçün istinad şəkilləri (Commons) → Blender-də model
-- [ ] Bizim əsgər (real, pulsuz, humanoid rig) + düşmən əsgəri
-- [ ] FPS əllər (əlcəkli) + AK-74M
+### §1 — Faz 3 (qrafika hədəfi, Şuşa + Füzuli + Murovdağ) — siyahı hazırdır (4 dekabr 2026)
+
+**A. Avtomatik — Poly Haven (CC0), Faiqin işi yoxdur.** `tools/assets/polyhaven.json` → CI (`assets.yml`, `unity.yml`) Poly Haven
+API-dən yükləyir, Actions cache-də saxlayır (~615 MB); binarlar git-də deyil, yalnız `.meta` + manifest. Redaktorda: menyu
+"Böyük Qayıdış/4". 4 dekabrda CI-da yoxlanıb: 60 asset, xəta yoxdur.
+- Teksturlar (2k PBR, 34): daş divarlar (`large_sandstone_blocks_01` — köhnə oyunun daşı, qum daşı, qala kərpici, yonma blok),
+  kərpic/suvaq (təmiz, zədəli, çatlamış beton), dəmir dam (sinklənmiş, paslı), yer (ot+qaya, cığır, meşə torpağı, palçıq, quru torpaq,
+  çınqıl yol, asfalt, **yanmış torpaq**, qaya, mamırlı qaya, daş döşəmə — Şuşa küçələri)
+- HDRI səmalar (8): şəfəq, açıq səhər, günorta (dağ), buludlu ×2, fırtına, qürub, gecə
+- Modellər (29): qayalar və dağ yamacları, quru ağac gövdəsi, kötük, kollar, ot; hərbi/küçə proplar — beton bariyerlər, köhnə hərbi
+  qutu, sursat qutusu, yaşıl kanistr, sement kisəsi, bareller, təkər, disk, elektrik dirəkləri, tor hasar, küçə lampası, elektrik qutusu
+- **Canlı ağaclar Poly Haven-dən götürülmür**: onların ağacları film keyfiyyətidir (`pine_tree_01` 937 MB, `fir_tree_01` 487 MB) — telefonda işləməz.
+
+**B. Faiq yükləyir (hesab tələb edir) — ağaclar** (Faiqin seçimi: "pulsuz paket axtar", 4 dekabr):
+| # | Paket | Link | Lisenziya | Niyə |
+|---|---|---|---|---|
+| B1 | **Free Realistic Lowpoly Trees Pack** (CGTrader) — 7 ağac, 1 300–7 000 üz, PBR (BaseColor, Normal, Roughness, Opacity), FBX/OBJ/blend | https://www.cgtrader.com/3d-models/plant/leaf/tree-lowpoly-ac488f4b-35ed-40d3-a0e7-ff4c81f781c6 | CGTrader Royalty Free (kommersiya OK) | realist + mobil poliqon — əsas namizəd |
+| B2 | **Free Tree pack** (CGTrader), realist | https://www.cgtrader.com/free-3d-models/plant/conifer/free-tree-pack-2a02c580-4e6a-4ff0-96d9-6af97d03fd50 | CGTrader Royalty Free | ehtiyat / əlavə növ |
+| B3 | (opsional) **Terrain Sample Asset Pack** (Unity, pulsuz, 1.6 GB) — ot/kol detalları, terrain materialları | https://assetstore.unity.com/packages/3d/environments/landscapes/terrain-sample-asset-pack-145808 | Standard Unity Asset Store EULA | ot örtüyü |
+- Yükləyəndə: ZIP-ləri çata at (və ya Google Drive linki). Mən import edirəm, LOD/billboard qururam, teksturları 1–2k-a salıram.
+- Yoxlanıb, **uyğun deyil**: Megascans Trees (vələs, fıstıq — pulsuzdur, amma yalnız Unreal formatı), Realistic Forest Tree Pack ($20),
+  "pulsuz yüklə" saytlarındakı ödənişli paketlər (kommersiya qadağandır — Q18).
+- B1/B2 kifayət etməsə: ağacları özüm kodla qururam (Poly Haven yarpaq/qabıq teksturları ilə, ~1 500 poliqon + külək).
+
+**C. Sonrakı dalğalar üçün** (Faz 4: əsgər, FPS əllər, AK-74M) — §2/§3-də; Faz 3 kadrları silahsız da çəkilə bilər.
 
 ### §2 — Faz 4 (silahlar)
 AK-74M, səsboğuculu tapança, Zəfər (Blender), RPG-7 + PGO-7, İqla, PKM, SVD + PSO, M24, UP-7.62 (Blender), M762, Groza, UZI,
@@ -74,4 +86,4 @@ bomba), mərmi fiti, güllə yanından keçmə, rikoşet, material zərbələri 
 ## İzləmə cədvəli
 | Asset | Mənbə (link) | Lisenziya | Müəllif | Harada | Tarix |
 |---|---|---|---|---|---|
-| — | — | — | — | — | — |
+| Poly Haven wave 1 (60 asset) | tools/assets/polyhaven.json | CC0 | Poly Haven | Faz 3 materialları, səmalar, qayalar, proplar | 2026-12-04 |
