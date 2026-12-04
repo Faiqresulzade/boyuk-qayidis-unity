@@ -60,13 +60,19 @@ namespace BQ.EditorTools
             cam.nearClipPlane = 0.04f;
             int n = 0;
             Viewmodel.Load();
+            // the main mission's rain (old missions 0..1), as at the old frames
+            var info = AssetDatabase.LoadAssetAtPath<BQ.Data.MapInfo>($"{MapImporter.MapsDir}/{id}/{id}_Info.asset");
+            float rain = info != null ? info.missions.Where(m => m.id == "main").Select(m => m.rain).FirstOrDefault() : 0f;
+            if (rain > 0) Debug.Log($"[BQ-SHOT] yağış {rain:0.00}");
             foreach (var p in (JArray)mp["points"])
             {
                 string tag = (string)p["tag"];
                 cam.transform.position = new Vector3((float)p["x"], (float)p["y"], -(float)p["z"]);
                 cam.transform.rotation = Quaternion.Euler(-(float)p["pitch"] * Mathf.Rad2Deg, -(float)p["yaw"] * Mathf.Rad2Deg, 0f);
                 Texture2D tex;
+                var rainGo = FxBuilder.RainAt(cam, rain);
                 using (var vm = Viewmodel.Ready ? new Viewmodel(cam, n == 0) : null) tex = Render(cam);
+                if (rainGo != null) UnityEngine.Object.DestroyImmediate(rainGo);
                 string oldPath = Path.Combine(DataImporter.ExportDir, "shots", id, tag + ".jpg");
                 var outTex = SideBySide(oldPath, tex);
                 if (outTex != tex) Debug.Log($"[BQ-SHOT] luma {id}_{tag}: old={Luma(outTex, 0):0.000} new={Luma(outTex, W):0.000}");

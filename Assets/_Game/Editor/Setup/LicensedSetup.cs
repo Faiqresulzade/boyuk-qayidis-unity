@@ -149,7 +149,7 @@ namespace BQ.EditorTools
                 string id = Path.GetFileName(dir);
                 var file = Directory.GetFiles(dir, "*.gltf", SearchOption.AllDirectories).Concat(Directory.GetFiles(dir, "*.glb", SearchOption.AllDirectories)).FirstOrDefault();
                 if (file == null) continue;
-                var model = AssetDatabase.LoadAssetAtPath<GameObject>(file.Replace('\', '/'));
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(file.Replace('\\', '/'));
                 if (model == null) { Debug.LogWarning("[BQ] silah yüklənmədi (glTFast?): " + file); continue; }
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
                 PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
