@@ -59,21 +59,9 @@ namespace BQ.EditorTools
             var terrain = BuildTerrain(id, src, dst, (JObject)world["height"]);
             terrain.transform.SetParent(root.transform, true);
 
-            // ---- houses: walls with openings, floor + roof slabs
+            // ---- houses (T3.2): textured walls with framed openings, plank floors, hip roofs — HouseBuilder
             var housesGo = Child(root, "Houses");
-            var walls = (JArray)world["walls"];
-            foreach (JObject w in walls) BuildWall(w, housesGo.transform);
-            int hi = 0;
-            foreach (JObject h in (JArray)world["houses"])
-            {
-                var hg = Child(housesGo, $"House_{hi++:000}");
-                float gf = DataImporter.F(h["gf"]), top = DataImporter.F(h["top"]);
-                int floors = Math.Max(1, DataImporter.I(h["floors"]));
-                double x0 = (double)h["x0"], x1 = (double)h["x1"], z0 = (double)h["z0"], z1 = (double)h["z1"];
-                for (int f = 1; f < floors; f++) Slab(hg.transform, x0, x1, z0, z1, gf + f * FloorH, 0.2f, M("floor"));
-                Slab(hg.transform, x0, x1, z0, z1, top, 0.3f, M("roof"));
-                if (h["dmg"] != null && h["dmg"].Type == JTokenType.Boolean && (bool)h["dmg"]) hg.name += "_dmg";
-            }
+            HouseBuilder.Build(id, world, housesGo.transform, $"{dst}/{id}_Houses.asset", M);
 
             // ---- collision boxes that are not house volumes (walls of stone, sandbags, rocks, props...)
             var boxesGo = Child(root, "Boxes");
