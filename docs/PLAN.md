@@ -103,7 +103,8 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       evi, güllələnmiş heykəllər, Pənahəli xan sarayı, Mehmandarov mülkü, Xan qızı bulağı, Cıdır düzü…) — Blender, foto istinadla.
 - [~] T3.8 Decal-lar: güllə izləri, krater, his, graffiti (GƏNCƏ, İSİ 052, sprey adlar — köhnə qliflərlə), yerləşdirmə qaydaları.
       (5.12) Qraffiti: `gfx.js` köhnə yerləşdirməni və canvas şəkillərini missiya üzrə çıxarır → `GraffitiBuilder`; güllə izləri — `ShotFx`.
-      Qalır: krater, his.
+      Uzaq tüstü sütunları + yanan qalıqlar/xarabalar (köhnə `Ee.plumes` / `Ee.emitters`, 34 xəritə səhifədən — `plumes.js`;
+      köhnə canvas toxumaları `fx_tex.js`) → `PlumeFx` (köhnə tezlik/ölçü/rəng, 14 s qabaqcadan). Qalır: krater, his.
 - [~] T3.9 Personaj sınağı: bizim əsgər + düşmən (real pulsuz model, Azərbaycan forması Blender-də), FPS əllər + AK-74M.
       (5.12) 6 personaj pozada (lineup kadrı); FPS: əsgərin yalnız qolları (əlcəkli) + AK-74M köhnə hip pozasında — `ViewmodelRig`.
 - [ ] T3.10 **Faiqə təqdimat:** köhnə vs yeni yan-yana (T1.8 nöqtələri), 4 keyfiyyət səviyyəsi, gecə/gündüz, qısa video.
