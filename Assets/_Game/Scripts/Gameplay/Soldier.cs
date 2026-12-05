@@ -60,6 +60,8 @@ namespace BQ.Gameplay
             var away = transform.position - from; away.y = 0;
             bool fromFront = Vector3.Dot(away, transform.forward) < 0;
             Play(part == "head" ? "DeathHead" : fromFront ? "DeathFront" : "DeathBack", .1f);
+            if (hold == null) hold = GetComponentInChildren<GunHold>();
+            if (hold != null) { hold.weight = 0; hold.pitch = 0; }
         }
 
         /// <summary>Body follows the brain (old → Unity coordinates, yaw → −yaw), and the pose.</summary>
@@ -82,9 +84,12 @@ namespace BQ.Gameplay
                 local.y = 0; local.Normalize();
                 an.SetFloat(MoveXId, local.x, .15f, dt); an.SetFloat(MoveZId, local.z, .15f, dt);
             }
+            if (hold == null) hold = GetComponentInChildren<GunHold>();
+            if (hold != null) hold.pitch = aim ? Mathf.Clamp((float)Brain.AimPitch, -.9f, .9f) : 0;
             if (an != null) an.speed = want == "Walk" ? Mathf.Clamp((float)sp / 1.6f, .6f, 1.6f) : want == "Run" ? Mathf.Clamp((float)sp / 4.3f, .7f, 1.3f) : 1f;
         }
 
+        GunHold hold;
         static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ");
 
         void Play(string state, float fade)

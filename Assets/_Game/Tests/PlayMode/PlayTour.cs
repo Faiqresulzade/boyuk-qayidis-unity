@@ -34,6 +34,7 @@ namespace BQ.Tests
             var pc = Object.FindAnyObjectByType<PlayerController>();
             Assert.IsNotNull(pc, "səhnədə Player yoxdur");
             pc.useSimulated = true;
+            pc.SetView(true);   // the default view: third person (the first-person part comes later in the tour)
             if (pc.touch != null) pc.touch.Show();   // the phone's buttons in the video
             yield return null;
             Assert.IsTrue(pc.Spawned, "oyunçu yerləşmədi (MapRuntime / collision.json)");
@@ -87,6 +88,12 @@ namespace BQ.Tests
             yield return Run("atəş (uzun seriya)", 1.6f, fire, Vector2.zero);
             yield return Run("daraq dəyişir", 3f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
             int magAfterReload = pc.Gun.Am.Mag;
+            // the first-person view (the setting): fire, reload with the view-model hands, walk; then back to third person
+            pc.SetView(false);
+            yield return Run("FPS: atəş", 0.8f, fire, Vector2.zero);
+            yield return Run("FPS: daraq dəyişir", 3f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
+            yield return Run("FPS: yeriyir", 1.5f, fwd, Vector2.zero);
+            pc.SetView(true);
             int blasts = 0; pc.Nades.Exploded += _ => blasts++;
             yield return Run("qumbara atır", 0.1f, idle, Vector2.zero, () => { if (pc.Nades.ThrowT <= 0 && pc.Nades.Frags == 3) pc.Nades.StartThrow(false); });
             yield return Run("qumbara uçur, partlayır", 3.6f, idle, new Vector2(0, 1));

@@ -38,8 +38,8 @@ namespace BQ.EditorTools
             FxBuilder.ImpactPrefab();
             FxBuilder.CasingPrefab();
             FxBuilder.PlumePrefab();
+            AssetDatabase.DeleteAsset(EnemySetup.ControllerPath); EnemySetup.Controller();   // before the player: his body uses it too
             PlayerSetup.BuildPrefab();
-            AssetDatabase.DeleteAsset(EnemySetup.ControllerPath); EnemySetup.Controller();
             MapImporter.ImportFromEnv();
             CreateBootScene();
             UpdateBuildSettings();

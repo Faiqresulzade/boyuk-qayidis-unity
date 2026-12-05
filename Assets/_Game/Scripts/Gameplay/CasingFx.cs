@@ -7,6 +7,10 @@ namespace BQ.Gameplay
 {
     public sealed class CasingFx : MonoBehaviour
     {
+        // the cases / bullet holes stay where they fell: out from under the player (who moves and turns every frame —
+        // lying cases rode along with him and looked as if hanging in the air)
+        void Awake() { if (Application.isPlaying && transform.parent != null) transform.SetParent(null, true); }
+
         public Mesh mesh;
         public Material material;
         public int max = 48;
@@ -48,6 +52,22 @@ namespace BQ.Gameplay
             c.v = right * Random.Range(1.6f, 2.3f) + new Vector3(vel.x, 0, vel.z) + Vector3.up * Random.Range(1.4f, 2f) + fwd * Random.Range(-.3f, .3f);
             c.w = new Vector3((Random.value - .5f) * 30f, (Random.value - .5f) * 20f, (Random.value - .5f) * 30f) * Mathf.Rad2Deg;
             c.age = 0; c.resting = false; c.bounces = 0; c.hide = .22f; c.r.enabled = false;   // old dT: hidden for .22 s (it starts behind the view model)
+            c.t.gameObject.SetActive(true);
+        }
+
+        /// <summary>A case out of a rifle seen from outside (third person): from its ejection port, thrown to the gun's
+        /// right and a little up, seen at once.</summary>
+        public void EjectAt(Vector3 port, Vector3 right, Vector3 fwd, Vector3 vel, float size = 1f)
+        {
+            if (mesh == null || material == null) return;
+            Init();
+            var c = pool[next]; next = (next + 1) % pool.Length;
+            c.t.position = port;
+            c.t.rotation = Quaternion.LookRotation(right, Vector3.up) * Quaternion.Euler(Random.value * 20f, 0, 0);
+            c.t.localScale = Vector3.one * size; c.size = size;
+            c.v = right * Random.Range(1.6f, 2.3f) + new Vector3(vel.x, 0, vel.z) + Vector3.up * Random.Range(1.2f, 1.8f) + fwd * Random.Range(-.4f, .1f);
+            c.w = new Vector3((Random.value - .5f) * 30f, (Random.value - .5f) * 20f, (Random.value - .5f) * 30f) * Mathf.Rad2Deg;
+            c.age = 0; c.resting = false; c.bounces = 0; c.hide = 0; c.r.enabled = true;
             c.t.gameObject.SetActive(true);
         }
 

@@ -68,6 +68,9 @@ namespace BQ.EditorTools
             var shooter = playerPf != null ? (GameObject)PrefabUtility.InstantiatePrefab(playerPf) : null;
             var pcam = shooter != null ? shooter.GetComponent<BQ.Gameplay.PlayerController>()?.cam : null;
             var rig = shooter != null ? shooter.GetComponentInChildren<BQ.Gameplay.ViewmodelRig>(true) : null;
+            // the comparison frames are the old first-person view: the third-person body stays out of them
+            var tpsBody = shooter != null ? shooter.GetComponentInChildren<BQ.Gameplay.TpsBody>(true) : null;
+            if (tpsBody != null) tpsBody.gameObject.SetActive(false);
             var clip = PlayerSetup.RifleIdleAim();
             if (rig != null && rig.body != null && clip != null) Pose(rig.body, clip, Mathf.Min(0.5f, clip.length * 0.5f));
             Debug.Log($"[BQ-SHOT] FPS: {(rig != null ? $"Player prefab, görünüş kamerası {(rig.vmCam != null ? "var" : "yox")}" : pcam != null ? "Player prefab (silahsız)" : "yox — sadə kamera")}");

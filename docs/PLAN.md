@@ -117,7 +117,13 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (5.12) `ViewmodelRig`: öz kamerası (fov 56, near 1 sm, divara girmir), köhnə işıqlar (dünyaya bağlı), köhnə poza + sway/bob/nəfəs/
       sprint/qobur/5 geri təpmə yayı, ADS arxa nişangahda. Əllər: silaha uyğun modelləşdirilmiş əlcək + qol (`tools/viewmodel/vm_hands.py`
       → `data/export/viewmodel/ak74m_hands.json`; sol əl tutacağı altdan qucaqlayır, baş barmaq yanda, sağ əl tapança tutacağında,
-      şəhadət barmağı tətikdə; yerli proqram renderi ilə yoxlanılıb). Qalır: TPS kamera, reload animasiyası.
+      şəhadət barmağı tətikdə; yerli proqram renderi ilə yoxlanılıb), köhnə reload (`ViewmodelReload`: silah əyilir, əl darağa,
+      daraq düşür/taxılır, boşdan sonra zatvor).
+      (5.12) **TPS əsas rejimdir, FPS ayarlardadır** (F5 / ekranda düymə, `PlayerPrefs bq.view.tps`): `TpsBody` — soldier_az +
+      düşmən kontrolleri (Mixamo 8 istiqamətli blend tree-lər), AK sağ əldə, `GunHold` sol əli ön tutacaqda saxlayır (iki
+      sümüklü IK), onurğa baxış bucağı ilə əyilir, reload eyni yolla; çiyin kamerası (divar/qayaya toxunanda yaxınlaşır, B — çiyin
+      dəyişir), güllələr nişangahın baxdığı nöqtəyə yönəlir, gilizlər silahın pəncərəsindən, lülə alovu. FPS-də bədən yalnız
+      kölgə salır. Düşmənlərə də `GunHold` (sol əl + nişan bucağı). Qalır: FPS üçün Sketchfab "AK-74M Animations" qolları.
 - [ ] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
 - [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
       (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,

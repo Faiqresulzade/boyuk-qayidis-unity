@@ -733,6 +733,7 @@ namespace BQ.EditorTools
             {
                 var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
                 PlayerSetup.PutGunInHands(an, gun.transform);
+                PlayerSetup.AddGunHold(an, gun.transform);   // the left hand stays on the handguard while walking / running
             }
             var so = g.AddComponent<BQ.Gameplay.Soldier>(); so.mg = mg; so.role = role; so.group = group;
             if (o["y"] != null && o["y"].Type != JTokenType.Null) { so.fixedY = (float)(double)o["y"]; g.transform.position = new Vector3(marker.position.x, so.fixedY, marker.position.z); }

@@ -137,7 +137,17 @@ namespace BQ.Gameplay
             zoom = g != null ? (float)g.Gun.Zoom : zoom;
         }
 
-        void LateUpdate() => Align();
+        void LateUpdate() { if (visible) Align(); }
+
+        bool visible = true; Renderer[] own;
+        /// <summary>Third person hides the arms and the gun; the view-model camera keeps drawing (the touch buttons are on
+        /// its layer).</summary>
+        public void SetVisible(bool on)
+        {
+            visible = on;
+            if (own == null) own = GetComponentsInChildren<Renderer>(true);
+            foreach (var r in own) if (r != null) r.forceRenderingOff = !on;
+        }
 
         HumanPoseHandler poser; HumanPose pose; int[] gripMuscles; float[] gripValues;
         /// <summary>The left fingers closed round the handguard (the idle clip holds them open): humanoid finger muscles.</summary>

@@ -52,6 +52,9 @@ namespace BQ.EditorTools
             string note = "kamera + idarə";
             var rig = BuildViewmodel(cam, out string vmNote);
             if (rig != null) { rig.transform.SetParent(root.transform, true); note = vmNote; pc.viewmodel = rig; }
+            // T4.2: the player's own soldier for the third-person view (the default; first person is a setting)
+            var body = BuildBody(root.transform, out string bodyNote);
+            if (body != null) { pc.body = body; note += ", " + bodyNote; }
             // bullet impacts (dust, chips, sparks, holes): world-space effects owned by the player
             var impPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.ImpactPrefabPath);
             if (impPf != null)
@@ -76,6 +79,63 @@ namespace BQ.EditorTools
             Object.DestroyImmediate(root);
             Debug.Log($"[BQ] Player prefab: {note}");
             return pf;
+        }
+
+        /// <summary>The third-person soldier: our soldier model with the enemies' controller (the Mixamo rifle set in
+        /// eight-way blend trees), the AK-74M fitted in the rifle-aim pose and carried by the right hand, the left hand
+        /// kept on the handguard (GunHold), markers for the muzzle and the ejection port.</summary>
+        static TpsBody BuildBody(Transform root, out string note)
+        {
+            note = null;
+            GameObject P(string n) => AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/{n}.prefab");
+            var bodyPf = P("Char_soldier_az") ?? P("Char_soldier_olive"); var gunPf = P("Weapon_ak74m");
+            var ctl = EnemySetup.Controller(); var clip = RifleIdleAim();
+            if (bodyPf == null || gunPf == null || ctl == null || clip == null) { Debug.LogWarning("[BQ] TPS bədəni qurulmadı (model / silah / kontroller yoxdur)"); return null; }
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(bodyPf);
+            PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            go.name = "Body";
+            go.transform.SetParent(root, false);
+            var an = go.GetComponent<Animator>();
+            an.runtimeAnimatorController = ctl; an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            ShotCapture.Pose(an, clip, Mathf.Min(.5f, clip.length * .5f));
+            var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
+            PrefabUtility.UnpackPrefabInstance(gun, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            PutGunInHands(an, gun.transform);
+            var hold = AddGunHold(an, gun.transform);
+            // the ejection port on the right of the receiver (gun space; the bolt handle's slot)
+            var ej = new GameObject("Eject").transform; ej.SetParent(gun.transform, false); ej.localPosition = new Vector3(.03f, .095f, .13f);
+            var magR = gun.GetComponentsInChildren<Renderer>(true).FirstOrDefault(x => x.name.StartsWith("Magazine", System.StringComparison.OrdinalIgnoreCase));
+            hold.mag = magR != null ? magR.transform : null;
+            foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+            {
+                r.shadowCastingMode = ShadowCastingMode.On; r.receiveShadows = true;
+                if (r is SkinnedMeshRenderer sk) sk.updateWhenOffscreen = true;   // the bent spine / IK arm leave the clip's bounds
+            }
+            var tb = go.AddComponent<TpsBody>();
+            tb.an = an; tb.hold = hold; tb.gun = gun.transform; tb.muzzle = gun.transform.Find("Muzzle"); tb.eject = ej;
+            // back to the bind pose's root (the pose sampling may move it)
+            go.transform.localPosition = Vector3.zero; go.transform.localRotation = Quaternion.identity;
+            note = $"TPS bədəni {bodyPf.name} + {gunPf.name} (sol əl IK, daraq {(hold.mag != null ? "var" : "yox")})";
+            return tb;
+        }
+
+        /// <summary>The left hand's place on the rifle (gun space) taken from the pose the rifle was fitted in, its palm
+        /// moved onto the handguard's underside; a GunHold keeps it there whatever the clip does.</summary>
+        public static GunHold AddGunHold(Animator an, Transform gun)
+        {
+            var hold = an.gameObject.GetComponent<GunHold>();   // (no ??: the editor's missing-component stand-in is not null)
+            if (hold == null) hold = an.gameObject.AddComponent<GunHold>();
+            hold.an = an; hold.gun = gun;
+            var lHand = an.GetBoneTransform(HumanBodyBones.LeftHand); var lMid = an.GetBoneTransform(HumanBodyBones.LeftMiddleProximal);
+            var fore = gun.Find("Fore");
+            if (lHand == null) return hold;
+            var palm = lMid != null ? Vector3.Lerp(lHand.position, lMid.position, .55f) : lHand.position;
+            var palmG = gun.InverseTransformPoint(palm); var handG = gun.InverseTransformPoint(lHand.position);
+            // the palm under the handguard's middle (its centre less 3 cm), wherever the clip had it along the gun
+            var want = fore != null ? fore.localPosition + new Vector3(0, -.03f, 0) : palmG;
+            hold.leftPos = handG + (want - palmG);
+            hold.leftRot = Quaternion.Inverse(gun.rotation) * lHand.rotation;
+            return hold;
         }
 
         /// <summary>The view model under a world camera: the overlay camera, the arms (arms-only meshes, view-model
@@ -159,22 +219,22 @@ namespace BQ.EditorTools
 
             // the hands: the modelled gloves and sleeves fitted round this rifle (tools/viewmodel/vm_hands.py) in place of
             // the soldier's arms, whose fingers never closed on the gun
-            var hands = ProceduralHands(gun.transform, body, mats, out int htris);
-            if (hands != null) foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true)) r.enabled = false;
+            var gloves = ProceduralHands(gun.transform, body, mats, out int htris);
+            if (gloves != null) foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true)) r.enabled = false;
 
             foreach (var t in body.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
             var rig = body.AddComponent<ViewmodelRig>();
-            rig.hands = hands;
-            if (hands != null)
+            rig.hands = gloves;
+            if (gloves != null)
             {
-                rig.handL = hands.Find("HandL");
+                rig.handL = gloves.Find("HandL");
                 var magR = gun.GetComponentsInChildren<Renderer>(true).FirstOrDefault(x => x.name.StartsWith("Magazine", System.StringComparison.OrdinalIgnoreCase));
                 rig.mag = magR != null ? magR.transform : null;
                 Debug.Log($"[BQ] reload: sol əl {(rig.handL != null)}, daraq {(rig.mag != null ? rig.mag.name : "yoxdur")}");
             }
             rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle; rig.sight = gun.transform.Find("Sight");
             rig.Align();
-            note = (hands != null ? $"görünüş modeli: modelləşdirilmiş əllər ({htris} üçbucaq)" : $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq)") + $" + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
+            note = (gloves != null ? $"görünüş modeli: modelləşdirilmiş əllər ({htris} üçbucaq)" : $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq)") + $" + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
                    $"əllər arası {handGap:0.00} m";
             return rig;
         }
@@ -250,13 +310,13 @@ namespace BQ.EditorTools
 
             var go = new GameObject("Hands");
             go.transform.SetParent(gun, false);
-            foreach (var (name, mesh) in new[] { ("HandL", meshL), ("HandR", meshR) })
+            foreach (var (hname, hmesh) in new[] { ("HandL", meshL), ("HandR", meshR) })
             {
-                var h = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+                var h = new GameObject(hname, typeof(MeshFilter), typeof(MeshRenderer));
                 h.transform.SetParent(go.transform, false);
-                h.GetComponent<MeshFilter>().sharedMesh = mesh;
+                h.GetComponent<MeshFilter>().sharedMesh = hmesh;
                 var mr = h.GetComponent<MeshRenderer>();
-                mr.sharedMaterials = new[] { glove, camo ?? glove };
+                mr.sharedMaterials = new[] { glove, camo != null ? camo : glove };
                 mr.shadowCastingMode = ShadowCastingMode.Off; mr.receiveShadows = false;
                 mr.lightProbeUsage = LightProbeUsage.Off; mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
             }

@@ -8,6 +8,10 @@ namespace BQ.Gameplay
 {
     public sealed class ShotFx : MonoBehaviour
     {
+        // the cases / bullet holes stay where they fell: out from under the player (who moves and turns every frame —
+        // lying cases rode along with him and looked as if hanging in the air)
+        void Awake() { if (Application.isPlaying && transform.parent != null) transform.SetParent(null, true); }
+
         public ParticleSystem dust, chips, sparks, flash;
         public Material holeMat;
         public Mesh holeMesh;
@@ -80,6 +84,20 @@ namespace BQ.Gameplay
                 flash.Emit(e, 1);
             }
             if (surface != "water") Hole(p, n);
+        }
+
+        /// <summary>The muzzle flash of a rifle seen from outside (third person): a short bright star at the muzzle and a
+        /// puff ahead of it; suppressed: hardly any.</summary>
+        public void Muzzle(Vector3 at, Vector3 dir, bool suppressed)
+        {
+            if (flash == null) return;
+            if (!flash.isPlaying) flash.Play();
+            var e = new ParticleSystem.EmitParams { applyShapeToPosition = false };
+            float k = suppressed ? .35f : 1f;
+            e.position = at + dir * .04f; e.velocity = dir * .5f; e.startLifetime = .045f; e.startSize = .32f * k; e.startColor = new Color(1, .78f, .42f, 1);
+            flash.Emit(e, 1);
+            e.position = at + dir * .16f; e.velocity = dir * 1.2f; e.startLifetime = .035f; e.startSize = .22f * k; e.startColor = new Color(1, .62f, .3f, .9f);
+            flash.Emit(e, 1);
         }
 
         /// <summary>A frag grenade / shell going off (the old uT): a dust ball, debris, sparks, a big flash, a scorch mark.</summary>
