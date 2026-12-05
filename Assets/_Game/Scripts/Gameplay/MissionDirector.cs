@@ -75,8 +75,7 @@ namespace BQ.Gameplay
             Runner.StageDone += _ => { if (pc.sound != null) pc.sound.Oe("stage"); };
             Runner.Won += () => { var v = Runner.Map["victory"] as JObject; banner = (string)v?["title"] ?? "QƏLƏBƏ"; bannerSub = (string)v?["text"] ?? ""; bannerT = 30f; };
             pc.Notice += a => { hint = a; hintT = 2f; };
-            pc.SoldierHit += (so, head) => { if (so.Dead && !counted.Contains(so)) { counted.Add(so); OnKill(so, head, false); } };
-            dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, false, true); } };
+            dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
             Runner.StageDone += _ => Score += 500;
             Runner.Start(this);
             Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");

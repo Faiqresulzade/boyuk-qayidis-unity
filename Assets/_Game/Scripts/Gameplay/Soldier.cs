@@ -39,9 +39,12 @@ namespace BQ.Gameplay
         }
 
         /// <summary>A player round (or blast) landed: the brain's damage (flinch, suppression, intel, death).</summary>
+        public string LastPart; public bool LastBlast;   // what the last hit was (the kill feed)
+
         public void Damage(double amount, Vector3 from, string part = null, bool explosion = false)
         {
             if (Dead) return;
+            LastPart = part; LastBlast = explosion;
             if (Brain != null && Director != null)
             {
                 MapRuntime.ToOld(from, out double fx, out _, out double fz);
