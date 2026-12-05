@@ -167,7 +167,36 @@ namespace BQ.Core.Player
         public bool Bullet(double x, double y, double z, double dx, double dy, double dz, double len, out BulletHit hit)
         {
             hit = default;
-            double best = len; int bi = -1; double nx = 0, ny = 0, nz = 0;
+            int bi = BoxRay(x, y, z, dx, dy, dz, len, out double best, out double nx, out double ny, out double nz);
+            // the terrain, marched up to the box hit (or the range)
+            double? tt = TerrainRay(x, y, z, dx, dy, dz, bi >= 0 ? best : len, .8);
+            if (tt.HasValue && (bi < 0 || tt.Value < best))
+            {
+                double hx = x + dx * tt.Value, hz = z + dz * tt.Value, u = .5;
+                double fx = Ground(hx - u, hz) - Ground(hx + u, hz), fz = Ground(hx, hz - u) - Ground(hx, hz + u), m = Math.Sqrt(fx * fx + 4 * u * u + fz * fz);
+                hit = new BulletHit { T = tt.Value, Terrain = true, Box = -1, Nx = fx / m, Ny = 2 * u / m, Nz = fz / m, Mat = Water(hx, hz) ? "water" : "dirt" };
+                return true;
+            }
+            if (bi < 0) return false;
+            hit = new BulletHit { T = best, Box = bi, Nx = nx, Ny = ny, Nz = nz, Mat = string.IsNullOrEmpty(boxes[bi].Mat) ? "stone" : boxes[bi].Mat };
+            return true;
+        }
+
+        /// <summary>The old ms(): is the sight line from (x,y,z) to (tx,ty,tz) blocked? Boxes / rocks / trunks up to 5 cm short of
+        /// the target (X_), the terrain marched in 1.5 m steps up to 30 cm short (Lg). Foliage never blocks.</summary>
+        public bool Blocked(double x, double y, double z, double tx, double ty, double tz)
+        {
+            double ax = tx - x, ay = ty - y, az = tz - z, c = Math.Sqrt(ax * ax + ay * ay + az * az);
+            if (c < .01) return false;
+            double dx = ax / c, dy = ay / c, dz = az / c;
+            return BoxRay(x, y, z, dx, dy, dz, c - .05, out _, out _, out _, out _) >= 0 || TerrainRay(x, y, z, dx, dy, dz, c - .3, 1.5).HasValue;
+        }
+
+        /// <summary>X_: the nearest solid box / ray shape along a normalised ray within len (-1 = none).</summary>
+        public int BoxRay(double x, double y, double z, double dx, double dy, double dz, double len, out double best, out double nx, out double ny, out double nz)
+        {
+            best = len; int bi = -1; nx = ny = nz = 0;
+            if (len <= 0) return -1;
             Query(Math.Min(x, x + dx * len) - 1, Math.Min(z, z + dz * len) - 1, Math.Max(x, x + dx * len) + 1, Math.Max(z, z + dz * len) + 1, q);
             foreach (int id in q)
             {
@@ -187,29 +216,25 @@ namespace BQ.Core.Player
                 }
                 if (bi < 0 || t < best) { best = t; bi = id; nx = ax; ny = ay; nz = az; }
             }
-            // the terrain, marched up to the box hit (or the range)
-            double lim = bi >= 0 ? best : len, prev = 0; double? tt = null;
-            for (double c = .8; c <= lim + .8; c += .8)
+            return bi;
+        }
+
+        /// <summary>Lg: where a ray first goes under the terrain, marched in `step` with 6 halvings (null = never within len).</summary>
+        public double? TerrainRay(double x, double y, double z, double dx, double dy, double dz, double len, double step)
+        {
+            double prev = 0;
+            for (double c = step; c <= len + step; c += step)
             {
-                double s = Math.Min(c, lim);
+                double s = Math.Min(c, len);
                 if (y + dy * s < Ground(x + dx * s, z + dz * s))
                 {
                     double lo = prev, hi = s;
                     for (int g = 0; g < 6; g++) { double m = (lo + hi) / 2; if (y + dy * m < Ground(x + dx * m, z + dz * m)) hi = m; else lo = m; }
-                    tt = hi; break;
+                    return hi;
                 }
-                prev = s; if (s >= lim) break;
+                prev = s; if (s >= len) break;
             }
-            if (tt.HasValue && (bi < 0 || tt.Value < best))
-            {
-                double hx = x + dx * tt.Value, hz = z + dz * tt.Value, u = .5;
-                double fx = Ground(hx - u, hz) - Ground(hx + u, hz), fz = Ground(hx, hz - u) - Ground(hx, hz + u), m = Math.Sqrt(fx * fx + 4 * u * u + fz * fz);
-                hit = new BulletHit { T = tt.Value, Terrain = true, Box = -1, Nx = fx / m, Ny = 2 * u / m, Nz = fz / m, Mat = Water(hx, hz) ? "water" : "dirt" };
-                return true;
-            }
-            if (bi < 0) return false;
-            hit = new BulletHit { T = best, Box = bi, Nx = nx, Ny = ny, Nz = nz, Mat = string.IsNullOrEmpty(boxes[bi].Mat) ? "stone" : boxes[bi].Mat };
-            return true;
+            return null;
         }
 
         static bool Dd(double o, double d, double lo, double hi, int ax, ref double tmin, ref double tmax, ref int axis, ref int sign)
