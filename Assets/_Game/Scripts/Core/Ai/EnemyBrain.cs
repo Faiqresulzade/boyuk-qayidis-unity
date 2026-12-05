@@ -21,6 +21,8 @@ namespace BQ.Core.Ai
         public Squad Squad;
         public object Tag;                                   // the Unity soldier
         public double? FixedY;                               // t.y: placed on a roof / tower
+        public double[][] Windows;                           // garrison: this floor's windows [x, z, nx, nz] (null: no garrison)
+        double[] winMove; double winT = 3;
 
         public double X, Y, Z, Vx, Vz, Yaw, TargetYaw, AimPitch;
         public string State, Tac = "none", Role2 = "hold";
@@ -67,7 +69,7 @@ namespace BQ.Core.Ai
 
         int MagSize => Role == "mg" ? 80 : Role == "sniper" ? 5 : 30;
         public double EyeY => Y + AiMath.Lerp(1.62, 1.12, CrouchT);
-        public double EffRange() => RangeOf.TryGetValue(Role, out var r) ? r : 95;
+        public double EffRange() => (RangeOf.TryGetValue(Role, out var r) ? r : 95) * (Windows != null ? 1.1 : 1);
         public double DistP(IAiWorld w) => AiMath.G(w.Player.X - X, w.Player.Z - Z);
         public double SightRange(IAiWorld w)
         {
@@ -615,8 +617,43 @@ namespace BQ.Core.Ai
 
         public void ReleaseCover() { if (Cover != null && Cover.Occ == this) Cover.Occ = null; Cover = null; }
 
+        /// <summary>combatWindow(): a garrison soldier at a window — ducks under fire, rises to shoot what he sees, ducks
+        /// between bursts; unseen for 3–5 s he moves to the window that best faces the last-known spot.</summary>
+        void CombatWindow(IAiWorld w, double t, double e)
+        {
+            if (winMove != null) return;
+            HideT -= t;
+            if (Suppression > .6) { Crouch = true; HideT = Math.Max(HideT, Rt(w, .9, 1.6)); }
+            if (HideT > 0) { Crouch = true; LookAtKnown(); return; }
+            Crouch = false;
+            if (CanSee)
+            {
+                TryShoot(w, t);
+                if (BurstLeft <= 0 && BurstCd > .4) { Crouch = true; HideT = Rt(w, .7, 1.6) * Patience; }
+                winT = Rt(w, 2.5, 4); return;
+            }
+            if (e < 1.5) BlindFire(w, t); else LookAtKnown();
+            winT -= t;
+            if (winT <= 0) { winT = Rt(w, 3, 5); SwitchWindow(w); }
+        }
+
+        void SwitchWindow(IAiWorld w)
+        {
+            double[] s = null; double r = .25;
+            foreach (var a in Windows)
+            {
+                double o = LastX - a[0], l = LastZ - a[1], c = AiMath.G(o, l); if (c == 0) c = 1;
+                double h = (a[2] * o + a[3] * l) / c - AiMath.G(a[0] - X, a[1] - Z) * .02;
+                if (h <= r) continue;
+                if (AiMath.G(a[0] - X, a[1] - Z) < .5) { s = null; break; }
+                if (!w.Blocked(X, Y + 1, Z, a[0], Y + 1, a[1])) { r = h; s = a; }
+            }
+            if (s != null) { winMove = s; Crouch = false; }
+        }
+
         void CombatStatic(IAiWorld w, double t, double e)
         {
+            if (Windows != null) { CombatWindow(w, t, e); return; }
             if (Role == "mg")
             {
                 HideT -= t;
@@ -758,6 +795,13 @@ namespace BQ.Core.Ai
 
         void Move(IAiWorld w, double t)
         {
+            if (winMove != null)
+            {
+                double s = winMove[0] - X, r = winMove[1] - Z, a = AiMath.G(s, r);
+                if (a < .15) { X = winMove[0]; Z = winMove[1]; Vx = Vz = 0; LookBase = TargetYaw = Math.Atan2(-winMove[2], -winMove[3]); winMove = null; HideT = .3; return; }
+                double o = Math.Min(2.6, a / t); Vx = s / a * o; Vz = r / a * o; X += Vx * t; Z += Vz * t; TargetYaw = Math.Atan2(-s, -r);
+                return;
+            }
             if (Static) { Y = FixedY ?? w.Ground(X, Z); Vx = Vz = 0; return; }
             if (AiMath.G(Vx, Vz) > .01)
             {

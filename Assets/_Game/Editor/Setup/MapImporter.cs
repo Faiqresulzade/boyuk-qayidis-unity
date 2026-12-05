@@ -704,6 +704,11 @@ namespace BQ.EditorTools
             var so = g.AddComponent<BQ.Gameplay.Soldier>(); so.mg = mg; so.role = role; so.group = group;
             if (o["y"] != null && o["y"].Type != JTokenType.Null) { so.fixedY = (float)(double)o["y"]; g.transform.position = new Vector3(marker.position.x, so.fixedY, marker.position.z); }
             so.isStatic = o["static"] != null && o["static"].Type == JTokenType.Boolean && (bool)o["static"];
+            if (o["garrison"] is JObject gar && gar["house"]?["windows"] is JArray wins)
+            {
+                int fl = (int?)gar["floor"] ?? 0;
+                so.windows = wins.OfType<JObject>().Where(q => ((int?)q["f"] ?? 0) == fl).SelectMany(q => new[] { (float)(double)q["x"], (float)(double)q["z"], (float)(double)q["nx"], (float)(double)q["nz"] }).ToArray();
+            }
             if (o["patrol"] is JArray pa) so.patrol = pa.OfType<JArray>().SelectMany(p => new[] { (float)(double)p[0], (float)(double)p[1] }).ToArray();
             return 1;
         }

@@ -154,6 +154,8 @@ namespace BQ.Gameplay
                 if (so.patrol != null && so.patrol.Length >= 4) { pat = new double[so.patrol.Length / 2][]; for (int k = 0; k < pat.Length; k++) pat[k] = new double[] { so.patrol[2 * k], so.patrol[2 * k + 1] }; }
                 var b = new EnemyBrain(this, id++, so.mg ? "mg" : so.role, x, z, yaw, so.isStatic, false, null, pat) { Tag = so };
                 if (!float.IsNaN(so.fixedY)) { b.FixedY = so.fixedY; b.Y = so.fixedY; }
+                if (so.windows != null && so.windows.Length >= 4)
+                { b.Windows = new double[so.windows.Length / 4][]; for (int k = 0; k < b.Windows.Length; k++) b.Windows[k] = new double[] { so.windows[4 * k], so.windows[4 * k + 1], so.windows[4 * k + 2], so.windows[4 * k + 3] }; }
                 string key = so.group > 0 ? "g" + so.group : "p" + b.Id;
                 if (!squads.TryGetValue(key, out var sq)) squads[key] = sq = new Squad(key);
                 sq.Add(b);
