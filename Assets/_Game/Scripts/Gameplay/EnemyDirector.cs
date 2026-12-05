@@ -148,7 +148,7 @@ namespace BQ.Gameplay
 
         void Build()
         {
-            brains.Clear(); squads.Clear(); FireTokens.Reset();
+            FireTokens.Reset();   // (the mission may already have brought soldiers in before this Start: keep them)
             foreach (var so in Soldier.All.ToArray()) Add(so);
             Covers?.Reset();
             Debug.Log($"[BQ-AI] {brains.Count} düşmən, {squads.Count} dəstə ({diffKey}), nav {(Nav != null ? $"{Nav.W}×{Nav.D}" : "yoxdur")}, örtük nöqtəsi {Covers?.All.Count ?? 0}");
