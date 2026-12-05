@@ -181,16 +181,16 @@ namespace BQ.Gameplay
 
         void OnBlast(Grenade g)
         {
-            Noise(g.X, g.Y, g.Z, g.Smoke ? 20 : 120 + Grenades.Radius * 4, g.Smoke ? "impact" : "explosion", g.ByPlayer ? "player" : "enemy");
+            Noise(g.X, g.Y, g.Z, g.Smoke ? 20 : 120 + BQ.Core.Player.Grenades.Radius * 4, g.Smoke ? "impact" : "explosion", g.ByPlayer ? "player" : "enemy");
             if (g.Smoke || W == null) return;
             foreach (var b in brains)
             {
                 if (b.Dead) continue;
                 double dx = b.X - g.X, dy = b.Y + 1 - g.Y, dz = b.Z - g.Z, d = Math.Sqrt(dx * dx + dy * dy + dz * dz);
-                if (d >= Grenades.Radius) { if (d < 14) b.Suppress(this, .6, g.X, g.Z); continue; }
+                if (d >= BQ.Core.Player.Grenades.Radius) { if (d < 14) b.Suppress(this, .6, g.X, g.Z); continue; }
                 bool covered = W.Bullet(g.X, g.Y, g.Z, dx / d, dy / d, dz / d, Math.Max(0, d - .4), out _);
                 var so = b.Tag as Soldier;
-                if (so != null) so.Damage(Grenades.Damage(d, false, g.ByPlayer, covered), MapRuntime.ToUnity(g.X, g.Y, g.Z), null, true);
+                if (so != null) so.Damage(BQ.Core.Player.Grenades.Damage(d, false, g.ByPlayer, covered), MapRuntime.ToUnity(g.X, g.Y, g.Z), null, true);
             }
         }
 
