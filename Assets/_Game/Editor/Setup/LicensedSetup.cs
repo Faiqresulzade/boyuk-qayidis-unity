@@ -52,7 +52,9 @@ namespace BQ.EditorTools
                 mi.animationType = ModelImporterAnimationType.Human;
                 var src = AssetDatabase.LoadAssetAtPath<GameObject>(LicensedSetup.Root + "/characters/swat/swat.fbx");
                 var av = src != null ? AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/characters/swat/swat.fbx").OfType<Avatar>().FirstOrDefault() : null;
-                if (av != null) { mi.avatarSetup = ModelImporterAvatarSetup.CopyFromOther; mi.sourceAvatar = av; }
+                // the action clips (tools/mixamo) come from another Mixamo export: bones without the "mixamorig:" prefix —
+                // they get an avatar of their own (humanoid retargeting carries them onto our soldiers)
+                if (av != null && !p.Contains("/animations/actions/")) { mi.avatarSetup = ModelImporterAvatarSetup.CopyFromOther; mi.sourceAvatar = av; }
                 else mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                 mi.importAnimation = true;
                 mi.materialImportMode = ModelImporterMaterialImportMode.None;
