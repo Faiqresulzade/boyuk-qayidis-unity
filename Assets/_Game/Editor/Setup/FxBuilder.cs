@@ -170,6 +170,37 @@ namespace BQ.EditorTools
             return pf;
         }
 
+        // ------------------------------------------------------------------ far smoke columns (BQ.World.PlumeFx)
+
+        public const string PlumePrefabPath = Dir + "/Plumes.prefab";
+
+        /// <summary>The old smokeFar points: the qf() texture (data/export/fx/smoke_far.png), normal blending, unlit, fogged;
+        /// size ×(1 + 2.6·22/6) over the 22 s life, alpha full to 60 % then out, drag .02, a slight lift (−.04 gravity).</summary>
+        public static GameObject PlumePrefab()
+        {
+            Directory.CreateDirectory(Dir);
+            var psh = Shader.Find("BQ/Particle");
+            string src = Path.Combine(DataImporter.ExportDir, "fx", "smoke_far.png"), dst = Dir + "/SmokeFar.png";
+            if (psh == null || !File.Exists(src)) { Debug.LogWarning("[BQ] uzaq tüstü: şeyder və ya smoke_far.png yoxdur"); return null; }
+            File.Copy(src, dst, true); AssetDatabase.ImportAsset(dst);
+            var imp = (TextureImporter)AssetImporter.GetAtPath(dst);
+            imp.alphaIsTransparency = true; imp.wrapMode = TextureWrapMode.Clamp; imp.mipmapEnabled = true; imp.SaveAndReimport();
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(dst);
+            var mat = Mat("SmokeFar", psh, tex, m => { m.SetFloat("_Lit", 0); m.SetFloat("_Src", (float)UnityEngine.Rendering.BlendMode.SrcAlpha); m.SetFloat("_Dst", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); m.renderQueue = 2990; });
+            var go = new GameObject("Plumes");
+            var ps = Ps(go.transform, "Smoke", mat, -.04f / 9.81f, .02f, 1f + 2.6f * 22f / 6f, false, 400);
+            var col = ps.colorOverLifetime; var gr = new Gradient();
+            gr.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) },
+                       new[] { new GradientAlphaKey(1, 0), new GradientAlphaKey(1, .6f), new GradientAlphaKey(0, 1) });
+            col.color = gr;
+            var r = ps.GetComponent<ParticleSystemRenderer>(); r.maxParticleSize = 5f; r.sortingFudge = 10;
+            var fx = go.AddComponent<BQ.World.PlumeFx>(); fx.ps = ps;
+            var pf = PrefabUtility.SaveAsPrefabAsset(go, PlumePrefabPath);
+            Object.DestroyImmediate(go);
+            AssetDatabase.SaveAssets();
+            return pf;
+        }
+
         // ------------------------------------------------------------------ spent cases (BQ.Gameplay.CasingFx)
 
         /// <summary>A bottleneck 5.45×39 case along +Z (base at z = 0): body, shoulder, neck, closed ends.</summary>

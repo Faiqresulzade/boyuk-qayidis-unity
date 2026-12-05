@@ -274,6 +274,16 @@ namespace BQ.EditorTools
                 rg.transform.SetParent(mainMis != null ? mainMis : root.transform, false);
                 rg.GetComponent<BQ.World.RainFx>().amount = Mathf.Clamp01(mainRain);
             }
+            // the far smoke columns (old Ee.plumes, read from the page: plumes.json)
+            string plPath = Path.Combine(src, "plumes.json");
+            var plPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.PlumePrefabPath);
+            if (plPf != null && File.Exists(plPath))
+            {
+                var arr = JArray.Parse(File.ReadAllText(plPath));
+                var pg = (GameObject)PrefabUtility.InstantiatePrefab(plPf); pg.transform.SetParent(root.transform, false);
+                pg.GetComponent<BQ.World.PlumeFx>().plumes = arr.OfType<JArray>().Select(a => new Vector4((float)(double)a[0], (float)(double)a[1], -(float)(double)a[2], (float)(double)a[3])).ToArray();
+                Debug.Log($"[BQ] uzaq tüstü sütunları: {arr.Count}");
+            }
 
             // ---- runtime: the map's collision world (MapRuntime) and the player at the main start (T4.1/T4.2);
             //      without the Player prefab a plain camera stands there
