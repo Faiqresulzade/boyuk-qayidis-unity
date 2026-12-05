@@ -93,22 +93,32 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       modelləri köhnə ellipsoidlərdə. Qalır: uzaq dağlar, yol kənarı detalları, daha yaxşı su şeyderi.
 - [~] T3.4 (5.12) Bitki örtüyü: lisenziyalı ağaclar (miqyas düzəldildi: GLB kökünün 0.01 miqyası itirdi → 100× böyük idi; hündürlüyə ən
       yaxın variant), ot — yaradılan ot kolu teksturu + çarpaz kvadratlar, terrain detail (GPU instancing), evlər/qutular/su kənarda.
-      Qalır: kollar, külək, impostor, payız rəngləri (köhnə ağac rəngləri).
+      `trees.js` (5.12): köhnə render-in öz qərarı — enliyarpaq / iynəyarpaq (`coniferP`) / yanmış, çəkilən ölçü, yaw, əyilmə, rəng
+      (`world.json`-un 5-ci dəyəri "keep"dir, iynəyarpaq deyil); yanmış ağac = yarpaqsız, kömürləşmiş qabıq; payız rəngləri.
+      Qalır: kollar, külək, impostor.
 - [~] T3.5 İşıq (4.12: kadr parlaqlığı köhnə ilə ölçülür — `[BQ-SHOT] luma`; gecə kalibrə olundu): 16 vaxt presetinin hamısı (səma, günəş, duman, ambient, gecə), bişmiş işıq sınağı (APV scenario və ya lightmap set),
       runtime xəritə üçün real vaxt variantı — vizual uyğunluq.
 - [ ] T3.6 Post-processing və keyfiyyət səviyyələri (Low/Medium/High/Ultra) — hər biri üçün skrinşot və perf.
 - [ ] T3.7 Şuşa landmark-ları (Gəncə qapısı, Yuxarı/Aşağı Gövhər Ağa, Saatlı məscidi, Vaqif türbəsi, Natəvan evi, Bülbül evi, Üzeyir
       evi, güllələnmiş heykəllər, Pənahəli xan sarayı, Mehmandarov mülkü, Xan qızı bulağı, Cıdır düzü…) — Blender, foto istinadla.
-- [ ] T3.8 Decal-lar: güllə izləri, krater, his, graffiti (GƏNCƏ, İSİ 052, sprey adlar — köhnə qliflərlə), yerləşdirmə qaydaları.
-- [ ] T3.9 Personaj sınağı: bizim əsgər + düşmən (real pulsuz model, Azərbaycan forması Blender-də), FPS əllər + AK-74M.
+- [~] T3.8 Decal-lar: güllə izləri, krater, his, graffiti (GƏNCƏ, İSİ 052, sprey adlar — köhnə qliflərlə), yerləşdirmə qaydaları.
+      (5.12) Qraffiti: `gfx.js` köhnə yerləşdirməni və canvas şəkillərini missiya üzrə çıxarır → `GraffitiBuilder`; güllə izləri — `ShotFx`.
+      Qalır: krater, his.
+- [~] T3.9 Personaj sınağı: bizim əsgər + düşmən (real pulsuz model, Azərbaycan forması Blender-də), FPS əllər + AK-74M.
+      (5.12) 6 personaj pozada (lineup kadrı); FPS: əsgərin yalnız qolları (əlcəkli) + AK-74M köhnə hip pozasında — `ViewmodelRig`.
 - [ ] T3.10 **Faiqə təqdimat:** köhnə vs yeni yan-yana (T1.8 nöqtələri), 4 keyfiyyət səviyyəsi, gecə/gündüz, qısa video.
       Faiq "bəli" deyənə qədər T3.2–T3.9 təkrarlanır. Qəbul edilən görünüş = "Qrafika standartı" (yazılı + şəkillər `docs/look/`).
 
 ## Faz 4 — Oyunçu və silahlar
-- [ ] T4.1 Hərəkət: yerimə/qaçış/sprint/crouch/prone/sürünmə/tullanma/lean/yıxılma zərəri (köhnə rəqəmlər) — A1
-- [ ] T4.2 FPS kamera + viewmodel; TPS kamera (çiyin, divar toqquşması, çiyin dəyişmə) — A2
+- [~] T4.1 Hərəkət: yerimə/qaçış/sprint/crouch/prone/sürünmə/tullanma/lean/yıxılma zərəri (köhnə rəqəmlər) — A1
+      (5.12) `PlayerMotor` (Unity-siz, 16 ssenari paritet) + `BoxWorld` (köhnə toqquşma dünyası) + `PlayerController` (klaviatura/siçan/pult).
+- [~] T4.2 FPS kamera + viewmodel; TPS kamera (çiyin, divar toqquşması, çiyin dəyişmə) — A2
+      (5.12) `ViewmodelRig`: öz kamerası (fov 56, near 1 sm, divara girmir), köhnə işıqlar (dünyaya bağlı), köhnə poza + sway/bob/nəfəs/
+      sprint/qobur/5 geri təpmə yayı, ADS arxa nişangahda. Qalır: TPS kamera, reload animasiyası.
 - [ ] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
-- [ ] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
+- [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
+      (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,
+      zərbə effektləri (toz, qırıntı, qığılcım, iz). Qalır: köhnə güllə dünyası (`Ss`), deşib keçmə, zərər, `pool`, pump, `ap`.
 - [ ] T4.5 Attachment-lər və nişangahlar (red-dot, 2×, 3×, PSO, öz optikası, lazer, səsboğucu) — A8
 - [ ] T4.6 Qumbara, tüstü, bıçaq, RPG-7, İqla (hədəf kilidi) — A7, B1
 - [ ] T4.7 Can, zireh səviyyələri, aptek, ölüm — A4

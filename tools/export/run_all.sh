@@ -37,6 +37,7 @@ node geo.js
 node props.js
 node ground.js
 node trees.js
+node gfx.js && python3 gfx_pack.py
 python3 topview.py
 node shots.js
 

@@ -242,6 +242,10 @@ namespace BQ.EditorTools
             // the main mission's start staging (PropBuilder) belongs to that mission's group
             var staging = root.transform.Find("Staging"); var mainMis = misGo.transform.Find("Mission_main");
             if (staging != null && mainMis != null) staging.SetParent(mainMis, true);
+            // graffiti (T3.8): the old game's sprayed names and words, per mission (tools/export/gfx.js)
+            string gfxPath = Path.Combine(src, "gfx.json");
+            if (File.Exists(gfxPath))
+                Debug.Log($"[BQ] qraffiti: {GraffitiBuilder.Build(JObject.Parse(File.ReadAllText(gfxPath)), misGo.transform)} (missiyalar üzrə)");
             // the main mission's rain (BQ.World.RainFx follows the camera at run time)
             float mainRain = info.missions.Where(mm => mm.id == "main").Select(mm => mm.rain).FirstOrDefault();
             var rainPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.RainPrefabPath);
