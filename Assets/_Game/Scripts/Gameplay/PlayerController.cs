@@ -39,6 +39,8 @@ namespace BQ.Gameplay
         public float shotRange = 600f;
         /// <summary>Every bullet: from, to (the hit point or the range), the hit (if any) and the gun.</summary>
         public event Action<Vector3, Vector3, RaycastHit?, GunDef> ShotHit;
+        /// <summary>A soldier was hit (head?): the hit marker.</summary>
+        public event Action<Soldier, bool> SoldierHit;
         readonly IRandom rnd = new SysRandom(Environment.TickCount);
         /// <summary>Tests / bots: when set, the devices are ignored and this input is used each frame.</summary>
         public bool useSimulated; public MotorInput simulated; public Vector2 simulatedLook;
@@ -122,6 +124,22 @@ namespace BQ.Gameplay
             if (map != null && map.World != null)
             {
                 bool bh = map.World.Bullet(s.Ox, s.Oy, s.Oz, s.Dx, s.Dy, s.Dz, 300, out var b);
+                // a soldier nearer than the wall takes the bullet (old vE)
+                double maxT = bh ? b.T : 300; Soldier hitS = null; int part = -1;
+                foreach (var so in Soldier.All)
+                {
+                    int pi = so.Hit(s.Ox, s.Oy, s.Oz, s.Dx, s.Dy, s.Dz, maxT, out double st);
+                    if (pi >= 0 && st < maxT) { maxT = st; hitS = so; part = pi; }
+                }
+                if (hitS != null)
+                {
+                    var hp = from + dir * (float)maxT;
+                    hitS.Damage(SoldierHits.Damage(s.Gun.Dmg, part, maxT), from);
+                    ShotHit?.Invoke(from, hp, null, s.Gun);
+                    if (shotFx != null) shotFx.Blood(hp, -dir);
+                    SoldierHit?.Invoke(hitS, part == 0);
+                    goto kick;
+                }
                 var at = bh ? from + dir * (float)b.T : from + dir * 300f;
                 ShotHit?.Invoke(from, at, null, s.Gun);
                 if (bh && shotFx != null) shotFx.Play(at, new Vector3((float)b.Nx, (float)b.Ny, (float)-b.Nz), b.Mat == "wood" || b.Mat == "metal" || b.Mat == "water" || b.Mat == "dirt" ? b.Mat : "stone");
@@ -132,6 +150,7 @@ namespace BQ.Gameplay
                 ShotHit?.Invoke(from, hit ? h.point : from + dir * shotRange, hit ? h : (RaycastHit?)null, s.Gun);
                 if (hit && shotFx != null) shotFx.Play(h.point, h.normal, ShotFx.SurfaceOf(h.collider));
             }
+            kick:
             if (s.Gun != null && lastKick != Time.frameCount)
             {
                 if (viewmodel != null) viewmodel.Shot(s.Gun.Id, s.Gun.Suppressed);

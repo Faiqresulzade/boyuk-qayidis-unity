@@ -116,6 +116,20 @@ namespace BQ.Gameplay
             if (Physics.Raycast(p + Vector3.up * .5f, Vector3.down, out var h, 3f, ~(1 << ViewmodelRig.Layer), QueryTriggerInteraction.Ignore)) Hole(h.point, h.normal, 2.6f);
         }
 
+        /// <summary>A bullet into a soldier (old Og): a small dark-red puff back toward the shooter.</summary>
+        public void Blood(Vector3 p, Vector3 back)
+        {
+            if (dust == null) return;
+            if (!dust.isPlaying) dust.Play();
+            var e = new ParticleSystem.EmitParams { applyShapeToPosition = false };
+            for (int i = 0; i < 4; i++)
+            {
+                e.position = p; e.velocity = back * Random.Range(.5f, 1.5f) + Random.insideUnitSphere * .6f;
+                e.startLifetime = Random.Range(.25f, .45f); e.startSize = Random.Range(.12f, .25f);
+                e.startColor = new Color(.35f, .03f, .03f, .9f); dust.Emit(e, 1);
+            }
+        }
+
         /// <summary>Smoke (a smoke grenade): big slow grey puffs.</summary>
         public void Smoke(Vector3 p, int count)
         {

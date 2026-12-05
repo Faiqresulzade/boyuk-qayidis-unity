@@ -148,16 +148,8 @@ namespace BQ.EditorTools
             // the gun between the palms (grip in the right palm, handguard toward the left), then carried by the right hand
             var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
             PrefabUtility.UnpackPrefabInstance(gun, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-            var rHand = an.GetBoneTransform(HumanBodyBones.RightHand); var lHand = an.GetBoneTransform(HumanBodyBones.LeftHand);
-            Vector3 Palm(Transform h, HumanBodyBones mid) { var m = an.GetBoneTransform(mid); return m != null ? Vector3.Lerp(h.position, m.position, 0.55f) : h.position; }
-            Vector3 R = Palm(rHand, HumanBodyBones.RightMiddleProximal), L = Palm(lHand, HumanBodyBones.LeftMiddleProximal);
-            var grip = gun.transform.Find("Grip"); var fore = gun.transform.Find("Fore") ?? gun.transform.Find("Muzzle"); var muzzle = gun.transform.Find("Muzzle");
-            var dirLocal = (fore.localPosition - grip.localPosition).normalized; var dir = (L - R).normalized;
-            var q = Quaternion.FromToRotation(dirLocal, dir);
-            var wantUp = Vector3.ProjectOnPlane(body.transform.up, dir).normalized; var up = Vector3.ProjectOnPlane(q * Vector3.up, dir).normalized;
-            q = Quaternion.AngleAxis(Vector3.SignedAngle(up, wantUp, dir), dir) * q;
-            gun.transform.SetPositionAndRotation(R - q * grip.localPosition, q);
-            gun.transform.SetParent(rHand, true);
+            float handGap = PutGunInHands(an, gun.transform);
+            var muzzle = gun.transform.Find("Muzzle");
             foreach (var r in gun.GetComponentsInChildren<Renderer>(true))
             {
                 r.sharedMaterials = r.sharedMaterials.Select(m => VmMat(m, mats)).ToArray();
@@ -170,8 +162,25 @@ namespace BQ.EditorTools
             rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle; rig.sight = gun.transform.Find("Sight");
             rig.Align();
             note = $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq) + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
-                   $"əllər arası {(L - R).magnitude:0.00} m";
+                   $"əllər arası {handGap:0.00} m";
             return rig;
+        }
+
+        /// <summary>A posed humanoid's rifle: grip in the right palm, handguard toward the left palm, upright; then carried by
+        /// the right hand. Returns the distance between the palms.</summary>
+        public static float PutGunInHands(Animator an, Transform gun)
+        {
+            var rHand = an.GetBoneTransform(HumanBodyBones.RightHand); var lHand = an.GetBoneTransform(HumanBodyBones.LeftHand);
+            Vector3 Palm(Transform h, HumanBodyBones mid) { var m = an.GetBoneTransform(mid); return m != null ? Vector3.Lerp(h.position, m.position, 0.55f) : h.position; }
+            Vector3 R = Palm(rHand, HumanBodyBones.RightMiddleProximal), L = Palm(lHand, HumanBodyBones.LeftMiddleProximal);
+            var grip = gun.Find("Grip"); var fore = gun.Find("Fore") ?? gun.Find("Muzzle");
+            var dirLocal = (fore.localPosition - grip.localPosition).normalized; var dir = (L - R).normalized;
+            var q = Quaternion.FromToRotation(dirLocal, dir);
+            var wantUp = Vector3.ProjectOnPlane(an.transform.up, dir).normalized; var up = Vector3.ProjectOnPlane(q * Vector3.up, dir).normalized;
+            q = Quaternion.AngleAxis(Vector3.SignedAngle(up, wantUp, dir), dir) * q;
+            gun.SetPositionAndRotation(R - q * grip.localPosition, q);
+            gun.SetParent(rHand, true);
+            return (L - R).magnitude;
         }
 
         /// <summary>A copy of a skinned mesh with only the triangles of the arms (≥ 2 corners weighted > ½ to the arm

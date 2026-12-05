@@ -204,6 +204,14 @@ namespace BQ.EditorTools
             }
             info.missions.Clear();
             var misGo = Child(root, "Missions");
+            // enemy soldiers at their spawns (targets until the AI of Faz 5): the armoured enemy model, rifle idle, rifle in hands
+            GameObject LP(string n) => AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/{n}.prefab");
+            var enemyPf = LP("Char_enemy_armored") ?? LP("Char_soldier_olive"); var gunPf = LP("Weapon_ak74m");
+            var idleClip = PlayerSetup.RifleIdleAim();
+            RuntimeAnimatorController idleCtl = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{PlayerSetup.AnimDir}/Enemy_Idle.controller");
+            if (idleCtl == null && idleClip != null) idleCtl = PlayerSetup.SingleClip("Enemy_Idle", idleClip);
+            int nEnemies = 0;
+            Vector3? start0 = null;
             foreach (var f in missionFiles)
             {
                 string mid = Path.GetFileNameWithoutExtension(f).Substring("mission_".Length);
@@ -224,6 +232,7 @@ namespace BQ.EditorTools
                 if (m["start"] is JObject st && st["x"] != null)
                 {
                     var s = Marker(mg.transform, "Start", Ground(terrain, (double)st["x"], (double)st["z"]), M("m_start"), 1.2f);
+                    start0 = s.transform.position;
                     s.transform.rotation = Quaternion.Euler(0, -(float)(double)(st["yaw"] ?? 0) * Mathf.Rad2Deg, 0);
                 }
                 int si = 0;
@@ -237,10 +246,14 @@ namespace BQ.EditorTools
                     var ug = Child(mg, "Group_" + (string)u["group"]);
                     foreach (var e in (JArray)u["list"] ?? new JArray())
                         if (e is JObject o && o["x"] != null && o["x"].Type != JTokenType.Null)
-                            Marker(ug.transform, "Enemy_" + ((string)o["role"] ?? "rifle"), Ground(terrain, (double)o["x"], (double)o["z"]), M("m_enemy"), 0.6f);
+                        {
+                            var em = Marker(ug.transform, "Enemy_" + ((string)o["role"] ?? "rifle"), Ground(terrain, (double)o["x"], (double)o["z"]), M("m_enemy"), 0.6f);
+                            if (enemyPf != null) nEnemies += EnemyAt(em.transform, enemyPf, gunPf, idleCtl, start0, (string)o["role"] == "mg");
+                        }
                 }
             }
             EditorUtility.SetDirty(info);
+            if (nEnemies > 0) Debug.Log($"[BQ] düşmən əsgərlər: {nEnemies} (missiya qrupları üzrə)");
             // the main mission's start staging (PropBuilder) belongs to that mission's group
             var staging = root.transform.Find("Staging"); var mainMis = misGo.transform.Find("Mission_main");
             if (staging != null && mainMis != null) staging.SetParent(mainMis, true);
@@ -666,6 +679,24 @@ namespace BQ.EditorTools
             string icon = name.StartsWith("Enemy") ? "sv_icon_dot6_pix16_gizmo" : name.StartsWith("Stage") ? "sv_icon_dot4_pix16_gizmo" : "sv_icon_dot3_pix16_gizmo";
             try { if (EditorGUIUtility.IconContent(icon)?.image is Texture2D tex) EditorGUIUtility.SetIconForObject(g, tex); } catch (Exception) { }
             return g;
+        }
+
+        /// <summary>An enemy soldier model standing at a spawn marker, facing the mission start, rifle idle, rifle in hands.</summary>
+        static int EnemyAt(Transform marker, GameObject pf, GameObject gunPf, RuntimeAnimatorController ctl, Vector3? face, bool mg)
+        {
+            var g = (GameObject)PrefabUtility.InstantiatePrefab(pf, marker);
+            g.transform.localPosition = Vector3.zero;
+            if (face.HasValue) { var d = face.Value - marker.position; d.y = 0; if (d.sqrMagnitude > .01f) g.transform.rotation = Quaternion.LookRotation(d.normalized, Vector3.up); }
+            var an = g.GetComponent<Animator>();
+            if (an != null && ctl != null) { an.runtimeAnimatorController = ctl; an.cullingMode = AnimatorCullingMode.CullUpdateTransforms; }
+            var clip = PlayerSetup.RifleIdleAim();
+            if (an != null && clip != null && ShotCapture.Pose(an, clip, Mathf.Min(.5f, clip.length * .5f)) && gunPf != null)
+            {
+                var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
+                PlayerSetup.PutGunInHands(an, gun.transform);
+            }
+            var so = g.AddComponent<BQ.Gameplay.Soldier>(); so.mg = mg;
+            return 1;
         }
 
         static bool Flag(JObject o, string k) => o[k] != null && o[k].Type == JTokenType.Boolean && (bool)o[k];
