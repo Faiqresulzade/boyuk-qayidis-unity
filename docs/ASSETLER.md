@@ -86,4 +86,5 @@ bomba), mərmi fiti, güllə yanından keçmə, rikoşet, material zərbələri 
 ## İzləmə cədvəli
 | Asset | Mənbə (link) | Lisenziya | Müəllif | Harada | Tarix |
 |---|---|---|---|---|---|
+| Səslər: Free Firearm Sound Library, 150 Combat SFX (untamedpixels), Kenney Impact Sounds, assault rifle reload (SpringySpringo), Rain loopable (Ylmir), Wind (IgnasD), Mild Wind (Bashar3A) | tools/sounds/packs.txt (opengameart.org, github) | CC0 | göstərilən | T4.13 səslər (CI, git-də deyil) | 2026-12-05 |
 | Poly Haven wave 1 (60 asset) | tools/assets/polyhaven.json | CC0 | Poly Haven | Faz 3 materialları, səmalar, qayalar, proplar | 2026-12-04 |

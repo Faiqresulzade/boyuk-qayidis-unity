@@ -135,7 +135,10 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [~] T4.13 Silah səsləri: yeni real səslər + məsafə qatları + mühit əks-sədası — B6
       (5.12) Köhnə oyunun səs sintezi tam portu (`SoundSynth`: 77 səs, köhnə worker-lə 2 tezlikdə paritet) + köhnə oynatma qaydaları
       (`SoundBank`: məsafə/pan/boşluq/limit/səs gecikməsi, yaxın-orta-uzaq atış, tail, tinnitus) — oyunun bütün səsləri var.
-      Qalır (Q20): atış/partlayış/texnika üçün real CC0 yazılar adla əvəz ediləcək, 3D məkan, mühit səsləri (külək/yağış loop-ları).
+      (5.12, Faiq: "səsləri kodla hazırlama, internetdən tap") Real CC0 yazılar: `tools/sounds` (packs.txt → fetch.sh → pick.txt
+      kəsir) — Free Firearm Sound Library (əsl AK-47, Mosin, Walther, PPSh), 150 Combat SFX (partlayış, bıçaq), Kenney Impact
+      (addım, zərbə, giliz), əsl daraq dəyişmə, yağış, külək. CI yükləyir (git-də deyil) → `Resources/Sounds`; `SoundBank` real
+      yazını oynadır, sintez yalnız hələ yazısı olmayanlar üçün (UI tonları, radio, texnika — qalır).
 - [ ] T4.14 Paritet testləri: zərər/rate/reload köhnə ilə eyni (EditMode)
 
 ## Faz 5 — AI və dəstə
