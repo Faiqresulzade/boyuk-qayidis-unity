@@ -18,10 +18,24 @@ namespace BQ.Gameplay
         PlayerController pc; EnemyDirector dir; MapRuntime map;
         readonly Dictionary<JObject, Soldier> soldierOf = new Dictionary<JObject, Soldier>();
         readonly List<Soldier> waveSoldiers = new List<Soldier>();
+        readonly HashSet<Soldier> counted = new HashSet<Soldier>();
         Soldier template;
         readonly System.Random rng = new System.Random(11);
         float deadT; double time;
         string banner, bannerSub, hint, toast; float bannerT, hintT, toastT;
+        public int Score, Kills, Heads;
+        readonly List<(string text, float t)> feed = new List<(string, float)>();
+
+        /// <summary>The old onEnemyKilled: +100, a head shot +150, by grenade, the sniper / machine-gunner named; the kill feed.</summary>
+        void OnKill(Soldier so, bool head, bool blast)
+        {
+            Kills++; int i = 100; string t = "Düşmən zərərsizləşdirildi";
+            if (blast) t = "Qumbara ilə";
+            else if (head) { Heads++; i += 50; t = "Başdan dəqiq atış"; }
+            if (so.role == "sniper") t = "Snayper zərərsizləşdirildi";
+            if (so.mg) t = "Pulemyotçu zərərsizləşdirildi";
+            Score += i; feed.Add(($"{t}  +{i}", 3.5f)); if (feed.Count > 4) feed.RemoveAt(0);
+        }
 
         public double Time => time;
         public double PlayerX => pc != null ? pc.Motor.X : 0;
@@ -61,6 +75,9 @@ namespace BQ.Gameplay
             Runner.StageDone += _ => { if (pc.sound != null) pc.sound.Oe("stage"); };
             Runner.Won += () => { var v = Runner.Map["victory"] as JObject; banner = (string)v?["title"] ?? "QƏLƏBƏ"; bannerSub = (string)v?["text"] ?? ""; bannerT = 30f; };
             pc.Notice += a => { hint = a; hintT = 2f; };
+            pc.SoldierHit += (so, head) => { if (so.Dead && !counted.Contains(so)) { counted.Add(so); OnKill(so, head, false); } };
+            dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, false, true); } };
+            Runner.StageDone += _ => Score += 500;
             Runner.Start(this);
             Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");
         }
@@ -124,6 +141,7 @@ namespace BQ.Gameplay
                 if (deadT > 3f) { deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hint = "Yenidən başla — son nəzarət nöqtəsi"; hintT = 3; }
             }
             bannerT -= dt; hintT -= dt; toastT -= dt;
+            for (int i = feed.Count - 1; i >= 0; i--) { var f = feed[i]; f.t -= dt; if (f.t <= 0) feed.RemoveAt(i); else feed[i] = f; }
         }
 
         GUIStyle big, small, mid;
@@ -141,9 +159,10 @@ namespace BQ.Gameplay
             if (bannerT > 0) { GUI.Label(new Rect(0, h * .2f, w, h * .07f), banner, big); GUI.Label(new Rect(0, h * .27f, w, h * .05f), bannerSub, mid); }
             if (hintT > 0) GUI.Label(new Rect(w * .2f, h * .78f, w * .6f, h * .1f), hint, mid);
             if (toastT > 0) GUI.Label(new Rect(0, h * .34f, w, h * .05f), toast, mid);
+            for (int i = 0; i < feed.Count; i++) GUI.Label(new Rect(w * .62f, h * (.03f + i * .04f), w * .36f, h * .04f), feed[i].text, small);
             if (pc != null)
                 GUI.Label(new Rect(w * .02f, h * .9f, w * .6f, h * .08f),
-                    $"Can {System.Math.Ceiling(pc.Motor.Health):0}   ·   {pc.Gun.Am.Mag} / {pc.Gun.Am.Reserve}   ·   Qumbara {pc.Nades.Frags}   ·   Aptek {pc.medkits}", small);
+                    $"Can {System.Math.Ceiling(pc.Motor.Health):0}   ·   {pc.Gun.Am.Mag} / {pc.Gun.Am.Reserve}   ·   Qumbara {pc.Nades.Frags}   ·   Aptek {pc.medkits}   ·   Xal {Score}", small);
         }
     }
 }
