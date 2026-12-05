@@ -1,0 +1,211 @@
+// T5.1 — runs the enemy brains (BQ.Core.Ai) over the map: it is their world (IAiWorld: the player as they sense him, the
+// old sight test on the box world, the noises the player makes, live grenades), ticks squads / fire tokens / brains,
+// moves the soldier bodies, and turns enemy rounds into tracers, impacts and the player's damage.
+using System;
+using System.Collections.Generic;
+using BQ.Core;
+using BQ.Core.Ai;
+using BQ.Core.Player;
+using UnityEngine;
+
+namespace BQ.Gameplay
+{
+    public sealed class EnemyDirector : MonoBehaviour, IAiWorld
+    {
+        public PlayerController player;
+        public string diffKey = "normal";
+        public bool aiEnabled = true;
+        public static EnemyDirector Current { get; private set; }
+
+        readonly AiPlayer ap = new AiPlayer();
+        readonly List<EnemyBrain> brains = new List<EnemyBrain>();
+        readonly Dictionary<string, Squad> squads = new Dictionary<string, Squad>();
+        readonly List<AiSound> sounds = new List<AiSound>();
+        readonly List<AiGrenade> grenades = new List<AiGrenade>();
+        readonly System.Random rng = new System.Random(7);
+        readonly List<int> q = new List<int>();
+        int seq; double time;
+        EnemyStats stats;
+        Material tracerMat;
+        readonly List<(LineRenderer lr, float t)> tracers = new List<(LineRenderer, float)>();
+
+        public event Action<EnemyBrain> Spotted;
+        public event Action<EnemyBrain> Killed;
+        public event Action<EnemyShot.Result> PlayerShotAt;
+        public int Kills, RoundsAtPlayer, HitsOnPlayer;
+        public IReadOnlyList<EnemyBrain> Brains => brains;
+
+        // ---------------------------------------------------------------- IAiWorld
+        public double Time => time;
+        public AiPlayer Player => ap;
+        public EnemyStats Stats => stats;
+        public string DiffKey => diffKey;
+        public double FogFar => RenderSettings.fog ? RenderSettings.fogEndDistance : 0;
+        public bool SafeStart => false;
+        public double Rand() => rng.NextDouble();
+        BoxWorld W => player != null && player.map != null ? player.map.World : null;
+        public bool Blocked(double x, double y, double z, double tx, double ty, double tz) => W != null && W.Blocked(x, y, z, tx, ty, tz);
+        public bool Smoke(double x, double y, double z, double tx, double ty, double tz) => false;   // smoke clouds block sight with T4.6b
+        public bool Bullet(double x, double y, double z, double dx, double dy, double dz, double len, out BoxWorld.BulletHit hit)
+        { hit = default; return W != null && W.Bullet(x, y, z, dx, dy, dz, len, out hit); }
+        public double Ground(double x, double z) => W != null ? W.Ground(x, z) : 0;
+
+        /// <summary>$i without the old nav grid yet: dry, and no solid box at body height within .35 m.</summary>
+        public bool Walkable(double x, double z)
+        {
+            var w = W; if (w == null) return true;
+            if (w.Water(x, z)) return false;
+            double g = w.Ground(x, z);
+            w.Query(x - .35, z - .35, x + .35, z + .35, q);
+            foreach (int id in q) { var b = w.Boxes[id]; if (b.Solid && b.MaxY > g + .45 && b.MinY < g + 1.6 && b.Ray == null) return false; }
+            return true;
+        }
+
+        public IReadOnlyList<AiSound> Sounds => sounds;
+        public int SoundSeq => seq;
+        public IReadOnlyList<AiGrenade> Grenades => grenades;
+        public IReadOnlyList<EnemyBrain> Enemies => brains;
+
+        public void Noise(double x, double y, double z, double radius, string type, string src)
+        {
+            sounds.Add(new AiSound { Seq = ++seq, X = x, Y = y, Z = z, Radius = radius, Type = type, Src = src });
+            if (sounds.Count > 40) sounds.RemoveAt(0);
+        }
+
+        public void EnemyShot(EnemyBrain e, EnemyShot.Result r)
+        {
+            RoundsAtPlayer++;
+            var so = e.Tag as Soldier;
+            Vector3 from = MapRuntime.ToUnity(r.Mx, r.My, r.Mz), to = MapRuntime.ToUnity(r.Ex, r.Ey, r.Ez);
+            if (so != null) { var mz = Muzzle(so); if (mz != null) from = mz.position; }
+            Tracer(from, to);
+            if (r.Hit && player != null && !player.Motor.Dead)
+            {
+                HitsOnPlayer++;
+                player.Motor.TakeDamage(r.Damage, r.Part);
+                player.shake = Mathf.Max(player.shake, .35f);
+            }
+            else if (r.Impact && player != null && player.shotFx != null)
+                player.shotFx.Play(MapRuntime.ToUnity(r.Ix, r.Iy, r.Iz), new Vector3((float)r.Surface.Nx, (float)r.Surface.Ny, (float)-r.Surface.Nz), r.Surface.Mat);
+            if (r.Whiz && player != null) player.shake = Mathf.Max(player.shake, .12f);
+            PlayerShotAt?.Invoke(r);
+        }
+
+        // ---------------------------------------------------------------- setup
+
+        void Awake() { Current = this; }
+
+        void Start()
+        {
+            if (player == null) player = FindAnyObjectByType<PlayerController>();
+            stats = Table(diffKey);
+            Build();
+            if (player != null)
+            {
+                player.Gun.Fired += s => Noise(s.Ox, s.Oy, s.Oz, s.Gun.Noise, "gunshot", "player");
+                player.Motor.Step += (vol, radius) => { if (radius > 0) Noise(player.Motor.X, player.Motor.Y, player.Motor.Z, radius, "step", "player"); };
+                player.ShotHit += (from, at, hit, gun) => { MapRuntime.ToOld(at, out double x, out double y, out double z); Noise(x, y, z, gun.Id == "pistol" ? 7 : 10, "impact", "player"); };
+                player.Nades.Exploded += OnBlast;
+            }
+            var sh = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
+            tracerMat = new Material(sh) { color = new Color(1f, .62f, .32f, 1f) };
+        }
+
+        /// <summary>The old yg row (normal unless set).</summary>
+        static EnemyStats Table(string k) => k == "easy" ? new EnemyStats { Name = "Asan", Acc = .5, Dmg = 6, React = 1.35, Detect = 1.4, Hp = 125, Atk = 3 }
+            : k == "hard" ? new EnemyStats { Name = "Çətin", Acc = 1.35, Dmg = 15, React = .6, Detect = .75, Hp = 80, Atk = 5 }
+            : new EnemyStats { Name = "Normal", Acc = .78, Dmg = 8, React = 1, Detect = 1.05, Hp = 100, Atk = 4 };
+
+        void Build()
+        {
+            brains.Clear(); squads.Clear(); FireTokens.Reset();
+            int id = 0;
+            foreach (var so in Soldier.All)
+            {
+                MapRuntime.ToOld(so.transform.position, out double x, out _, out double z);
+                double yaw = -so.transform.eulerAngles.y * Mathf.Deg2Rad;
+                var b = new EnemyBrain(this, id++, so.mg ? "mg" : so.role, x, z, yaw) { Tag = so };
+                string key = so.group > 0 ? "g" + so.group : "p" + b.Id;
+                if (!squads.TryGetValue(key, out var sq)) squads[key] = sq = new Squad(key);
+                sq.Add(b);
+                b.Spotted += e => Spotted?.Invoke(e);
+                b.Died += e => { Kills++; Killed?.Invoke(e); };
+                so.Brain = b; so.Director = this;
+                brains.Add(b);
+            }
+            if (brains.Count > 0) Debug.Log($"[BQ-AI] {brains.Count} düşmən, {squads.Count} dəstə ({diffKey})");
+        }
+
+        static readonly Dictionary<Soldier, Transform> muzzles = new Dictionary<Soldier, Transform>();
+        static Transform Muzzle(Soldier so)
+        {
+            if (muzzles.TryGetValue(so, out var t) && t != null) return t;
+            foreach (var c in so.GetComponentsInChildren<Transform>()) if (c.name == "Muzzle") { muzzles[so] = c; return c; }
+            muzzles[so] = null; return null;
+        }
+
+        void OnBlast(Grenade g)
+        {
+            Noise(g.X, g.Y, g.Z, g.Smoke ? 20 : 120 + Grenades.Radius * 4, g.Smoke ? "impact" : "explosion", "player");
+            if (g.Smoke || W == null) return;
+            foreach (var b in brains)
+            {
+                if (b.Dead) continue;
+                double dx = b.X - g.X, dy = b.Y + 1 - g.Y, dz = b.Z - g.Z, d = Math.Sqrt(dx * dx + dy * dy + dz * dz);
+                if (d >= Grenades.Radius) { if (d < 14) b.Suppress(this, .6, g.X, g.Z); continue; }
+                bool covered = W.Bullet(g.X, g.Y, g.Z, dx / d, dy / d, dz / d, Math.Max(0, d - .4), out _);
+                var so = b.Tag as Soldier;
+                if (so != null) so.Damage(Grenades.Damage(d, false, g.ByPlayer, covered), MapRuntime.ToUnity(g.X, g.Y, g.Z), null, true);
+            }
+        }
+
+        // ---------------------------------------------------------------- the frame
+
+        void Update()
+        {
+            float dt = Mathf.Min(UnityEngine.Time.deltaTime, .05f);
+            if (dt <= 0) return;
+            time += dt;
+            if (player != null)
+            {
+                var m = player.Motor;
+                ap.X = m.X; ap.Y = m.Y; ap.Z = m.Z; ap.HeadX = m.HeadX; ap.HeadY = m.HeadY; ap.HeadZ = m.HeadZ;
+                ap.Vx = m.Vx; ap.Vz = m.Vz; ap.EyeH = m.EyeH; ap.Crouch = m.Crouch; ap.Prone = m.Prone; ap.Sprinting = m.Sprinting;
+                ap.LeanT = m.LeanT; ap.Dead = m.Dead || !player.Spawned; ap.Hidden = false;
+                grenades.Clear();
+                foreach (var g in player.Nades.Live) grenades.Add(new AiGrenade { X = g.X, Z = g.Z, Fuse = g.Fuse, Smoke = g.Smoke, Owner = player });
+            }
+            if (aiEnabled)
+            {
+                FireTokens.Update(this, dt);
+                foreach (var s in squads.Values) s.Update(this, dt);
+                foreach (var b in brains) b.Update(this, dt);
+            }
+            foreach (var so in Soldier.All) so.Sync(dt);
+            for (int i = tracers.Count - 1; i >= 0; i--)
+            {
+                var (lr, t) = tracers[i]; t -= dt;
+                if (t <= 0) { lr.enabled = false; tracers.RemoveAt(i); pool.Push(lr); } else tracers[i] = (lr, t);
+            }
+        }
+
+        readonly Stack<LineRenderer> pool = new Stack<LineRenderer>();
+        void Tracer(Vector3 a, Vector3 b)
+        {
+            LineRenderer lr;
+            if (pool.Count > 0) lr = pool.Pop();
+            else
+            {
+                var go = new GameObject("Tracer"); go.transform.SetParent(transform, false);
+                lr = go.AddComponent<LineRenderer>(); lr.sharedMaterial = tracerMat; lr.positionCount = 2;
+                lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; lr.receiveShadows = false;
+                lr.widthMultiplier = .025f; lr.numCapVertices = 0;
+            }
+            // a short streak, not the whole line: 6 m of it, starting a little out of the muzzle
+            var d = b - a; float len = d.magnitude; if (len < .01f) return;
+            var n = d / len; float s0 = Mathf.Min(len, 1.5f + (float)rng.NextDouble() * Mathf.Max(0, len - 8f));
+            lr.SetPosition(0, a + n * s0); lr.SetPosition(1, a + n * Mathf.Min(len, s0 + 6f));
+            lr.enabled = true; tracers.Add((lr, .05f));
+        }
+    }
+}

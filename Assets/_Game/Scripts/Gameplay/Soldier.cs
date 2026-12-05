@@ -1,8 +1,8 @@
-// T4.4 / Faz 5 groundwork — an enemy soldier as a target: the model standing at its mission spawn, the old hit spheres and
-// health (BQ.Core.Player.SoldierHits), shot → hurt flinch, killed → falls away from the shot and lies there. The AI
-// (patrol, cover, firing back) comes with Faz 5; until then they stand guard.
-using System.Collections;
+// T4.4 / T5.1 — an enemy soldier's body: the model at its mission spawn, moved and turned by its brain
+// (BQ.Core.Ai.EnemyBrain via EnemyDirector), the pose crossfaded from what the brain is doing (aim / walk / run / crouch),
+// the old hit spheres (BQ.Core.Player.SoldierHits) for the player's rounds, the death animation away from the shot.
 using System.Collections.Generic;
+using BQ.Core.Ai;
 using BQ.Core.Player;
 using UnityEngine;
 
@@ -12,10 +12,15 @@ namespace BQ.Gameplay
     {
         public static readonly List<Soldier> All = new List<Soldier>();
         public bool mg;
+        public string role = "rifle";
+        public int group;
         public double health = 100;
-        public bool Dead { get; private set; }
+        public EnemyBrain Brain;
+        public EnemyDirector Director;
+        public bool Dead => Brain != null ? Brain.Dead : health <= 0;
+        Animator an; string pose;
 
-        void OnEnable() { All.Add(this); health = SoldierHits.Health(mg, false); }
+        void OnEnable() { All.Add(this); health = SoldierHits.Health(mg, false); an = GetComponentInChildren<Animator>(); }
         void OnDisable() => All.Remove(this);
 
         /// <summary>Nearest sphere this soldier puts in the way of a ray (old coordinates), within maxT; −1 if none.</summary>
@@ -25,29 +30,51 @@ namespace BQ.Gameplay
             if (Dead) return -1;
             MapRuntime.ToOld(transform.position, out double x, out double y, out double z);
             double yaw = -transform.eulerAngles.y * Mathf.Deg2Rad;
-            return SoldierHits.Hit(ox, oy, oz, dx, dy, dz, maxT, x, y, z, yaw, 0, out t);
+            return SoldierHits.Hit(ox, oy, oz, dx, dy, dz, maxT, x, y, z, yaw, Brain != null ? Brain.CrouchT : 0, out t);
         }
 
-        public void Damage(double amount, Vector3 from)
+        /// <summary>A player round (or blast) landed: the brain's damage (flinch, suppression, intel, death).</summary>
+        public void Damage(double amount, Vector3 from, string part = null, bool explosion = false)
         {
             if (Dead) return;
+            if (Brain != null && Director != null)
+            {
+                MapRuntime.ToOld(from, out double fx, out _, out double fz);
+                if (Brain.Damage(Director, amount, fx, fz, explosion)) Die(from, part);
+                return;
+            }
             health -= amount;
-            if (health <= 0) { Dead = true; StartCoroutine(Fall(from)); }
+            if (health <= 0) Die(from, part);
         }
 
-        IEnumerator Fall(Vector3 from)
+        void Die(Vector3 from, string part)
         {
-            var an = GetComponentInChildren<Animator>(); if (an != null) an.enabled = false;
-            var away = transform.position - from; away.y = 0; if (away.sqrMagnitude < 1e-4f) away = -transform.forward;
-            var axis = Vector3.Cross(Vector3.up, away.normalized);
-            var r0 = transform.rotation; var p0 = transform.position;
-            for (float t = 0; t < 1; t += Time.deltaTime / .6f)
-            {
-                float k = t * t;
-                transform.SetPositionAndRotation(p0, Quaternion.AngleAxis(88f * k, axis) * r0);
-                yield return null;
-            }
-            transform.SetPositionAndRotation(p0, Quaternion.AngleAxis(88f, axis) * r0);
+            var away = transform.position - from; away.y = 0;
+            bool fromFront = Vector3.Dot(away, transform.forward) < 0;
+            Play(part == "head" ? "DeathHead" : fromFront ? "DeathFront" : "DeathBack", .1f);
+        }
+
+        /// <summary>Body follows the brain (old → Unity coordinates, yaw → −yaw), and the pose.</summary>
+        public void Sync(float dt)
+        {
+            if (Brain == null) return;
+            if (Brain.Dead) return;
+            var p = MapRuntime.ToUnity(Brain.X, Brain.Y, Brain.Z);
+            transform.SetPositionAndRotation(p, Quaternion.Euler(0, (float)(-Brain.Yaw * Mathf.Rad2Deg), 0));
+            double sp = System.Math.Sqrt(Brain.Vx * Brain.Vx + Brain.Vz * Brain.Vz);
+            bool aim = Brain.State == "combat" && (Brain.AimHold > 0 || Brain.BurstLeft > 0) && Brain.ReloadT <= 0;
+            string want = Brain.CrouchT > .5 ? (sp > .4 ? "CrouchWalk" : aim ? "CrouchAim" : "Crouch")
+                : sp > 4.6 ? "Sprint" : sp > 2.8 ? "Run" : sp > .4 ? "Walk"
+                : Brain.State == "idle" || Brain.State == "patrol" ? "Idle" : "Aim";
+            Play(want, .25f);
+            if (an != null) an.speed = want == "Walk" ? Mathf.Clamp((float)sp / 1.6f, .6f, 1.6f) : want == "Run" ? Mathf.Clamp((float)sp / 4.3f, .7f, 1.3f) : 1f;
+        }
+
+        void Play(string state, float fade)
+        {
+            if (an == null || state == pose || an.runtimeAnimatorController == null) return;
+            if (!an.HasState(0, Animator.StringToHash(state))) return;
+            pose = state; an.CrossFadeInFixedTime(state, fade);
         }
     }
 }

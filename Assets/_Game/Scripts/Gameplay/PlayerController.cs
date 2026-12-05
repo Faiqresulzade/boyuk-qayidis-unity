@@ -70,6 +70,7 @@ namespace BQ.Gameplay
             Motor.Spawn(x, z, -yawDeg * Mathf.Deg2Rad, w);
             Spawned = true;
             Apply(0);
+            if (Soldier.All.Count > 0 && GetComponent<EnemyDirector>() == null) gameObject.AddComponent<EnemyDirector>().player = this;
         }
 
         void Update()
@@ -134,7 +135,7 @@ namespace BQ.Gameplay
                 if (hitS != null)
                 {
                     var hp = from + dir * (float)maxT;
-                    hitS.Damage(SoldierHits.Damage(s.Gun.Dmg, part, maxT), from);
+                    hitS.Damage(SoldierHits.Damage(s.Gun.Dmg, part, maxT), from, part == 0 ? "head" : null);
                     ShotHit?.Invoke(from, hp, null, s.Gun);
                     if (shotFx != null) shotFx.Blood(hp, -dir);
                     SoldierHit?.Invoke(hitS, part == 0);

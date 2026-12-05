@@ -38,6 +38,7 @@ namespace BQ.EditorTools
             FxBuilder.ImpactPrefab();
             FxBuilder.CasingPrefab();
             PlayerSetup.BuildPrefab();
+            AssetDatabase.DeleteAsset(EnemySetup.ControllerPath); EnemySetup.Controller();
             MapImporter.ImportFromEnv();
             CreateBootScene();
             UpdateBuildSettings();

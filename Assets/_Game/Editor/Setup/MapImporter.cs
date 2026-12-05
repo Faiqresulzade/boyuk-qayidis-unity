@@ -207,9 +207,7 @@ namespace BQ.EditorTools
             // enemy soldiers at their spawns (targets until the AI of Faz 5): the armoured enemy model, rifle idle, rifle in hands
             GameObject LP(string n) => AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/{n}.prefab");
             var enemyPf = LP("Char_enemy_armored") ?? LP("Char_soldier_olive"); var gunPf = LP("Weapon_ak74m");
-            var idleClip = PlayerSetup.RifleIdleAim();
-            RuntimeAnimatorController idleCtl = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"{PlayerSetup.AnimDir}/Enemy_Idle.controller");
-            if (idleCtl == null && idleClip != null) idleCtl = PlayerSetup.SingleClip("Enemy_Idle", idleClip);
+            var idleCtl = EnemySetup.Controller();
             int nEnemies = 0;
             Vector3? start0 = null;
             foreach (var f in missionFiles)
@@ -688,7 +686,7 @@ namespace BQ.EditorTools
             g.transform.localPosition = Vector3.zero;
             if (face.HasValue) { var d = face.Value - marker.position; d.y = 0; if (d.sqrMagnitude > .01f) g.transform.rotation = Quaternion.LookRotation(d.normalized, Vector3.up); }
             var an = g.GetComponent<Animator>();
-            if (an != null && ctl != null) { an.runtimeAnimatorController = ctl; an.cullingMode = AnimatorCullingMode.CullUpdateTransforms; }
+            if (an != null && ctl != null) { an.runtimeAnimatorController = ctl; an.cullingMode = AnimatorCullingMode.CullUpdateTransforms; an.applyRootMotion = false; }
             var clip = PlayerSetup.RifleIdleAim();
             if (an != null && clip != null && ShotCapture.Pose(an, clip, Mathf.Min(.5f, clip.length * .5f)) && gunPf != null)
             {

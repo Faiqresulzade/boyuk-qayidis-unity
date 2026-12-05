@@ -43,6 +43,7 @@ namespace BQ.Tests
             var rt = new RenderTexture(W, H, 24); var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
             int frame = 0, shots = 0, minAbove = 0; double startX = m.X, startZ = m.Z, travelled = 0, px = m.X, pz = m.Z, lowest = 99;
             pc.Gun.Fired += _ => shots++;
+            m.InvulnUntil = 1e9;                     // the bot is not here to die; the enemy's hits are counted instead
 
             IEnumerator Run(string name, float secs, MotorInput inp, Vector2 look, System.Action each = null)
             {
@@ -85,11 +86,34 @@ namespace BQ.Tests
             yield return Run("ara", 0.4f, aim, Vector2.zero);
             yield return Run("atəş (uzun seriya)", 1.6f, fire, Vector2.zero);
             yield return Run("daraq dəyişir", 3f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
+            int magAfterReload = pc.Gun.Am.Mag;
             int blasts = 0; pc.Nades.Exploded += _ => blasts++;
             yield return Run("qumbara atır", 0.1f, idle, Vector2.zero, () => { if (pc.Nades.ThrowT <= 0 && pc.Nades.Frags == 3) pc.Nades.StartThrow(false); });
             yield return Run("qumbara uçur, partlayır", 3.6f, idle, new Vector2(0, 1));
             yield return Run("geri dönür, yeriyir", 3f, fwd, new Vector2(20, 0));
 
+            // T5.1: the nearest enemy brought 30 m in front: does he notice, turn, shoot? Then the bot shoots him.
+            var dirc = pc.GetComponent<BQ.Gameplay.EnemyDirector>();
+            string ai = "düşmən yoxdur";
+            if (dirc != null && dirc.Brains.Count > 0)
+            {
+                BQ.Core.Ai.EnemyBrain e = null; double best = 1e9;
+                foreach (var b in dirc.Brains) { double d = (b.X - m.X) * (b.X - m.X) + (b.Z - m.Z) * (b.Z - m.Z); if (!b.Dead && d < best) { best = d; e = b; } }
+                double fx = -System.Math.Sin(m.Yaw), fz = -System.Math.Cos(m.Yaw);
+                e.X = m.X + fx * 30; e.Z = m.Z + fz * 30; e.Y = w.Ground(e.X, e.Z);
+                e.Yaw = e.TargetYaw = System.Math.Atan2(fx, fz);   // facing the player
+                int r0 = dirc.RoundsAtPlayer, h0 = dirc.HitsOnPlayer;
+                yield return Run("düşmən qarşıda (30 m)", 6f, idle, Vector2.zero);
+                string seen = e.State; int rounds = dirc.RoundsAtPlayer - r0, hits = dirc.HitsOnPlayer - h0;
+                yield return Run("düşmənə atəş", 3f, fire, Vector2.zero, () =>
+                {
+                    double dx = e.X - m.X, dz = e.Z - m.Z, dy = e.Y + 1.3 - m.HeadY;
+                    m.Yaw = System.Math.Atan2(-dx, -dz); m.Pitch = System.Math.Atan2(dy, System.Math.Sqrt(dx * dx + dz * dz));
+                    if (pc.Gun.Am.Mag == 0 && pc.Gun.ReloadT <= 0) pc.Gun.StartReload(m);
+                });
+                ai = $"{dirc.Brains.Count} düşmən; yaxındakı: {seen}, oyunçuya {rounds} güllə ({hits} dəydi), sonra {(e.Dead ? "öldürüldü" : "sağ qaldı, can " + e.Health.ToString("0"))}";
+            }
+            Debug.Log($"[BQ-PLAY] AI: {ai}");
             Debug.Log($"[BQ-PLAY] {map}: {frame} kadr, {travelled:0.0} m yol (başlanğıcdan {System.Math.Sqrt((m.X - startX) * (m.X - startX) + (m.Z - startZ) * (m.Z - startZ)):0.0} m), " +
                       $"{shots} atəş, {blasts} partlayış, ən aşağı ayaq − yer {lowest:0.00} m, yerin altında {minAbove} kadr → {dir}");
             Object.Destroy(rt); Object.Destroy(tex);
@@ -97,7 +121,7 @@ namespace BQ.Tests
             Assert.Greater(travelled, 10, "oyunçu yerimədi");
             Assert.Greater(shots, 10, "silah atmadı");
             Assert.AreEqual(0, minAbove, "oyunçu yerin altına düşdü");
-            Assert.AreEqual(pc.Gun.Gun.MagSize, pc.Gun.Am.Mag, "daraq dəyişmədi");
+            Assert.AreEqual(pc.Gun.Gun.MagSize, magAfterReload, "daraq dəyişmədi");
             Assert.AreEqual(1, blasts, "qumbara partlamadı");
         }
     }
