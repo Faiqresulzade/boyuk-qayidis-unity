@@ -157,13 +157,90 @@ namespace BQ.EditorTools
                 r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off;
             }
 
+            // the hands: the modelled gloves and sleeves fitted round this rifle (tools/viewmodel/vm_hands.py) in place of
+            // the soldier's arms, whose fingers never closed on the gun
+            var hands = ProceduralHands(gun.transform, body, mats, out int htris);
+            if (hands != null) foreach (var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true)) r.enabled = false;
+
             foreach (var t in body.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
             var rig = body.AddComponent<ViewmodelRig>();
+            rig.hands = hands;
             rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle; rig.sight = gun.transform.Find("Sight");
             rig.Align();
-            note = $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq) + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
+            note = (hands != null ? $"görünüş modeli: modelləşdirilmiş əllər ({htris} üçbucaq)" : $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq)") + $" + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
                    $"əllər arası {handGap:0.00} m";
             return rig;
+        }
+
+        [System.Serializable] class HandsJson { public float[] v, n, uv; public int[] glove, sleeve; }
+
+        /// <summary>The gloves and sleeves of data/export/viewmodel/&lt;gun&gt;_hands.json (gun space: the grip at the origin,
+        /// the muzzle toward +z) as a child of the gun: submesh 0 glove, 1 sleeve (the soldier's camo atlas).</summary>
+        static Transform ProceduralHands(Transform gun, GameObject body, Dictionary<Material, Material> mats, out int tris)
+        {
+            tris = 0;
+            string id = gun.name.Replace("Weapon_", "");
+            string file = $"{DataImporter.ExportDir}/viewmodel/{id}_hands.json";
+            if (!File.Exists(file)) { Debug.LogWarning("[BQ] əl modeli yoxdur: " + file); return null; }
+            var j = JsonUtility.FromJson<HandsJson>(File.ReadAllText(file));
+            int vc = j.v.Length / 3;
+            var V = new Vector3[vc]; var N = new Vector3[vc]; var UV = new Vector2[vc]; var C = new Color32[vc];
+            for (int i = 0; i < vc; i++)
+            {
+                V[i] = new Vector3(j.v[3 * i], j.v[3 * i + 1], j.v[3 * i + 2]); N[i] = new Vector3(j.n[3 * i], j.n[3 * i + 1], j.n[3 * i + 2]);
+                UV[i] = new Vector2(j.uv[2 * i], j.uv[2 * i + 1]); C[i] = new Color32(255, 255, 255, 255);
+            }
+            var mesh = new Mesh { name = "VM_hands_" + id };
+            mesh.indexFormat = vc > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+            mesh.vertices = V; mesh.normals = N; mesh.uv = UV; mesh.colors32 = C;
+            mesh.subMeshCount = 2; mesh.SetTriangles(j.glove, 0); mesh.SetTriangles(j.sleeve, 1);
+            mesh.RecalculateTangents(); mesh.RecalculateBounds();
+            tris = (j.glove.Length + j.sleeve.Length) / 3;
+            string path = $"{VmDir}/VM_hands_{id}.asset";
+            AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(mesh, path);
+
+            // the glove: plain dark tan leather; the sleeve: the soldier's camo atlas (the one without the face)
+            var sh = Shader.Find("BQ/Viewmodel");
+            string gp = $"{VmDir}/VM_glove.mat";
+            var glove = AssetDatabase.LoadAssetAtPath<Material>(gp);
+            if (glove == null) { glove = new Material(sh); AssetDatabase.CreateAsset(glove, gp); } else glove.shader = sh;
+            glove.SetTexture("_BaseMap", null); glove.SetColor("_BaseColor", new Color(.30f, .285f, .245f));
+            glove.SetFloat("_BumpScale", 0); glove.SetFloat("_MRMode", 0); glove.SetFloat("_Metallic", 0); glove.SetFloat("_Smoothness", .32f);
+            EditorUtility.SetDirty(glove);
+            Material camo = null;
+            foreach (var smr in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                foreach (var m in smr.sharedMaterials)
+                {
+                    if (m == null || camo != null) continue;
+                    var t = m.HasProperty("_BaseMap") ? m.GetTexture("_BaseMap") : null;
+                    if (t != null && (t.name.Contains("1002") || t.name.IndexOf("camo", System.StringComparison.OrdinalIgnoreCase) >= 0)) camo = m;
+                }
+            if (camo == null)
+            {
+                var guid = AssetDatabase.FindAssets("Ch49_1002_Diffuse t:Texture2D").FirstOrDefault();
+                if (guid != null)
+                {
+                    string sp = $"{VmDir}/VM_sleeve.mat";
+                    camo = AssetDatabase.LoadAssetAtPath<Material>(sp);
+                    if (camo == null) { camo = new Material(sh); AssetDatabase.CreateAsset(camo, sp); } else camo.shader = sh;
+                    camo.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(guid)));
+                    var ng = AssetDatabase.FindAssets("Ch49_1002_Normal t:Texture2D").FirstOrDefault();
+                    camo.SetTexture("_BumpMap", ng != null ? AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(ng)) : null);
+                    camo.SetFloat("_BumpScale", ng != null ? 1 : 0); camo.SetColor("_BaseColor", Color.white); camo.SetFloat("_Smoothness", .15f);
+                    EditorUtility.SetDirty(camo);
+                }
+            }
+            else camo = VmMat(camo, mats);
+            Debug.Log($"[BQ] əllər: {tris} üçbucaq, qol materialı {(camo != null ? camo.name : "yoxdur → əlcək")}");
+
+            var go = new GameObject("Hands", typeof(MeshFilter), typeof(MeshRenderer));
+            go.transform.SetParent(gun, false);
+            go.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterials = new[] { glove, camo ?? glove };
+            mr.shadowCastingMode = ShadowCastingMode.Off; mr.receiveShadows = false;
+            mr.lightProbeUsage = LightProbeUsage.Off; mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            return go.transform;
         }
 
         /// <summary>A posed humanoid's rifle: grip in the right palm, handguard toward the left palm, upright; then carried by

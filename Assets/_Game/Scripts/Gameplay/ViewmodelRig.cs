@@ -21,6 +21,8 @@ namespace BQ.Gameplay
         public Camera worldCam, vmCam;
         public Animator body;
         public Transform gun, muzzle, sight;
+        [Tooltip("The modelled gloves and sleeves fitted round the gun (a child of it): the soldier's arms are hidden then")]
+        public Transform hands;
         [Range(0, 1)] public float ads;
         [Tooltip("The weapon's zoom (75 = none): the view-model FOV goes 56 → 56·(zoom/75)^.25 when aiming, as the old game")]
         public float zoom = 52;
@@ -226,7 +228,7 @@ namespace BQ.Gameplay
         {
             if (worldCam == null || body == null || gun == null || muzzle == null) return;
             var cam = worldCam.transform;
-            GripLeft();
+            if (hands == null) GripLeft();
             // the gun root in Unity camera space: hip (muzzle on the old muzzle) → aim (rear sight on the axis)
             Target(HipPos, HipRot * (1 - ads), out var mp, out var hr);
             Vector3 hipRoot = mp - hr * muzzle.localPosition;
@@ -244,7 +246,7 @@ namespace BQ.Gameplay
             // the left hand stays where the rifle-aim clip holds it (on the handguard: the gun was fitted between both palms
             // when the rig was built); the elbow is folded down and out with a two-bone IK so the forearm comes up from the
             // lower left of the screen (the clip's elbow sat level with the gun: a long sleeve across the view)
-            LeftElbowDown(cam);
+            if (hands == null) LeftElbowDown(cam);
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);

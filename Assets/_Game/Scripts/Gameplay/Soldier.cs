@@ -75,8 +75,17 @@ namespace BQ.Gameplay
                 : sp > 4.6 ? "Sprint" : sp > 2.8 ? "Run" : sp > .4 ? "Walk"
                 : Brain.State == "idle" || Brain.State == "patrol" ? "Idle" : "Aim";
             Play(want, .25f);
+            if (an != null && sp > .05)
+            {
+                // the move direction in the body's frame (old z is Unity −z): the gait blend trees step that way
+                var local = Quaternion.Inverse(transform.rotation) * new Vector3((float)Brain.Vx, 0, (float)-Brain.Vz);
+                local.y = 0; local.Normalize();
+                an.SetFloat(MoveXId, local.x, .15f, dt); an.SetFloat(MoveZId, local.z, .15f, dt);
+            }
             if (an != null) an.speed = want == "Walk" ? Mathf.Clamp((float)sp / 1.6f, .6f, 1.6f) : want == "Run" ? Mathf.Clamp((float)sp / 4.3f, .7f, 1.3f) : 1f;
         }
+
+        static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ");
 
         void Play(string state, float fade)
         {

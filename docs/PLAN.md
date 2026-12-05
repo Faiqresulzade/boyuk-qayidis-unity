@@ -115,7 +115,9 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (5.12) `PlayerMotor` (Unity-siz, 16 ssenari paritet) + `BoxWorld` (köhnə toqquşma dünyası) + `PlayerController` (klaviatura/siçan/pult).
 - [~] T4.2 FPS kamera + viewmodel; TPS kamera (çiyin, divar toqquşması, çiyin dəyişmə) — A2
       (5.12) `ViewmodelRig`: öz kamerası (fov 56, near 1 sm, divara girmir), köhnə işıqlar (dünyaya bağlı), köhnə poza + sway/bob/nəfəs/
-      sprint/qobur/5 geri təpmə yayı, ADS arxa nişangahda. Qalır: TPS kamera, reload animasiyası.
+      sprint/qobur/5 geri təpmə yayı, ADS arxa nişangahda. Əllər: silaha uyğun modelləşdirilmiş əlcək + qol (`tools/viewmodel/vm_hands.py`
+      → `data/export/viewmodel/ak74m_hands.json`; sol əl tutacağı altdan qucaqlayır, baş barmaq yanda, sağ əl tapança tutacağında,
+      şəhadət barmağı tətikdə; yerli proqram renderi ilə yoxlanılıb). Qalır: TPS kamera, reload animasiyası.
 - [ ] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
 - [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
       (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,
@@ -143,6 +145,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 
 ## Faz 5 — AI və dəstə
 - [~] T5.1 Persepsiya (görmə/səs/gecə), FSM, örtük nöqtələri, NavMesh — D1
+      (5.12) Yeriş/qaçış: 8 istiqamətli blend tree (Walk/Run/Sprint/CrouchWalk), bədənə görə hərəkət istiqaməti — yan/geri addımlar sürüşmür.
       (5.12) `EnemyBrain` (Unity-siz, köhnə `Pl` sətir-sətir): görmə (FOV, məsafə, duruş, duman, çətinlik), eşitmə (atəş/partlayış/addım/
       zərbə), idle/patrul/araşdırma/qaçış/döyüş, örtük (köhnə 2268 nöqtə, `findCover` balı), hide/peek/return/overwatch/push/search/
       flank, atəş tokeni, seriyalar, daraq, M2 isabət; `Squad` (intel, rollar, morale); köhnə nav grid (`walk.u8` + A*), unstick.

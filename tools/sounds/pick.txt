@@ -47,3 +47,18 @@ smokePop   | kenney_impact/**/impact_soft_heavy_003.ogg | rate=0.7
 hit        | kenney_impact/**/impact_generic_light_001.ogg | rate=1.3
 hitHead    | kenney_impact/**/impact_metal_medium_003.ogg | rate=1.5
 rocket     | combat150/**/HeavyShot_01_s01.wav | rate=0.7
+# UI and alerts: Kenney's interface sounds (CC0)
+ui         | kenney_ui/**/click_001.* |
+pickup     | kenney_ui/**/confirmation_001.* |
+stage      | kenney_ui/**/confirmation_004.* |
+kill       | kenney_ui/**/confirmation_002.* | gain=-4
+alert      | kenney_ui/**/bong_001.* |
+beep       | kenney_ui/**/tick_001.* |
+seek       | kenney_ui/**/tick_002.* |
+lockTone   | kenney_ui/**/glass_006.* |
+# body, fire, helicopter, radio (CC0 recordings)
+heart      | heart/*.wav | len=0.9
+fire       | fire/*.ogg | loop=1
+heli       | heli/*.ogg | start=4 len=5 loop=1
+radioStatic | radionoise/*.wav | len=4 loop=1 gain=-6
+radioChatter | radionoise/*.wav | slice=3 len=0.6 hp=500 lp=3500
