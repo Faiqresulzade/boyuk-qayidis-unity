@@ -201,6 +201,26 @@ namespace BQ.Gameplay
             OrientLeftHand();
         }
 
+        void LeftElbowDown(Transform cam)
+        {
+            if (lUp == null)
+            {
+                lUp = body.GetBoneTransform(HumanBodyBones.LeftUpperArm); lLow = body.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+                lHand = body.GetBoneTransform(HumanBodyBones.LeftHand);
+            }
+            if (lUp == null || lLow == null || lHand == null) return;
+            Vector3 S = lUp.position, T = lHand.position; var handRot = lHand.rotation;
+            float a = (lLow.position - S).magnitude, b = (T - lLow.position).magnitude, d = Mathf.Clamp((T - S).magnitude, .01f, a + b - .001f);
+            var dir = (T - S).normalized;
+            // the pole: down and to the left of the camera
+            var pole = Vector3.ProjectOnPlane(-cam.up * 1f - cam.right * .55f, dir).normalized;
+            float x = (a * a - b * b + d * d) / (2 * d), h = Mathf.Sqrt(Mathf.Max(0, a * a - x * x));
+            var E = S + dir * x + pole * h;
+            lUp.rotation = Quaternion.FromToRotation(lLow.position - S, E - S) * lUp.rotation;
+            lLow.rotation = Quaternion.FromToRotation(lHand.position - lLow.position, T - lLow.position) * lLow.rotation;
+            lHand.rotation = handRot;
+        }
+
         /// <summary>Moves the arms so the gun in the right hand sits on the old pose in front of the world camera.</summary>
         public void Align()
         {
@@ -221,8 +241,10 @@ namespace BQ.Gameplay
             var b = body.transform;
             var d = wantRot * Quaternion.Inverse(gun.rotation);
             b.SetPositionAndRotation(want + d * (b.position - gun.position), d * b.rotation);
-            // the left hand stays where the rifle-aim clip holds it: on the handguard (the gun was fitted between both palms
-            // when the rig was built), the whole left arm kept — no more re-placing the forearm (it left the hand off the gun)
+            // the left hand stays where the rifle-aim clip holds it (on the handguard: the gun was fitted between both palms
+            // when the rig was built); the elbow is folded down and out with a two-bone IK so the forearm comes up from the
+            // lower left of the screen (the clip's elbow sat level with the gun: a long sleeve across the view)
+            LeftElbowDown(cam);
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);
