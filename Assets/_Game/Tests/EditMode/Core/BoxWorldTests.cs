@@ -10,7 +10,7 @@ namespace BQ.Tests
 {
     public class BoxWorldTests
     {
-        static BoxWorld Shusha(out JObject world)
+        internal static BoxWorld Shusha(out JObject world)
         {
             world = (JObject)TestData.Json("maps/shusha/world.json");
             var props = (JObject)TestData.Json("maps/shusha/props.json");
