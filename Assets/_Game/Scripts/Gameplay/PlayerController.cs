@@ -99,6 +99,15 @@ namespace BQ.Gameplay
                 shake = Mathf.Max(0, shake - (float)dt * 1.6f);
             }
             if (viewmodel != null) viewmodel.Tick(Motor, Gun, (float)dt);
+            if (sound != null)
+            {
+                if (rain == null && Time.frameCount % 60 == 0) rain = FindAnyObjectByType<BQ.World.RainFx>();
+                var dir = GetComponent<EnemyDirector>();
+                bool combat = false;
+                if (dir != null) foreach (var b in dir.Brains) if (!b.Dead && b.State == "combat") { combat = true; break; }
+                if (Time.frameCount % 30 == 0) sound.env = AcousticEnv(Motor.X, Motor.Z);
+                sound.Ambient(rain != null && rain.isActiveAndEnabled ? rain.amount : 0, combat, false, dt);
+            }
         }
 
         /// <summary>A grenade went off (old Dr for the player): FX, the shake by distance, the player's damage if near
@@ -136,6 +145,27 @@ namespace BQ.Gameplay
             if (casings != null) casings.Struck += (p, k) => { MapRuntime.ToOld(p, out double x, out double y, out double z); sound.Oe("casing", p, .6 + .4 * k, Surface(x, z, y)); };
         }
         int lastSnd = -1;
+
+        BQ.World.RainFx rain;
+
+        /// <summary>The old hA(): "city" with 3+ big solid blocks (> 2.5 m tall, > 8 m²) within 20 m, "hills" when the ground
+        /// 90–260 m around spans more than 45 m, else "open" — which shot tail plays.</summary>
+        public string AcousticEnv(double n, double t)
+        {
+            var w = map != null ? map.World : null; if (w == null) return "open";
+            var ids = new System.Collections.Generic.List<int>(); w.Query(n - 20, t - 20, n + 20, t + 20, ids, false);
+            int i = 0;
+            foreach (int id in ids) { var l = w.Boxes[id]; if (l.Solid && l.MaxY - l.MinY > 2.5 && (l.MaxX - l.MinX) * (l.MaxZ - l.MinZ) > 8) i++; }
+            if (i >= 3) return "city";
+            double s = 1e9, r = -1e9;
+            for (int o = 0; o < 8; o++)
+            {
+                double l = o * .785;
+                for (int c = 90; c <= 260; c += 85) { double h = w.Ground(n + System.Math.Cos(l) * c, t + System.Math.Sin(l) * c); if (h < s) s = h; if (h > r) r = h; }
+            }
+            double a = w.Ground(n, t); if (a < s) s = a; if (a > r) r = a;
+            return r - s > 45 ? "hills" : "open";
+        }
 
         /// <summary>The old player.surface(): a box top's material, else water / dirt on the ground.</summary>
         public string Surface(double x, double z, double y)

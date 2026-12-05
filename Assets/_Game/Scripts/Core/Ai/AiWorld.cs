@@ -19,7 +19,7 @@ namespace BQ.Core.Ai
     /// <summary>A noise (x.sounds): gunshot, explosion, step, impact, throw.</summary>
     public struct AiSound
     {
-        public int Seq; public double X, Y, Z, Radius; public string Type, Src;
+        public int Seq; public double X, Y, Z, Radius, T; public string Type, Src;
     }
 
     /// <summary>A live grenade the enemies may run from.</summary>

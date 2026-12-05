@@ -303,7 +303,10 @@ namespace BQ.Core.Player
         }
 
         /// <summary>Boxes over a rect, house volumes replaced by their overlapping pieces (old jc with r = true).</summary>
-        public int Query(double x0, double z0, double x1, double z1, List<int> outIds)
+        public int Query(double x0, double z0, double x1, double z1, List<int> outIds) => Query(x0, z0, x1, z1, outIds, true);
+
+        /// <summary>Boxes over a rect; expand false keeps house volumes whole (old jc with r = false).</summary>
+        public int Query(double x0, double z0, double x1, double z1, List<int> outIds, bool expand)
         {
             outIds.Clear();
             if (stamps.Length < boxes.Count) stamps = new int[boxes.Count + 64];
@@ -317,7 +320,7 @@ namespace BQ.Core.Player
                         if (stamps[id] == stamp) continue;
                         stamps[id] = stamp;
                         var b = boxes[id];
-                        if (b.Kids == null) { outIds.Add(id); continue; }
+                        if (b.Kids == null || !expand) { outIds.Add(id); continue; }
                         if (x1 < b.MinX || x0 > b.MaxX || z1 < b.MinZ || z0 > b.MaxZ) continue;
                         foreach (int k in b.Kids)
                         {

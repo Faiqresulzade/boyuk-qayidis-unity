@@ -212,6 +212,56 @@ namespace BQ.Gameplay
             Play(r, t, a, O(maxD: 1100, roll: .017, delay: s, cap: Application.isMobilePlatform ? 4 : 6, minGap: .045, rate: n == "sniper" && i < 35 ? .88 : 1, prio: i < 60 ? 2 : 1));
         }
 
+        // ---------------------------------------------------------------- RT(): the ambience
+
+        sealed class Loop { public AudioSource src; public double v = -1, g; }
+        readonly Dictionary<string, Loop> loops = new Dictionary<string, Loop>();
+        double creakT = 12, chatT = 25, rattleT = 18, ambT;
+
+        Loop Gd(string n, double g)
+        {
+            if (loops.TryGetValue(n, out var l)) return l;
+            if (!clips.TryGetValue(n, out var c)) return null;
+            var src = Source(); src.clip = c[0]; src.loop = true; src.pitch = 1; src.panStereo = 0;
+            src.time = (float)(rnd.NextDouble() * c[0].length); src.volume = (float)g * master; src.Play();
+            return loops[n] = new Loop { src = src, g = g };
+        }
+
+        /// <summary>$f(): glide a loop's gain toward v with time constant tau (setTargetAtTime), ignoring tiny changes.</summary>
+        void Glide(Loop l, double v, double tau, double dt)
+        {
+            if (l == null) return;
+            if (!(Math.Abs(v - l.v) <= 5e-4 + .004 * l.v)) l.v = v;
+            l.g += (l.v - l.g) * (1 - Math.Exp(-dt / tau));
+            l.src.volume = Mathf.Clamp01((float)l.g * master);
+        }
+
+        /// <summary>Every frame (the old RT): rain by its amount, wind gusting, the low dread pad (softer in combat), the deep
+        /// drone; now and then a creak, a far rattle or radio chatter around the listener when it is quiet.</summary>
+        public void Ambient(double rain, bool combat, bool indoorNow, double dt)
+        {
+            if (!Ready) return;
+            ambT += dt; double t = ambT, i = indoorNow ? .45 : 1;
+            Glide(Gd("rain", 0), .12 * rain * i, .4, dt);
+            double r = .075 + .04 * Math.Sin(t * .21) * Math.Sin(t * .07 + 1);
+            Glide(Gd("wind", .1), r * i, 1.2, dt);
+            Glide(Gd("dread", .1), (combat ? .07 : .15) * (.8 + .2 * Math.Sin(t * .13)), 2.5, dt);
+            Glide(Gd("dreadDeep", 0), combat ? .025 : .11 * (.55 + .45 * Math.Sin(t * .045) * Math.Sin(t * .017 + .7)), 3.5, dt);
+            if (listener == null) return;
+            var L = listener();
+            Vector3 Around(double rmin, double rspan, double up)
+            {
+                double c = rnd.NextDouble() * 6.283, h = rmin + rnd.NextDouble() * rspan;
+                return MapRuntime.ToUnity(L.x + Math.Cos(c) * h, L.y + up, L.z + Math.Sin(c) * h);
+            }
+            creakT -= dt;
+            if (creakT <= 0) { creakT = 14 + rnd.NextDouble() * 26; if (!combat) Play("creak", Around(14, 22, 1), .35 + rnd.NextDouble() * .3, O(maxD: 60, prio: 0, jit: .1)); }
+            rattleT -= dt;
+            if (rattleT <= 0) { rattleT = 22 + rnd.NextDouble() * 30; if (!combat && !indoorNow) Play("rattle", Around(16, 26, 2), .3 + rnd.NextDouble() * .25, O(maxD: 70, prio: 0, jit: .1)); }
+            chatT -= dt;
+            if (chatT <= 0) { chatT = 35 + rnd.NextDouble() * 45; if (!combat) Play("radioChatter", null, .26 + rnd.NextDouble() * .12, O(prio: 1, jit: .05)); }
+        }
+
         /// <summary>Zf(): the blast shock — a ringing tinnitus (the old also closed a low-pass on the mix).</summary>
         void Shock(double n)
         {

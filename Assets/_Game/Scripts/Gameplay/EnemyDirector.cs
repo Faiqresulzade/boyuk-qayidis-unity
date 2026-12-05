@@ -86,7 +86,7 @@ namespace BQ.Gameplay
 
         public void Noise(double x, double y, double z, double radius, string type, string src)
         {
-            sounds.Add(new AiSound { Seq = ++seq, X = x, Y = y, Z = z, Radius = radius, Type = type, Src = src });
+            sounds.Add(new AiSound { Seq = ++seq, X = x, Y = y, Z = z, Radius = radius, Type = type, Src = src, T = time });
             if (sounds.Count > 40) sounds.RemoveAt(0);
         }
 
@@ -196,6 +196,7 @@ namespace BQ.Gameplay
             float dt = Mathf.Min(UnityEngine.Time.deltaTime, .05f);
             if (dt <= 0) return;
             time += dt;
+            if (sounds.Count > 0 && time - sounds[0].T > 2) sounds.RemoveAt(0);   // x.sounds: one old noise forgotten per frame after 2 s
             if (player != null)
             {
                 var m = player.Motor;
