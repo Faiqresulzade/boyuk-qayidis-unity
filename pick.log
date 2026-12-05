@@ -1,0 +1,186 @@
+== firearms
+== combat150
+== kenney_impact
+== reload
+== reload2
+== rain
+== wind
+== windbg
+== kenney_ui
+== heart
+== heli
+== fire
+== radionoise
+rifle 3 ← firearms/**/AK-47/C_36P.wav
+rifleIn 2 ← firearms/**/AK-47/C_29P.wav
+rifleNear 2 ← firearms/**/AK-47/C_29P.wav
+rifleMid 2 ← firearms/**/AK-47/C_31P.wav
+rifleFar 3 ← firearms/**/AK-47/C_34P.wav
+mg 3 ← firearms/**/AK-47/C_28P.wav
+mgMid 1 ← firearms/**/AK-47/C_28P.wav
+sniper 2 ← firearms/**/Mosin Nagant/M_26P.wav
+pistol 2 ← firearms/**/Walther PPQ/X_31P.wav
+rifleSup 2 ← firearms/**/AK-47/C_31P.wav
+explosion 1 ← combat150/**/low_frequency_explosion_000*.wav
+explosion 1 ← combat150/**/explosion_crunch_003*.wav
+explosionFar 1 ← combat150/**/low_frequency_explosion_001*.wav
+artillery 1 ← combat150/**/low_frequency_explosion_000*.wav
+cannon 1 ← combat150/**/explosion_crunch_004*.wav
+debris 2 ← combat150/**/Break_0*.wav
+impactDirt 3 ← kenney_impact/**/impact_soft_heavy_00[0-2].ogg
+impactStone 3 ← kenney_impact/**/impact_mining_00[0-2].ogg
+impactMetal 3 ← kenney_impact/**/impact_metal_light_00[0-2].ogg
+impactWood 2 ← kenney_impact/**/impact_wood_heavy_00[0-1].ogg
+impactFlesh 3 ← kenney_impact/**/impact_punch_medium_00[0-2].ogg
+stepDirt 4 ← kenney_impact/**/footstep_snow_00[0-3].ogg
+stepGrass 4 ← kenney_impact/**/footstep_grass_00[0-3].ogg
+stepWood 4 ← kenney_impact/**/footstep_wood_00[0-3].ogg
+stepStone 3 ← kenney_impact/**/footstep_concrete_00[0-2].ogg
+stepGravel 4 ← kenney_impact/**/footstep_snow_00[0-3].ogg
+stepMetal 3 ← kenney_impact/**/impact_plate_light_00[0-2].ogg
+casingHard 3 ← kenney_impact/**/impact_metal_light_00[0-2].ogg
+casingDirt 3 ← kenney_impact/**/impact_tin_medium_00[0-2].ogg
+casingWood 2 ← kenney_impact/**/impact_metal_light_00[0-1].ogg
+bounce 2 ← kenney_impact/**/impact_metal_heavy_00[0-1].ogg
+magOut 2 ← reload/assaultriflereload1.wav
+bolt 1 ← reload2/gunreload1.wav
+click 1 ← kenney_impact/**/impact_metal_medium_001.ogg
+equip 1 ← reload2/gunreload1.wav
+hurt 3 ← kenney_impact/**/impact_punch_heavy_00[0-2].ogg
+rain 1 ← rain/**/3.ogg
+wind 1 ← windbg/*.wav
+leaves 1 ← wind/**/Wind.ogg
+farBurst 1 ← firearms/**/AK-47/C_34P.wav
+farBurst 1 ← firearms/**/PPSh/P_18P.wav
+barrage 2 ← combat150/**/low_frequency_explosion_00*.wav
+knife 1 ← combat150/**/knife_slice_48kHz*.wav
+throw 1 ← combat150/**/draw_knife2_*.wav
+smokePop 1 ← kenney_impact/**/impact_soft_heavy_003.ogg
+hit 1 ← kenney_impact/**/impact_generic_light_001.ogg
+hitHead 1 ← kenney_impact/**/impact_metal_medium_003.ogg
+rocket 1 ← combat150/**/HeavyShot_01_s01.wav
+ui 1 ← kenney_ui/**/click_001.*
+pickup 1 ← kenney_ui/**/confirmation_001.*
+stage 1 ← kenney_ui/**/confirmation_004.*
+kill 1 ← kenney_ui/**/confirmation_002.*
+alert 1 ← kenney_ui/**/bong_001.*
+beep 1 ← kenney_ui/**/tick_001.*
+seek 1 ← kenney_ui/**/tick_002.*
+lockTone 1 ← kenney_ui/**/glass_006.*
+heart 1 ← heart/*.wav
+fire 1 ← fire/*.ogg
+heli 1 ← heli/*.ogg
+radioStatic 1 ← radionoise/*.wav
+radioChatter 3 ← radionoise/*.wav
+made 111
+alert_0.ogg 0.132063
+artillery_0.ogg 2.561111
+barrage_0.ogg 3.110023
+barrage_1.ogg 1.555057
+beep_0.ogg 0.044989
+bolt_0.ogg 0.550000
+bounce_0.ogg 0.164762
+bounce_1.ogg 0.356372
+cannon_0.ogg 2.694082
+casingDirt_0.ogg 0.111293
+casingDirt_1.ogg 0.122426
+casingDirt_2.ogg 0.093492
+casingHard_0.ogg 0.196304
+casingHard_1.ogg 0.131020
+casingHard_2.ogg 0.122562
+casingWood_0.ogg 0.233107
+casingWood_1.ogg 0.155578
+click_0.ogg 0.087846
+debris_0.ogg 0.150567
+debris_1.ogg 0.221043
+equip_0.ogg 0.500000
+explosionFar_0.ogg 1.000068
+explosion_0.ogg 2.000068
+explosion_1.ogg 1.553424
+farBurst_0.ogg 3.200000
+farBurst_1.ogg 3.200000
+fire_0.ogg 2.590385
+heart_0.ogg 0.900000
+heli_0.ogg 4.000000
+hitHead_0.ogg 0.167392
+hit_0.ogg 0.088163
+hurt_0.ogg 0.649025
+hurt_1.ogg 0.535941
+hurt_2.ogg 0.457483
+impactDirt_0.ogg 0.526803
+impactDirt_1.ogg 0.569138
+impactDirt_2.ogg 0.569410
+impactFlesh_0.ogg 0.430544
+impactFlesh_1.ogg 0.401701
+impactFlesh_2.ogg 0.541406
+impactMetal_0.ogg 0.372971
+impactMetal_1.ogg 0.248934
+impactMetal_2.ogg 0.232880
+impactStone_0.ogg 0.400000
+impactStone_1.ogg 0.400000
+impactStone_2.ogg 0.400000
+impactWood_0.ogg 0.310136
+impactWood_1.ogg 0.310136
+kill_0.ogg 0.561633
+knife_0.ogg 0.511542
+leaves_0.ogg 5.635283
+lockTone_0.ogg 0.132063
+magIn_0.ogg 0.400000
+magOut_0.ogg 0.400000
+mgMid_0.ogg 1.800000
+mg_0.ogg 1.200000
+mg_1.ogg 1.200000
+mg_2.ogg 1.200000
+pickup_0.ogg 0.294603
+pistol_0.ogg 0.800000
+pistol_1.ogg 0.800000
+radioChatter_0.ogg 0.600000
+radioChatter_1.ogg 0.600000
+radioChatter_2.ogg 0.600000
+radioStatic_0.ogg 3.000000
+rain_0.ogg 44.000000
+rifleFar_0.ogg 2.400000
+rifleFar_1.ogg 2.400000
+rifleFar_2.ogg 2.400000
+rifleIn_0.ogg 0.500000
+rifleIn_1.ogg 0.500000
+rifleMid_0.ogg 1.800000
+rifleMid_1.ogg 1.800000
+rifleNear_0.ogg 1.300000
+rifleNear_1.ogg 1.300000
+rifleSup_0.ogg 0.349977
+rifleSup_1.ogg 0.349977
+rifle_0.ogg 0.900000
+rifle_1.ogg 0.900000
+rifle_2.ogg 0.900000
+rocket_0.ogg 0.922585
+seek_0.ogg 0.023220
+smokePop_0.ogg 0.773288
+sniper_0.ogg 2.500000
+sniper_1.ogg 2.500000
+stage_0.ogg 0.500680
+stepDirt_0.ogg 0.371315
+stepDirt_1.ogg 0.371315
+stepDirt_2.ogg 0.371315
+stepDirt_3.ogg 0.371315
+stepGrass_0.ogg 0.774671
+stepGrass_1.ogg 0.670703
+stepGrass_2.ogg 0.689546
+stepGrass_3.ogg 0.666417
+stepGravel_0.ogg 0.371315
+stepGravel_1.ogg 0.371315
+stepGravel_2.ogg 0.371315
+stepGravel_3.ogg 0.371315
+stepMetal_0.ogg 0.542426
+stepMetal_1.ogg 0.654671
+stepMetal_2.ogg 0.488821
+stepStone_0.ogg 0.103016
+stepStone_1.ogg 0.104739
+stepStone_2.ogg 0.109887
+stepWood_0.ogg 0.271383
+stepWood_1.ogg 0.248662
+stepWood_2.ogg 0.248481
+stepWood_3.ogg 0.248617
+throw_0.ogg 0.445850
+ui_0.ogg 0.114649
+wind_0.ogg 39.000000
