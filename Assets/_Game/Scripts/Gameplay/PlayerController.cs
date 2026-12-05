@@ -86,6 +86,7 @@ namespace BQ.Gameplay
             if (viewmodel != null) viewmodel.Look(look.x, look.y);
             inp.CanAim = Gun.ReloadT <= 0 && Gun.SwitchT <= 0;
             inp.CanFire = Gun.ReloadT <= 0 && (Gun.Am.Mag > 0 || Motor.Holstered);
+            if (knifeT > 0) { inp.CanFire = false; inp.CanAim = false; float k0 = knifeT; knifeT -= (float)dt; if (k0 > .28f && knifeT <= .28f) KnifeHit(); }
             Motor.Update(dt, inp, w);
             Gun.Update(dt, Motor, inp.Fire, rnd);
             if (Nades.UpdateThrow(dt, Motor) != null && sound != null) sound.Oe("throw");
@@ -129,6 +130,35 @@ namespace BQ.Gameplay
         }
 
         public SoundBank sound;
+
+        /// <summary>T4.6: the old knife (melee / knifeHit): .5 s swing, the blow lands at .22 s; the nearest enemy within 2.4 m
+        /// in front (cos > .6, height within 2 m) — from behind or unaware a silent kill, else 60.</summary>
+        public float knifeT;
+        public void Melee()
+        {
+            if (knifeT > 0 || Nades.ThrowT > 0 || Motor.Dead) return;
+            knifeT = .5f; Gun.ReloadT = 0;
+            if (sound != null) sound.Oe("knife");
+        }
+        void KnifeHit()
+        {
+            double fx = -System.Math.Sin(Motor.Yaw), fz = -System.Math.Cos(Motor.Yaw);
+            Soldier best = null; double bd = 2.4;
+            foreach (var so in Soldier.All)
+            {
+                if (so.Dead || so.Brain == null) continue;
+                var b = so.Brain; double o = b.X - Motor.X, l = b.Z - Motor.Z, c = System.Math.Sqrt(o * o + l * l);
+                if (c > 2.4 || System.Math.Abs(b.Y - Motor.Y) > 2 || (o * fx + l * fz) / (c == 0 ? 1 : c) < .6) continue;
+                if (c < bd) { bd = c; best = so; }
+            }
+            if (best == null) return;
+            var e = best.Brain;
+            double s = System.Math.Atan2(Motor.X - e.X, Motor.Z - e.Z);
+            bool behind = System.Math.Abs((s - e.Yaw + System.Math.PI * 3) % (System.Math.PI * 2) - System.Math.PI) > 1.9, unaware = e.State != "combat";
+            best.Damage(behind || unaware ? 999 : 60, MapRuntime.ToUnity(Motor.X, Motor.Y, Motor.Z), "head");
+            if (sound != null) sound.Oe("hit", head: true);
+            SoldierHit?.Invoke(best, true);
+        }
 
         /// <summary>T4.7: the old medical kits (__bqxMed): two per mission, each gives back 60 % of the full health.</summary>
         public int medkits = 2;
@@ -255,6 +285,7 @@ namespace BQ.Gameplay
                 if (kb.digit1Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 0);
                 if (kb.digit2Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 1);
                 if (kb.hKey.wasPressedThisFrame) UseMedkit();
+                if (kb.vKey.wasPressedThisFrame) Melee();
                 if (kb.gKey.wasPressedThisFrame) Nades.StartThrow(false);
                 if (kb.tKey.wasPressedThisFrame) Nades.StartThrow(true);
                 Motor.Lean = (kb.qKey.isPressed ? -1 : 0) + (kb.eKey.isPressed ? 1 : 0);
