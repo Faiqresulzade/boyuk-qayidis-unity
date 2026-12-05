@@ -82,7 +82,56 @@ namespace BQ.Gameplay
             if (surface != "water") Hole(p, n);
         }
 
-        void Hole(Vector3 p, Vector3 n)
+        /// <summary>A frag grenade / shell going off (the old uT): a dust ball, debris, sparks, a big flash, a scorch mark.</summary>
+        public void Blast(Vector3 p)
+        {
+            foreach (var ps in new[] { dust, chips, sparks, flash }) if (ps != null && !ps.isPlaying) ps.Play();
+            var e = new ParticleSystem.EmitParams { applyShapeToPosition = false };
+            int k = cheap ? 14 : 28;
+            if (dust != null)
+                for (int i = 0; i < k; i++)
+                {
+                    var d = Random.onUnitSphere; d.y = Mathf.Abs(d.y) * .8f + .2f;
+                    e.position = p + d * .3f; e.velocity = d * Random.Range(2f, 6f);
+                    e.startLifetime = Random.Range(1.4f, 2.8f); e.startSize = Random.Range(1.2f, 2.6f);
+                    e.startColor = new Color(.42f, .38f, .32f, .85f); dust.Emit(e, 1);
+                }
+            if (chips != null)
+                for (int i = 0; i < k; i++)
+                {
+                    var d = Random.onUnitSphere; d.y = Mathf.Abs(d.y) + .3f;
+                    e.position = p; e.velocity = d.normalized * Random.Range(4f, 11f);
+                    e.startLifetime = Random.Range(.8f, 1.6f); e.startSize = Random.Range(.05f, .14f);
+                    e.startColor = new Color(.22f, .19f, .15f, 1); chips.Emit(e, 1);
+                }
+            if (sparks != null)
+                for (int i = 0; i < k; i++)
+                {
+                    var d = Random.onUnitSphere; d.y = Mathf.Abs(d.y);
+                    e.position = p; e.velocity = d * Random.Range(6f, 16f);
+                    e.startLifetime = Random.Range(.15f, .45f); e.startSize = Random.Range(.05f, .1f);
+                    e.startColor = new Color(1, .75f, .4f, 1); sparks.Emit(e, 1);
+                }
+            if (flash != null) { e.position = p + Vector3.up * .5f; e.velocity = Vector3.zero; e.startLifetime = .12f; e.startSize = 6f; e.startColor = new Color(1, .7f, .35f, 1); flash.Emit(e, 1); }
+            if (Physics.Raycast(p + Vector3.up * .5f, Vector3.down, out var h, 3f, ~(1 << ViewmodelRig.Layer), QueryTriggerInteraction.Ignore)) Hole(h.point, h.normal, 2.6f);
+        }
+
+        /// <summary>Smoke (a smoke grenade): big slow grey puffs.</summary>
+        public void Smoke(Vector3 p, int count)
+        {
+            if (dust == null) return;
+            if (!dust.isPlaying) dust.Play();
+            var e = new ParticleSystem.EmitParams { applyShapeToPosition = false };
+            for (int i = 0; i < count; i++)
+            {
+                e.position = p + new Vector3(Random.Range(-.6f, .6f), Random.Range(0, .5f), Random.Range(-.6f, .6f));
+                e.velocity = new Vector3(Random.Range(-.8f, .8f), Random.Range(.3f, 1.2f), Random.Range(-.8f, .8f));
+                e.startLifetime = Random.Range(6f, 10f); e.startSize = Random.Range(2.5f, 4.5f);
+                e.startColor = new Color(.72f, .74f, .72f, .8f); dust.Emit(e, 1);
+            }
+        }
+
+        void Hole(Vector3 p, Vector3 n, float size = 0)
         {
             if (holeMat == null || holeMesh == null || holes <= 0) return;
             if (pool == null)
@@ -99,7 +148,7 @@ namespace BQ.Gameplay
             }
             var t = pool[next]; next = (next + 1) % pool.Length;
             t.SetPositionAndRotation(p + n * .004f, Quaternion.LookRotation(-n, Mathf.Abs(n.y) > .9f ? Vector3.forward : Vector3.up) * Quaternion.Euler(0, 0, Random.value * 360f));
-            t.localScale = Vector3.one * (.06f + Random.value * .03f);
+            t.localScale = Vector3.one * (size > 0 ? size : .06f + Random.value * .03f);
             t.gameObject.SetActive(true);
         }
     }

@@ -26,6 +26,10 @@ namespace BQ.Gameplay
 
         public readonly PlayerMotor Motor = new PlayerMotor();
         public readonly Gunner Gun = new Gunner(GunDef.Ak74m(), GunDef.Pistol());
+        public readonly Grenades Nades = new Grenades();
+        public GrenadeFx grenadeFx;
+        /// <summary>The camera shake of blasts (old x.shake), decays.</summary>
+        public float shake;
         public ViewmodelRig viewmodel;
         public ShotFx shotFx;
         public CasingFx casings;
@@ -47,6 +51,8 @@ namespace BQ.Gameplay
             if (viewmodel == null) viewmodel = GetComponentInChildren<ViewmodelRig>(true);
             Gun.Touch = Application.isMobilePlatform;
             Gun.Fired += OnFired;
+            if (grenadeFx == null) { grenadeFx = gameObject.AddComponent<GrenadeFx>(); grenadeFx.fx = shotFx; }
+            Nades.Exploded += OnBlast;
             Spawn(transform.position, transform.eulerAngles.y);
             if (!Application.isMobilePlatform && !useSimulated) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         }
@@ -76,9 +82,35 @@ namespace BQ.Gameplay
             inp.CanFire = Gun.ReloadT <= 0 && (Gun.Am.Mag > 0 || Motor.Holstered);
             Motor.Update(dt, inp, w);
             Gun.Update(dt, Motor, inp.Fire, rnd);
+            Nades.UpdateThrow(dt, Motor);
+            Nades.Update(dt, w);
+            if (grenadeFx != null) grenadeFx.Sync(Nades, (float)dt);
             Motor.UpdateCamera(dt, w, cam != null ? cam.aspect : 16f / 9f, weaponZoom);
             Apply(dt);
+            if (shake > 0.001f && cam != null)
+            {
+                cam.transform.rotation *= Quaternion.Euler((UnityEngine.Random.value - .5f) * shake * 2.5f, (UnityEngine.Random.value - .5f) * shake * 2.5f, 0);
+                shake = Mathf.Max(0, shake - (float)dt * 1.6f);
+            }
             if (viewmodel != null) viewmodel.Tick(Motor, Gun, (float)dt);
+        }
+
+        /// <summary>A grenade went off (old Dr for the player): FX, the shake by distance, the player's damage if near
+        /// (own frag 150, enemy 110, × (1 − d/R)^1.3, × .25 behind cover).</summary>
+        void OnBlast(Grenade g)
+        {
+            var at = MapRuntime.ToUnity(g.X, g.Y, g.Z);
+            if (grenadeFx != null) grenadeFx.Explode(at, g.Smoke);
+            if (g.Smoke) return;
+            double dx = Motor.X - g.X, dy = Motor.Y + 1 - g.Y, dz = Motor.Z - g.Z, d = System.Math.Sqrt(dx * dx + dy * dy + dz * dz);
+            float l = Mathf.Max(0, 1.2f - (float)d / (30 + (float)Grenades.Radius * 2));
+            if (d < 20) shake = Mathf.Max(shake, l);
+            if (d < Grenades.Radius && map.World != null)
+            {
+                double len = d, nx = -dx / len, ny = -dy / len, nz = -dz / len;
+                bool covered = map.World.Bullet(Motor.X, Motor.Y + 1, Motor.Z, nx, ny, nz, System.Math.Max(0, len - .4), out _);
+                Motor.TakeDamage(Grenades.Damage(d, true, g.ByPlayer, covered), null, true);
+            }
         }
 
         void OnFired(Shot s)
@@ -126,6 +158,8 @@ namespace BQ.Gameplay
                 if (kb.rKey.wasPressedThisFrame) Gun.StartReload(Motor);
                 if (kb.digit1Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 0);
                 if (kb.digit2Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 1);
+                if (kb.gKey.wasPressedThisFrame) Nades.StartThrow(false);
+                if (kb.tKey.wasPressedThisFrame) Nades.StartThrow(true);
                 Motor.Lean = (kb.qKey.isPressed ? -1 : 0) + (kb.eKey.isPressed ? 1 : 0);
                 // Space while down: stand up (the jump is used up), as the old main loop
                 if (inp.Jump && (proneToggle || crouchToggle)) { proneToggle = crouchToggle = false; inp.Jump = false; Motor.CanJump = false; }

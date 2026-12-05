@@ -84,16 +84,20 @@ namespace BQ.Tests
             yield return Run("ara", 0.4f, aim, Vector2.zero);
             yield return Run("atəş (uzun seriya)", 1.6f, fire, Vector2.zero);
             yield return Run("daraq dəyişir", 3f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
+            int blasts = 0; pc.Nades.Exploded += _ => blasts++;
+            yield return Run("qumbara atır", 0.1f, idle, Vector2.zero, () => { if (pc.Nades.ThrowT <= 0 && pc.Nades.Frags == 3) pc.Nades.StartThrow(false); });
+            yield return Run("qumbara uçur, partlayır", 3.6f, idle, new Vector2(0, 1));
             yield return Run("geri dönür, yeriyir", 3f, fwd, new Vector2(20, 0));
 
             Debug.Log($"[BQ-PLAY] {map}: {frame} kadr, {travelled:0.0} m yol (başlanğıcdan {System.Math.Sqrt((m.X - startX) * (m.X - startX) + (m.Z - startZ) * (m.Z - startZ)):0.0} m), " +
-                      $"{shots} atəş, ən aşağı ayaq − yer {lowest:0.00} m, yerin altında {minAbove} kadr → {dir}");
+                      $"{shots} atəş, {blasts} partlayış, ən aşağı ayaq − yer {lowest:0.00} m, yerin altında {minAbove} kadr → {dir}");
             Object.Destroy(rt); Object.Destroy(tex);
             Time.captureFramerate = 0;
             Assert.Greater(travelled, 10, "oyunçu yerimədi");
             Assert.Greater(shots, 10, "silah atmadı");
             Assert.AreEqual(0, minAbove, "oyunçu yerin altına düşdü");
             Assert.AreEqual(pc.Gun.Gun.MagSize, pc.Gun.Am.Mag, "daraq dəyişmədi");
+            Assert.AreEqual(1, blasts, "qumbara partlamadı");
         }
     }
 }
