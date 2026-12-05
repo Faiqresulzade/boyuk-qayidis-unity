@@ -37,7 +37,7 @@
 | | |
 |---|---|
 | Faz | Faz 1–2 bitib. **Faz 3 (görünüş) və Faz 4 (oyunçu/silah) paralel gedir** — Faiq: "fazaları ardıcıl, dayanmadan; özün test et, düzəlt, davam et" |
-| Növbəti | Unity run-un kadrlarına bax (`shots` budağı: köhnə \| Unity yan-yana + `*_fire.jpg` zərbə sınağı + `logs/*.txt`), fərqləri düzəlt. Sonra: T4.4 köhnə güllə dünyası (`Ss`) + zərər, T4.3 TPS, T4.7 can/zireh, T3.7 landmark-lar. Qeyd: `ci/unity.trigger`-in son sətri (`run=N`) dəyişəndə Unity CI işə düşür (~40 dəq) |
+| Növbəti | Unity run-un kadrlarına bax (`shots` budağı: köhnə \| Unity yan-yana + `*_fire.jpg` zərbə sınağı + `logs/*.txt`; bot videosu `play_shusha.mp4` — indi **TPS**, ortada FPS hissəsi). Faiqin son istəyi: **TPS əsas, FPS ayarlarda** (bitdi, yoxlanır); FPS qolları üçün Sketchfab "AK-74M Animations (BLENDER)" (LokitoBlu, CC-BY, bizim AK ilə eyni model) Faiqin Chrome-unda yükləndi — zip çata gələndə assets reposuna qoy, FPS-də istifadə et. Sonra: TPS reload/qumbara/bıçaq klipləri (köhnə `mtpa.js`), sürünmə, T4.7, T3.7. Qeyd: `ci/unity.trigger`-in son sətri (`run=N`) dəyişəndə Unity CI işə düşür (~45 dəq) |
 | Unity | 6.3 LTS (`6000.3.30f1`), min API 25, target 36 (Q27). Karantinlə ortaq paket yoxdur (Q28) |
 | Testlər | `logic.yml` (Unity-siz `dotnet test`): 85/85 — missiya dövrü (Şuşa 7 mərhələ), düşmən AI (görmə vaxtı, eşitmə, seriyalar, isabət, qumbaradan qaçış, nav grid A*, örtük), köhnə 77 səs × 2 tezlik, güllə dünyası (400 xətt), qumbara uçuşu (30 atış), zireh, oyunçu hərəkəti (16 ssenari), köhnə toqquşma dünyası, silah (13 ssenari, telefon daxil), çətinlik 612 hal, dəstə 450, rütbələr, təkmilləşdirmələr, 256 radio açarı, 3028 divar, platforma, gündəlik (120 gün), kilidlər (60 profil × 128 missiya), köçürmə + `__rkMig`, divar (6 il həftə açarı, 121 ad), killstreak/hava zərbəsi/dirilmə/reklam/dəvət, iqtisadiyyat (sonsuz əmsal 40 bölgə, yeni mağaza 30 hal), sonsuz bölgələr (30 bölgə × az/en: adlar, plan, 13 230 hündürlük nöqtəsi, missiyalar, texnika versiyaları), silah təkmilləşdirmələri (40 dəst × 25 silah, Zəfər), analitika qaydaları |
 | Assetlər | Poly Haven wave 1 (60, CC0) CI ilə avtomatik (`tools/assets`, `assets.yml`); binarlar git-də deyil. Lisenziyalı (Mixamo personajlar/animasiyalar, Sketchfab ağac/kol/kisə/AK-74M) — private `boyuk-qayidis-assets` (Q31), CI `ASSETS_TOKEN` ilə klonlayır (`Art/Licensed`, binarlar git-ignored) |
@@ -68,3 +68,8 @@
 - 2026-12-03/04 — Faiq "başla" (Q24–Q30). Faz 1: `tools/export` + `data/export` (34 xəritə, 128 missiya + 34 variant, cədvəllər, formullar,
   mətnlər, save açarları, analitika, inf vektorları, istinad kadrları, VO). Faz 2: Unity skeleti (assembly-lər, ProjectSetup, URP 4 səviyyə,
   DataImporter, MapImporter v1, platforma qatı), CI (`logic.yml` işləyir, `unity.yml` secret gözləyir).
+- 2026-12-05 (axşam) — FPS əlləri: əsgər modelinin qolları əvəzinə AK-ya uyğun modelləşdirilmiş əlcək + qol (`tools/viewmodel`, yerli
+  proqram renderi ilə yoxlanır) + köhnə reload (`ViewmodelReload`). **TPS əsas rejim** (`TpsBody`, `GunHold`: sol əl IK, onurğa nişanı,
+  kamera köhnə `__tpCam` kimi; F5 / ekran düyməsi, `PlayerPrefs bq.view.tps`). Düşmənlər: 8 istiqamətli blend tree + real sürətlə
+  oynatma (sürüşmə yox) + `GunHold`. Gilizlər/güllə izləri oyunçunun altında gəzirdi (uşaq obyekt idi) — düzəldi. Terrain lightmap-static
+  idi (Şuşa qayası qara) — düzəldi. Səslər: UI/ürək/od/helikopter/radio CC0 yazılarla.
