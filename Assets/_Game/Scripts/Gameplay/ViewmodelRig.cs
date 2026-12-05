@@ -131,8 +131,8 @@ namespace BQ.Gameplay
             y -= (float)m.LandT * .5f;
             y -= (float)m.ProneT * .03f * (1 - u);
             // the old rifle reload: the gun rolls and lifts, the hand fetches a new magazine
-            float rp = g != null && g.ReloadT > 0 ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
-            reload = ViewmodelReload.At(rp, g != null && g.ReloadEmpty);
+            float rlp = g != null && g.ReloadT > 0 ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
+            reload = ViewmodelReload.At(rlp, g != null && g.ReloadEmpty);
             offPos = new Vector3(x, y, z) + reload.OffPos; offRot = new Vector3(rx, ryy, rzz) + reload.OffRot;
             zoom = g != null ? (float)g.Gun.Zoom : zoom;
         }
