@@ -119,7 +119,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
       (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,
       zərbə effektləri (toz, qırıntı, qığılcım, iz), gilizlər; köhnə güllə dünyası (`ao`: qutular, qaya ellipsoidləri, ağac
-      gövdələri, yer — 400 xətt paritet). Qalır: düşmənə zərər (Faz 5 ilə), deşib keçmə, `pool`, pump, `ap`.
+      gövdələri, yer — 400 xətt paritet). Düşmənə zərər (hit-sferalar, baş ×3.2). Qalır: deşib keçmə, `pool`, pump, `ap`.
 - [ ] T4.5 Attachment-lər və nişangahlar (red-dot, 2×, 3×, PSO, öz optikası, lazer, səsboğucu) — A8
 - [~] T4.6 Qumbara, tüstü, bıçaq, RPG-7, İqla (hədəf kilidi) — A7, B1
       (5.12) Qumbara + tüstü: atış, uçuş (köhnə zE, 30 atış paritet), partlayış zərəri, effektlər. Qalır: bıçaq, RPG-7, İqla.
@@ -131,18 +131,27 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (5.12) v1: köhnə yerlərdə düymələr, üzən stik, sürüşdürüb baxmaq. Qalır: layout redaktoru, giroskop, avtomatik atəş, auto-aim.
 - [ ] T4.11 Upgrade-lər və skin shader — B4, B5
 - [ ] T4.12 Silah modelləri: 30+ silah (ASSETLER.md §2) — pulsuz modellər + Blender (Vaşaq, İstiqlal, UP-7.62, Zəfər)
-- [ ] T4.13 Silah səsləri: yeni real səslər + məsafə qatları + mühit əks-sədası — B6
+- [~] T4.13 Silah səsləri: yeni real səslər + məsafə qatları + mühit əks-sədası — B6
+      (5.12) Köhnə oyunun səs sintezi tam portu (`SoundSynth`: 77 səs, köhnə worker-lə 2 tezlikdə paritet) + köhnə oynatma qaydaları
+      (`SoundBank`: məsafə/pan/boşluq/limit/səs gecikməsi, yaxın-orta-uzaq atış, tail, tinnitus) — oyunun bütün səsləri var.
+      Qalır (Q20): atış/partlayış/texnika üçün real CC0 yazılar adla əvəz ediləcək, 3D məkan, mühit səsləri (külək/yağış loop-ları).
 - [ ] T4.14 Paritet testləri: zərər/rate/reload köhnə ilə eyni (EditMode)
 
 ## Faz 5 — AI və dəstə
-- [ ] T5.1 Persepsiya (görmə/səs/gecə), FSM, örtük nöqtələri, NavMesh — D1
+- [~] T5.1 Persepsiya (görmə/səs/gecə), FSM, örtük nöqtələri, NavMesh — D1
+      (5.12) `EnemyBrain` (Unity-siz, köhnə `Pl` sətir-sətir): görmə (FOV, məsafə, duruş, duman, çətinlik), eşitmə (atəş/partlayış/addım/
+      zərbə), idle/patrul/araşdırma/qaçış/döyüş, örtük (köhnə 2268 nöqtə, `findCover` balı), hide/peek/return/overwatch/push/search/
+      flank, atəş tokeni, seriyalar, daraq, M2 isabət; `Squad` (intel, rollar, morale); köhnə nav grid (`walk.u8` + A*), unstick.
+      `EnemyDirector` + `Soldier`: xəritədə, pozalar, trasserlər, oyunçuya zərər. 8 test. Qalır: pəncərə garnizonu, yaralını çəkmə,
+      düşmən qumbarası, gecə görmə, animasiya hit-sferaları.
 - [ ] T5.2 Rollar: avtomatçı, pulemyotçu, snayper, RPG, pəncərə garnizonu — D2
 - [ ] T5.3 Çətinlik və yüngülləşdirmələr (`yg`, `__nbD`, `__lvE`, `__sqF`, `__more`) — D3, C2 (paritet testi ilə)
 - [ ] T5.4 Dəstə: ölçü 2–10 (reklamla 6/8/10), formasiya, əmrlər, yaralı + Qaldır, forma — C1, C3–C5
 - [ ] T5.5 Dost personajlar: konvoy mühafizəsi, girovlar, yaralılar — C6
 - [ ] T5.6 Düşmən artilleriyası/minomyotu — D5
 - [ ] T5.7 AI LOD + animasiya LOD (100 düşmən üçün) — battleground hazırlığı
-- [ ] T5.8 Düşmən modelləri (real pulsuz model, rollara görə silah) — D6
+- [~] T5.8 Düşmən modelləri (real pulsuz model, rollara görə silah) — D6
+      (5.12) Zirehli düşmən modeli missiya nöqtələrində, AK əlində, Mixamo pozaları (nişan/yerimə/qaçış/çömbəlmə/ölüm). Qalır: rollara görə silah/geyim.
 
 ## Faz 6 — Missiya sistemi və HUD
 - [ ] T6.1 `MissionRunner`, mərhələ ardıcıllığı, checkpoint, qələbə/uğursuzluq — E1–E3
