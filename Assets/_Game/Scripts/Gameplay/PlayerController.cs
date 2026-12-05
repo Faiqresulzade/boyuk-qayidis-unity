@@ -34,10 +34,14 @@ namespace BQ.Gameplay
         [Header("View (T4.2): third person by default, first person in the settings (F5 switches)")]
         public TpsBody body;
         public bool thirdPerson = true;
-        [Tooltip("Third-person camera: shoulder offset (right), height over the eye, distance behind; aiming: closer")]
-        public Vector3 tpsOffset = new Vector3(.48f, .12f, 2.1f), tpsAimOffset = new Vector3(.58f, .06f, 1.05f);
         public const string ViewPref = "bq.view.tps";
-        float shoulder = 1, tpsDist = -1;
+        /// <summary>The old __TP.k: 1 = over the shoulder, 0 = the eye; aiming down the sights goes to the first-person
+        /// sight (k falls with the ADS blend) and back.</summary>
+        public float TpsK { get; private set; }
+        /// <summary>The body is the view (old __TP.on: k > .35): the shots bend to the crosshair, the cases fly from it.</summary>
+        public bool TpsOn { get; private set; }
+        float shoulder = 1, side = float.NaN, deadT;
+        bool shownTps;
         public ShotFx shotFx;
         public CasingFx casings;
         public TouchControls touch;
@@ -76,9 +80,16 @@ namespace BQ.Gameplay
         {
             thirdPerson = tps && body != null;
             Motor.Tps = thirdPerson;
-            if (viewmodel != null) viewmodel.SetVisible(!thirdPerson);
-            if (body != null) body.Show(thirdPerson);
-            tpsDist = -1;
+            side = float.NaN;
+            ShowTps(thirdPerson && TpsK > .35f, true);
+        }
+
+        void ShowTps(bool on, bool force = false)
+        {
+            if (on == shownTps && !force) return;
+            shownTps = on; TpsOn = on;
+            if (viewmodel != null) viewmodel.SetVisible(!on);
+            if (body != null) body.Show(on);
         }
 
         /// <summary>The view switch on screen (phones, or with the cursor free); keyboard: F5.</summary>
@@ -134,7 +145,7 @@ namespace BQ.Gameplay
                 cam.transform.rotation *= Quaternion.Euler((UnityEngine.Random.value - .5f) * shake * 2.5f, (UnityEngine.Random.value - .5f) * shake * 2.5f, 0);
                 shake = Mathf.Max(0, shake - (float)dt * 1.6f);
             }
-            if (viewmodel != null && !thirdPerson) viewmodel.Tick(Motor, Gun, (float)dt);
+            if (viewmodel != null) viewmodel.Tick(Motor, Gun, (float)dt);
             if (body != null) body.Sync(Motor, Gun, (float)dt);
             if (sound != null)
             {
@@ -258,7 +269,7 @@ namespace BQ.Gameplay
 
         void OnFired(Shot s)
         {
-            if (thirdPerson && cam != null && map != null && map.World != null) Converge(ref s);
+            if (TpsOn && cam != null && map != null && map.World != null) Converge(ref s);
             Vector3 from = MapRuntime.ToUnity(s.Ox, s.Oy, s.Oz), dir = new Vector3((float)s.Dx, (float)s.Dy, (float)-s.Dz);
             // the old bullet world (ao: boxes, rocks, trunks, terrain, 300 m) — where the old bullet stopped, this one stops
             if (map != null && map.World != null)
@@ -297,7 +308,7 @@ namespace BQ.Gameplay
             {
                 if (viewmodel != null) viewmodel.Shot(s.Gun.Id, s.Gun.Suppressed);
                 var vel = new Vector3((float)Motor.Vx, 0, (float)-Motor.Vz);
-                if (thirdPerson && body != null && body.eject != null)
+                if (TpsOn && body != null && body.eject != null)
                 {
                     if (casings != null) casings.EjectAt(body.eject.position, body.gun.right, body.gun.forward, vel, s.Gun.Id == "pistol" ? .5f : 1f);
                     if (shotFx != null && body.muzzle != null) shotFx.Muzzle(body.muzzle.position, body.muzzle.forward, s.Gun.Suppressed);
@@ -322,7 +333,8 @@ namespace BQ.Gameplay
             }
             var target = ct.position + f * t;
             var from = MapRuntime.ToUnity(s.Ox, s.Oy, s.Oz);
-            var want = target - from; if (want.sqrMagnitude < .25f) return;   // nearer than half a metre: as it was
+            // old: bent only when the point is ahead of the head (not between the head and the camera) and over 1.2 m off
+            var want = target - from; float L = want.magnitude; if (L < 1.2f || Vector3.Dot(want, f) <= .5f * L) return;
             var q = Quaternion.FromToRotation(f, want.normalized);
             var d = q * new Vector3((float)s.Dx, (float)s.Dy, (float)-s.Dz);
             s.Dx = d.x; s.Dy = d.y; s.Dz = -d.z;
@@ -401,25 +413,47 @@ namespace BQ.Gameplay
             if (dt <= 0) { Motor.UpdateCamera(0, map.World, cam.aspect, weaponZoom); }
             var eye = MapRuntime.ToUnity(Motor.CamX, Motor.CamY, Motor.CamZ);
             var look = Quaternion.Euler((float)(-Motor.Pitch * Mathf.Rad2Deg), (float)(-Motor.Yaw * Mathf.Rad2Deg), 0);
-            if (thirdPerson)
+            // the old __tpCam: k from the ADS blend; the camera over the right shoulder (3 m back, .8 m right, .1 m up;
+            // crouching / prone 2.6 m and .06 m), a wall at the right shoulder → the left one, pulled in front of walls,
+            // never under the ground; aiming goes to the first-person sight
+            float k = thirdPerson ? Mathf.Clamp01(1 - ((float)Motor.AdsT - .15f) / .5f) : 0; k = k * k * (3 - 2 * k);
+            TpsK = k;
+            ShowTps(thirdPerson && (k > .35f || Motor.Dead));
+            if (thirdPerson && Motor.Dead)
             {
-                // over the shoulder: the pivot at the head (no bob), the camera right / up / back of it, nearer when aiming;
-                // pulled in front of whatever the old bullet world has between (walls, rocks, terrain)
-                var pivot = MapRuntime.ToUnity(Motor.HeadX, Motor.HeadY, Motor.HeadZ);
-                var o = Vector3.Lerp(tpsOffset, tpsAimOffset, (float)Motor.AdsT);
-                var want = pivot + look * new Vector3(o.x * shoulder, o.y, 0);
-                float dist = o.z;
+                // dead: behind the falling body, rising
+                deadT += (float)dt; float u = Mathf.Min(1, deadT / 2);
+                var feet = MapRuntime.ToUnity(Motor.X, Motor.Y, Motor.Z);
+                var fwd = look * Vector3.forward; fwd.y = 0; fwd = fwd.sqrMagnitude > 1e-4f ? fwd.normalized : Vector3.forward;
+                var at = feet - fwd * 3.2f + Vector3.up * (2.2f + u * 1.5f);
+                ct.position = Vector3.Lerp(ct.position, at, .05f);
+                ct.rotation = Quaternion.LookRotation(feet + Vector3.up * .6f - ct.position);
+                cam.fieldOfView = (float)Motor.Fov;
+                return;
+            }
+            deadT = 0;
+            if (thirdPerson && k > .001f)
+            {
+                var w = map.World;
+                bool low = Motor.CrouchT > .5 || Motor.ProneT > .5;
+                float dist = (low ? 2.6f : 3f) * k, sideO = .8f * k, upO = (low ? .06f : .1f) * k;
+                var head = MapRuntime.ToUnity(Motor.HeadX, Motor.HeadY, Motor.HeadZ);
+                var p = head + Vector3.up * upO;
+                var right = look * Vector3.right; right.y = 0; right = right.sqrMagnitude > 1e-4f ? right.normalized * shoulder : Vector3.right;
+                MapRuntime.ToOld(p, out double px, out double py, out double pz);
+                float Free(Vector3 dv) => w.Bullet(px, py, pz, dv.x, 0, -dv.z, sideO + .25f, out var hh) ? Mathf.Max(0, (float)hh.T - .25f) : sideO;
+                float rr = Free(right), wantSide = rr;
+                if (rr < sideO * .55f) { float ll = Free(-right); if (ll > rr) wantSide = -ll; }
+                side = float.IsNaN(side) ? wantSide : Mathf.Lerp(side, wantSide, Mathf.Min(1, (float)dt * 6));
+                float sd = wantSide >= 0 ? Mathf.Min(side, rr) : Mathf.Max(side, wantSide);
+                p += right * sd;
                 var back = look * Vector3.back;
-                // the shoulder point itself must be free (a wall at the right shoulder: the camera comes in to the head)
-                MapRuntime.ToOld(pivot, out double px, out double py, out double pz);
-                var side = want - pivot; float sl = side.magnitude;
-                if (sl > .01f && map.World.Bullet(px, py, pz, side.x / sl, side.y / sl, -side.z / sl, sl + .2f, out var sh))
-                    want = pivot + side / sl * Mathf.Max(0, (float)sh.T - .2f);
-                MapRuntime.ToOld(want, out double wx, out double wy, out double wz);
-                if (map.World.Bullet(wx, wy, wz, back.x, back.y, -back.z, dist + .25f, out var bh)) dist = Mathf.Max(.25f, (float)bh.T - .25f);
-                // in quickly, out slowly (no popping behind each post)
-                tpsDist = tpsDist < 0 || dist < tpsDist ? dist : Mathf.MoveTowards(tpsDist, dist, (float)dt * 3f);
-                ct.SetPositionAndRotation(want + back * tpsDist, look * Quaternion.Euler(0, 0, (float)(Motor.CamRoll * Mathf.Rad2Deg) * .5f));
+                MapRuntime.ToOld(p, out px, out py, out pz);
+                float d = w.Bullet(px, py, pz, back.x, back.y, -back.z, dist + .3f, out var bh) ? Mathf.Max(.15f, (float)bh.T - .3f) : dist;
+                p += back * d;
+                MapRuntime.ToOld(p, out px, out _, out pz);
+                float gy = (float)w.Ground(px, pz) + .25f; if (p.y < gy) p.y = gy;
+                ct.SetPositionAndRotation(p, look);
                 cam.fieldOfView = (float)Motor.Fov;
                 return;
             }
