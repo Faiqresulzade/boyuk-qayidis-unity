@@ -352,6 +352,10 @@ namespace BQ.EditorTools
             go.transform.position = new Vector3((float)x0, hmin, (float)-(z0 + d - 1));
             var t = go.GetComponent<Terrain>();
             t.materialTemplate = M("terrain");
+            // the terrain is created fully static (lightmap static): with nothing baked its indirect light came from an empty
+            // lightmap — slopes facing away from the moon (the Shusha cliff) were black. Ambient from the probe instead.
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            t.lightmapIndex = -1;
             grassW = GroundPainter.Paint(td, src, h);   // T3.3: the old ground colours → grass / dirt / road / rock layers
             return t;
         }
@@ -686,7 +690,7 @@ namespace BQ.EditorTools
             g.transform.position = centre;
             g.transform.localScale = size;
             g.GetComponent<MeshRenderer>().sharedMaterial = m;
-            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ContributeGI);
+            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);   // no ContributeGI: nothing is baked, a lightmap-static surface lost the ambient
             return g;
         }
 
