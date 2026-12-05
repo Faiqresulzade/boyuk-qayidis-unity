@@ -1,0 +1,39 @@
+# game sound | path in the packs | options        (all sources CC0 — see packs.txt; the AK-47 is a real AK-47 recording)
+rifle      | firearms/**/AK-47/C_36P.wav | slice=4 len=0.9
+rifleIn    | firearms/**/AK-47/C_36P.wav | slice=2 skip=4 len=0.5 lp=6000
+rifleNear  | firearms/**/AK-47/C_29P.wav | slice=3 len=1.3
+rifleMid   | firearms/**/AK-47/C_31P.wav | slice=3 len=1.8 lp=4000
+rifleFar   | firearms/**/AK-47/C_34P.wav | slice=3 len=2.4 lp=1600
+mg         | firearms/**/AK-47/C_28P.wav | slice=3 len=1.2 rate=0.9
+mgMid      | firearms/**/AK-47/C_28P.wav | slice=2 skip=3 len=1.8 rate=0.9 lp=3500
+sniper     | firearms/**/Mosin Nagant/M_26P.wav | slice=2 len=2.5
+pistol     | firearms/**/Walther PPQ/X_31P.wav | slice=3 len=0.8
+rifleSup   | firearms/**/AK-47/C_31P.wav | slice=3 skip=3 len=0.35 lp=1800 gain=-8
+explosion  | combat150/**/low_frequency_explosion_000*.wav |
+explosion  | combat150/**/explosion_crunch_003*.wav |
+explosionFar | combat150/**/low_frequency_explosion_001*.wav | lp=700
+artillery  | combat150/**/low_frequency_explosion_000*.wav | lp=500 rate=0.85
+cannon     | combat150/**/explosion_crunch_004*.wav | rate=0.8
+debris     | combat150/**/Break_0*.wav | n=2
+impactDirt | kenney_impact/**/impact_soft_heavy_00[0-2].ogg |
+impactStone | kenney_impact/**/impact_mining_00[0-2].ogg | len=0.4
+impactMetal | kenney_impact/**/impact_metal_light_00[0-2].ogg |
+impactWood | kenney_impact/**/impact_wood_heavy_00[0-1].ogg |
+impactFlesh | kenney_impact/**/impact_punch_medium_00[0-2].ogg |
+stepDirt   | kenney_impact/**/footstep_snow_00[0-3].ogg | lp=3000
+stepGrass  | kenney_impact/**/footstep_grass_00[0-3].ogg |
+stepWood   | kenney_impact/**/footstep_wood_00[0-3].ogg |
+stepStone  | kenney_impact/**/footstep_concrete_00[0-2].ogg |
+stepGravel | kenney_impact/**/footstep_snow_00[0-3].ogg |
+stepMetal  | kenney_impact/**/impact_plate_light_00[0-2].ogg |
+casingHard | kenney_impact/**/impact_metal_light_00[0-2].ogg | rate=1.9
+casingDirt | kenney_impact/**/impact_tin_medium_00[0-2].ogg | rate=1.4 lp=4000
+casingWood | kenney_impact/**/impact_metal_light_00[0-1].ogg | rate=1.6 lp=3000
+bounce     | kenney_impact/**/impact_metal_heavy_00[0-1].ogg |
+magOut     | reload/assaultriflereload1.wav | slice=3 len=0.4 as=magOut,magIn,bolt
+click      | kenney_impact/**/impact_metal_medium_001.ogg | rate=1.6
+equip      | reload2/gunreload1.wav | len=0.5
+hurt       | kenney_impact/**/impact_punch_heavy_00[0-2].ogg |
+rain       | rain/**/3.ogg | loop=1
+wind       | windbg/*.wav | len=40 loop=1
+leaves     | wind/**/Wind.ogg | loop=1
