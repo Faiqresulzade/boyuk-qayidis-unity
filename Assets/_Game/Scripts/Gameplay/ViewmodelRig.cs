@@ -23,6 +23,10 @@ namespace BQ.Gameplay
         public Transform gun, muzzle, sight;
         [Tooltip("The modelled gloves and sleeves fitted round the gun (a child of it): the soldier's arms are hidden then")]
         public Transform hands;
+        [Tooltip("The left glove + sleeve (a child of the gun): moved by the reload")] public Transform handL;
+        [Tooltip("The magazine of the gun model: rocked out and in by the reload")] public Transform mag;
+        Vector3 magHomePos; Quaternion magHomeRot; bool magHome;
+        ViewmodelReload.State reload;
         [Range(0, 1)] public float ads;
         [Tooltip("The weapon's zoom (75 = none): the view-model FOV goes 56 → 56·(zoom/75)^.25 when aiming, as the old game")]
         public float zoom = 52;
@@ -126,7 +130,10 @@ namespace BQ.Gameplay
             y -= holsterT * .42f; rx -= holsterT * .9f; ryy += holsterT * .6f;
             y -= (float)m.LandT * .5f;
             y -= (float)m.ProneT * .03f * (1 - u);
-            offPos = new Vector3(x, y, z); offRot = new Vector3(rx, ryy, rzz);
+            // the old rifle reload: the gun rolls and lifts, the hand fetches a new magazine
+            float rp = g != null && g.ReloadT > 0 ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
+            reload = ViewmodelReload.At(rp, g != null && g.ReloadEmpty);
+            offPos = new Vector3(x, y, z) + reload.OffPos; offRot = new Vector3(rx, ryy, rzz) + reload.OffRot;
             zoom = g != null ? (float)g.Gun.Zoom : zoom;
         }
 
@@ -223,6 +230,20 @@ namespace BQ.Gameplay
             lHand.rotation = handRot;
         }
 
+        void ApplyReload()
+        {
+            if (handL != null) handL.SetLocalPositionAndRotation(reload.Hand.T, reload.Hand.R);
+            if (mag == null) return;
+            if (!magHome)
+            {
+                magHomePos = gun.InverseTransformPoint(mag.position); magHomeRot = Quaternion.Inverse(gun.rotation) * mag.rotation; magHome = true;
+            }
+            var m = reload.Mag;
+            mag.SetPositionAndRotation(gun.TransformPoint(m.R * magHomePos + m.T), gun.rotation * (m.R * magHomeRot));
+            foreach (var r in magRenderers ??= mag.GetComponentsInChildren<Renderer>(true)) r.enabled = reload.MagVisible;
+        }
+        Renderer[] magRenderers;
+
         /// <summary>Moves the arms so the gun in the right hand sits on the old pose in front of the world camera.</summary>
         public void Align()
         {
@@ -247,6 +268,7 @@ namespace BQ.Gameplay
             // when the rig was built); the elbow is folded down and out with a two-bone IK so the forearm comes up from the
             // lower left of the screen (the clip's elbow sat level with the gun: a long sleeve across the view)
             if (hands == null) LeftElbowDown(cam);
+            ApplyReload();
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);

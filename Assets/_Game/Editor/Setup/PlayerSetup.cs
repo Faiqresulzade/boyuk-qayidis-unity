@@ -165,6 +165,13 @@ namespace BQ.EditorTools
             foreach (var t in body.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
             var rig = body.AddComponent<ViewmodelRig>();
             rig.hands = hands;
+            if (hands != null)
+            {
+                rig.handL = hands.Find("HandL");
+                var magR = gun.GetComponentsInChildren<Renderer>(true).FirstOrDefault(x => x.name.StartsWith("Magazine", System.StringComparison.OrdinalIgnoreCase));
+                rig.mag = magR != null ? magR.transform : null;
+                Debug.Log($"[BQ] reload: sol əl {(rig.handL != null)}, daraq {(rig.mag != null ? rig.mag.name : "yoxdur")}");
+            }
             rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle; rig.sight = gun.transform.Find("Sight");
             rig.Align();
             note = (hands != null ? $"görünüş modeli: modelləşdirilmiş əllər ({htris} üçbucaq)" : $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq)") + $" + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
@@ -172,7 +179,8 @@ namespace BQ.EditorTools
             return rig;
         }
 
-        [System.Serializable] class HandsJson { public float[] v, n, uv; public int[] glove, sleeve; }
+        [System.Serializable] class HandJson { public float[] v, n, uv; public int[] glove, sleeve; }
+        [System.Serializable] class HandsJson { public HandJson left, right; }
 
         /// <summary>The gloves and sleeves of data/export/viewmodel/&lt;gun&gt;_hands.json (gun space: the grip at the origin,
         /// the muzzle toward +z) as a child of the gun: submesh 0 glove, 1 sleeve (the soldier's camo atlas).</summary>
@@ -182,22 +190,29 @@ namespace BQ.EditorTools
             string id = gun.name.Replace("Weapon_", "");
             string file = $"{DataImporter.ExportDir}/viewmodel/{id}_hands.json";
             if (!File.Exists(file)) { Debug.LogWarning("[BQ] əl modeli yoxdur: " + file); return null; }
-            var j = JsonUtility.FromJson<HandsJson>(File.ReadAllText(file));
-            int vc = j.v.Length / 3;
-            var V = new Vector3[vc]; var N = new Vector3[vc]; var UV = new Vector2[vc]; var C = new Color32[vc];
-            for (int i = 0; i < vc; i++)
+            var all = JsonUtility.FromJson<HandsJson>(File.ReadAllText(file));
+            if (all == null || all.left == null || all.right == null) { Debug.LogWarning("[BQ] əl modeli oxunmadı: " + file); return null; }
+            int count = 0;
+            Mesh Build(HandJson j, string side)
             {
-                V[i] = new Vector3(j.v[3 * i], j.v[3 * i + 1], j.v[3 * i + 2]); N[i] = new Vector3(j.n[3 * i], j.n[3 * i + 1], j.n[3 * i + 2]);
-                UV[i] = new Vector2(j.uv[2 * i], j.uv[2 * i + 1]); C[i] = new Color32(255, 255, 255, 255);
+                int vc = j.v.Length / 3;
+                var V = new Vector3[vc]; var N = new Vector3[vc]; var UV = new Vector2[vc]; var C = new Color32[vc];
+                for (int i = 0; i < vc; i++)
+                {
+                    V[i] = new Vector3(j.v[3 * i], j.v[3 * i + 1], j.v[3 * i + 2]); N[i] = new Vector3(j.n[3 * i], j.n[3 * i + 1], j.n[3 * i + 2]);
+                    UV[i] = new Vector2(j.uv[2 * i], j.uv[2 * i + 1]); C[i] = new Color32(255, 255, 255, 255);
+                }
+                var mesh = new Mesh { name = $"VM_hand{side}_{id}" };
+                mesh.indexFormat = vc > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+                mesh.vertices = V; mesh.normals = N; mesh.uv = UV; mesh.colors32 = C;
+                mesh.subMeshCount = 2; mesh.SetTriangles(j.glove, 0); mesh.SetTriangles(j.sleeve, 1);
+                mesh.RecalculateTangents(); mesh.RecalculateBounds();
+                count += (j.glove.Length + j.sleeve.Length) / 3;
+                string path = $"{VmDir}/VM_hand{side}_{id}.asset";
+                AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(mesh, path);
+                return mesh;
             }
-            var mesh = new Mesh { name = "VM_hands_" + id };
-            mesh.indexFormat = vc > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
-            mesh.vertices = V; mesh.normals = N; mesh.uv = UV; mesh.colors32 = C;
-            mesh.subMeshCount = 2; mesh.SetTriangles(j.glove, 0); mesh.SetTriangles(j.sleeve, 1);
-            mesh.RecalculateTangents(); mesh.RecalculateBounds();
-            tris = (j.glove.Length + j.sleeve.Length) / 3;
-            string path = $"{VmDir}/VM_hands_{id}.asset";
-            AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(mesh, path);
+            var meshL = Build(all.left, "L"); var meshR = Build(all.right, "R"); tris = count;
 
             // the glove: plain dark tan leather; the sleeve: the soldier's camo atlas (the one without the face)
             var sh = Shader.Find("BQ/Viewmodel");
@@ -233,13 +248,18 @@ namespace BQ.EditorTools
             else camo = VmMat(camo, mats);
             Debug.Log($"[BQ] əllər: {tris} üçbucaq, qol materialı {(camo != null ? camo.name : "yoxdur → əlcək")}");
 
-            var go = new GameObject("Hands", typeof(MeshFilter), typeof(MeshRenderer));
+            var go = new GameObject("Hands");
             go.transform.SetParent(gun, false);
-            go.GetComponent<MeshFilter>().sharedMesh = mesh;
-            var mr = go.GetComponent<MeshRenderer>();
-            mr.sharedMaterials = new[] { glove, camo ?? glove };
-            mr.shadowCastingMode = ShadowCastingMode.Off; mr.receiveShadows = false;
-            mr.lightProbeUsage = LightProbeUsage.Off; mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            foreach (var (name, mesh) in new[] { ("HandL", meshL), ("HandR", meshR) })
+            {
+                var h = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+                h.transform.SetParent(go.transform, false);
+                h.GetComponent<MeshFilter>().sharedMesh = mesh;
+                var mr = h.GetComponent<MeshRenderer>();
+                mr.sharedMaterials = new[] { glove, camo ?? glove };
+                mr.shadowCastingMode = ShadowCastingMode.Off; mr.receiveShadows = false;
+                mr.lightProbeUsage = LightProbeUsage.Off; mr.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
             return go.transform;
         }
 

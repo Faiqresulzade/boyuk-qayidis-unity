@@ -169,12 +169,17 @@ def right_hand(m):
     tube(m, [W + (E - W) * .06, W + (E - W) * .12, W + (E - W) * .55, E], [.04, .042, .046, .052], SLEEVE, seg=16,
          caps=(True, False), uvbox=CAMO)
 
-def build():
-    m = M(); left_hand(m); right_hand(m); fix_winding(m); return m
+def build(part=None):
+    m = M()
+    if part in (None, 'left'): left_hand(m)
+    if part in (None, 'right'): right_hand(m)
+    fix_winding(m); return m
+
+def dump(m):
+    return {"v": np.round(np.array(m.v), 5).ravel().tolist(), "n": np.round(np.array(m.n), 4).ravel().tolist(),
+            "uv": np.round(np.array(m.uv), 4).ravel().tolist(), "glove": np.array(m.t[0]).ravel().tolist(), "sleeve": np.array(m.t[1]).ravel().tolist()}
 
 if __name__ == '__main__':
-    m = build()
-    out = {"v": np.round(np.array(m.v), 5).ravel().tolist(), "n": np.round(np.array(m.n), 4).ravel().tolist(),
-           "uv": np.round(np.array(m.uv), 4).ravel().tolist(), "glove": np.array(m.t[0]).ravel().tolist(), "sleeve": np.array(m.t[1]).ravel().tolist()}
+    out = {"left": dump(build('left')), "right": dump(build('right'))}
     json.dump(out, open(sys.argv[1] if len(sys.argv) > 1 else 'hands.json', 'w'), separators=(',', ':'))
-    print(len(m.v), 'verts', len(m.t[0]) + len(m.t[1]), 'tris')
+    print(sum(len(v['v']) // 3 for v in out.values()), 'verts')
