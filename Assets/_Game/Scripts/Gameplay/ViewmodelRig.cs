@@ -149,6 +149,22 @@ namespace BQ.Gameplay
 
         void OnDestroy() { poser?.Dispose(); }
 
+        Transform lIdx, lLit;
+        void OrientLeftHand()
+        {
+            if (lIdx == null) { lIdx = body.GetBoneTransform(HumanBodyBones.LeftIndexProximal); lLit = body.GetBoneTransform(HumanBodyBones.LeftLittleProximal); }
+            if (lMid == null || lIdx == null || lLit == null) return;
+            var h = lHand.position;
+            var f = (lMid.position - h).normalized;
+            var palmN = Vector3.Cross(lIdx.position - h, lLit.position - h).normalized;     // out of the left palm
+            palmN = Vector3.ProjectOnPlane(palmN, f).normalized;
+            if (palmN.sqrMagnitude < .5f) return;
+            var f2 = (gun.right * .8f + gun.up * .45f).normalized;
+            var p2 = Vector3.ProjectOnPlane(gun.up * .85f - gun.right * .35f, f2).normalized;
+            var r = Quaternion.LookRotation(f2, p2) * Quaternion.Inverse(Quaternion.LookRotation(f, palmN));
+            lHand.rotation = r * lHand.rotation;
+        }
+
         Transform lUp, lLow, lHand, lMid, fore;
         /// <summary>The left hand onto the handguard (the Fore mark): the forearm placed from the lower left as the old
         /// sleeve came in. The clip only holds the gun in the right hand.</summary>
@@ -161,15 +177,20 @@ namespace BQ.Gameplay
                 fore = gun.Find("Fore");
             }
             if (lUp == null || lLow == null || lHand == null || fore == null) return;
-            var palm = lMid != null ? Vector3.Lerp(lHand.position, lMid.position, .55f) : lHand.position;
-            var target = fore.position - (palm - lHand.position) - cam.up * .03f;
-            // the forearm comes in from the lower left as the old sleeve did: the elbow is put on the line from a point
-            // below-left of the eye to the hand, one forearm length from the hand (the upper arm is not drawn)
-            float lb = (lHand.position - lLow.position).magnitude;
+            // the support hand under the handguard: palm up against it, fingers round its right side; then the forearm
+            // brought onto it from the lower left (twice: turning the hand moves the palm)
             var from = cam.TransformPoint(new Vector3(-.12f, -.42f, .16f));
-            var dir = (target - from).normalized;
-            lLow.position = target - dir * lb;
-            lLow.rotation = Quaternion.FromToRotation(lHand.position - lLow.position, target - lLow.position) * lLow.rotation;
+            for (int it = 0; it < 2; it++)
+            {
+                OrientLeftHand();
+                var palm = lMid != null ? Vector3.Lerp(lHand.position, lMid.position, .55f) : lHand.position;
+                var target = fore.position - (palm - lHand.position) - gun.up * .025f;
+                float lb = (lHand.position - lLow.position).magnitude;
+                var dir = (target - from).normalized;
+                lLow.position = target - dir * lb;
+                lLow.rotation = Quaternion.FromToRotation(lHand.position - lLow.position, target - lLow.position) * lLow.rotation;
+            }
+            OrientLeftHand();
         }
 
         /// <summary>Moves the arms so the gun in the right hand sits on the old pose in front of the world camera.</summary>
