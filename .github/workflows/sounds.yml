@@ -22,7 +22,11 @@ jobs:
             [ -z "$name" ] && continue; case "$name" in \#*) continue;; esac
             echo "== $name $url"
             if [[ "$url" == git:* ]]; then git clone -q --depth 1 "${url#git:}" "$name" || echo "FAILED $name";
-            else curl -sSLf -A "Mozilla/5.0" -o "$name.pkg" "$url" && mkdir -p "$name" && (7z x -y -o"$name" "$name.pkg" >/dev/null || echo "UNPACK FAILED $name"); rm -f "$name.pkg"; fi
+            else
+              ext="${url##*.}"; mkdir -p "$name"
+              if [[ "$ext" == wav || "$ext" == ogg || "$ext" == flac || "$ext" == mp3 ]]; then curl -sSLf -A "Mozilla/5.0" -o "$name/$(basename "${url//%20/_}")" "$url" || echo "FAILED $name";
+              else curl -sSLf -A "Mozilla/5.0" -o "$name.pkg" "$url" && (7z x -y -o"$name" "$name.pkg" >/dev/null || echo "UNPACK FAILED $name"); rm -f "$name.pkg"; fi
+            fi
           done < ../tools/sounds/packs.txt
           du -sh * || true
       - name: List and preview
