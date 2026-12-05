@@ -471,7 +471,7 @@ namespace BQ.EditorTools
                 GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
                 return colGo[mat] = go;
             }
-            int nCol = 0, nRocks = 0;
+            int nCol = 0, nRocks = 0; string rockKey = null; Material rockMat = null;
             var staging = new List<(JObject, string)>();
             for (int i = 0; i < boxes.Count; i++)
             {
@@ -506,7 +506,15 @@ namespace BQ.EditorTools
                     var h = Hash((float)ray["x"], (float)ray["z"]);
                     var pf = rocks[(int)(h % (uint)rocks.Count)];
                     var want = new Vector3((float)ray["rx"] / .92f, (float)ray["ry"] / .85f, (float)ray["rz"] / .92f) * 2f;
-                    if (Place(pf, modelsGo.transform, U((double)ray["x"], (double)ray["y"], (double)ray["z"]), h % 360, new Vector3(want.x, want.y, want.z), uniform: false, centreY: true) != null) nRocks++;
+                    var rg = Place(pf, modelsGo.transform, U((double)ray["x"], (double)ray["y"], (double)ray["z"]), h % 360, new Vector3(want.x, want.y, want.z), uniform: false, centreY: true);
+                    if (rg != null)
+                    {
+                        nRocks++;
+                        // the old rocks were grey (#857d72 ± a little): the scanned rocks' own (reddish) albedo gives way to
+                        // grey rock tinted to that colour
+                        if (rockKey == null) rockKey = Resolve(new Spec { Tex = "gray_rocks", Col = Hex("#857d72"), Tile = 1f, TintK = 1f }, out rockMat, out _);
+                        if (rockMat != null) foreach (var r in rg.GetComponentsInChildren<Renderer>()) r.sharedMaterials = r.sharedMaterials.Select(_ => rockMat).ToArray();
+                    }
                 }
                 else if (kind == "crate" && crate != null)
                 {
