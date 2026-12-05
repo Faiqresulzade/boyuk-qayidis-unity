@@ -118,13 +118,17 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [ ] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
 - [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
       (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,
-      zərbə effektləri (toz, qırıntı, qığılcım, iz). Qalır: köhnə güllə dünyası (`Ss`), deşib keçmə, zərər, `pool`, pump, `ap`.
+      zərbə effektləri (toz, qırıntı, qığılcım, iz), gilizlər; köhnə güllə dünyası (`ao`: qutular, qaya ellipsoidləri, ağac
+      gövdələri, yer — 400 xətt paritet). Qalır: düşmənə zərər (Faz 5 ilə), deşib keçmə, `pool`, pump, `ap`.
 - [ ] T4.5 Attachment-lər və nişangahlar (red-dot, 2×, 3×, PSO, öz optikası, lazer, səsboğucu) — A8
-- [ ] T4.6 Qumbara, tüstü, bıçaq, RPG-7, İqla (hədəf kilidi) — A7, B1
-- [ ] T4.7 Can, zireh səviyyələri, aptek, ölüm — A4
+- [~] T4.6 Qumbara, tüstü, bıçaq, RPG-7, İqla (hədəf kilidi) — A7, B1
+      (5.12) Qumbara + tüstü: atış, uçuş (köhnə zE, 30 atış paritet), partlayış zərəri, effektlər. Qalır: bıçaq, RPG-7, İqla.
+- [~] T4.7 Can, zireh səviyyələri, aptek, ölüm — A4
+      (5.12) Dəbilqə/jilet (səviyyə, kəsmə payı, köhnəlmə) — `Armor`, testlər. Qalır: aptek, ölüm ekranı.
 - [ ] T4.8 Çanta/inventar/loot, "Yaxınlıqda", silah slotları — A5, A6
 - [ ] T4.9 Durbin, mina detektoru, interaksiya [F], bayraq qaldırma — A10, A11
-- [ ] T4.10 Touch idarəetmə (ergonomik default), layout redaktoru, giroskop, avtomatik atəş, auto-aim — K3, K4, A9
+- [~] T4.10 Touch idarəetmə (ergonomik default), layout redaktoru, giroskop, avtomatik atəş, auto-aim — K3, K4, A9
+      (5.12) v1: köhnə yerlərdə düymələr, üzən stik, sürüşdürüb baxmaq. Qalır: layout redaktoru, giroskop, avtomatik atəş, auto-aim.
 - [ ] T4.11 Upgrade-lər və skin shader — B4, B5
 - [ ] T4.12 Silah modelləri: 30+ silah (ASSETLER.md §2) — pulsuz modellər + Blender (Vaşaq, İstiqlal, UP-7.62, Zəfər)
 - [ ] T4.13 Silah səsləri: yeni real səslər + məsafə qatları + mühit əks-sədası — B6
