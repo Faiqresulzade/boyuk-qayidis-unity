@@ -12,6 +12,7 @@ namespace BQ.EditorTools
         public const string Dir = "Assets/_Game/Art/Generated/FX";
         public const string RainPrefabPath = Dir + "/Rain.prefab";
         public const string ImpactPrefabPath = Dir + "/Impact.prefab";
+        public const string CasingPrefabPath = Dir + "/Casings.prefab";
 
         public static GameObject RainPrefab()
         {
@@ -164,6 +165,53 @@ namespace BQ.EditorTools
             fx.flash = Ps(go.transform, "Flash", mFlash, 0f, 0f, 1f, false, 40);
             fx.holeMat = mHole; fx.holeMesh = quad;
             var pf = PrefabUtility.SaveAsPrefabAsset(go, ImpactPrefabPath);
+            Object.DestroyImmediate(go);
+            AssetDatabase.SaveAssets();
+            return pf;
+        }
+
+        // ------------------------------------------------------------------ spent cases (BQ.Gameplay.CasingFx)
+
+        /// <summary>A bottleneck 5.45×39 case along +Z (base at z = 0): body, shoulder, neck, closed ends.</summary>
+        static Mesh CaseMesh()
+        {
+            string path = Dir + "/Case545.asset";
+            var m = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (m == null) { m = new Mesh { name = "Case545" }; AssetDatabase.CreateAsset(m, path); }
+            m.Clear();
+            float[] z = { 0f, .0012f, .0016f, .028f, .032f, .039f }, r = { .0050f, .0050f, .0045f, .0050f, .0035f, .0033f };
+            const int S = 10;
+            var v = new System.Collections.Generic.List<Vector3>(); var t = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < z.Length; i++)
+                for (int k = 0; k < S; k++) { float a = k * Mathf.PI * 2 / S; v.Add(new Vector3(Mathf.Cos(a) * r[i], Mathf.Sin(a) * r[i], z[i])); }
+            for (int i = 0; i < z.Length - 1; i++)
+                for (int k = 0; k < S; k++)
+                {
+                    int a = i * S + k, b = i * S + (k + 1) % S, c = a + S, d = b + S;
+                    t.AddRange(new[] { a, c, b, b, c, d });
+                }
+            int c0 = v.Count; v.Add(new Vector3(0, 0, 0)); int c1 = v.Count; v.Add(new Vector3(0, 0, z[z.Length - 1]));
+            int top = (z.Length - 1) * S;
+            for (int k = 0; k < S; k++) { t.AddRange(new[] { c0, k, (k + 1) % S }); t.AddRange(new[] { c1, top + (k + 1) % S, top + k }); }
+            m.SetVertices(v); m.SetTriangles(t, 0); m.RecalculateNormals(); m.RecalculateBounds();
+            // the winding faces outward when the normals point away from the axis; flip if not
+            if (Vector3.Dot(m.normals[1 * S], new Vector3(1, 0, 0)) < 0) { t.Reverse(); m.SetTriangles(t, 0); m.RecalculateNormals(); }
+            EditorUtility.SetDirty(m);
+            return m;
+        }
+
+        public static GameObject CasingPrefab()
+        {
+            Directory.CreateDirectory(Dir);
+            string mp = Dir + "/Brass.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(mp);
+            if (mat == null) { mat = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(mat, mp); }
+            mat.SetColor("_BaseColor", new Color(.78f, .58f, .26f)); mat.SetFloat("_Metallic", .85f); mat.SetFloat("_Smoothness", .62f);
+            mat.enableInstancing = true; EditorUtility.SetDirty(mat);
+            var go = new GameObject("Casings");
+            var fx = go.AddComponent<BQ.Gameplay.CasingFx>();
+            fx.mesh = CaseMesh(); fx.material = mat;
+            var pf = PrefabUtility.SaveAsPrefabAsset(go, CasingPrefabPath);
             Object.DestroyImmediate(go);
             AssetDatabase.SaveAssets();
             return pf;

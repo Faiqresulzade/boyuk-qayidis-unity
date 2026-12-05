@@ -104,7 +104,7 @@ namespace BQ.EditorTools
                     // rock: the old colour map holds the ground before the rock tint — the old slopes were light grey
                     var avgR = TexAvg(layers[l].diffuseTexture);
                     m = new Vector4(1, 1, 1, 1);
-                    for (int c = 0; c < 3; c++) m[c] = Mathf.Clamp(Mathf.Pow(new[] { .5f, .5f, .48f }[c] / Mathf.Max(0.03f, avgR[c]), 2.2f), 0.25f, 2.4f);
+                    for (int c = 0; c < 3; c++) m[c] = Mathf.Clamp(Mathf.Pow(new[] { .62f, .62f, .6f }[c] / Mathf.Max(0.03f, avgR[c]), 2.2f), 0.25f, 2.4f);
                     tints.Add($"{layers[l].name} (boz)×({m.x:0.00},{m.y:0.00},{m.z:0.00})");
                 }
                 else if (wSum[l] >= 50)

@@ -61,6 +61,14 @@ namespace BQ.EditorTools
                 pc.shotFx = imp.GetComponent<ShotFx>();
                 note += ", zərbə effektləri";
             }
+            var casePf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.CasingPrefabPath);
+            if (casePf != null)
+            {
+                var cs = (GameObject)PrefabUtility.InstantiatePrefab(casePf);
+                cs.transform.SetParent(root.transform, false);
+                pc.casings = cs.GetComponent<CasingFx>();
+                note += ", gilizlər";
+            }
             var pf = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
             Debug.Log($"[BQ] Player prefab: {note}");

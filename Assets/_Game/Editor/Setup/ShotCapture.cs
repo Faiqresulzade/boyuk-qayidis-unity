@@ -134,8 +134,13 @@ namespace BQ.EditorTools
             rc.transform.rotation = Quaternion.Euler(-(float)p["pitch"] * Mathf.Rad2Deg, -(float)p["yaw"] * Mathf.Rad2Deg, 0f);
             if (rig != null) rig.Align();
             var t = rc.transform; var rnd = new System.Random(7); var hits = new System.Collections.Generic.List<string>();
+            var csPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.CasingPrefabPath);
+            var csGo = csPf != null ? (GameObject)PrefabUtility.InstantiatePrefab(csPf) : null;
+            var cs = csGo != null ? csGo.GetComponent<BQ.Gameplay.CasingFx>() : null;
+            UnityEngine.Random.InitState(7);
             for (int i = 0; i < 14; i++)
             {
+                if (cs != null) { cs.Eject(t, Vector3.zero); for (int k = 0; k < 4; k++) cs.Step(.092f / 4); }   // the AK's rate: a case every 0.092 s
                 var dir = (t.forward + t.right * (float)(rnd.NextDouble() - .5) * .16f + t.up * (float)(rnd.NextDouble() - .5) * .1f - t.up * .03f).normalized;
                 if (Physics.Raycast(t.position, dir, out var h, 300f, ~(1 << BQ.Gameplay.ViewmodelRig.Layer), QueryTriggerInteraction.Ignore))
                 {
@@ -149,6 +154,7 @@ namespace BQ.EditorTools
             File.WriteAllBytes($"{OutDir}/{id}_fire.jpg", tex.EncodeToJPG(88));
             UnityEngine.Object.DestroyImmediate(tex);
             UnityEngine.Object.DestroyImmediate(fxGo);
+            if (csGo != null) UnityEngine.Object.DestroyImmediate(csGo);
             Debug.Log($"[BQ-SHOT] {OutDir}/{id}_fire.jpg — {hits.Count}/14 dəydi: {string.Join(", ", hits)}");
             return 1;
         }

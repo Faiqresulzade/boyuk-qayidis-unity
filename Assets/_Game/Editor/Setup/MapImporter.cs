@@ -186,7 +186,9 @@ namespace BQ.EditorTools
             // runtime collision world (T4.1): BoxWorld's own compact form + the height grid and water mask as bytes
             {
                 var pjPath = Path.Combine(src, "props.json");
-                var col = BQ.Core.Player.BoxWorld.CollisionJson(world, File.Exists(pjPath) ? JObject.Parse(File.ReadAllText(pjPath)) : null, def);
+                var tjPath = Path.Combine(src, "trees.json");
+                var col = BQ.Core.Player.BoxWorld.CollisionJson(world, File.Exists(pjPath) ? JObject.Parse(File.ReadAllText(pjPath)) : null, def,
+                                                                File.Exists(tjPath) ? JObject.Parse(File.ReadAllText(tjPath)) : null);
                 File.WriteAllText($"{dst}/Data/collision.json", col.ToString(Newtonsoft.Json.Formatting.None));
                 AssetDatabase.ImportAsset($"{dst}/Data/collision.json");
                 info.collisionJson = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dst}/Data/collision.json");

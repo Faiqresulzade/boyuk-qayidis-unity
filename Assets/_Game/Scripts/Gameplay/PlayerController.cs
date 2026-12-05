@@ -28,6 +28,7 @@ namespace BQ.Gameplay
         public readonly Gunner Gun = new Gunner(GunDef.Ak74m(), GunDef.Pistol());
         public ViewmodelRig viewmodel;
         public ShotFx shotFx;
+        public CasingFx casings;
         [Tooltip("What the bullets hit (the view model's layer is never hit)")]
         public LayerMask shotMask = ~(1 << ViewmodelRig.Layer);
         public float shotRange = 600f;
@@ -86,7 +87,12 @@ namespace BQ.Gameplay
             bool hit = Physics.Raycast(from, dir, out var h, shotRange, shotMask, QueryTriggerInteraction.Ignore);
             ShotHit?.Invoke(from, hit ? h.point : from + dir * shotRange, hit ? h : (RaycastHit?)null, s.Gun);
             if (hit && shotFx != null) shotFx.Play(h.point, h.normal, ShotFx.SurfaceOf(h.collider));
-            if (viewmodel != null && s.Gun != null && lastKick != Time.frameCount) { viewmodel.Shot(s.Gun.Id, s.Gun.Suppressed); lastKick = Time.frameCount; }
+            if (s.Gun != null && lastKick != Time.frameCount)
+            {
+                if (viewmodel != null) viewmodel.Shot(s.Gun.Id, s.Gun.Suppressed);
+                if (casings != null && cam != null) casings.Eject(cam.transform, new Vector3((float)Motor.Vx, 0, (float)-Motor.Vz), s.Gun.Id == "pistol" ? .5f : 1f);
+                lastKick = Time.frameCount;
+            }
         }
         int lastKick = -1;   // one kick per trigger pull (pellets share it)
 

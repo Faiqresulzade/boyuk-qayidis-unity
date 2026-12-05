@@ -10,7 +10,12 @@ namespace BQ.Core.Player
 {
     public sealed class BoxWorld : IMotorWorld
     {
-        public struct Box { public double MinX, MinY, MinZ, MaxX, MaxY, MaxZ; public bool Solid; public int[] Kids; }
+        /// <summary>A collision box. Ray (bullets only): rocks an ellipsoid [0, x, y, z, rx, ry, rz], trees a trunk cone
+        /// [1, x, z, y0, y1, r0, r1] — the old box.ray, used instead of the box itself.</summary>
+        public struct Box { public double MinX, MinY, MinZ, MaxX, MaxY, MaxZ; public bool Solid; public int[] Kids; public string Mat; public double[] Ray; }
+
+        /// <summary>Where a bullet stops (old ao()): distance, surface normal, terrain or a box (index, its material).</summary>
+        public struct BulletHit { public double T, Nx, Ny, Nz; public bool Terrain; public int Box; public string Mat; }
 
         const double Cell = 8;
         readonly List<Box> boxes = new List<Box>();
@@ -33,9 +38,9 @@ namespace BQ.Core.Player
             MinX = minX; MaxX = maxX; MinZ = minZ; MaxZ = maxZ;
         }
 
-        /// <summary>From the export: world.json, props.json (kids; may be null), height.f32 bytes, water.u8 bytes (may be null),
-        /// def_az.json (bounds: def.world).</summary>
-        public static BoxWorld FromExport(JObject world, JObject props, byte[] heightF32, byte[] waterU8, JObject def)
+        /// <summary>From the export: world.json, props.json (kids, rock rays; may be null), height.f32 bytes, water.u8 bytes
+        /// (may be null), def_az.json (bounds: def.world), trees.json (trunk rays; may be null).</summary>
+        public static BoxWorld FromExport(JObject world, JObject props, byte[] heightF32, byte[] waterU8, JObject def, JObject trees = null)
         {
             var hh = (JObject)world["height"];
             int w = (int)hh["w"], d = (int)hh["d"];
@@ -50,11 +55,15 @@ namespace BQ.Core.Player
                 b?["minZ"] != null ? (double)b["minZ"] : z0, b?["maxZ"] != null ? (double)b["maxZ"] : z0 + d - 1);
             var pb = props?["boxes"] as JArray;
             var wb = (JArray)world["boxes"];
+            var trunks = Trunks(trees);
             for (int i = 0; i < wb.Count; i++)
             {
                 var o = (JObject)wb[i]; var mn = (JArray)o["min"]; var mx = (JArray)o["max"];
                 var box = new Box { MinX = (double)mn[0], MinY = (double)mn[1], MinZ = (double)mn[2], MaxX = (double)mx[0], MaxY = (double)mx[1], MaxZ = (double)mx[2],
-                                    Solid = o["solid"] == null || (bool)o["solid"] };
+                                    Solid = o["solid"] == null || (bool)o["solid"], Mat = (string)o["mat"] };
+                if (pb != null && i < pb.Count && pb[i]["ray"] is JObject ry)
+                    box.Ray = new[] { 0, (double)ry["x"], (double)ry["y"], (double)ry["z"], (double)ry["rx"], (double)ry["ry"], (double)ry["rz"] };
+                if (trunks.TryGetValue(CentreKey(box), out var tr)) box.Ray = tr;
                 if (pb != null && i < pb.Count && pb[i]["kids"] is JArray ks)
                 {
                     var kid = new int[ks.Count];
@@ -74,8 +83,9 @@ namespace BQ.Core.Player
         /// <summary>The runtime form (map Data/collision.json): just what the queries need, from world.json + props.json + def.
         /// {v, h:{x0,z0,w,d}, bounds:[minX,maxX,minZ,maxZ], boxes:[[minX,minY,minZ,maxX,maxY,maxZ,solid,kid0,kidN]],
         /// kids:[[minX,minY,minZ,maxX,maxY,maxZ,solid]], wire:[[x0,z0,x1,z1]]}</summary>
-        public static JObject CollisionJson(JObject world, JObject props, JObject def)
+        public static JObject CollisionJson(JObject world, JObject props, JObject def, JObject trees = null)
         {
+            var trunks = Trunks(trees);
             var hh = (JObject)world["height"]; var b = def?["world"] as JObject;
             double x0 = (double)hh["x0"], z0 = (double)hh["z0"]; int w = (int)hh["w"], d = (int)hh["d"];
             var boxes = new JArray(); var kids = new JArray();
@@ -85,7 +95,14 @@ namespace BQ.Core.Player
                 var o = (JObject)wb[i]; var mn = (JArray)o["min"]; var mx = (JArray)o["max"];
                 int k0 = kids.Count, kn = 0;
                 if (pb != null && i < pb.Count && pb[i]["kids"] is JArray ks) foreach (var q in ks) { kids.Add(q); kn++; }
-                boxes.Add(new JArray(mn[0], mn[1], mn[2], mx[0], mx[1], mx[2], o["solid"] == null || (bool)o["solid"] ? 1 : 0, k0, kn));
+                var row = new JArray(mn[0], mn[1], mn[2], mx[0], mx[1], mx[2], o["solid"] == null || (bool)o["solid"] ? 1 : 0, k0, kn, (string)o["mat"] ?? "");
+                double[] ray = null;
+                if (pb != null && i < pb.Count && pb[i]["ray"] is JObject ry)
+                    ray = new[] { 0, (double)ry["x"], (double)ry["y"], (double)ry["z"], (double)ry["rx"], (double)ry["ry"], (double)ry["rz"] };
+                var cb = new Box { MinX = (double)mn[0], MaxX = (double)mx[0], MinZ = (double)mn[2], MaxZ = (double)mx[2] };
+                if (trunks.TryGetValue(CentreKey(cb), out var tr)) ray = tr;
+                if (ray != null) row.Add(new JArray(ray));
+                boxes.Add(row);
             }
             return new JObject
             {
@@ -109,7 +126,9 @@ namespace BQ.Core.Player
             var kids = (JArray)col["kids"];
             foreach (JArray o in (JArray)col["boxes"])
             {
-                var box = new Box { MinX = (double)o[0], MinY = (double)o[1], MinZ = (double)o[2], MaxX = (double)o[3], MaxY = (double)o[4], MaxZ = (double)o[5], Solid = (int)o[6] != 0 };
+                var box = new Box { MinX = (double)o[0], MinY = (double)o[1], MinZ = (double)o[2], MaxX = (double)o[3], MaxY = (double)o[4], MaxZ = (double)o[5], Solid = (int)o[6] != 0,
+                                    Mat = o.Count > 9 ? (string)o[9] : null };
+                if (o.Count > 10 && o[10] is JArray ra) { box.Ray = new double[ra.Count]; for (int r = 0; r < ra.Count; r++) box.Ray[r] = (double)ra[r]; }
                 int k0 = (int)o[7], kn = (int)o[8];
                 if (kn > 0)
                 {
@@ -124,6 +143,118 @@ namespace BQ.Core.Player
                 bw.AddRaw(box, true);
             }
             return bw;
+        }
+
+        static long CentreKey(Box b) => (long)Math.Round((b.MinX + b.MaxX) * 50) * 1000003 + (long)Math.Round((b.MinZ + b.MaxZ) * 50);
+
+        /// <summary>Trunk cones by tree centre (old m_ → d(): r0/r1 = f · width + .01, from ground − .5 to ground + k · height).</summary>
+        static Dictionary<long, double[]> Trunks(JObject trees)
+        {
+            var map = new Dictionary<long, double[]>();
+            if (trees == null) return map;
+            foreach (var (key, f0, f1, k) in new[] { ("dec", .24, .13, 2.7), ("con", .17, .08, 3.2), ("brn", .22, .09, 3.0) })
+                foreach (var t in (JArray)trees[key] ?? new JArray())
+                {
+                    double x = (double)t[0], y = (double)t[1], z = (double)t[2], sx = (double)t[3], sy = (double)t[4];
+                    var b = new Box { MinX = x, MaxX = x, MinZ = z, MaxZ = z };
+                    map[CentreKey(b)] = new[] { 1, x, z, y - .5, y + k * sy, f0 * sx + .01, f1 * sx + .01 };
+                }
+            return map;
+        }
+
+        /// <summary>The old bullet ray (ao: X_ boxes / rock ellipsoids / tree trunks, then Lg terrain march .8 m with 6 halvings).
+        /// Direction normalised. False when nothing within len.</summary>
+        public bool Bullet(double x, double y, double z, double dx, double dy, double dz, double len, out BulletHit hit)
+        {
+            hit = default;
+            double best = len; int bi = -1; double nx = 0, ny = 0, nz = 0;
+            Query(Math.Min(x, x + dx * len) - 1, Math.Min(z, z + dz * len) - 1, Math.Max(x, x + dx * len) + 1, Math.Max(z, z + dz * len) + 1, q);
+            foreach (int id in q)
+            {
+                var b = boxes[id];
+                if (!b.Solid) continue;
+                double t, ax = 0, ay = 0, az = 0;
+                if (b.Ray != null)
+                {
+                    if (!RayShape(b.Ray, x, y, z, dx, dy, dz, best, out t, out ax, out ay, out az)) continue;
+                }
+                else
+                {
+                    double tmin = 0, tmax = best; int axis = -1, sign = 0;
+                    if (!Dd(x, dx, b.MinX, b.MaxX, 0, ref tmin, ref tmax, ref axis, ref sign) || !Dd(y, dy, b.MinY, b.MaxY, 1, ref tmin, ref tmax, ref axis, ref sign)
+                        || !Dd(z, dz, b.MinZ, b.MaxZ, 2, ref tmin, ref tmax, ref axis, ref sign) || axis < 0) continue;
+                    t = tmin; if (axis == 0) ax = sign; else if (axis == 1) ay = sign; else az = sign;
+                }
+                if (bi < 0 || t < best) { best = t; bi = id; nx = ax; ny = ay; nz = az; }
+            }
+            // the terrain, marched up to the box hit (or the range)
+            double lim = bi >= 0 ? best : len, prev = 0; double? tt = null;
+            for (double c = .8; c <= lim + .8; c += .8)
+            {
+                double s = Math.Min(c, lim);
+                if (y + dy * s < Ground(x + dx * s, z + dz * s))
+                {
+                    double lo = prev, hi = s;
+                    for (int g = 0; g < 6; g++) { double m = (lo + hi) / 2; if (y + dy * m < Ground(x + dx * m, z + dz * m)) hi = m; else lo = m; }
+                    tt = hi; break;
+                }
+                prev = s; if (s >= lim) break;
+            }
+            if (tt.HasValue && (bi < 0 || tt.Value < best))
+            {
+                double hx = x + dx * tt.Value, hz = z + dz * tt.Value, u = .5;
+                double fx = Ground(hx - u, hz) - Ground(hx + u, hz), fz = Ground(hx, hz - u) - Ground(hx, hz + u), m = Math.Sqrt(fx * fx + 4 * u * u + fz * fz);
+                hit = new BulletHit { T = tt.Value, Terrain = true, Box = -1, Nx = fx / m, Ny = 2 * u / m, Nz = fz / m, Mat = Water(hx, hz) ? "water" : "dirt" };
+                return true;
+            }
+            if (bi < 0) return false;
+            hit = new BulletHit { T = best, Box = bi, Nx = nx, Ny = ny, Nz = nz, Mat = string.IsNullOrEmpty(boxes[bi].Mat) ? "stone" : boxes[bi].Mat };
+            return true;
+        }
+
+        static bool Dd(double o, double d, double lo, double hi, int ax, ref double tmin, ref double tmax, ref int axis, ref int sign)
+        {
+            if (d > -1e-9 && d < 1e-9) return o >= lo && o <= hi;
+            double r = 1 / d, a = (lo - o) * r, b = (hi - o) * r; int l = -1;
+            if (a > b) { var c = a; a = b; b = c; l = 1; }
+            if (a > tmin) { tmin = a; axis = ax; sign = l; }
+            if (b < tmax) tmax = b;
+            return tmin <= tmax;
+        }
+
+        /// <summary>The old NL(): a trunk cone (k 1, refined 4×) or an ellipsoid.</summary>
+        static bool RayShape(double[] a, double n, double t, double e, double i, double s, double r, double o, out double hitT, out double nx, out double ny, out double nz)
+        {
+            hitT = 0; nx = ny = nz = 0;
+            if (a[0] == 1)
+            {
+                double X = a[1], Z = a[2], y0 = a[3], y1 = a[4], r0 = a[5], r1 = a[6];
+                double A = n - X, zz = e - Z, E = i * i + r * r;
+                if (E < 1e-9) return false;
+                double M = r0, S = 0;
+                for (int B = 0; B < 4; B++)
+                {
+                    double W = A * i + zz * r, Xq = A * A + zz * zz - M * M, st = W * W - E * Xq;
+                    if (st < 0 || Xq < 0) return false;
+                    S = (-W - Math.Sqrt(st)) / E;
+                    if (S < 0 || S > o) return false;
+                    double ot = Math.Min(1, Math.Max(0, (t + s * S - y0) / (y1 - y0))), ft = r0 + (r1 - r0) * ot;
+                    if (Math.Abs(ft - M) < .004) break;
+                    M = ft;
+                }
+                double k = t + s * S;
+                if (k < y0 || k > y1) return false;
+                double C = A + i * S, I = zz + r * S, D = Math.Sqrt(C * C + I * I); if (D == 0) D = 1;
+                hitT = S; nx = C / D; nz = I / D; return true;
+            }
+            double rx = a[4], ry = a[5], rz = a[6];
+            double l = (n - a[1]) / rx, c = (t - a[2]) / ry, h = (e - a[3]) / rz, dd = i / rx, u = s / ry, f = r / rz;
+            double p = dd * dd + u * u + f * f, m = l * dd + c * u + h * f, g = l * l + c * c + h * h - 1, yq = m * m - p * g;
+            if (yq < 0 || g < 0) return false;
+            double bb = (-m - Math.Sqrt(yq)) / p;
+            if (bb < 0 || bb > o) return false;
+            double v = (l + dd * bb) / rx, w = (c + u * bb) / ry, q2 = (h + f * bb) / rz, T = Math.Sqrt(v * v + w * w + q2 * q2); if (T == 0) T = 1;
+            hitT = bb; nx = v / T; ny = w / T; nz = q2 / T; return true;
         }
 
         /// <summary>Adds a box; indexed boxes are found by the grid (kids are reached through their parent).</summary>

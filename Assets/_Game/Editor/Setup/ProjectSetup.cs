@@ -36,6 +36,7 @@ namespace BQ.EditorTools
             LicensedSetup.Run();
             FxBuilder.RainPrefab();
             FxBuilder.ImpactPrefab();
+            FxBuilder.CasingPrefab();
             PlayerSetup.BuildPrefab();
             MapImporter.ImportFromEnv();
             CreateBootScene();

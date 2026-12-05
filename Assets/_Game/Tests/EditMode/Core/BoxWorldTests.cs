@@ -16,7 +16,26 @@ namespace BQ.Tests
             var props = (JObject)TestData.Json("maps/shusha/props.json");
             var def = (JObject)TestData.Json("maps/shusha/def_az.json");
             var water = File.Exists(TestData.Path_("maps/shusha/water.u8")) ? File.ReadAllBytes(TestData.Path_("maps/shusha/water.u8")) : null;
-            return BoxWorld.FromExport(world, props, File.ReadAllBytes(TestData.Path_("maps/shusha/height.f32")), water, def);
+            var trees = File.Exists(TestData.Path_("maps/shusha/trees.json")) ? (JObject)TestData.Json("maps/shusha/trees.json") : null;
+            return BoxWorld.FromExport(world, props, File.ReadAllBytes(TestData.Path_("maps/shusha/height.f32")), water, def, trees);
+        }
+
+        [Test]
+        public void Bullet_AsOldGame()
+        {
+            // 400 rays of the old ao() on Shusha (vectors_bullet.js): where the bullet stops, terrain or box, the normal
+            var w = Shusha(out _);
+            var v = (JObject)TestData.Json("vectors/bullet_ray.json");
+            int n = 0, bad = 0; var msg = new System.Text.StringBuilder();
+            foreach (JObject r in (JArray)v["rays"])
+            {
+                var o = (JArray)r["o"]; var d = (JArray)r["d"]; var want = r["hit"] as JObject;
+                bool got = w.Bullet((double)o[0], (double)o[1], (double)o[2], (double)d[0], (double)d[1], (double)d[2], 300, out var h);
+                bool ok = want == null ? !got : got && Math.Abs(h.T - (double)want["t"]) < 2e-3 && h.Terrain == (bool)want["terrain"];
+                if (!ok) { bad++; if (bad <= 8) msg.Append($"\n#{n}: old {(want == null ? "miss" : $"{(double)want["t"]:0.000} {((bool)want["terrain"] ? "terrain" : (string)want["mat"])}{((bool)want["ray"] ? " ray" : "")}")} new {(got ? $"{h.T:0.000} {(h.Terrain ? "terrain" : h.Mat)}" : "miss")}"); }
+                n++;
+            }
+            Assert.AreEqual(0, bad, $"{bad}/{n} rays differ:{msg}");
         }
 
         static void Walk(PlayerMotor m, IMotorWorld w, double seconds, double fwd = 1)

@@ -122,6 +122,33 @@ namespace BQ.Gameplay
 
         void LateUpdate() => Align();
 
+        HumanPoseHandler poser; HumanPose pose; int[] gripMuscles; float[] gripValues;
+        /// <summary>The left fingers closed round the handguard (the idle clip holds them open): humanoid finger muscles.</summary>
+        void GripLeft()
+        {
+            if (body.avatar == null || !body.avatar.isHuman) return;
+            if (poser == null)
+            {
+                poser = new HumanPoseHandler(body.avatar, body.transform);
+                var names = HumanTrait.MuscleName; var ids = new System.Collections.Generic.List<int>(); var vals = new System.Collections.Generic.List<float>();
+                for (int i = 0; i < names.Length; i++)
+                {
+                    string n = names[i];
+                    if (!n.StartsWith("Left") || !n.EndsWith("Stretched")) continue;
+                    if (n.Contains("Thumb")) { ids.Add(i); vals.Add(n.Contains(" 1 ") ? .2f : -.3f); }
+                    else if (n.Contains("Index") || n.Contains("Middle") || n.Contains("Ring") || n.Contains("Little")) { ids.Add(i); vals.Add(n.Contains(" 1 ") ? -.35f : -.75f); }
+                }
+                gripMuscles = ids.ToArray(); gripValues = vals.ToArray();
+            }
+            var keepPos = body.transform.position; var keepRot = body.transform.rotation;
+            poser.GetHumanPose(ref pose);
+            for (int i = 0; i < gripMuscles.Length; i++) pose.muscles[gripMuscles[i]] = gripValues[i];
+            poser.SetHumanPose(ref pose);
+            body.transform.SetPositionAndRotation(keepPos, keepRot);
+        }
+
+        void OnDestroy() { poser?.Dispose(); }
+
         Transform lUp, lLow, lHand, lMid, fore;
         /// <summary>The left hand onto the handguard (the Fore mark): the forearm placed from the lower left as the old
         /// sleeve came in. The clip only holds the gun in the right hand.</summary>
@@ -150,6 +177,7 @@ namespace BQ.Gameplay
         {
             if (worldCam == null || body == null || gun == null || muzzle == null) return;
             var cam = worldCam.transform;
+            GripLeft();
             // the gun root in Unity camera space: hip (muzzle on the old muzzle) → aim (rear sight on the axis)
             Target(HipPos, HipRot * (1 - ads), out var mp, out var hr);
             Vector3 hipRoot = mp - hr * muzzle.localPosition;
