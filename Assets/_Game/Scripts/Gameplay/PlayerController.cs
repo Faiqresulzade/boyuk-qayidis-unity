@@ -84,9 +84,20 @@ namespace BQ.Gameplay
         void OnFired(Shot s)
         {
             Vector3 from = MapRuntime.ToUnity(s.Ox, s.Oy, s.Oz), dir = new Vector3((float)s.Dx, (float)s.Dy, (float)-s.Dz);
-            bool hit = Physics.Raycast(from, dir, out var h, shotRange, shotMask, QueryTriggerInteraction.Ignore);
-            ShotHit?.Invoke(from, hit ? h.point : from + dir * shotRange, hit ? h : (RaycastHit?)null, s.Gun);
-            if (hit && shotFx != null) shotFx.Play(h.point, h.normal, ShotFx.SurfaceOf(h.collider));
+            // the old bullet world (ao: boxes, rocks, trunks, terrain, 300 m) — where the old bullet stopped, this one stops
+            if (map != null && map.World != null)
+            {
+                bool bh = map.World.Bullet(s.Ox, s.Oy, s.Oz, s.Dx, s.Dy, s.Dz, 300, out var b);
+                var at = bh ? from + dir * (float)b.T : from + dir * 300f;
+                ShotHit?.Invoke(from, at, null, s.Gun);
+                if (bh && shotFx != null) shotFx.Play(at, new Vector3((float)b.Nx, (float)b.Ny, (float)-b.Nz), b.Mat == "wood" || b.Mat == "metal" || b.Mat == "water" || b.Mat == "dirt" ? b.Mat : "stone");
+            }
+            else
+            {
+                bool hit = Physics.Raycast(from, dir, out var h, shotRange, shotMask, QueryTriggerInteraction.Ignore);
+                ShotHit?.Invoke(from, hit ? h.point : from + dir * shotRange, hit ? h : (RaycastHit?)null, s.Gun);
+                if (hit && shotFx != null) shotFx.Play(h.point, h.normal, ShotFx.SurfaceOf(h.collider));
+            }
             if (s.Gun != null && lastKick != Time.frameCount)
             {
                 if (viewmodel != null) viewmodel.Shot(s.Gun.Id, s.Gun.Suppressed);
