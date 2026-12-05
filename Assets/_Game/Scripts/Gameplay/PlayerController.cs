@@ -146,7 +146,7 @@ namespace BQ.Gameplay
                 shake = Mathf.Max(0, shake - (float)dt * 1.6f);
             }
             if (viewmodel != null) viewmodel.Tick(Motor, Gun, (float)dt);
-            if (body != null) body.Sync(Motor, Gun, (float)dt);
+            if (body != null) body.Sync(Motor, Gun, Nades, knifeT, (float)dt);
             if (sound != null)
             {
                 if (rain == null && Time.frameCount % 60 == 0) rain = FindAnyObjectByType<BQ.World.RainFx>();

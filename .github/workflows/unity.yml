@@ -97,6 +97,10 @@ jobs:
           cp /tmp/lic/CREDITS.md Assets/_Game/Art/Licensed/CREDITS.txt
           du -sh Assets/_Game/Art/Licensed/*; echo "ASSETS_OK=1" >> $GITHUB_ENV
 
+      - name: Mixamo hərəkət klipləri (TPS — reload, qumbara, bıçaq, sürünmə; köhnə oyunun mənbəyi, tools/mixamo)
+        if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1') && env.ASSETS_OK == '1'
+        run: bash tools/mixamo/fetch_actions.sh Assets/_Game/Art/Licensed/animations/actions | tail -25
+
       - name: Unity image (ProjectVersion-dakı 6000.x üçün ən son Android image)
         if: steps.sec.outputs.ok == '1'
         id: img

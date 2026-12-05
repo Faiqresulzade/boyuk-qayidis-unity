@@ -33,6 +33,40 @@ namespace BQ.EditorTools
             (" backward", 0, -1), (" backward left", -D, -D), (" left", -1, 0), (" forward left", -D, D),
         };
 
+        /// <summary>The third-person action clips (tools/mixamo/fetch_actions.sh → animations/actions/*.fbx).</summary>
+        public static AnimationClip ActionClip(string file) =>
+            AssetDatabase.LoadAllAssetsAtPath($"{LicensedSetup.Root}/animations/actions/{file}.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
+
+        public const string ActionSpeed = "ActionSpeed";
+        /// <summary>Upper-body actions (layer "Action", the legs keep the gait): state → clip.</summary>
+        public static readonly (string state, string clip)[] Actions =
+        {
+            ("Reload", "aim reload"), ("ReloadWalk", "aim walk reload"), ("ReloadCrouch", "crouch aim reload"),
+            ("Grenade", "aim grenade"), ("GrenadeWalk", "aim walk grenade"), ("GrenadeCrouch", "crouch grenade"),
+            ("Knife", "knife stab"), ("Holster", "holster shoulder"), ("Unholster", "unholster shoulder"),
+        };
+        /// <summary>Prone (full body, base layer): state → clip.</summary>
+        static readonly (string state, string clip)[] Prone =
+        {
+            ("ProneIdle", "prone idle"), ("CrouchToProne", "crouch to prone"), ("ProneToCrouch", "prone to crouch"),
+            ("ProneReload", "prone reload"), ("ProneGrenade", "prone grenade"), ("DeathProne", "prone death"),
+        };
+
+        /// <summary>The upper body (spine up, arms, head) for the action layer.</summary>
+        static AvatarMask UpperBody(AnimatorController c)
+        {
+            var m = new AvatarMask { name = "UpperBody" };
+            for (int i = 0; i < (int)AvatarMaskBodyPart.LastBodyPart; i++)
+            {
+                var part = (AvatarMaskBodyPart)i;
+                m.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.Body || part == AvatarMaskBodyPart.Head || part == AvatarMaskBodyPart.LeftArm
+                    || part == AvatarMaskBodyPart.RightArm || part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers
+                    || part == AvatarMaskBodyPart.LeftHandIK || part == AvatarMaskBodyPart.RightHandIK);
+            }
+            AssetDatabase.AddObjectToAsset(m, c);
+            return m;
+        }
+
         public static AnimationClip Clip(string file) =>
             AssetDatabase.LoadAllAssetsAtPath($"{LicensedSetup.Root}/animations/rifle/{file}.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
 
@@ -45,6 +79,7 @@ namespace BQ.EditorTools
             var c = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
             c.AddParameter(MoveX, AnimatorControllerParameterType.Float); c.AddParameter(MoveZ, AnimatorControllerParameterType.Float);
             c.AddParameter(GroundSpeed, AnimatorControllerParameterType.Float);
+            c.AddParameter(ActionSpeed, AnimatorControllerParameterType.Float);
             var speeds = new System.Collections.Generic.List<string>();
             var sm = c.layers[0].stateMachine;
             foreach (var (state, file) in States)
@@ -74,7 +109,45 @@ namespace BQ.EditorTools
                 else s.motion = clip;
                 if (state == "Aim") sm.defaultState = s;
             }
+            // T4.2b: prone (base layer: lying, the crawl in four directions — left = the right strafe mirrored)
+            int nProne = 0;
+            foreach (var (state, file) in Prone)
+            {
+                var clip = ActionClip(file); if (clip == null) continue;
+                var s = sm.AddState(state); s.motion = clip; nProne++;
+                if (state == "ProneReload" || state == "ProneGrenade") { s.speedParameter = ActionSpeed; s.speedParameterActive = true; }
+            }
+            var fwdC = ActionClip("prone crawl forward"); var backC = ActionClip("prone crawl backward"); var sideC = ActionClip("prone strafe right");
+            if (fwdC != null)
+            {
+                var tree = new BlendTree { name = "ProneCrawl", blendType = BlendTreeType.SimpleDirectional2D, blendParameter = MoveX, blendParameterY = MoveZ, useAutomaticThresholds = false };
+                AssetDatabase.AddObjectToAsset(tree, c);
+                tree.AddChild(fwdC, new Vector2(0, 1));
+                if (backC != null) tree.AddChild(backC, new Vector2(0, -1));
+                if (sideC != null)
+                {
+                    tree.AddChild(sideC, new Vector2(1, 0)); tree.AddChild(sideC, new Vector2(-1, 0));
+                    var ch = tree.children; ch[ch.Length - 1].mirror = true; tree.children = ch;
+                }
+                var s = sm.AddState("ProneCrawl"); s.motion = tree;
+                float v = fwdC.averageSpeed.magnitude, use = v > .05f ? v : .25f;
+                s.speed = 1f / use; s.speedParameter = GroundSpeed; s.speedParameterActive = true;
+                speeds.Add($"ProneCrawl {v:0.00} m/s");
+                nProne++;
+            }
+            // T4.2b: the action layer — reload / grenade / knife / holster on the upper body over the gait
+            var am = new AnimatorStateMachine { name = "Action", hideFlags = HideFlags.HideInHierarchy };
+            AssetDatabase.AddObjectToAsset(am, c);
+            var empty = am.AddState("Empty"); am.defaultState = empty;
+            int nAct = 0;
+            foreach (var (state, file) in Actions)
+            {
+                var clip = ActionClip(file); if (clip == null) continue;
+                var s = am.AddState(state); s.motion = clip; s.speedParameter = ActionSpeed; s.speedParameterActive = true; nAct++;
+            }
+            c.AddLayer(new AnimatorControllerLayer { name = "Action", defaultWeight = 1f, avatarMask = UpperBody(c), stateMachine = am, blendingMode = AnimatorLayerBlendingMode.Override });
             AssetDatabase.SaveAssets();
+            Debug.Log($"[BQ] TPS hərəkət klipləri: {nAct} üst bədən, {nProne} uzanma");
             Debug.Log("[BQ] yeriş sürətləri (klip): " + string.Join(", ", speeds));
             return c;
         }

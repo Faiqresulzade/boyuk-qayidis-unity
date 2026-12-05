@@ -94,8 +94,9 @@ namespace BQ.EditorTools
         public static bool IsLoop(string clip)
         {
             string n = clip.ToLowerInvariant();
-            if (n.Contains("death") || n.Contains("turn") || n.Contains("jump") || n.Contains("to kneel") || n.Contains("to stand") || n.Contains("put") || n.Contains("grab")) return false;
-            return n.Contains("idle") || n.Contains("walk") || n.Contains("run") || n.Contains("sprint") || n.Contains("strafe") || n.Contains("loop");
+            if (n.Contains("death") || n.Contains("turn") || n.Contains("jump") || n.Contains("to kneel") || n.Contains("to stand") || n.Contains("put") || n.Contains("grab")
+                || n.Contains("reload") || n.Contains("grenade") || n.Contains("stab") || n.Contains("holster") || n.Contains("to prone") || n.Contains("to crouch")) return false;
+            return n.Contains("idle") || n.Contains("walk") || n.Contains("run") || n.Contains("sprint") || n.Contains("strafe") || n.Contains("crawl") || n.Contains("loop");
         }
 
         public static void Run()

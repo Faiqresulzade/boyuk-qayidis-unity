@@ -22,6 +22,8 @@ namespace BQ.Gameplay
         /// <summary>The reload pose (gun space): the hand's path and the magazine (identity = none).</summary>
         public ViewmodelReload.State reload;
         public Transform mag;
+        [Tooltip("A reload clip has the magazine (in the left hand): leave it alone")]
+        public bool magFree;
 
         Transform up, low, hand, spine, chest, upperChest;
         Renderer[] rends;
@@ -94,7 +96,7 @@ namespace BQ.Gameplay
 
         void Magazine()
         {
-            if (mag == null) return;
+            if (mag == null || magFree) return;
             if (!magHome)
             {
                 magHomePos = gun.InverseTransformPoint(mag.position); magHomeRot = Quaternion.Inverse(gun.rotation) * mag.rotation; magHome = true;
