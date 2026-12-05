@@ -496,6 +496,14 @@ namespace BQ.EditorTools
                 AssetDatabase.DeleteAsset(skyPath);
                 var m = new Material(sky);
                 m.SetFloat("_Exposure", SkyExposure(idx));
+                // the old sky was the preset's own gradient (sky → horizon): tint the photo sky toward the old horizon hue
+                // (Füzuli's warm dusty horizon read blue-grey with the plain HDRI); 0.5 grey is no tint for Skybox/Panoramic
+                if (used != null && m.HasProperty("_Tint"))
+                {
+                    Color h = Color.Lerp(used.horizon, used.sky, .3f); float lum = Mathf.Max(.05f, h.r * .2126f + h.g * .7152f + h.b * .0722f);
+                    var hue = new Color(h.r / lum, h.g / lum, h.b / lum);
+                    m.SetColor("_Tint", Color.Lerp(new Color(.5f, .5f, .5f), hue * .5f, .7f));
+                }
                 AssetDatabase.CreateAsset(m, skyPath);
                 RenderSettings.skybox = m;
             }
