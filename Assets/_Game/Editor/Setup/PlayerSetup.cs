@@ -186,8 +186,10 @@ namespace BQ.EditorTools
                 var t = src.GetTriangles(s); var list = new List<int>(t.Length / 4);
                 for (int i = 0; i < t.Length; i += 3)
                 {
-                    int n = (armW[t[i]] > .5f ? 1 : 0) + (armW[t[i + 1]] > .5f ? 1 : 0) + (armW[t[i + 2]] > .5f ? 1 : 0);
-                    if (n >= 2) { list.Add(t[i]); list.Add(t[i + 1]); list.Add(t[i + 2]); }
+                    // all three corners carried by the arm bones alone: a vertex half on the shoulder or the (hidden) left
+                    // upper arm would stretch across the view when the forearm is moved onto the gun
+                    int n = (armW[t[i]] > .97f ? 1 : 0) + (armW[t[i + 1]] > .97f ? 1 : 0) + (armW[t[i + 2]] > .97f ? 1 : 0);
+                    if (n == 3) { list.Add(t[i]); list.Add(t[i + 1]); list.Add(t[i + 2]); }
                 }
                 mesh.SetTriangles(list, s, false); kept += list.Count / 3;
             }
