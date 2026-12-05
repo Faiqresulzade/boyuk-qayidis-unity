@@ -113,6 +113,7 @@ namespace BQ.EditorTools
                     m = new Vector4(1, 1, 1, 1);
                     for (int c = 0; c < 3; c++) m[c] = Mathf.Clamp(Mathf.Pow(old[c] / Mathf.Max(0.03f, avg[c]), 2.2f), 0.25f, 2.4f);
                     tints.Add($"{layers[l].name} #{ColorUtility.ToHtmlStringRGB(new Color(old.x, old.y, old.z))}×({m.x:0.00},{m.y:0.00},{m.z:0.00})");
+                    if (l == 0) OldGrass = new Color(old.x, old.y, old.z);
                 }
                 if (string.IsNullOrEmpty(mapDir)) continue;
                 string lp = $"{mapDir}/Ground_{l}_{layers[l].name}.terrainlayer";
@@ -128,6 +129,16 @@ namespace BQ.EditorTools
             Debug.Log("[BQ] torpaq rəngi (köhnə rəngə görə): " + string.Join(", ", tints));
             Debug.Log($"[BQ] torpaq (köhnə rəng xəritəsindən): ot {sg / n:P0}, torpaq {sd / n:P0}, yol {sr / n:P0}, qaya {sk / n:P0}");
             return gw;
+        }
+
+        /// <summary>The old grass colour of the map being imported (Paint), for the grass tufts.</summary>
+        static Color OldGrass = new Color(0.33f, 0.42f, 0.2f);
+        /// <summary>The tuft texture is a mid green (~.33/.45/.2): the tint brings it to the map's old grass (dry yellow
+        /// in Füzuli, green in Shusha), × k (healthy / dry).</summary>
+        static Color GrassTint(float k)
+        {
+            var c = new Color(OldGrass.r / .33f, OldGrass.g / .45f, OldGrass.b / .2f) * k;
+            return new Color(Mathf.Clamp(c.r, .4f, 1.6f), Mathf.Clamp(c.g, .4f, 1.6f), Mathf.Clamp(c.b, .4f, 1.6f), 1);
         }
 
         static readonly Dictionary<string, Color> AvgCache = new Dictionary<string, Color>();
@@ -164,7 +175,7 @@ namespace BQ.EditorTools
             {
                 usePrototypeMesh = true, prototype = proto, renderMode = DetailRenderMode.VertexLit, useInstancing = true,
                 minWidth = 0.6f, maxWidth = 1.1f, minHeight = 0.3f, maxHeight = 0.62f, noiseSpread = 0.35f,
-                healthyColor = Color.white, dryColor = new Color(0.86f, 0.8f, 0.62f),
+                healthyColor = GrassTint(1.05f), dryColor = GrassTint(.88f),
             };
             td.detailPrototypes = new[] { dp };
             td.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);

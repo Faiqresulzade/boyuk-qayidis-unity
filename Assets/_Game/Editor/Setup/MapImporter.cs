@@ -448,7 +448,7 @@ namespace BQ.EditorTools
                 ml.vmLight = Mathf.Clamp01(p.sun * 2.2f / 2.6f);
                 ml.Apply();
                 RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
-                RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.35f; RenderSettings.fogEndDistance = p.far * 4f;
+                RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.3f; RenderSettings.fogEndDistance = p.far * (k < .5f ? 4f : 2.4f);   // day: the old haze is close
             }
             else sunGo.transform.rotation = Quaternion.Euler(50, -30, 0);
             RenderSettings.sun = sun;
@@ -573,11 +573,11 @@ namespace BQ.EditorTools
         /// overcast, sunset. Look only — the old colours still drive sun, ambient and fog.</summary>
         /// <summary>Light calibration against the old frames (Shots luma, old vs Unity at the same camera points). Night (0, 1, 14)
         /// measured on Shusha with the real preset (4.12): sun 0.3 / ambient 0.3 gave mean 0.144 vs old 0.156 with black shadows → sun 0.4, ambient 0.6. Other presets: 1 until measured on a day map.</summary>
-        public static float LightScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.4f : 1f;
+        public static float LightScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.4f : 0.62f;   // day: Füzuli (9) 0.445 vs old 0.275 at 1 → .62
         /// <summary>Ambient part of the same calibration: shadows were black at 0.3 (start frame 0.085 vs old 0.171).</summary>
-        public static float AmbientScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.7f : 1f;
+        public static float AmbientScale(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.7f : 0.7f;
 
-        public static float SkyExposure(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : 1f;
+        public static float SkyExposure(int tod) => tod == 0 || tod == 1 || tod == 14 ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : tod == 9 || tod == 13 ? 0.55f : 1f;
 
         public static string SkyFor(int tod)
         {
