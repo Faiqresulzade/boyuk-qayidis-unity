@@ -2,8 +2,8 @@
 // stage by stage, the stage's group spawned when it begins, other groups when the player comes within 110 m + their radius,
 // big groups (> 6) keep a reserve that reinforces (all of them down, or the engaged squad down to 2 with 8 s between), the
 // checkpoint moving with each stage, victory after the last. Stage kinds now: clear (default), raise (clear, then raise the
-// flag), reach, defend (waves from waveFrom), destroy without vehicles (= clear). Not yet: escort, overwatch, stealth,
-// rescue, recon, minefield, hold, endless, depots, timers, landmarks and collectables.
+// flag), reach, defend (waves from waveFrom), hold (clear, then hold the zone while counter-attacks come), destroy without
+// vehicles (= clear). Not yet: escort, overwatch, stealth, rescue, recon, minefield, endless, depots, timers, landmarks.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,6 +42,7 @@ namespace BQ.Core.Mission
         public int StageIdx; public string Phase = "clear";
         public double CheckX, CheckZ, CheckYaw;
         public int Wave; double waveT, waveClock; bool done;
+        public double HoldLeft; int holdWave; double holdWaveT; public bool OutZone; bool outHint;
         double paceT;
         public bool Victory;
 
@@ -204,10 +205,46 @@ namespace BQ.Core.Mission
                 if (at != null && Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < rr) CompleteStage(h);
                 return;
             }
+            if (type == "hold" && Phase == "hold") { UpdateHold(h, r, g, t); return; }
             if (Phase == "clear" && (g == 0 || (h.AliveIn(g) == 0 && ReserveOf(g) == 0)))
             {
+                if (type == "hold")
+                {
+                    Phase = "hold"; HoldLeft = (double?)r["time"] ?? 90; holdWave = 0; holdWaveT = 5; OutZone = false;
+                    Banner?.Invoke((string)r["holdBanner"] ?? "YÜKSƏKLİYİ SAXLA", $"{Math.Round(HoldLeft)} saniyə — əks-hücum gözlənilir");
+                    Hint?.Invoke((string)r["holdHint"] ?? "Yüksəklik bizimdir! Düşmən geri almağa çalışacaq — mövqedə qal.", 6);
+                    if (r["cp"] is JArray hc) { CheckX = (double)hc[0]; CheckZ = (double)hc[1]; CheckYaw = hc.Count > 2 ? (double)hc[2] : 0; }
+                    return;
+                }
                 if (type == "raise") { Phase = "raise"; Toast?.Invoke("Ərazi təmizləndi", "+500"); Hint?.Invoke($"{(string)r["title"]} azaddır! Bayraq dirəyinə yaxınlaş və [F] ilə bayrağı qaldır.", 7); if (r["cp"] is JArray cp) { CheckX = (double)cp[0]; CheckZ = (double)cp[1]; } }
                 else CompleteStage(h);
+            }
+        }
+
+        /// <summary>updateHold(): the clock runs only inside the zone (r 18 m); counter-attack waves every `every` (25) s from the
+        /// `from` points while more than 10 s are left; when it runs out the stage is held.</summary>
+        void UpdateHold(IHost h, JObject t, int g, double e)
+        {
+            var s = t["waves"] as JObject; var r = (s?["from"] as JArray)?.OfType<JObject>().ToList() ?? new List<JObject>();
+            var a = (s?["n"] as JArray)?.Select(x => (int)x).ToList() ?? new List<int> { 3, 4, 5 };
+            var z = (JArray)t["zone"]; double zr = (double?)t["r"] ?? 18;
+            OutZone = z != null && Math.Sqrt(Math.Pow(h.PlayerX - (double)z[0], 2) + Math.Pow(h.PlayerZ - (double)z[1], 2)) > zr;
+            if (!OutZone) HoldLeft -= e;
+            if (OutZone && !outHint) { outHint = true; Hint?.Invoke("Mövqedən uzaqlaşdın — vaxt dayandı. Geri qayıt!", 4); }
+            if (!OutZone) outHint = false;
+            holdWaveT -= e;
+            if (holdWaveT <= 0 && HoldLeft > 10 && r.Count > 0)
+            {
+                var o = r[holdWave % r.Count]; int l = a[Math.Min(holdWave, a.Count - 1)];
+                holdWave++; holdWaveT = (double?)s?["every"] ?? 25;
+                double sp = (double?)o["spread"] ?? 8;
+                for (int c = 0; c < l; c++) h.SpawnWave(g, (double)o["x"] + (h.Rand() * 2 - 1) * sp, (double)o["z"] + (h.Rand() * 2 - 1) * sp);
+                Banner?.Invoke($"ƏKS-HÜCUM {holdWave}", "Düşmən yüksəkliyi geri almağa çalışır");
+            }
+            if (HoldLeft <= 0)
+            {
+                Banner?.Invoke((string)t["heldBanner"] ?? "YÜKSƏKLİK SAXLANILDI", "Düşmən geri çəkilir");
+                CompleteStage(h);
             }
         }
 
