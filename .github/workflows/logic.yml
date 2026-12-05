@@ -23,7 +23,7 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - name: dotnet test
-        run: dotnet test tools/dotnet/BQ.Core.Tests --logger "console;verbosity=normal" 2>&1 | tee test.log | grep -E "Passed|Failed|error|Total|Assert|Expected|But was" | head -200; exit ${PIPESTATUS[0]}
+        run: dotnet test tools/dotnet/BQ.Core.Tests --logger "console;verbosity=normal" 2>&1 | tee test.log | grep -E "Passed|Failed|error|Total|Assert|Expected|But was|differ" | head -200; exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
