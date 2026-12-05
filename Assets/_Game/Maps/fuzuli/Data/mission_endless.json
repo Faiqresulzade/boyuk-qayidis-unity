@@ -1,0 +1,469 @@
+{
+ "mapId": "fuzuli",
+ "mid": "endless",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 12,
+ "rain": 0,
+ "start": {
+  "x": -5,
+  "z": -52,
+  "yaw": 0
+ },
+ "stages": [
+  {
+   "id": "endless",
+   "title": "Mövqeni saxla",
+   "obj": "Dalğaları dəf et",
+   "type": "endless",
+   "zone": [
+    -5,
+    -52
+   ],
+   "r": 24
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -5,
+   "z": -52
+  }
+ ],
+ "victory": {
+  "eyebrow": "SONSUZ MÜDAFİƏ",
+  "title": "Mövqe saxlanıldı",
+  "text": ""
+ },
+ "units": [],
+ "enemies": [],
+ "crates": [
+  {
+   "x": -1.2,
+   "z": -53.5,
+   "y": 19.8786,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -1.825,
+    "minY": 19.5786,
+    "minZ": -53.875,
+    "maxX": -0.575,
+    "maxY": 20.5386,
+    "maxZ": -53.125,
+    "cover": "low",
+    "id": 1345,
+    "stamp": 6622652,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 24.7115,
+   "z": 44.2078,
+   "y": 19.5759,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "grip"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 24.0865,
+    "minY": 19.2759,
+    "minZ": 43.8328,
+    "maxX": 25.3365,
+    "maxY": 20.2359,
+    "maxZ": 44.5828,
+    "cover": "low",
+    "id": 1346,
+    "stamp": 6563920,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -115.6412,
+   "z": 8.38,
+   "y": 20.8682,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "vest",
+     "lv": 2
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -116.2662,
+    "minY": 20.5682,
+    "minZ": 8.005,
+    "maxX": -115.0162,
+    "maxY": 21.5282,
+    "maxZ": 8.755,
+    "cover": "low",
+    "id": 1347,
+    "stamp": 6539204,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 110.6591,
+   "z": -20.8939,
+   "y": 25.9803,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 110.0341,
+    "minY": 25.6803,
+    "minZ": -21.2689,
+    "maxX": 111.2841,
+    "maxY": 26.6403,
+    "maxZ": -20.5189,
+    "cover": "low",
+    "id": 1348,
+    "stamp": 6535486,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 0.2,
+   "z": -50.4,
+   "y": 19.8393,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    }
+   ],
+   "box": {
+    "minX": -0.425,
+    "minY": 19.5393,
+    "minZ": -50.775,
+    "maxX": 0.825,
+    "maxY": 20.4993,
+    "maxZ": -50.025,
+    "cover": "low",
+    "id": 1349,
+    "stamp": 6622652,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 70,
+   "y": 20.1231,
+   "z": 110,
+   "text": "Füzuli şəhəri əvvəllər Qaryagin adlanırdı; 1959-cu ildə böyük şair Məhəmməd Füzulinin adı verildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 118,
+   "y": 22.7053,
+   "z": -10,
+   "text": "Qarğabazar karvansarası 1681-ci ildə tikilib; ölçüləri təxminən 23,7 × 34,7 metrdir.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 85,
+   "y": 22.7744,
+   "z": -70,
+   "text": "Qarğabazar kəndindəki Hacı Qiyasəddin məscidi 1683–1684-cü illərə aiddir.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -128,
+   "y": 18.5216,
+   "z": -20,
+   "text": "Mir Əli türbəsi XIV əsrə aiddir və Aşağı Veysəlli kəndində yerləşir.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -30,
+   "y": 19.9297,
+   "z": -118,
+   "text": "Füzuli Beynəlxalq Hava Limanı 26 oktyabr 2021-ci ildə açıldı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 8.952,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -2,
+  "z": -49,
+  "yaw": -1.795
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 1.5,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -0.35650044373092893,
+   "z": -49.4875521291461
+  },
+  {
+   "name": "Elvin",
+   "x": -5.892875447655711,
+   "z": -47.22080896218552
+  },
+  {
+   "name": "Ramil",
+   "x": -7.2649036784865775,
+   "z": -50.20032881172557
+  },
+  {
+   "name": "Tural",
+   "x": -7.244670200815692,
+   "z": -53.8880910880093
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -2,
+   "y": 19.8101,
+   "z": -49
+  },
+  "yaw": -1.7949518721637856,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

@@ -1,0 +1,1127 @@
+{
+ "mapId": "fuzuli",
+ "mid": "xett",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 14,
+ "rain": 0,
+ "start": {
+  "x": 25,
+  "z": 172,
+  "yaw": 0.12
+ },
+ "lend": {
+  "rifle": {
+   "muzzle": "supp"
+  }
+ },
+ "stages": [
+  {
+   "id": "mina",
+   "title": "Mina sahəsi",
+   "obj": "Təmas xəttinin önündəki mina sahəsini keç",
+   "type": "minefield",
+   "zone": {
+    "x0": -70,
+    "x1": 90,
+    "z0": 96,
+    "z1": 130
+   },
+   "exit": {
+    "x": 10,
+    "z": 91,
+    "r": 6
+   },
+   "mines": 44,
+   "cp": [
+    10,
+    140,
+    3.1416
+   ],
+   "hint": "Çömbəl və yavaş get — yaxındakı minalar görünəcək. Gecədir: post səni uzaqdan görmür.",
+   "radio": "Sapyorlar keçid açmayıb. Mina sahəsini özün keç."
+  },
+  {
+   "id": "post",
+   "title": "Müşahidə postu",
+   "obj": "Təmas xəttindəki postu səssiz götür",
+   "group": 1,
+   "zone": [
+    -24,
+    58
+   ],
+   "flagAt": [
+    -12,
+    72
+   ],
+   "cp": [
+    10,
+    88,
+    3.1416
+   ],
+   "hint": "Xəndəyin gediş yerləri var — oradan keç. Pulemyotçunu birinci zərərsizləşdir."
+  },
+  {
+   "id": "anbar",
+   "title": "Sursat anbarı",
+   "obj": "Şəhərin cənub-qərbindəki anbara partlayıcı qoy",
+   "type": "stealth",
+   "at": {
+    "x": -50,
+    "z": -38
+   },
+   "atYaw": 0.1,
+   "group": 2,
+   "alarm": {
+    "group": 4,
+    "hint": "Həyəcan! Meydandakı dəstə köməyə gəlir."
+   },
+   "fuse": 8,
+   "exit": {
+    "x": -100,
+    "z": 34,
+    "r": 8
+   },
+   "exitObj": "Mir Əli türbəsi tərəfə çəkil",
+   "exitHint": "Anbar partladı! Cənub-qərbə — türbə tərəfə çəkil.",
+   "cp": [
+    -12,
+    72,
+    0.3326
+   ],
+   "hint": "Keşikçilərin patrul yolunu izlə. Anbar küçənin kəsişməsindədir.",
+   "radio": "Anbar şəhərin cənub-qərb məhəlləsindədir. Aşkar olunma."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": 10,
+   "z": 91
+  },
+  {
+   "x": -24,
+   "z": 58
+  },
+  {
+   "x": -50,
+   "z": -38
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · FÜZULİ",
+  "title": "Anbar məhv edildi!",
+  "text": "Kəşfiyyat-təxribat qrupu təmas xəttini keçdi və şəhərdəki sursat anbarını məhv etdi."
+ },
+ "units": [
+  {
+   "group": 1,
+   "total": 3,
+   "cx": -28.6667,
+   "cz": 56.6667,
+   "r": 12.6842,
+   "spawned": false,
+   "list": [
+    {
+     "group": 1,
+     "x": -30,
+     "z": 60,
+     "yaw": -2.6779
+    },
+    {
+     "group": 1,
+     "x": -16,
+     "z": 56,
+     "yaw": -2.8414,
+     "role": "mg"
+    },
+    {
+     "group": 1,
+     "x": -40,
+     "z": 54,
+     "patrol": [
+      [
+       -40,
+       54
+      ],
+      [
+       10,
+       54
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 2,
+   "total": 4,
+   "cx": -55.3465,
+   "cz": -34.6065,
+   "r": 15.6146,
+   "spawned": false,
+   "list": [
+    {
+     "group": 2,
+     "x": -44,
+     "z": -33,
+     "yaw": -2.824
+    },
+    {
+     "group": 2,
+     "x": -57.3858,
+     "z": -41.426,
+     "yaw": 1.6296
+    },
+    {
+     "group": 2,
+     "x": -50,
+     "z": -24,
+     "patrol": [
+      [
+       -50,
+       -24
+      ],
+      [
+       -22,
+       -24
+      ],
+      [
+       -78,
+       -24
+      ]
+     ]
+    },
+    {
+     "group": 2,
+     "x": -70,
+     "z": -40,
+     "patrol": [
+      [
+       -70,
+       -40
+      ],
+      [
+       -70,
+       -68
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 4,
+   "total": 6,
+   "cx": -6.985,
+   "cz": -56.92,
+   "r": 16.6993,
+   "spawned": false,
+   "list": [
+    {
+     "group": 4,
+     "x": 8.4172,
+     "z": -56.6112,
+     "yaw": 2.9007
+    },
+    {
+     "group": 4,
+     "x": 1.766,
+     "z": -51.7691,
+     "yaw": 3.0065
+    },
+    {
+     "group": 4,
+     "x": -2.964,
+     "z": -53.472,
+     "yaw": 3.1166,
+     "role": "mg"
+    },
+    {
+     "group": 4,
+     "x": -10.9482,
+     "z": -57.5554,
+     "yaw": -3.0349
+    },
+    {
+     "group": 4,
+     "x": -17.1813,
+     "z": -56.1121,
+     "yaw": -2.9202
+    },
+    {
+     "group": 4,
+     "x": -21,
+     "z": -66,
+     "patrol": [
+      [
+       -21,
+       -66
+      ],
+      [
+       11,
+       -66
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [],
+ "crates": [
+  {
+   "x": 28.5931,
+   "z": 170.0559,
+   "y": 20.5721,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 27.9681,
+    "minY": 20.2721,
+    "minZ": 169.6809,
+    "maxX": 29.2181,
+    "maxY": 21.2321,
+    "maxZ": 170.4309,
+    "cover": "low",
+    "id": 1333,
+    "stamp": 6452101,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 24.7115,
+   "z": 44.2078,
+   "y": 19.5759,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "grip"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 24.0865,
+    "minY": 19.2759,
+    "minZ": 43.8328,
+    "maxX": 25.3365,
+    "maxY": 20.2359,
+    "maxZ": 44.5828,
+    "cover": "low",
+    "id": 1334,
+    "stamp": 6393398,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -115.6412,
+   "z": 8.38,
+   "y": 20.8682,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "vest",
+     "lv": 2
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -116.2662,
+    "minY": 20.5682,
+    "minZ": 8.005,
+    "maxX": -115.0162,
+    "maxY": 21.5282,
+    "maxZ": 8.755,
+    "cover": "low",
+    "id": 1335,
+    "stamp": 6368682,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 110.6591,
+   "z": -20.8939,
+   "y": 25.9803,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 110.0341,
+    "minY": 25.6803,
+    "minZ": -21.2689,
+    "maxX": 111.2841,
+    "maxY": 26.6403,
+    "maxZ": -20.5189,
+    "cover": "low",
+    "id": 1336,
+    "stamp": 6364964,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 70,
+   "y": 20.1231,
+   "z": 110,
+   "text": "Füzuli şəhəri əvvəllər Qaryagin adlanırdı; 1959-cu ildə böyük şair Məhəmməd Füzulinin adı verildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 118,
+   "y": 22.7053,
+   "z": -10,
+   "text": "Qarğabazar karvansarası 1681-ci ildə tikilib; ölçüləri təxminən 23,7 × 34,7 metrdir.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 85,
+   "y": 22.7744,
+   "z": -70,
+   "text": "Qarğabazar kəndindəki Hacı Qiyasəddin məscidi 1683–1684-cü illərə aiddir.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -128,
+   "y": 18.5216,
+   "z": -20,
+   "text": "Mir Əli türbəsi XIV əsrə aiddir və Aşağı Veysəlli kəndində yerləşir.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -30,
+   "y": 19.9297,
+   "z": -118,
+   "text": "Füzuli Beynəlxalq Hava Limanı 26 oktyabr 2021-ci ildə açıldı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 6.2212,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [
+  {
+   "x": -34.3461,
+   "z": 102.3983,
+   "y": 20.2771,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 7.3,
+   "z": 129.0594,
+   "y": 21.8597,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 12.5423,
+   "z": 126.2454,
+   "y": 21.9708,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -64.1076,
+   "z": 118.868,
+   "y": 19.4873,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 8.8632,
+   "z": 97.5863,
+   "y": 21.2957,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 2.9511,
+   "z": 115.019,
+   "y": 21.5832,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -60.3697,
+   "z": 118.3528,
+   "y": 19.5652,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 20.9049,
+   "z": 99.3728,
+   "y": 21.2306,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 1.8207,
+   "z": 122.0264,
+   "y": 21.6135,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -24.6422,
+   "z": 120.0868,
+   "y": 20.7057,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 0.0957,
+   "z": 98.7733,
+   "y": 21.2859,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 3.7232,
+   "z": 99.5897,
+   "y": 21.3373,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -54.9254,
+   "z": 117.0019,
+   "y": 19.6965,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 46.1507,
+   "z": 108.8233,
+   "y": 20.9297,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 15.547,
+   "z": 116.027,
+   "y": 21.7495,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -29.6167,
+   "z": 119.8156,
+   "y": 20.5421,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -7.851,
+   "z": 120.0518,
+   "y": 21.2448,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -19.4557,
+   "z": 101.7129,
+   "y": 20.8783,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 83.8513,
+   "z": 120.5009,
+   "y": 19.8697,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 18.6078,
+   "z": 117.8104,
+   "y": 21.7748,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -5.5119,
+   "z": 100.4862,
+   "y": 21.2346,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 71.2332,
+   "z": 111.9082,
+   "y": 20.1118,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 30.9509,
+   "z": 123.059,
+   "y": 21.6273,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 11.4971,
+   "z": 103.2009,
+   "y": 21.4364,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -16.1749,
+   "z": 97.6607,
+   "y": 20.9245,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -15.0205,
+   "z": 114.7127,
+   "y": 21.0336,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 10.4312,
+   "z": 111.3114,
+   "y": 21.6331,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -57.9715,
+   "z": 98.859,
+   "y": 19.502,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 24.9067,
+   "z": 116.6394,
+   "y": 21.6421,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 2.9786,
+   "z": 107.3633,
+   "y": 21.4837,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 7.3723,
+   "z": 117.7897,
+   "y": 21.7176,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 27.6891,
+   "z": 112.3295,
+   "y": 21.4744,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 2.5803,
+   "z": 128.4234,
+   "y": 21.6973,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -31.2922,
+   "z": 97.1051,
+   "y": 20.3228,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -5.923,
+   "z": 110.3103,
+   "y": 21.313,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 16.3376,
+   "z": 123.4194,
+   "y": 21.9035,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 12.8362,
+   "z": 96.2928,
+   "y": 21.2391,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 16.9504,
+   "z": 107.428,
+   "y": 21.5158,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 6.9805,
+   "z": 109.2008,
+   "y": 21.5651,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -60.4785,
+   "z": 107.9688,
+   "y": 19.5415,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 7.1189,
+   "z": 113.1987,
+   "y": 21.6394,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -6.8725,
+   "z": 115.6887,
+   "y": 21.2859,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": -45.0389,
+   "z": 97.154,
+   "y": 19.7735,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  },
+  {
+   "x": 23.2533,
+   "z": 124.7539,
+   "y": 21.8462,
+   "armed": true,
+   "seen": false,
+   "fuse": -1,
+   "idx": -1,
+   "stage": 0
+  }
+ ],
+ "wounded": {},
+ "depots": {
+  "2": {
+   "x": -50,
+   "z": -38,
+   "y": 19.2835,
+   "box": {
+    "minX": -52.2,
+    "minY": 18.9835,
+    "minZ": -39.5,
+    "maxX": -47.8,
+    "maxY": 20.8835,
+    "maxZ": -36.5,
+    "cover": "tall",
+    "id": 1337,
+    "stamp": 6341864,
+    "solid": true,
+    "nav": false,
+    "mat": "wood",
+    "kids": null,
+    "house": null
+   },
+   "blown": false
+  }
+ },
+ "checkpoint": {
+  "x": 25,
+  "z": 172,
+  "yaw": 0.12
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 2.2,
+   "f": {
+    "$fn": ""
+   }
+  },
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [],
+ "vehicles": [],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": 22.952453454359695,
+   "z": 175.06717347788424
+  },
+  {
+   "name": "Elvin",
+   "x": 27.988323958002375,
+   "z": 175.06429762295195
+  },
+  {
+   "name": "Ramil",
+   "x": 25.646445919360165,
+   "z": 177.36116663361088
+  },
+  {
+   "name": "Tural",
+   "x": 22.16810459611738,
+   "z": 178.58637748853408
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": 25,
+   "y": 20.6351,
+   "z": 172
+  },
+  "yaw": 0.12,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

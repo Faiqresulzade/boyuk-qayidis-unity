@@ -1,0 +1,560 @@
+{
+ "id": "murovdag",
+ "name": "Murovdağ",
+ "order": 1,
+ "date": "27 sentyabr 2020",
+ "day": 1,
+ "coords": "40.27°N 46.32°E",
+ "occupied": "2 aprel 1993",
+ "liberated": "27 sentyabr 2020",
+ "seed": 927,
+ "drones": 1,
+ "rpg": 3,
+ "air": {
+  "heli": false
+ },
+ "vehicles": [
+  {
+   "key": "btr1",
+   "type": "btr",
+   "x": -120,
+   "z": -172,
+   "yaw": -1.5708,
+   "group": 4,
+   "path": [
+    [
+     -150,
+     -172
+    ],
+    [
+     150,
+     -172
+    ]
+   ],
+   "target": true
+  },
+  {
+   "key": "btr2",
+   "type": "btr",
+   "x": -150,
+   "z": -172,
+   "yaw": -1.5708,
+   "group": 4,
+   "path": [
+    [
+     -150,
+     -172
+    ],
+    [
+     150,
+     -172
+    ]
+   ],
+   "target": true
+  }
+ ],
+ "war": {
+  "craters": 30,
+  "wrecks": 2,
+  "burning": 0.4,
+  "ruinFires": 0,
+  "hedgehogs": 2,
+  "rubble": 0,
+  "burnt": 0.06,
+  "intensity": 0.6
+ },
+ "world": {
+  "minX": -160,
+  "maxX": 160,
+  "minZ": -186,
+  "maxZ": 192
+ },
+ "terrain": {
+  "bounds": {
+   "x0": -230,
+   "x1": 230,
+   "z0": -230,
+   "z1": 230
+  },
+  "height": {
+   "$fn": "wF"
+  },
+  "palette": {
+   "grassA": "#56633a",
+   "grassB": "#66693e",
+   "grassC": "#4a5a34",
+   "rockSlope": 0.7,
+   "rockA": "#77736b",
+   "rockB": "#5f5d58"
+  },
+  "paint": {
+   "$fn": "paint"
+  },
+  "noRock": {
+   "$fn": "noRock"
+  }
+ },
+ "landmarks": [
+  {
+   "id": "zirve",
+   "name": "Murov zirvəsi",
+   "x": 15,
+   "z": -118,
+   "r": 22,
+   "h": 12,
+   "text": "27 sentyabr 2020-ci ildə — müharibənin ilk günü Murovdağ silsiləsindəki mühüm yüksəklik azad edildi. Buradan Vardenis–Ağdərə yolu üzərində vizual və atəş nəzarəti quruldu."
+  },
+  {
+   "id": "yol",
+   "name": "Vardenis–Ağdərə yolu",
+   "x": 70,
+   "z": -150,
+   "r": 40,
+   "h": 8,
+   "text": "Zirvənin azad edilməsi ilə düşmənin bu yol ilə təchizatı məhdudlaşdırıldı."
+  },
+  {
+   "id": "mese",
+   "name": "Küknar meşəsi",
+   "x": 40,
+   "z": 140,
+   "r": 30,
+   "h": 9,
+   "text": "Murovdağ silsiləsinin yamaclarında küknar və ladin meşələri var. Meşənin içi gecə hücumu üçün təbii sığınacaqdır."
+  },
+  {
+   "id": "omar",
+   "name": "Ömər aşırımı istiqaməti",
+   "x": -150,
+   "z": 60,
+   "r": 24,
+   "h": 8,
+   "text": "Toğanalı–Kəlbəcər yolu Ömər aşırımından (təxminən 3252 m) keçir. Bu yolda tez-tez çiskin, duman, buz və uçqun təhlükəsi olur."
+  }
+ ],
+ "brief": "Müharibənin ilk günü. 26–27 sentyabr gecəsi xüsusi təyinatlılar Murovdağ silsiləsinin meşəli yamacları ilə yuxarı qalxır. Qaranlıqda meşədəki irəli postu götür, yəhərdəki səngərləri yar, qaya çıxıntısından kəşfiyyat apar, zirvəyə bayraq sanc və oradan aşağıdakı Vardenis–Ağdərə yoluna atəş nəzarəti qur. Xəritə silsilənin xarakterik yerlərini bir döyüş meydanında birləşdirir.",
+ "facts": [
+  "Müharibənin ilk günü — 27 sentyabr 2020-ci ildə Murovdağ silsiləsindəki mühüm yüksəklik (Murov zirvəsi) azad edildi.",
+  "Murov zirvəsindən Vardenis–Ağdərə yolu üzərində vizual və atəş nəzarəti quruldu — düşmənin təchizatı məhdudlaşdı.",
+  "Murovdağ silsiləsinin ən hündür zirvəsi Gamış dağıdır (3724 m)."
+ ],
+ "collect": {
+  "kind": "page",
+  "name": "Tarix vərəqi",
+  "label": "Tarix vərəqi",
+  "items": [
+   {
+    "x": -20,
+    "z": 150,
+    "text": "44 günlük Vətən müharibəsi 27 sentyabr 2020-ci ildə başladı. Elə həmin gün Murov zirvəsi azad edildi."
+   },
+   {
+    "x": 110,
+    "z": 40,
+    "text": "Kəlbəcər 2 aprel 1993-cü ildə işğal edildi; 25 noyabr 2020-ci ildə döyüşsüz qaytarıldı."
+   },
+   {
+    "x": -120,
+    "z": 20,
+    "text": "Murovdağ silsiləsi təxminən 70 km uzanır; ən hündür zirvəsi Gamış dağıdır (3724 m)."
+   },
+   {
+    "x": 40,
+    "z": -60,
+    "text": "Göygöl gölü 1139-cu il zəlzələsi zamanı Kəpəz dağının uçqunu nəticəsində yaranıb."
+   },
+   {
+    "x": -70,
+    "z": -80,
+    "text": "Tərtər çayı Kəlbəcər rayonunun dağlarından başlayır."
+   }
+  ]
+ },
+ "start": {
+  "x": -46,
+  "z": 182,
+  "yaw": -0.9192
+ },
+ "stages": [
+  {
+   "id": "post",
+   "title": "Meşədəki post",
+   "obj": "Meşədəki irəli postu səssiz götür",
+   "group": 1,
+   "zone": [
+    72,
+    92
+   ],
+   "flagAt": [
+    76,
+    98
+   ],
+   "cp": [
+    68,
+    106,
+    0.7617
+   ],
+   "hint": "Gecədir. Səsboğuculu tapança (2) və ya arxadan bıçaq — atəş səsi bütün yamacı oyadar.",
+   "radio": "Xüsusi təyinatlılar, irəli! Meşədəki postu səssiz götürün."
+  },
+  {
+   "id": "yeher",
+   "title": "Yəhərdəki səngərlər",
+   "obj": "Yəhərdəki səngər xəttini yar",
+   "group": 2,
+   "zone": [
+    -35,
+    -2
+   ],
+   "flagAt": [
+    -29,
+    -8
+   ],
+   "cp": [
+    -43,
+    -16,
+    1.1903
+   ],
+   "hint": "Səngərdə pulemyot var. Qərbdəki yarğan səni gizlədər — yandan yaxınlaş, qumbaranı səngərin içinə at."
+  },
+  {
+   "id": "kesfiyyat",
+   "title": "Qaya çıxıntısı",
+   "obj": "Qayada [F] basıb saxla — zirvəni durbinlə müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": -95,
+    "z": -42
+   },
+   "reveal": [
+    3,
+    4
+   ],
+   "revealFor": 120,
+   "cp": [
+    -100,
+    -42,
+    -0.9868
+   ],
+   "radio": "Dan yeri sökülür. Zirvədəki mövqeləri müəyyənləşdir."
+  },
+  {
+   "id": "zirve",
+   "title": "Murov zirvəsi",
+   "obj": "Zirvədəki mövqeləri təmizlə",
+   "type": "raise",
+   "flag": {
+    "x": 11,
+    "z": -112
+   },
+   "group": 3,
+   "zone": [
+    15,
+    -118
+   ],
+   "cp": [
+    13,
+    -102,
+    3.1416
+   ],
+   "hint": "Zirvədəki qayanın üstündə snayper var. Daşların arxası ilə yuxarı qalx.",
+   "raisedBanner": [
+    "MUROV ZİRVƏSİ BİZİMDİR",
+    "27 sentyabr 2020 · müharibənin 1-ci günü"
+   ]
+  },
+  {
+   "id": "yol",
+   "title": "Yola nəzarət",
+   "obj": "Zirvədən Vardenis–Ağdərə yolu ilə gedən düşmən kolonunu məhv et",
+   "type": "destroy",
+   "targets": [
+    "btr1",
+    "btr2"
+   ],
+   "timer": 210,
+   "drone": 1,
+   "cp": [
+    13,
+    -102,
+    3.1416
+   ],
+   "hint": "Yol aşağıdadır — tirənin kənarından qumbaraatanla (3) vur və ya PUA zərbəsi çağır (B).",
+   "radio": "Yolda düşmən kolonu var! Zirvədən atəş nəzarətini qur — kolon keçməsin.",
+   "done": "Murov zirvəsinin azad edilməsi ilə düşmənin Vardenis–Ağdərə yolu ilə təchizatı məhdudlaşdı.",
+   "failText": "Kolon yoldan keçib getdi. Yenidən cəhd et."
+  }
+ ],
+ "tod": [
+  14,
+  14,
+  15,
+  13,
+  13,
+  13
+ ],
+ "menuTod": 13,
+ "menuCam": {
+  "x": 0,
+  "z": 10,
+  "r": 175,
+  "h": 150,
+  "look": [
+   0,
+   90,
+   -50
+  ]
+ },
+ "backdrop": {
+  "y": 70,
+  "k": 1.5
+ },
+ "victory": {
+  "eyebrow": "27 SENTYABR 2020",
+  "title": "Murov zirvəsi azad edildi!",
+  "text": "Müharibənin ilk günü Murovdağ silsiləsindəki mühüm yüksəklik azad edildi. Vardenis–Ağdərə yolu üzərində nəzarət düşmənin təchizatını məhdudlaşdırdı."
+ },
+ "missions": [
+  {
+   "id": "yargan",
+   "title": "Gecə yarğanı",
+   "scenario": true,
+   "brief": "Ssenari. Zirvəyə hücumdan əvvəlki gecə. Xüsusi təyinatlılar qərb yarğanı ilə yuxarı qalxır. Yamacdakı sursat anbarını partlat, qaya çıxıntısındakı müşahidə postunu səssiz götür, yəhərdəki səngərin arxasında ikinci anbarı da partlat və yarğana geri çəkil. Aşkar olunsan, düşmən kömək çağıracaq. Bu missiyada avtomatın lüləsində səsboğucu var.",
+   "start": {
+    "x": -136,
+    "z": 150,
+    "yaw": -0.4636
+   },
+   "lend": {
+    "rifle": {
+     "muzzle": "supp"
+    }
+   },
+   "stages": [
+    {
+     "id": "anbar1",
+     "title": "Yamacdakı anbar",
+     "obj": "Yamacdakı sursat anbarına partlayıcı qoy",
+     "type": "stealth",
+     "at": {
+      "x": -83,
+      "z": 44
+     },
+     "atYaw": 0.4,
+     "group": 1,
+     "alarm": {
+      "group": 2,
+      "hint": "Həyəcan! Yəhərdən dəstə enir."
+     },
+     "fuse": 8,
+     "cp": [
+      -134,
+      110,
+      -0.6579
+     ],
+     "hint": "Yarğanın dibi ilə get — yuxarıdan səni görmürlər. Keşikçilərin patrul yolunu izlə, arxadan yaxınlaş.",
+     "radio": "Yamacda düşmənin sursat anbarı var. Səs-küy salmadan partlat."
+    },
+    {
+     "id": "qaya",
+     "title": "Qaya çıxıntısı",
+     "obj": "Qaya çıxıntısındakı müşahidə postunu götür",
+     "group": 3,
+     "zone": [
+      -98,
+      -38
+     ],
+     "flagAt": [
+      -108,
+      -24
+     ],
+     "cp": [
+      -128,
+      0,
+      -0.6683
+     ],
+     "hint": "Postda pulemyot var. Yarğandan şimala qalx, qayaya qərbdən yaxınlaş.",
+     "radio": "Qayadakı post yəhərə gedən yolu görür. Onu susdur."
+    },
+    {
+     "id": "anbar2",
+     "title": "Yəhərin arxasındakı anbar",
+     "obj": "Səngərin arxasındakı ikinci anbarı partlat, yarğana çəkil",
+     "type": "stealth",
+     "at": {
+      "x": -50,
+      "z": -10
+     },
+     "atYaw": -0.2,
+     "group": 4,
+     "alarm": {
+      "group": 5,
+      "hint": "Səngər oyandı — arxaya dönürlər!"
+     },
+     "fuse": 8,
+     "exit": {
+      "x": -130,
+      "z": -6,
+      "r": 8
+     },
+     "exitObj": "Qərb yarğanına geri çəkil",
+     "exitHint": "Anbar partladı! Yarğana — qərbə çəkil.",
+     "cp": [
+      -108,
+      -24,
+      -1.8076
+     ],
+     "hint": "Səngərdəkilər cənuba — ətəyə baxır. Anbara şimal-qərbdən, onların arxasından yaxınlaş.",
+     "radio": "Yəhərin arxasında ikinci anbar var. Səngərdəkilər səni gözləmir."
+    }
+   ],
+   "spawns": {
+    "$fn": "EF"
+   },
+   "vehicles": [],
+   "tod": [
+    14,
+    14,
+    15
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · MUROVDAĞ",
+    "title": "Anbarlar məhv edildi!",
+    "text": "Xüsusi təyinatlılar aşkar olunmadan düşmənin iki sursat anbarını məhv etdi — zirvədəki mövqelər sursatsız qaldı."
+   }
+  },
+  {
+   "id": "eks",
+   "title": "Zirvədə əks-hücum",
+   "scenario": true,
+   "brief": "Ssenari. Dumanlı səhər. Zirvəni almaq üçün son həmlə: qaya çıxıntısından mövqeləri müəyyənləşdir, zirvədəki dayaq məntəqəsini təmizlə və düşmənin tirə boyunca gələn əks-hücumlarına qarşı saxla. Sonra yəhərdə qalmış yaralı döyüşçünü xilas et — düşmən onu da hədəfə alacaq.",
+   "start": {
+    "x": -112,
+    "z": -14,
+    "yaw": -0.5281
+   },
+   "stages": [
+    {
+     "id": "qaya",
+     "title": "Qayadan kəşfiyyat",
+     "obj": "Qayada [F] basıb saxla — zirvəni və tirəni müşahidə et",
+     "type": "recon",
+     "at": {
+      "x": -95,
+      "z": -42
+     },
+     "reveal": [
+      3,
+      5
+     ],
+     "revealFor": 150,
+     "cp": [
+      -103,
+      -28,
+      -0.9192
+     ],
+     "radio": "Duman çəkilməmiş zirvəni müşahidə et."
+    },
+    {
+     "id": "zirve",
+     "title": "Murov zirvəsi",
+     "obj": "Zirvədəki dayaq məntəqəsini təmizlə",
+     "type": "hold",
+     "group": 3,
+     "zone": [
+      15,
+      -112
+     ],
+     "r": 24,
+     "time": 120,
+     "cp": [
+      18,
+      -112,
+      3.1416
+     ],
+     "waves": {
+      "from": [
+       {
+        "x": -79,
+        "z": -93,
+        "spread": 5
+       },
+       {
+        "x": 88,
+        "z": -92,
+        "spread": 5
+       },
+       {
+        "x": 29,
+        "z": -79,
+        "spread": 5
+       }
+      ],
+      "n": [
+       3,
+       4,
+       4,
+       5
+      ],
+      "every": 26,
+      "mg": true
+     },
+     "hint": "Qayanın üstündə snayper var. Daşların arxası ilə yuxarı qalx.",
+     "holdObj": "Zirvəni saxla",
+     "holdBanner": "ZİRVƏNİ SAXLA",
+     "heldBanner": "ZİRVƏ SAXLANILDI",
+     "holdHint": "Zirvə bizimdir! Düşmən tirə boyunca iki tərəfdən gələcək — daşların arxasında qal."
+    },
+    {
+     "id": "yarali",
+     "title": "Yəhərdə yaralı",
+     "obj": "Yəhərdə yaralı döyüşçüyə ilk yardım göstər ([F] basıb saxla)",
+     "type": "rescue",
+     "at": {
+      "x": -44,
+      "z": -16,
+      "yaw": 0.8
+     },
+     "group": 9,
+     "waves": [
+      4,
+      5
+     ],
+     "waveFrom": {
+      "x": 6,
+      "z": -40,
+      "spread": 8,
+      "depth": 8
+     },
+     "cp": [
+      -56,
+      -26,
+      1.5708
+     ],
+     "radio": "Yəhərdə döyüşçümüz yaralanıb! Zirvədən en və ona çat.",
+     "done": "Yaralı döyüşçü təhlükəsiz yerə çatdırıldı."
+    }
+   ],
+   "spawns": {
+    "$fn": "AF"
+   },
+   "vehicles": [],
+   "tod": [
+    13,
+    13,
+    15
+   ],
+   "victory": {
+    "eyebrow": "SSENARİ · MUROVDAĞ",
+    "title": "Zirvə saxlanıldı!",
+    "text": "Düşmənin əks-hücumları dəf edildi, yaralı döyüşçü xilas olundu — Murov zirvəsi bizimdir."
+   }
+  }
+ ],
+ "build": {
+  "$fn": "build"
+ },
+ "spawns": {
+  "$fn": "TF"
+ }
+}

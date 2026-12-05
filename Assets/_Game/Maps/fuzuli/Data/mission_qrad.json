@@ -1,0 +1,1096 @@
+{
+ "mapId": "fuzuli",
+ "mid": "qrad",
+ "variant": "std",
+ "diff": "normal",
+ "tod": 10,
+ "rain": 0,
+ "start": {
+  "x": -138,
+  "z": 132,
+  "yaw": -0.2542
+ },
+ "stages": [
+  {
+   "id": "mireli",
+   "title": "Mir Əli türbəsi",
+   "obj": "Türbənin ətrafını təmizlə",
+   "group": 2,
+   "zone": [
+    -105,
+    5
+   ],
+   "flagAt": [
+    -97,
+    13
+   ],
+   "cp": [
+    -99,
+    23,
+    3.1416
+   ],
+   "hint": "Qurumuş bağların arasından yaxınlaş. Türbənin ətrafında pusqu ola bilər."
+  },
+  {
+   "id": "kesfiyyat",
+   "title": "Hədəf kəşfiyyatı",
+   "obj": "Türbənin yanında [F] basıb saxla — «Qrad» mövqelərini müşahidə et",
+   "type": "recon",
+   "at": {
+    "x": -99,
+    "z": -9
+   },
+   "reveal": [
+    3,
+    5,
+    6
+   ],
+   "revealFor": 150,
+   "cp": [
+    -99,
+    -5,
+    -2.2
+   ],
+   "radio": "Qurğuların koordinatlarını müəyyənləşdir — PUA operatorları hazırdır."
+  },
+  {
+   "id": "qrad",
+   "title": "«Qrad» qurğuları",
+   "obj": "Şəhərin şimal-şərqindəki üç «Qrad» qurğusunu məhv et",
+   "type": "destroy",
+   "targets": [
+    "qrad1",
+    "qrad2",
+    "qrad3"
+   ],
+   "timer": 300,
+   "drone": 2,
+   "cp": [
+    -99,
+    -5,
+    -2.2
+   ],
+   "hint": "PUA zərbəsi çağır (B / «PUA» düyməsi). Zərbələr azdırsa, qalanını yaxından — partlayıcı və ya qumbaraatanla.",
+   "radio": "«Qrad»lar yenidən yaylım atəşinə hazırlaşır. PUA zərbələri sənin ixtiyarındadır!",
+   "failText": "«Qrad» qurğuları yeni yaylım atəşi açdı. Yenidən cəhd et."
+  },
+  {
+   "id": "qargabazar",
+   "title": "Qarğabazar karvansarası",
+   "obj": "Karvansaranı və həyətini təmizlə",
+   "group": 3,
+   "zone": [
+    100,
+    -36
+   ],
+   "flagAt": [
+    92,
+    -20
+   ],
+   "cp": [
+    86,
+    -14,
+    1.2
+   ],
+   "hint": "Karvansaranın divarında snayper var. Divarların kölgəsi ilə yaxınlaş."
+  },
+  {
+   "id": "eks",
+   "title": "Əks-hücum",
+   "obj": "Şimaldan gələn əks-hücumu dəf et — karvansaranı saxla",
+   "type": "defend",
+   "group": 4,
+   "zone": [
+    100,
+    -42
+   ],
+   "cp": [
+    86,
+    -14,
+    3.1416
+   ],
+   "waves": [
+    4,
+    5
+   ],
+   "waveFrom": {
+    "x": 105,
+    "z": -128,
+    "spread": 12,
+    "depth": 8
+   },
+   "target": {
+    "x": 100,
+    "z": -42
+   },
+   "hint": "Düşmən şimaldan gəlir. Karvansaranın divarları yaxşı sığınacaqdır."
+  }
+ ],
+ "stagePoints": [
+  {
+   "x": -105,
+   "z": 5
+  },
+  {
+   "x": -99,
+   "z": -9
+  },
+  {
+   "x": 103,
+   "z": -112
+  },
+  {
+   "x": 100,
+   "z": -36
+  },
+  {
+   "x": 100,
+   "z": -42
+  }
+ ],
+ "victory": {
+  "eyebrow": "SSENARİ · FÜZULİ",
+  "title": "«Qrad»lar susduruldu!",
+  "text": "Üç «Qrad» qurğusu PUA zərbələri ilə məhv edildi, karvansara saxlanıldı. Vətən müharibəsində PUA-lar düşmən texnikasına qarşı geniş istifadə olundu."
+ },
+ "units": [
+  {
+   "group": 2,
+   "total": 5,
+   "cx": -102.4255,
+   "cz": 7.5601,
+   "r": 18.1677,
+   "spawned": true,
+   "list": [
+    {
+     "group": 2,
+     "x": -91.8378,
+     "z": 3.3423,
+     "yaw": 2.7971
+    },
+    {
+     "group": 2,
+     "x": -96.7109,
+     "z": 10.2942,
+     "yaw": 2.8145
+    },
+    {
+     "group": 2,
+     "x": -105.579,
+     "z": 12.1642,
+     "yaw": 2.8774
+    },
+    {
+     "group": 2,
+     "x": -99,
+     "z": -3,
+     "yaw": 2.8874
+    },
+    {
+     "group": 2,
+     "x": -119,
+     "z": 15,
+     "patrol": [
+      [
+       -119,
+       15
+      ],
+      [
+       -125,
+       -11
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 3,
+   "total": 5,
+   "cx": 94.6626,
+   "cz": -32.4089,
+   "r": 25.0292,
+   "spawned": false,
+   "list": [
+    {
+     "group": 3,
+     "x": 90,
+     "z": -57,
+     "y": 33.6463,
+     "role": "sniper",
+     "yaw": 1.3206
+    },
+    {
+     "group": 3,
+     "x": 100.7496,
+     "z": -12.1336,
+     "yaw": 2.0573,
+     "role": "mg"
+    },
+    {
+     "group": 3,
+     "x": 95.253,
+     "z": -20.508,
+     "yaw": 2.2034
+    },
+    {
+     "group": 3,
+     "x": 87.3105,
+     "z": -26.4028,
+     "yaw": 2.3465
+    },
+    {
+     "group": 3,
+     "x": 100,
+     "z": -46,
+     "patrol": [
+      [
+       96,
+       -50
+      ],
+      [
+       104,
+       -36
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 5,
+   "total": 3,
+   "cx": 104,
+   "cz": -110,
+   "r": 20.0998,
+   "spawned": false,
+   "list": [
+    {
+     "group": 5,
+     "x": 100,
+     "z": -98,
+     "yaw": 2.3562
+    },
+    {
+     "group": 5,
+     "x": 88,
+     "z": -120,
+     "patrol": [
+      [
+       88,
+       -120
+      ],
+      [
+       120,
+       -126
+      ],
+      [
+       118,
+       -100
+      ]
+     ]
+    },
+    {
+     "group": 5,
+     "x": 124,
+     "z": -112,
+     "yaw": -1.5708
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 6,
+   "total": 5,
+   "cx": -4.1821,
+   "cz": -55.104,
+   "r": 13.0382,
+   "spawned": false,
+   "list": [
+    {
+     "group": 6,
+     "x": 8.4172,
+     "z": -56.6112,
+     "yaw": 1.809
+    },
+    {
+     "group": 6,
+     "x": 1.766,
+     "z": -51.7691,
+     "yaw": 1.7591
+    },
+    {
+     "group": 6,
+     "x": -2.964,
+     "z": -53.472,
+     "yaw": 1.8057,
+     "role": "mg"
+    },
+    {
+     "group": 6,
+     "x": -10.9482,
+     "z": -57.5554,
+     "yaw": 1.9145
+    },
+    {
+     "group": 6,
+     "x": -17.1813,
+     "z": -56.1121,
+     "yaw": 1.9307
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 0,
+   "total": 1,
+   "cx": -60,
+   "cz": -110,
+   "r": 0,
+   "spawned": false,
+   "list": [
+    {
+     "group": 0,
+     "x": -60,
+     "z": -110,
+     "patrol": [
+      [
+       -60,
+       -110
+      ],
+      [
+       50,
+       -110
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  },
+  {
+   "group": 0,
+   "total": 1,
+   "cx": 55,
+   "cz": -20,
+   "r": 0,
+   "spawned": false,
+   "list": [
+    {
+     "group": 0,
+     "x": 55,
+     "z": -20,
+     "patrol": [
+      [
+       55,
+       -20
+      ],
+      [
+       55,
+       -120
+      ]
+     ]
+    }
+   ],
+   "reserve": []
+  }
+ ],
+ "enemies": [
+  {
+   "id": 113,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -91.8378,
+    "z": 3.3423,
+    "yaw": 2.7971
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.2864,
+    "react": 0.874,
+    "patience": 0.9038
+   },
+   "pos": {
+    "x": -91.8378,
+    "y": 20.7494,
+    "z": 3.3423
+   },
+   "yaw": 3.4664,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 114,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -96.7109,
+    "z": 10.2942,
+    "yaw": 2.8145
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.9443,
+    "react": 1.249,
+    "patience": 1.0531
+   },
+   "pos": {
+    "x": -96.7109,
+    "y": 21.3255,
+    "z": 10.2942
+   },
+   "yaw": 3.5268,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 115,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -105.579,
+    "z": 12.1642,
+    "yaw": 2.8774
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.2176,
+    "react": 1.0262,
+    "patience": 1.3025
+   },
+   "pos": {
+    "x": -105.579,
+    "y": 21.63,
+    "z": 12.1642
+   },
+   "yaw": 2.6158,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 116,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -99,
+    "z": -3,
+    "yaw": 2.8874
+   },
+   "patrol": null,
+   "wave": false,
+   "pers": {
+    "aggr": 0.6119,
+    "react": 0.8846,
+    "patience": 1.2298
+   },
+   "pos": {
+    "x": -99,
+    "y": 21.2813,
+    "z": -3
+   },
+   "yaw": 2.369,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "idle",
+   "allyAtk": false
+  },
+  {
+   "id": 117,
+   "group": 2,
+   "role": "rifle",
+   "role2": "hold",
+   "at": 0,
+   "static": false,
+   "fixedY": null,
+   "garrison": null,
+   "home": {
+    "x": -119,
+    "z": 15,
+    "yaw": 0
+   },
+   "patrol": [
+    [
+     -119,
+     15
+    ],
+    [
+     -125,
+     -11
+    ]
+   ],
+   "wave": false,
+   "pers": {
+    "aggr": 0.4516,
+    "react": 1.1878,
+    "patience": 1.1917
+   },
+   "pos": {
+    "x": -119,
+    "y": 19.6923,
+    "z": 15
+   },
+   "yaw": -0.2721,
+   "health": 100,
+   "grenades": 1,
+   "mag": 30,
+   "state": "patrol",
+   "allyAtk": false
+  }
+ ],
+ "crates": [
+  {
+   "x": -133.9449,
+   "z": 131.5039,
+   "y": 19.2385,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "x2"
+    },
+    {
+     "k": "a545",
+     "n": 120
+    },
+    {
+     "k": "a9",
+     "n": 36
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 2
+    },
+    {
+     "k": "sam",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -134.5699,
+    "minY": 18.9385,
+    "minZ": 131.1289,
+    "maxX": -133.3199,
+    "maxY": 19.8985,
+    "maxZ": 131.8789,
+    "cover": "low",
+    "id": 1309,
+    "stamp": 6110960,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   }
+  },
+  {
+   "x": 24.7115,
+   "z": 44.2078,
+   "y": 19.5759,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "grip"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 24.0865,
+    "minY": 19.2759,
+    "minZ": 43.8328,
+    "maxX": 25.3365,
+    "maxY": 20.2359,
+    "maxZ": 44.5828,
+    "cover": "low",
+    "id": 1310,
+    "stamp": 6052211,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": -115.6412,
+   "z": 8.38,
+   "y": 20.8682,
+   "auto": false,
+   "items": [
+    {
+     "k": "gear",
+     "g": "vest",
+     "lv": 2
+    },
+    {
+     "k": "att",
+     "a": "x3"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": -116.2662,
+    "minY": 20.5682,
+    "minZ": 8.005,
+    "maxX": -115.0162,
+    "maxY": 21.5282,
+    "maxZ": 8.755,
+    "cover": "low",
+    "id": 1311,
+    "stamp": 6110959,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  },
+  {
+   "x": 110.6591,
+   "z": -20.8939,
+   "y": 25.9803,
+   "auto": false,
+   "items": [
+    {
+     "k": "att",
+     "a": "reddot"
+    },
+    {
+     "k": "a545",
+     "n": 90
+    },
+    {
+     "k": "a9",
+     "n": 24
+    },
+    {
+     "k": "frag",
+     "n": 2
+    },
+    {
+     "k": "smoke",
+     "n": 1
+    },
+    {
+     "k": "rocket",
+     "n": 1
+    }
+   ],
+   "box": {
+    "minX": 110.0341,
+    "minY": 25.6803,
+    "minZ": -21.2689,
+    "maxX": 111.2841,
+    "maxY": 26.6403,
+    "maxZ": -20.5189,
+    "cover": "low",
+    "id": 1312,
+    "stamp": 6023777,
+    "solid": true,
+    "nav": false,
+    "mat": "stone",
+    "kids": null,
+    "house": null
+   },
+   "post": true
+  }
+ ],
+ "items": [
+  {
+   "i": 0,
+   "x": 70,
+   "y": 20.1231,
+   "z": 110,
+   "text": "Füzuli şəhəri əvvəllər Qaryagin adlanırdı; 1959-cu ildə böyük şair Məhəmməd Füzulinin adı verildi.",
+   "taken": false
+  },
+  {
+   "i": 1,
+   "x": 118,
+   "y": 22.7053,
+   "z": -10,
+   "text": "Qarğabazar karvansarası 1681-ci ildə tikilib; ölçüləri təxminən 23,7 × 34,7 metrdir.",
+   "taken": false
+  },
+  {
+   "i": 2,
+   "x": 85,
+   "y": 22.7744,
+   "z": -70,
+   "text": "Qarğabazar kəndindəki Hacı Qiyasəddin məscidi 1683–1684-cü illərə aiddir.",
+   "taken": false
+  },
+  {
+   "i": 3,
+   "x": -128,
+   "y": 18.5216,
+   "z": -20,
+   "text": "Mir Əli türbəsi XIV əsrə aiddir və Aşağı Veysəlli kəndində yerləşir.",
+   "taken": false
+  },
+  {
+   "i": 4,
+   "x": -30,
+   "y": 19.9297,
+   "z": -118,
+   "text": "Füzuli Beynəlxalq Hava Limanı 26 oktyabr 2021-ci ildə açıldı.",
+   "taken": false
+  }
+ ],
+ "flags": [
+  {
+   "w": 1.8,
+   "h": 0.9,
+   "phase": 2.4216,
+   "update": {
+    "$fn": "update"
+   }
+  }
+ ],
+ "raise": {},
+ "mines": [],
+ "wounded": {},
+ "depots": {},
+ "checkpoint": {
+  "x": -138,
+  "z": 132,
+  "yaw": -0.2542
+ },
+ "charges": [],
+ "staff": [],
+ "piles": [
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  },
+  {
+   "x": 0,
+   "z": 0,
+   "y": 0,
+   "items": [],
+   "on": false,
+   "t": 0
+  }
+ ],
+ "lootMarks": [
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  },
+  {
+   "$skip": "Object"
+  }
+ ],
+ "convoy": null,
+ "fsq": null,
+ "timer": null,
+ "alarm": false,
+ "q": [
+  {
+   "t": 9,
+   "f": {
+    "$fn": ""
+   }
+  }
+ ],
+ "veh": [
+  "qrad1",
+  "qrad2",
+  "qrad3"
+ ],
+ "vehicles": [
+  {
+   "id": "v25",
+   "type": "grad",
+   "group": 5,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": 103,
+    "y": 20.824,
+    "z": -112
+   },
+   "yaw": 2.6,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.7847062296005145,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 15.482855984263711,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 13
+  },
+  {
+   "id": "v26",
+   "type": "grad",
+   "group": 5,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": 120,
+    "y": 21.0692,
+    "z": -100
+   },
+   "yaw": 2.4,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 2.1346907301743223,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 8.17617521615146,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 13
+  },
+  {
+   "id": "v27",
+   "type": "grad",
+   "group": 5,
+   "name": "«Qrad» qurğusu",
+   "maxHp": 800,
+   "hp": 800,
+   "pos": {
+    "x": 127,
+    "y": 21.5188,
+    "z": -120.2679
+   },
+   "yaw": 2.2,
+   "tYaw": 0,
+   "path": null,
+   "once": false,
+   "pi": 0,
+   "speed": 0,
+   "state": "calm",
+   "aware": 0,
+   "lastKnown": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "seenT": -99,
+   "fireT": 3.545719568279619,
+   "aimT": 0,
+   "mgT": 0,
+   "mgBurst": 0,
+   "dismount": 0,
+   "dismounted": false,
+   "dead": false,
+   "target": true,
+   "static": true,
+   "dormant": false,
+   "salvoT": 10.175114700958831,
+   "adjust": 0,
+   "engine": null,
+   "hitT": 0,
+   "thinkT": 0.25,
+   "canSee": false,
+   "soundSeq": 13
+  }
+ ],
+ "air": [],
+ "squad": [
+  {
+   "name": "Kamran",
+   "x": -141.02703810569741,
+   "z": 134.1064283293423
+  },
+  {
+   "name": "Elvin",
+   "x": -136.33863467512077,
+   "z": 135.9445995053096
+  },
+  {
+   "name": "Ramil",
+   "x": -139.35805183896093,
+   "z": 137.2264419256981
+  },
+  {
+   "name": "Tural",
+   "x": -143.04353932112423,
+   "z": 137.0953617257535
+  }
+ ],
+ "player": {
+  "pos": {
+   "x": -138,
+   "y": 19.2382,
+   "z": 132
+  },
+  "yaw": -0.2542205441716836,
+  "health": 100,
+  "maxHealth": 100
+ }
+}

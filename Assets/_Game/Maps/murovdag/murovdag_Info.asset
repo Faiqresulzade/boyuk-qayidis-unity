@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5343cf925eeacccb1b6dbf31412f0a05, type: 3}
+  m_Name: murovdag_Info
+  m_EditorClassIdentifier: BQ.Data::BQ.Data.MapInfo
+  id: murovdag
+  nameAz: "Murovda\u011F"
+  nameEn: 
+  kind: 0
+  order: 1
+  coords: "40.27\xB0N 46.32\xB0E"
+  date: 27 sentyabr 2020
+  occupied: 2 aprel 1993
+  liberated: 27 sentyabr 2020
+  heli: 0
+  tank: 0
+  uav: 0
+  xt: 0
+  jet: 0
+  br: 0
+  scenePath: 
+  missions:
+  - id: eks
+    title: "Qayadan k\u0259\u015Ffiyyat"
+    tod: 13
+    rain: 0
+    stageCount: 3
+    enemySpawns: 9
+    json: {fileID: 4900000, guid: 9cb6eb8d60a3ed14d8cec1626e4decae, type: 3}
+  - id: endless
+    title: "M\xF6vqeni saxla"
+    tod: 13
+    rain: 0
+    stageCount: 1
+    enemySpawns: 0
+    json: {fileID: 4900000, guid: 3503159ee3f0cfe40afdbbf5b899f7ff, type: 3}
+  - id: main
+    title: "Me\u015F\u0259d\u0259ki post"
+    tod: 14
+    rain: 0
+    stageCount: 5
+    enemySpawns: 23
+    json: {fileID: 4900000, guid: 9f323dce59dd021d9a2fd23206bbae02, type: 3}
+  - id: main@night
+    title: "Me\u015F\u0259d\u0259ki post"
+    tod: 14
+    rain: 0
+    stageCount: 5
+    enemySpawns: 23
+    json: {fileID: 4900000, guid: 2f1fa439b534cada7bbf21ebe95caaf2, type: 3}
+  - id: main@sniper
+    title: "Me\u015F\u0259d\u0259ki post"
+    tod: 14
+    rain: 0
+    stageCount: 5
+    enemySpawns: 23
+    json: {fileID: 4900000, guid: 0967b2d8bec76a02cb68ec9b2132ea75, type: 3}
+  - id: yargan
+    title: "Yamacdak\u0131 anbar"
+    tod: 14
+    rain: 0
+    stageCount: 3
+    enemySpawns: 20
+    json: {fileID: 4900000, guid: db746dd1a3965af408d2fd545b4c7734, type: 3}
+  defJson: {fileID: 4900000, guid: c8183883d5ae843cb87deac1d1f3c314, type: 3}
+  worldJson: {fileID: 4900000, guid: 28b81bae11fa02f408a513108d4844e0, type: 3}
+  collisionJson: {fileID: 4900000, guid: 54f6fa6ae617defe38bac8f35e3a83a1, type: 3}
+  heightBytes: {fileID: 4900000, guid: eea1ad6a3c6f8c81e9e90700ace5655e, type: 3}
+  waterBytes: {fileID: 0}

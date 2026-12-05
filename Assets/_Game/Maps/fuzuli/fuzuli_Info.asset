@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5343cf925eeacccb1b6dbf31412f0a05, type: 3}
+  m_Name: fuzuli_Info
+  m_EditorClassIdentifier: BQ.Data::BQ.Data.MapInfo
+  id: fuzuli
+  nameAz: "F\xFCzuli"
+  nameEn: 
+  kind: 0
+  order: 8
+  coords: "39.60\xB0N 47.14\xB0E"
+  date: 17 oktyabr 2020
+  occupied: 23 avqust 1993
+  liberated: 17 oktyabr 2020
+  heli: 0
+  tank: 0
+  uav: 0
+  xt: 0
+  jet: 0
+  br: 0
+  scenePath: 
+  missions:
+  - id: endless
+    title: "M\xF6vqeni saxla"
+    tod: 12
+    rain: 0
+    stageCount: 1
+    enemySpawns: 0
+    json: {fileID: 4900000, guid: 11c4384643600c89b933b21cfad5c943, type: 3}
+  - id: karvan
+    title: "Qar\u011Fabazar karvansaras\u0131"
+    tod: 10
+    rain: 0
+    stageCount: 3
+    enemySpawns: 14
+    json: {fileID: 4900000, guid: 17989da0525d6e483b23f5770d11ff95, type: 3}
+  - id: main
+    title: "Mina sah\u0259si"
+    tod: 9
+    rain: 0
+    stageCount: 6
+    enemySpawns: 24
+    json: {fileID: 4900000, guid: c208f3f48733f02758f1a8e196a79a4f, type: 3}
+  - id: main@night
+    title: "Mina sah\u0259si"
+    tod: 14
+    rain: 0
+    stageCount: 6
+    enemySpawns: 24
+    json: {fileID: 4900000, guid: ad0559d661f5e44bea7640d93164e99a, type: 3}
+  - id: main@sniper
+    title: "Mina sah\u0259si"
+    tod: 9
+    rain: 0
+    stageCount: 6
+    enemySpawns: 24
+    json: {fileID: 4900000, guid: 4c5b6f05fb4c4fe458aefa89c22a10ef, type: 3}
+  - id: qrad
+    title: "Mir \u018Fli t\xFCrb\u0259si"
+    tod: 10
+    rain: 0
+    stageCount: 5
+    enemySpawns: 20
+    json: {fileID: 4900000, guid: 9e8eaba3401fc22fc978805f0ae106b9, type: 3}
+  - id: xett
+    title: "Mina sah\u0259si"
+    tod: 14
+    rain: 0
+    stageCount: 3
+    enemySpawns: 13
+    json: {fileID: 4900000, guid: fe7e2e38c78b07c16b750d2ea62748ad, type: 3}
+  defJson: {fileID: 4900000, guid: d23e7e523ccaabd51ad5a97679fa7078, type: 3}
+  worldJson: {fileID: 4900000, guid: afc356741dcb1564686d0ff7abfd9fd6, type: 3}
+  collisionJson: {fileID: 4900000, guid: b7da8ebdd410af8fe84aa39943eea708, type: 3}
+  heightBytes: {fileID: 4900000, guid: c7bc27ebaf7c6a3e88ebbb2b842c577d, type: 3}
+  waterBytes: {fileID: 0}
