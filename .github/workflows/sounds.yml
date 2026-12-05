@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
   push:
     paths: ["tools/sounds/**", ".github/workflows/sounds.yml"]
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -27,8 +29,11 @@ jobs:
         run: python3 tools/sounds/survey.py packs out
       - name: Pick (when a pick list exists)
         run: if [ -f tools/sounds/pick.txt ]; then python3 tools/sounds/pick.py packs tools/sounds/pick.txt picked; fi
-      - uses: actions/upload-artifact@v4
-        with: { name: sounds-survey, path: out, retention-days: 7 }
+      - name: The list to the "sounds" branch (text only)
+        run: |
+          mkdir -p /tmp/sb && cp out/list.tsv /tmp/sb/ && cd /tmp/sb && git init -q && git checkout -q -b sounds
+          git -c user.name=ci -c user.email=ci@local add -A && git -c user.name=ci -c user.email=ci@local commit -qm "sound survey"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sounds
       - uses: actions/upload-artifact@v4
         if: hashFiles('picked/**') != ''
         with: { name: sounds-picked, path: picked, retention-days: 14 }
