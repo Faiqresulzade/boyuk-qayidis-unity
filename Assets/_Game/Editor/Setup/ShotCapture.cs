@@ -94,6 +94,26 @@ namespace BQ.EditorTools
                                         && (r.bounds.SqrDistance(ct.position + ct.forward * 1.2f) < 1.5f || r.bounds.SqrDistance(ct.position - ct.right * .8f + ct.forward * 1.2f) < 1.5f))
                             .Select(r => $"{r.name}<{(r.transform.parent != null ? r.transform.parent.name : "-")}> {r.bounds.size:F1}").Take(12);
                         Debug.Log("[BQ-SHOT] gözün önündə: " + string.Join("; ", near));
+                        // what the upper right of the start frame shows (debug: the Shusha cliff read black)
+                        foreach (var sp in new[] { new Vector2(.8f, .7f), new Vector2(.9f, .8f), new Vector2(.7f, .6f) })
+                        {
+                            var ray = rc.ViewportPointToRay(sp);
+                            if (Physics.Raycast(ray, out var hh, 600f))
+                            {
+                                string what = hh.collider.name;
+                                var tc = hh.collider as TerrainCollider;
+                                if (tc != null)
+                                {
+                                    var td = tc.terrainData; var tp = hh.point - tc.transform.position;
+                                    int ax = Mathf.Clamp((int)(tp.x / td.size.x * td.alphamapWidth), 0, td.alphamapWidth - 1), az = Mathf.Clamp((int)(tp.z / td.size.z * td.alphamapHeight), 0, td.alphamapHeight - 1);
+                                    var a = td.GetAlphamaps(ax, az, 1, 1);
+                                    what += " qatlar: " + string.Join(", ", Enumerable.Range(0, td.terrainLayers.Length).Select(i => $"{td.terrainLayers[i].name} {a[0, 0, i]:0.00} tint {td.terrainLayers[i].diffuseRemapMax}"));
+                                    what += $" normal {hh.normal:F2}";
+                                }
+                                Debug.Log($"[BQ-SHOT] baxış {sp}: {hh.distance:0.0} m → {what}");
+                            }
+                            else Debug.Log($"[BQ-SHOT] baxış {sp}: heç nə (səma)");
+                        }
                         Debug.Log($"[BQ-SHOT] FPS: lülə ucu kamerada {ct.InverseTransformPoint(rig.muzzle.position):F3}, " +
                                   $"lülə istiqaməti {ct.InverseTransformDirection(g.forward):F2}, qollar {rig.body.GetComponentsInChildren<SkinnedMeshRenderer>().Count(r => r.enabled)} renderer");
                     }
