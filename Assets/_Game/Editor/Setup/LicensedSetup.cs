@@ -251,6 +251,10 @@ namespace BQ.EditorTools
 
         static int LodOf(Transform t)
         {
+            // billboard cards (the packs' far impostors) are the last LOD, never LOD0: as LOD0 they stood as big flat
+            // cards next to the camera
+            for (var p = t; p != null; p = p.parent)
+                if (p.name.IndexOf("billboard", StringComparison.OrdinalIgnoreCase) >= 0) return 9;
             for (var p = t; p != null; p = p.parent)
             {
                 var m = System.Text.RegularExpressions.Regex.Match(p.name, @"LOD_?(\d)", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
