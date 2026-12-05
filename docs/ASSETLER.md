@@ -88,3 +88,5 @@ bomba), mərmi fiti, güllə yanından keçmə, rikoşet, material zərbələri 
 |---|---|---|---|---|---|
 | Səslər: Free Firearm Sound Library, 150 Combat SFX (untamedpixels), Kenney Impact Sounds, assault rifle reload (SpringySpringo), Rain loopable (Ylmir), Wind (IgnasD), Mild Wind (Bashar3A), Kenney Interface Sounds, Heartbeat sounds (bart), Helicopter SFX, Fire Crackling (AntumDeluge), Radio Noise 1 | tools/sounds/packs.txt (opengameart.org, github) | CC0 | göstərilən | T4.13 səslər (CI, git-də deyil) | 2026-12-05 |
 | Poly Haven wave 1 (60 asset) | tools/assets/polyhaven.json | CC0 | Poly Haven | Faz 3 materialları, səmalar, qayalar, proplar | 2026-12-04 |
+| FPS qolları: "AK-74M Animations (BLENDER)" — LokitoBlu | sketchfab.com/3d-models/effd52406532433eaac9454740572c57 (assets reposu `fps/ak74m`) | CC BY 4.0 | kreditdə ad | FPS görünüş modeli (13 animasiya) | 2026-12-05 |
+| TPS hərəkət klipləri (Mixamo: reload, qumbara, bıçaq, sürünmə) | github.com/S-N-D-R/UnityMixamoLibrary (köhnə oyunun mənbəyi; CI `tools/mixamo/fetch_actions.sh`) | Mixamo şərtləri (oyunda pulsuz) | — | TPS hərəkətləri | 2026-12-05 |

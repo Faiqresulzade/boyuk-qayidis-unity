@@ -80,6 +80,8 @@ namespace BQ.Tests
             yield return Run("yerə düşür", 1f, fwd, Vector2.zero);
             yield return Run("çöməlib yeriyir", 1.5f, fwd, Vector2.zero, () => m.Crouch = true);
             m.Crouch = false;
+            var hipFire = idle; hipFire.Fire = true;
+            yield return Run("TPS: nişansız atəş", 1f, hipFire, Vector2.zero);
             var aim = idle; aim.Aim = true;
             yield return Run("nişan alır", 0.8f, aim, new Vector2(0, -3));
             var fire = aim; fire.Fire = true;
@@ -91,6 +93,7 @@ namespace BQ.Tests
             // the first-person view (the setting): fire, reload with the view-model hands, walk; then back to third person
             pc.SetView(false);
             yield return Run("FPS: atəş", 0.8f, fire, Vector2.zero);
+            yield return Run("FPS: nişan alıb atəş", 1.2f, fire, Vector2.zero, () => { var f2 = fire; f2.Aim = true; pc.simulated = f2; });
             yield return Run("FPS: daraq dəyişir", 3f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
             yield return Run("FPS: yeriyir", 1.5f, fwd, Vector2.zero);
             pc.SetView(true);

@@ -167,6 +167,10 @@ namespace BQ.EditorTools
             var acd = cam.GetUniversalAdditionalCameraData();
             acd.cameraStack.Add(vmCam); acd.renderPostProcessing = false;
 
+            // the first-person arms with their own animations (Sketchfab "AK-74M Animations", fps/ak74m), when present
+            var armsRig = BuildFpsArms(cam, vmCam, out string armsNote);
+            if (armsRig != null) { note = armsNote; return armsRig; }
+
             var body = (GameObject)PrefabUtility.InstantiatePrefab(bodyPf);
             PrefabUtility.UnpackPrefabInstance(body, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             body.name = "ViewmodelArms";
@@ -236,6 +240,84 @@ namespace BQ.EditorTools
             rig.Align();
             note = (gloves != null ? $"görünüş modeli: modelləşdirilmiş əllər ({htris} üçbucaq)" : $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq)") + $" + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
                    $"əllər arası {handGap:0.00} m";
+            return rig;
+        }
+
+        public const string FpsArmsPath = LicensedSetup.Root + "/fps/ak74m/scene.gltf";
+        public const string FpsArmsController = AnimDir + "/FpsArms.controller";
+        /// <summary>The model's units: the rifle is 37.72 units long (0.943 m).</summary>
+        const float FpsArmsScale = .943f / 37.72f;
+        /// <summary>clip in the glTF → state</summary>
+        static readonly (string state, string clip)[] ArmStates =
+        {
+            ("Idle", "Idle"), ("Walk", "Walk"), ("Shot", "Shot"), ("Draw", "Draw"), ("NotDraw", "Not_Draw"),
+            ("StartJump", "Start_Jump"), ("LoopJump", "Loop_Jump"), ("StopJump", "Stop_Jump"),
+            ("ReloadFast", "Reload_Fast"), ("ReloadComplete", "Reload_Complete"),
+        };
+
+        /// <summary>The first-person view model from LokitoBlu's "AK-74M Animations" (arms + the same AK-74M mesh,
+        /// authored idle / walk / shot / draw / jump / reloads): scaled to metres, its authored eye (the "Camera" node)
+        /// put on our eye by ViewmodelRig, the iron sights marked on the gun bone for aiming, view-model materials, an
+        /// Animator with one state per clip (speed by the ArmSpeed parameter). Null when the model is not there.</summary>
+        static ViewmodelRig BuildFpsArms(Camera cam, Camera vmCam, out string note)
+        {
+            note = null;
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(FpsArmsPath);
+            if (model == null) return null;
+            var clips = AssetDatabase.LoadAllAssetsAtPath(FpsArmsPath).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__")).ToList();
+            var rootGo = new GameObject("FpsArms");
+            var inst = (GameObject)PrefabUtility.InstantiatePrefab(model);
+            if (inst == null) inst = Object.Instantiate(model);
+            if (PrefabUtility.IsPartOfPrefabInstance(inst)) PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.name = "Model";
+            inst.transform.SetParent(rootGo.transform, false);
+            inst.transform.localScale = Vector3.one * FpsArmsScale;
+            Transform Named(string nm) => inst.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == nm);
+            var eye = Named("Camera_49"); var gunBone = Named("Gun_56");
+            if (eye == null || gunBone == null)
+            {
+                Debug.LogWarning($"[BQ] FPS qolları: düyünlər tapılmadı (göz {eye != null}, silah {gunBone != null}) — köhnə görünüş modeli");
+                Object.DestroyImmediate(rootGo); return null;
+            }
+            // markers on the gun bone (its units; measured on the mesh — tools/viewmodel): the rear sight's notch, the
+            // front post's tip, the muzzle, the ejection port
+            Transform Mark(string nm, Vector3 at) { var mk = new GameObject(nm).transform; mk.SetParent(gunBone, false); mk.localPosition = at; return mk; }
+            var rear = Mark("SightRear", new Vector3(-.038f, .612f, 2.181f)); var front = Mark("SightFront", new Vector3(-.038f, .892f, 15.381f));
+            var muzzle = Mark("Muzzle", new Vector3(-.038f, -1.22f, 19.381f)); Mark("Eject", new Vector3(-.598f, .112f, -1.619f));
+
+            // the clips as states
+            AssetDatabase.DeleteAsset(FpsArmsController);
+            var ctl = AnimatorController.CreateAnimatorControllerAtPath(FpsArmsController);
+            ctl.AddParameter("ArmSpeed", AnimatorControllerParameterType.Float);
+            var ps = ctl.parameters; ps[0].defaultFloat = 1; ctl.parameters = ps;
+            var sm = ctl.layers[0].stateMachine; int n = 0;
+            foreach (var (state, clipName) in ArmStates)
+            {
+                var c = clips.FirstOrDefault(x => x.name == clipName) ?? clips.FirstOrDefault(x => x.name.EndsWith(clipName));
+                if (c == null) continue;
+                var st = sm.AddState(state); st.motion = c; st.speedParameter = "ArmSpeed"; st.speedParameterActive = true; n++;
+                if (state == "Idle") sm.defaultState = st;
+            }
+            AssetDatabase.SaveAssets();
+            var an = inst.GetComponent<Animator>(); if (an == null) an = inst.AddComponent<Animator>();
+            var legacy = inst.GetComponent<Animation>(); if (legacy != null) Object.DestroyImmediate(legacy);
+            an.runtimeAnimatorController = ctl; an.applyRootMotion = false; an.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+
+            var mats = new Dictionary<Material, Material>(); int tris = 0;
+            foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
+            {
+                r.sharedMaterials = r.sharedMaterials.Select(m => VmMat(m, mats)).ToArray();
+                r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
+                r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                if (r is SkinnedMeshRenderer sk) { sk.updateWhenOffscreen = true; if (sk.sharedMesh != null) tris += sk.sharedMesh.triangles.Length / 3; }
+            }
+            foreach (var t in rootGo.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
+            var rig = rootGo.AddComponent<ViewmodelRig>();
+            rig.worldCam = cam; rig.vmCam = vmCam; rig.arms = inst.transform; rig.armsAnim = an; rig.eye = eye;
+            rig.gun = gunBone; rig.muzzle = muzzle; rig.sight = rear; rig.sightRear = rear; rig.sightFront = front;
+            rig.Align();
+            note = $"görünüş modeli: FPS qolları (LokitoBlu, {n}/{ArmStates.Length} animasiya, {tris} üçbucaq, {mats.Count} material)";
+            Debug.Log("[BQ] " + note + "; kliplər: " + string.Join(", ", clips.Select(c => $"{c.name} {c.length:0.00}s")));
             return rig;
         }
 

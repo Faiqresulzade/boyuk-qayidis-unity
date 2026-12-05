@@ -118,7 +118,7 @@ namespace BQ.EditorTools
                             else Debug.Log($"[BQ-SHOT] baxış {sp}: heç nə (səma)");
                         }
                         Debug.Log($"[BQ-SHOT] FPS: lülə ucu kamerada {ct.InverseTransformPoint(rig.muzzle.position):F3}, " +
-                                  $"lülə istiqaməti {ct.InverseTransformDirection(g.forward):F2}, qollar {rig.body.GetComponentsInChildren<SkinnedMeshRenderer>().Count(r => r.enabled)} renderer");
+                                  $"lülə istiqaməti {ct.InverseTransformDirection(g.forward):F2}, qollar {(rig.body != null ? rig.body.GetComponentsInChildren<SkinnedMeshRenderer>().Count(r => r.enabled) : rig.GetComponentsInChildren<SkinnedMeshRenderer>().Length)} renderer");
                     }
                 }
                 Texture2D tex;

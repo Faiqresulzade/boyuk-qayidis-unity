@@ -21,6 +21,16 @@ namespace BQ.Gameplay
         public Camera worldCam, vmCam;
         public Animator body;
         public Transform gun, muzzle, sight;
+        [Header("First-person arms with their own animations (fps/ak74m)")]
+        [Tooltip("The arms model's root (scaled to metres); when set, it is placed by its authored eye instead of the old pose")]
+        public Transform arms;
+        public Animator armsAnim;
+        [Tooltip("The model's authored eye (its 'Camera' node): put on our eye")]
+        public Transform eye;
+        [Tooltip("Iron sights on the gun bone: aiming lines them up on the view axis")]
+        public Transform sightRear, sightFront;
+        /// <summary>Aiming: the rear sight this far ahead of the eye.</summary>
+        public float adsEye = .2f;
         [Tooltip("The modelled gloves and sleeves fitted round the gun (a child of it): the soldier's arms are hidden then")]
         public Transform hands;
         [Tooltip("The left glove + sleeve (a child of the gun): moved by the reload")] public Transform handL;
@@ -92,6 +102,7 @@ namespace BQ.Gameplay
         /// <summary>A shot: the old N2.shot kicks (back, up, pitch, yaw, roll), softer when suppressed.</summary>
         public void Shot(string gunId, bool suppressed)
         {
+            if (armsAnim != null) { PlayArm("Shot", 0f, 1f, true); shotT = .22f; }
             float i = suppressed ? .55f : 1f;
             if (gunId == "rpg") { rz.V += .9f; rp.V += 3.2f; rr.V += (Random.value - .5f) * 1.2f; return; }
             if (gunId == "sam") { rz.V += .6f; rp.V += 2.2f; rr.V += (Random.value - .5f) * .8f; return; }
@@ -121,6 +132,7 @@ namespace BQ.Gameplay
             // the step bob (the old one was only ±1 cm of position, which read as the gun sliding): a figure-of-eight that
             // also tilts and rolls the gun with each step, larger when sprinting, nearly none while aiming
             float stepAmp = p * (1 - u * .85f) * (1 + .9f * sprintVK);
+            if (arms != null) stepAmp *= .35f;   // the authored walk carries the step
             x += Mathf.Sin(bob) * .012f * stepAmp; y -= Mathf.Abs(Mathf.Cos(bob)) * .01f * stepAmp; z += Mathf.Abs(Mathf.Sin(bob)) * .006f * stepAmp;
             float rx = yp * .5f * C + w * 2 + Mathf.Abs(Mathf.Cos(bob)) * .035f * stepAmp,
                   ryy = bw * .5f * C + .55f * sprintVK + Mathf.Sin(bob) * .03f * stepAmp,
@@ -132,7 +144,8 @@ namespace BQ.Gameplay
             y -= (float)m.ProneT * .03f * (1 - u);
             // the old rifle reload: the gun rolls and lifts, the hand fetches a new magazine
             float rlp = g != null && g.ReloadT > 0 ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
-            reload = ViewmodelReload.At(rlp, g != null && g.ReloadEmpty);
+            reload = arms != null ? ViewmodelReload.At(0, false) : ViewmodelReload.At(rlp, g != null && g.ReloadEmpty);
+            if (arms != null) ArmsAnim(m, g, dt);
             offPos = new Vector3(x, y, z) + reload.OffPos; offRot = new Vector3(rx, ryy, rzz) + reload.OffRot;
             zoom = g != null ? (float)g.Gun.Zoom : zoom;
         }
@@ -254,9 +267,95 @@ namespace BQ.Gameplay
         }
         Renderer[] magRenderers;
 
+        // ---------------------------------------------------------------- the authored arms (fps/ak74m)
+        static readonly int ArmSpeedId = Animator.StringToHash("ArmSpeed");
+        string armState; float armT, shotT; bool armWasGround = true, armWasReload, armWasHolster, armWasSwitch;
+        Vector3 eyeLocal; bool eyeKnown;
+
+        float ArmLen(string state)
+        {
+            if (armsAnim == null || armsAnim.runtimeAnimatorController == null) return 1f;
+            string clip = state == "NotDraw" ? "Not_Draw" : state == "StartJump" ? "Start_Jump" : state == "LoopJump" ? "Loop_Jump" : state == "StopJump" ? "Stop_Jump"
+                        : state == "ReloadFast" ? "Reload_Fast" : state == "ReloadComplete" ? "Reload_Complete" : state;
+            foreach (var c in armsAnim.runtimeAnimatorController.animationClips) if (c != null && (c.name == clip || c.name.EndsWith(clip))) return Mathf.Max(.02f, c.length);
+            return 1f;
+        }
+
+        void PlayArm(string state, float fade, float speed, bool restart = false)
+        {
+            if (armsAnim == null || !armsAnim.HasState(0, Animator.StringToHash(state))) return;
+            armsAnim.SetFloat(ArmSpeedId, speed);
+            if (restart || fade <= 0) armsAnim.Play(state, 0, 0f); else armsAnim.CrossFadeInFixedTime(state, fade, 0, 0f);
+            armState = state; armT = 0;
+        }
+
+        /// <summary>The authored clips from the game state: reloads fitted to the reload time, draw / holster, the jump,
+        /// a shot restarting the recoil clip, otherwise walk (by speed) or idle.</summary>
+        void ArmsAnim(PlayerMotor m, Gunner g, float dt)
+        {
+            if (armsAnim == null) return;
+            armT += dt; shotT -= dt;
+            bool reloading = g != null && g.ReloadT > 0, switching = g != null && g.SwitchT > 0;
+            if (reloading && !armWasReload)
+            {
+                string st = g.ReloadEmpty ? "ReloadComplete" : "ReloadFast";
+                float dur = (float)(g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload);
+                PlayArm(st, .08f, ArmLen(st) / Mathf.Max(.2f, dur));
+            }
+            armWasReload = reloading;
+            if (reloading) return;
+            if (m.Holstered)
+            {
+                if (!armWasHolster) PlayArm("NotDraw", .06f, 1f);
+                armWasHolster = true; return;
+            }
+            if (armWasHolster || (switching && !armWasSwitch)) PlayArm("Draw", .06f, switching ? ArmLen("Draw") / .45f : 1f);
+            armWasHolster = false; armWasSwitch = switching;
+            if (!m.OnGround)
+            {
+                if (armWasGround) PlayArm("StartJump", .06f, 1f);
+                else if (armState == "StartJump" && armT > ArmLen("StartJump")) PlayArm("LoopJump", .1f, 1f);
+                armWasGround = false; return;
+            }
+            if (!armWasGround) { PlayArm("StopJump", .05f, 1f); armWasGround = true; return; }
+            if ((armState == "StopJump" || armState == "Draw" || armState == "NotDraw" || armState == "ReloadFast" || armState == "ReloadComplete") && armT < ArmLen(armState) / Mathf.Max(.05f, armsAnim.GetFloat(ArmSpeedId)) - .05f) return;
+            if (shotT > 0) return;
+            float v = Mathf.Sqrt((float)(m.Vx * m.Vx + m.Vz * m.Vz));
+            string want = v > .8f ? "Walk" : "Idle";
+            float sp = want == "Walk" ? Mathf.Clamp(v / 4f, .7f, 1.7f) : 1f;
+            if (armState != want) PlayArm(want, .25f, sp); else armsAnim.SetFloat(ArmSpeedId, sp);
+        }
+
+        /// <summary>The authored arms: the model's eye on our eye (with the old sway / bob / recoil springs on top); aiming
+        /// turns and moves the model so the rear notch and the front post lie on the view axis.</summary>
+        void AlignArms()
+        {
+            var cam = worldCam.transform;
+            if (!eyeKnown && eye != null) { eyeLocal = arms.InverseTransformPoint(eye.position); eyeKnown = true; }
+            var offP = new Vector3(offPos.x, offPos.y, -offPos.z) * (1 - ads * .7f);
+            var offR = ToUnity(Euler3(offRot * (1 - ads * .6f)));
+            var eyeRot = cam.rotation * offR; var eyePos = cam.position + cam.rotation * offP;
+            arms.rotation = eyeRot;
+            arms.position = eyePos - (arms.TransformPoint(eyeLocal) - arms.position);
+            if (ads > .001f && sightRear != null && sightFront != null)
+            {
+                Vector3 r = sightRear.position, f = sightFront.position;
+                var q = Quaternion.FromToRotation((f - r).normalized, cam.forward);
+                var adsRot = q * arms.rotation; var adsPos = r + q * (arms.position - r);
+                adsPos += cam.position + cam.forward * adsEye - r;
+                arms.SetPositionAndRotation(Vector3.Lerp(arms.position, adsPos, ads), Quaternion.Slerp(arms.rotation, adsRot, ads));
+            }
+            if (vmCam != null)
+            {
+                vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);
+                vmCam.fieldOfView = Mathf.Lerp(Fov, Fov * Mathf.Pow(Mathf.Max(1f, zoom) / 75f, .25f), ads);
+            }
+        }
+
         /// <summary>Moves the arms so the gun in the right hand sits on the old pose in front of the world camera.</summary>
         public void Align()
         {
+            if (arms != null && worldCam != null) { AlignArms(); return; }
             if (worldCam == null || body == null || gun == null || muzzle == null) return;
             var cam = worldCam.transform;
             if (hands == null) GripLeft();
