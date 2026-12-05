@@ -75,6 +75,14 @@ jobs:
         if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
         run: python3 tools/assets/fetch_polyhaven.py
 
+      - name: Real səslər (CC0 paketləri, git-də deyil — tools/sounds)
+        if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
+        run: |
+          sudo apt-get install -y -qq p7zip-full ffmpeg >/dev/null 2>&1 || true
+          pip install -q numpy 2>/dev/null || pip install -q --break-system-packages numpy
+          bash tools/sounds/fetch.sh /tmp/sndpacks Assets/_Game/Audio/Resources/Sounds | tail -50
+          ls Assets/_Game/Audio/Resources/Sounds | wc -l
+
       - name: Lisenziyalı assetlər (private boyuk-qayidis-assets, ASSETS_TOKEN)
         if: steps.sec.outputs.ok == '1' && (env.BQ_SETUP == '1' || env.BQ_BUILD == '1')
         env:

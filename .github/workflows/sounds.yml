@@ -15,27 +15,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Tools
         run: sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full ffmpeg >/dev/null
-      - name: Download packs
-        run: |
-          mkdir -p packs && cd packs
-          while read -r name url; do
-            [ -z "$name" ] && continue; case "$name" in \#*) continue;; esac
-            echo "== $name $url"
-            if [[ "$url" == git:* ]]; then git clone -q --depth 1 "${url#git:}" "$name" || echo "FAILED $name";
-            else
-              ext="${url##*.}"; mkdir -p "$name"
-              if [[ "$ext" == wav || "$ext" == ogg || "$ext" == flac || "$ext" == mp3 ]]; then curl -sSLf -A "Mozilla/5.0" -o "$name/$(basename "${url//%20/_}")" "$url" || echo "FAILED $name";
-              else curl -sSLf -A "Mozilla/5.0" -o "$name.pkg" "$url" && (7z x -y -o"$name" "$name.pkg" >/dev/null || echo "UNPACK FAILED $name"); rm -f "$name.pkg"; fi
-            fi
-          done < ../tools/sounds/packs.txt
-          du -sh * || true
-      - name: List and preview
-        run: python3 tools/sounds/survey.py packs out
-      - name: Pick (when a pick list exists)
+      - name: Download and pick
         run: |
           pip install -q numpy
-          if [ -f tools/sounds/pick.txt ]; then python3 tools/sounds/pick.py packs tools/sounds/pick.txt picked | tee pick.log; fi
-          [ -d picked ] && (cd picked && for f in *.ogg; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done) >> pick.log || true
+          bash tools/sounds/fetch.sh packs picked | tee pick.log
+          (cd picked && for f in *.ogg; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"; done) >> pick.log || true
+      - name: List
+        run: python3 tools/sounds/survey.py packs out
       - name: The list to the "sounds" branch (text only)
         run: |
           mkdir -p /tmp/sb && cp out/list.tsv /tmp/sb/ && cp pick.log /tmp/sb/ 2>/dev/null; cd /tmp/sb && git init -q && git checkout -q -b sounds
