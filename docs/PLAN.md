@@ -145,8 +145,9 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       flank, atəş tokeni, seriyalar, daraq, M2 isabət; `Squad` (intel, rollar, morale); köhnə nav grid (`walk.u8` + A*), unstick.
       `EnemyDirector` + `Soldier`: xəritədə, pozalar, trasserlər, oyunçuya zərər. 8 test. Qalır: pəncərə garnizonu, yaralını çəkmə,
       düşmən qumbarası, gecə görmə, animasiya hit-sferaları.
-- [ ] T5.2 Rollar: avtomatçı, pulemyotçu, snayper, RPG, pəncərə garnizonu — D2
-- [ ] T5.3 Çətinlik və yüngülləşdirmələr (`yg`, `__nbD`, `__lvE`, `__sqF`, `__more`) — D3, C2 (paritet testi ilə)
+- [~] T5.2 Rollar: avtomatçı, pulemyotçu, snayper, RPG, pəncərə garnizonu — D2
+      (5.12) Avtomatçı/pulemyotçu/snayper (köhnə məsafə, seriya, snayper nişanı), pəncərə garnizonu (köhnə `combatWindow`). Qalır: RPG.
+- [~] T5.3 Çətinlik və yüngülləşdirmələr (`yg`, `__nbD`, `__lvE`, `__sqF`, `__more`) — D3, C2 (paritet testi ilə)
 - [ ] T5.4 Dəstə: ölçü 2–10 (reklamla 6/8/10), formasiya, əmrlər, yaralı + Qaldır, forma — C1, C3–C5
 - [ ] T5.5 Dost personajlar: konvoy mühafizəsi, girovlar, yaralılar — C6
 - [ ] T5.6 Düşmən artilleriyası/minomyotu — D5
@@ -155,7 +156,10 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (5.12) Zirehli düşmən modeli missiya nöqtələrində, AK əlində, Mixamo pozaları (nişan/yerimə/qaçış/çömbəlmə/ölüm). Qalır: rollara görə silah/geyim.
 
 ## Faz 6 — Missiya sistemi və HUD
-- [ ] T6.1 `MissionRunner`, mərhələ ardıcıllığı, checkpoint, qələbə/uğursuzluq — E1–E3
+- [~] T6.1 `MissionRunner`, mərhələ ardıcıllığı, checkpoint, qələbə/uğursuzluq — E1–E3
+      (5.12) Köhnə missiya dövrü Unity-siz (qruplar, 110 m yaxınlaşanda doğulma, ehtiyat/kömək, clear/raise/reach/defend dalğaları,
+      checkpoint, qələbə; Şuşa testi) + `MissionDirector` (əsgərlər doğulana qədər söndürülü, ölümdən 3 s sonra checkpoint, [F]
+      bayraq, müvəqqəti HUD). Qalır: qalan mərhələ növləri (T6.2), uğursuzluq, taymerlər.
 - [ ] T6.2 Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
 - [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
 - [ ] T6.4 Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
