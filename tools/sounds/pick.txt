@@ -1,6 +1,6 @@
 # game sound | path in the packs | options        (all sources CC0 — see packs.txt; the AK-47 is a real AK-47 recording)
 rifle      | firearms/**/AK-47/C_36P.wav | slice=4 len=0.9
-rifleIn    | firearms/**/AK-47/C_36P.wav | slice=2 skip=4 len=0.5 lp=6000
+rifleIn    | firearms/**/AK-47/C_29P.wav | slice=2 len=0.5 lp=6000
 rifleNear  | firearms/**/AK-47/C_29P.wav | slice=3 len=1.3
 rifleMid   | firearms/**/AK-47/C_31P.wav | slice=3 len=1.8 lp=4000
 rifleFar   | firearms/**/AK-47/C_34P.wav | slice=3 len=2.4 lp=1600
@@ -8,7 +8,7 @@ mg         | firearms/**/AK-47/C_28P.wav | slice=3 len=1.2 rate=0.9
 mgMid      | firearms/**/AK-47/C_28P.wav | slice=2 skip=3 len=1.8 rate=0.9 lp=3500
 sniper     | firearms/**/Mosin Nagant/M_26P.wav | slice=2 len=2.5
 pistol     | firearms/**/Walther PPQ/X_31P.wav | slice=3 len=0.8
-rifleSup   | firearms/**/AK-47/C_31P.wav | slice=3 skip=3 len=0.35 lp=1800 gain=-8
+rifleSup   | firearms/**/AK-47/C_31P.wav | slice=2 len=0.35 lp=1800 gain=-8
 explosion  | combat150/**/low_frequency_explosion_000*.wav |
 explosion  | combat150/**/explosion_crunch_003*.wav |
 explosionFar | combat150/**/low_frequency_explosion_001*.wav | lp=700
@@ -31,6 +31,7 @@ casingDirt | kenney_impact/**/impact_tin_medium_00[0-2].ogg | rate=1.4 lp=4000
 casingWood | kenney_impact/**/impact_metal_light_00[0-1].ogg | rate=1.6 lp=3000
 bounce     | kenney_impact/**/impact_metal_heavy_00[0-1].ogg |
 magOut     | reload/assaultriflereload1.wav | slice=3 len=0.4 as=magOut,magIn,bolt
+bolt       | reload2/gunreload1.wav | start=1.0 len=0.55
 click      | kenney_impact/**/impact_metal_medium_001.ogg | rate=1.6
 equip      | reload2/gunreload1.wav | len=0.5
 hurt       | kenney_impact/**/impact_punch_heavy_00[0-2].ogg |
