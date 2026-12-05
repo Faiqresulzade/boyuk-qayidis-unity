@@ -3,6 +3,7 @@ name: Unity (compile, tests, setup, Android build)
 #   compile=1  packages + script compilation only          tests=1  EditMode tests (parity tests incl.)
 #   setup=1    ProjectSetup.RunAllBatch (player settings, URP tiers, data + map import -> generated files committed back)
 #   maps=...   maps for setup (default "shusha"; "all")    build=1  APK (backend=mono|il2cpp), artifact + "apk" branch
+#   shots=1    map frames (old | Unity)                    play=1   the bot plays (PlayMode PlayTour) → video on "shots"
 # Needs secrets UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD (same as Baku-quarantine). Without them the job only warns (Q30).
 on:
   workflow_dispatch:
@@ -58,7 +59,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then LINE="${{ github.event.inputs.line }}"; else LINE=$(grep -v '^#' ci/unity.trigger | tr '\n' ' '); fi
           get() { echo " $LINE " | grep -oP "(^|\s)$1=\K\S+" | tail -1; }
-          for k in compile tests setup build shots; do v=$(get $k); echo "BQ_$(echo $k | tr a-z A-Z)=${v:-0}" >> $GITHUB_ENV; done
+          for k in compile tests setup build shots play; do v=$(get $k); echo "BQ_$(echo $k | tr a-z A-Z)=${v:-0}" >> $GITHUB_ENV; done
           B=$(get backend); echo "BQ_BACKEND=${B:-mono}" >> $GITHUB_ENV
           M=$(get maps); echo "BQ_MAPS=${M:-shusha}" >> $GITHUB_ENV
           echo "Rejim: $LINE"
@@ -158,9 +159,19 @@ jobs:
             grep -E "\[BQ-SHOT\]|Exception|error CS" /project/ci-logs/4b_shots.log | head -40
             echo "shots kod: $SHC"
           fi
+          if [ "${BQ_PLAY:-0}" = "1" ]; then
+            echo "===== 4c_play (bot oynayır: PlayMode PlayTour)"
+            (apt-get update -qq && apt-get install -y -qq xvfb xauth libgl1-mesa-dri libglx-mesa0 >/dev/null 2>&1) || echo "apt xətası"
+            xvfb-run -a -s "-screen 0 1280x720x24" unity-editor -batchmode -force-glcore -projectPath /project -runTests -testPlatform PlayMode \
+              -testFilter PlayTour -testResults /project/ci-logs/play.xml -logFile /project/ci-logs/4c_play.log; PLC=$?
+            grep -E "\[BQ-PLAY\]|Exception|error CS" /project/ci-logs/4c_play.log | head -60
+            grep -oE 'total="[0-9]+" passed="[0-9]+" failed="[0-9]+"' /project/ci-logs/play.xml | head -1 || true
+            grep -A6 'result="Failed"' /project/ci-logs/play.xml | grep -E "message|CDATA" | head -10 || true
+            echo "play kod: $PLC"
+          fi
           if [ "${BQ_BUILD:-0}" = "1" ]; then run 5_build -executeMethod BQ.EditorBootstrap.CiEntry.BuildAndroid; fi
           EOS
-          docker run --rm -e UNITY_LICENSE -e UNITY_EMAIL -e UNITY_PASSWORD -e BQ_COMPILE -e BQ_TESTS -e BQ_SETUP -e BQ_SHOTS -e BQ_BUILD -e BQ_BACKEND -e BQ_MAPS \
+          docker run --rm -e UNITY_LICENSE -e UNITY_EMAIL -e UNITY_PASSWORD -e BQ_COMPILE -e BQ_TESTS -e BQ_SETUP -e BQ_SHOTS -e BQ_PLAY -e BQ_BUILD -e BQ_BACKEND -e BQ_MAPS \
             -v "$PWD":/project -v /tmp/run.sh:/run.sh "$IMG" bash /run.sh
 
       - name: Loglar
@@ -172,12 +183,20 @@ jobs:
           if-no-files-found: ignore
 
       - name: Ekran şəkillərini "shots" budağına yaz
-        if: always() && steps.sec.outputs.ok == '1' && env.BQ_SHOTS == '1'
+        if: always() && steps.sec.outputs.ok == '1' && (env.BQ_SHOTS == '1' || env.BQ_PLAY == '1')
         env:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
         run: |
-          [ -d Shots ] && ls Shots/*.jpg >/dev/null 2>&1 || { echo "şəkil yoxdur"; exit 0; }
-          rm -rf /tmp/shb && mkdir -p /tmp/shb/logs && cp Shots/*.jpg /tmp/shb/
+          [ -d Shots ] || { echo "şəkil yoxdur"; exit 0; }
+          rm -rf /tmp/shb && mkdir -p /tmp/shb/logs && cp Shots/*.jpg /tmp/shb/ 2>/dev/null || true
+          # the bot's play: its frames → one video per map (15 fps = real time at 30 fps, every other frame)
+          if [ -d Shots/play ]; then
+            command -v ffmpeg >/dev/null || sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+            for d in Shots/play/*/; do m=$(basename "$d"); ls "$d"f_*.jpg >/dev/null 2>&1 || continue
+              ffmpeg -loglevel error -y -framerate 15 -i "$d"f_%04d.jpg -c:v libx264 -pix_fmt yuv420p -crf 27 -preset veryfast "/tmp/shb/play_$m.mp4" || true
+              cp "$(ls "$d"f_*.jpg | sed -n '40p')" "/tmp/shb/play_${m}_kadr.jpg" 2>/dev/null || true
+            done
+          fi
           # filtered Unity logs next to the shots (the artifact store is not reachable from the dev sessions);
           # no licensing lines, the account e-mail redacted
           for f in ci-logs/*.log; do [ -f "$f" ] || continue
