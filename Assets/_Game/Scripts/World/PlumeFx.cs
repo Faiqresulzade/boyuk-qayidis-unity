@@ -13,7 +13,9 @@ namespace BQ.World
         public float sizeScale = 1.1f;  // the old smokeFar kept the default point scale (600 px·m), not the camera's: ≈ 1.1 × size
         float[] acc;
 
-        void Start()
+        void Start() => Prewarm();
+
+        public void Prewarm()
         {
             acc = new float[plumes != null ? plumes.Length : 0];
             // eE(): the old world ran 14 s of smoke at load (steps of .1 s), so the columns stand from the first frame

@@ -56,6 +56,7 @@ namespace BQ.EditorTools
             // the scene's own player would stand in the start frame: the shots bring their own first-person view
             foreach (var pc in UnityEngine.Object.FindObjectsByType<BQ.Gameplay.PlayerController>(FindObjectsSortMode.None)) pc.gameObject.SetActive(false);
             foreach (var rf in UnityEngine.Object.FindObjectsByType<BQ.World.RainFx>(FindObjectsSortMode.None)) rf.gameObject.SetActive(false);   // the shots bring their own
+            foreach (var pl in UnityEngine.Object.FindObjectsByType<BQ.World.PlumeFx>(FindObjectsSortMode.None)) pl.Prewarm();          // the far smoke columns stand
             var cam = new GameObject("ShotCamera").AddComponent<Camera>();
             cam.fieldOfView = (float)(double)mp["fov"]; cam.nearClipPlane = 0.1f; cam.farClipPlane = 4000f;
             var acd = cam.GetUniversalAdditionalCameraData();
