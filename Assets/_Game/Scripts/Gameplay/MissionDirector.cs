@@ -141,6 +141,9 @@ namespace BQ.Gameplay
             if (bannerT > 0) { GUI.Label(new Rect(0, h * .2f, w, h * .07f), banner, big); GUI.Label(new Rect(0, h * .27f, w, h * .05f), bannerSub, mid); }
             if (hintT > 0) GUI.Label(new Rect(w * .2f, h * .78f, w * .6f, h * .1f), hint, mid);
             if (toastT > 0) GUI.Label(new Rect(0, h * .34f, w, h * .05f), toast, mid);
+            if (pc != null)
+                GUI.Label(new Rect(w * .02f, h * .9f, w * .6f, h * .08f),
+                    $"Can {System.Math.Ceiling(pc.Motor.Health):0}   ·   {pc.Gun.Am.Mag} / {pc.Gun.Am.Reserve}   ·   Qumbara {pc.Nades.Frags}   ·   Aptek {pc.medkits}", small);
         }
     }
 }
