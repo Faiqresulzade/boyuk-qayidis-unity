@@ -87,6 +87,12 @@ namespace BQ.EditorTools
                     if (n == 0)
                     {
                         var g = rig.gun; var ct = rc.transform;
+                        // what stands right in front of the eye (debug: a large dark object filled the start frame)
+                        var near = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
+                            .Where(r => r.enabled && r.gameObject.activeInHierarchy && r.gameObject.layer != BQ.Gameplay.ViewmodelRig.Layer
+                                        && (r.bounds.SqrDistance(ct.position + ct.forward * 1.2f) < 1.5f || r.bounds.SqrDistance(ct.position - ct.right * .8f + ct.forward * 1.2f) < 1.5f))
+                            .Select(r => $"{r.name}<{(r.transform.parent != null ? r.transform.parent.name : "-")}> {r.bounds.size:F1}").Take(12);
+                        Debug.Log("[BQ-SHOT] gözün önündə: " + string.Join("; ", near));
                         Debug.Log($"[BQ-SHOT] FPS: lülə ucu kamerada {ct.InverseTransformPoint(rig.muzzle.position):F3}, " +
                                   $"lülə istiqaməti {ct.InverseTransformDirection(g.forward):F2}, qollar {rig.body.GetComponentsInChildren<SkinnedMeshRenderer>().Count(r => r.enabled)} renderer");
                     }
