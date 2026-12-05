@@ -13,12 +13,21 @@ namespace BQ.World
         public float sizeScale = 1.1f;  // the old smokeFar kept the default point scale (600 px·m), not the camera's: ≈ 1.1 × size
         float[] acc;
 
-        void Start() { acc = new float[plumes != null ? plumes.Length : 0]; }
+        void Start()
+        {
+            acc = new float[plumes != null ? plumes.Length : 0];
+            // eE(): the old world ran 14 s of smoke at load (steps of .1 s), so the columns stand from the first frame
+            if (ps == null || plumes == null) return;
+            for (int i = 0; i < 140; i++) { Feed(.1f); ps.Simulate(.1f, true, false, false); }
+            ps.Play();
+        }
 
-        void Update()
+        void Update() => Feed(Time.deltaTime);
+
+        void Feed(float dt)
         {
             if (ps == null || plumes == null) return;
-            float dt = Time.deltaTime, k = Application.isMobilePlatform ? 1.4f : .9f;
+            float k = Application.isMobilePlatform ? 1.4f : .9f;
             var e = new ParticleSystem.EmitParams { applyShapeToPosition = false };
             for (int i = 0; i < plumes.Length; i++)
             {
