@@ -20,6 +20,11 @@
 - İşi fazalara/tasklara böl, hər hissəni ciddi et. Claude hər şeyi edir; Faiqin işi assetləri yükləyib çata atmaq,
   telefonda test etmək, konsol/hesab işləri və qərarlardır.
 
+## 2a. PRİORİTET (Q33, 6.12)
+**Oyunçu (player controller) ən önəmli sistemdir**: TPS bədəni + silah tutma, yeriş/qaçış/çöməlmə/uzanma animasiyaları, TPS/FPS kamera,
+FPS qolları və animasiyaları. Başqa fazalardan əvvəl bu, detallı və vizual yoxlanaraq işlənir. Sürətli yoxlama dövrü: Blender CI-da
+(başsız), oyunçu test səhnəsi (yaxın planda kadrlar), `tools/viewmodel` proqram renderi.
+
 ## 3. Sərt qaydalar
 - Assetlər **yalnız pulsuz**, kommersiya lisenziyası ilə (ASSETLER.md). Hər asset cədvələ yazılır.
 - İmza yalnız **upload key** ilə (köhnə repoda `keystore/`, SHA-256 `C2:F6:1F:11:…:9A:D0`). Parolları heç vaxt çata yazma.
