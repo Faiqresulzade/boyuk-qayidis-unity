@@ -60,6 +60,7 @@ namespace BQ.Gameplay
             Runner.Toast += (a, b) => { toast = $"{a}  {b}"; toastT = 2.5f; };
             Runner.StageDone += _ => { if (pc.sound != null) pc.sound.Oe("stage"); };
             Runner.Won += () => { var v = Runner.Map["victory"] as JObject; banner = (string)v?["title"] ?? "QƏLƏBƏ"; bannerSub = (string)v?["text"] ?? ""; bannerT = 30f; };
+            pc.Notice += a => { hint = a; hintT = 2f; };
             Runner.Start(this);
             Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");
         }

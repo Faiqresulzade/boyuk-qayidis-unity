@@ -130,6 +130,20 @@ namespace BQ.Gameplay
 
         public SoundBank sound;
 
+        /// <summary>T4.7: the old medical kits (__bqxMed): two per mission, each gives back 60 % of the full health.</summary>
+        public int medkits = 2;
+        public event System.Action<string> Notice;
+        public bool UseMedkit()
+        {
+            if (Motor.Dead) return false;
+            if (medkits <= 0) { Notice?.Invoke("Tibbi çanta qalmayıb"); return false; }
+            if (Motor.Health >= Motor.MaxHealth - 1) { Notice?.Invoke("Canın doludur"); return false; }
+            medkits--; Motor.Health = System.Math.Min(Motor.MaxHealth, Motor.Health + Motor.MaxHealth * .6);
+            if (sound != null) sound.Oe("pickup");
+            Notice?.Invoke("Tibbi çanta — can bərpa olundu");
+            return true;
+        }
+
         /// <summary>T4.11: the player's sounds by the old events (oe).</summary>
         void WireSounds()
         {
@@ -238,6 +252,7 @@ namespace BQ.Gameplay
                 if (kb.rKey.wasPressedThisFrame) Gun.StartReload(Motor);
                 if (kb.digit1Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 0);
                 if (kb.digit2Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 1);
+                if (kb.hKey.wasPressedThisFrame) UseMedkit();
                 if (kb.gKey.wasPressedThisFrame) Nades.StartThrow(false);
                 if (kb.tKey.wasPressedThisFrame) Nades.StartThrow(true);
                 Motor.Lean = (kb.qKey.isPressed ? -1 : 0) + (kb.eKey.isPressed ? 1 : 0);
