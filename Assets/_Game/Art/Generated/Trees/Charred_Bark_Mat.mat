@@ -26,8 +26,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _OCCLUSION
-  m_InvalidKeywords:
-  - _UV_CHANNEL_SELECT
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 1
@@ -42,7 +41,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - baseColorTexture:
-        m_Texture: {fileID: -7656184459702003963, guid: 832152ca229e1bce7976c015da749977, type: 3}
+        m_Texture: {fileID: -7656184459702003963, guid: 4bf29a3fa1032309499c432a0165d2f1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - emissiveTexture:
@@ -50,15 +49,15 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - metallicRoughnessTexture:
-        m_Texture: {fileID: -7418166437116789001, guid: 832152ca229e1bce7976c015da749977, type: 3}
+        m_Texture: {fileID: -7418166437116789001, guid: 4bf29a3fa1032309499c432a0165d2f1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - normalTexture:
-        m_Texture: {fileID: -6511799899745677353, guid: 832152ca229e1bce7976c015da749977, type: 3}
+        m_Texture: {fileID: -6511799899745677353, guid: 4bf29a3fa1032309499c432a0165d2f1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - occlusionTexture:
-        m_Texture: {fileID: -7418166437116789001, guid: 832152ca229e1bce7976c015da749977, type: 3}
+        m_Texture: {fileID: -7418166437116789001, guid: 4bf29a3fa1032309499c432a0165d2f1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - transmissionTexture:
@@ -113,8 +112,8 @@ Material:
     - baseColorTexture_texCoord: 0
     - emissiveExposureWeight: 0
     - emissiveTexture_texCoord: 0
-    - metallicFactor: 0.01
-    - metallicRoughnessTexture_texCoord: 1
+    - metallicFactor: 0
+    - metallicRoughnessTexture_texCoord: 0
     - normalTexture_scale: 1
     - normalTexture_texCoord: 0
     - occlusionTexture_strength: 1
