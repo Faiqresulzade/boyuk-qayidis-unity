@@ -195,6 +195,28 @@ namespace BQ.EditorTools
             col.color = gr;
             var r = ps.GetComponent<ParticleSystemRenderer>(); r.maxParticleSize = 5f; r.sortingFudge = 10;
             var fx = go.AddComponent<BQ.World.PlumeFx>(); fx.ps = ps;
+            // the near fires: smoke (qf, normal blend, ×6.7 over its life, rising .12, drag .08), fire (Eg, additive, shrinking
+            // to .6, rising .5, drag .5), glow (soft, additive)
+            Texture2D T(string png, string name)
+            {
+                string s2 = Path.Combine(DataImporter.ExportDir, "fx", png), d2 = $"{Dir}/{name}.png";
+                if (!File.Exists(s2)) return null;
+                File.Copy(s2, d2, true); AssetDatabase.ImportAsset(d2);
+                var ti = (TextureImporter)AssetImporter.GetAtPath(d2); ti.alphaIsTransparency = true; ti.wrapMode = TextureWrapMode.Clamp; ti.SaveAndReimport();
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(d2);
+            }
+            var unlitBlend = (System.Action<Material>)(m => { m.SetFloat("_Lit", 0); m.SetFloat("_Src", (float)UnityEngine.Rendering.BlendMode.SrcAlpha); m.SetFloat("_Dst", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); });
+            var unlitAdd = (System.Action<Material>)(m => { m.SetFloat("_Lit", 0); m.SetFloat("_Src", (float)UnityEngine.Rendering.BlendMode.SrcAlpha); m.SetFloat("_Dst", (float)UnityEngine.Rendering.BlendMode.One); });
+            Gradient Fade() { var g2 = new Gradient(); g2.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) }, new[] { new GradientAlphaKey(1, 0), new GradientAlphaKey(1, .6f), new GradientAlphaKey(0, 1) }); return g2; }
+            fx.smoke = Ps(go.transform, "NearSmoke", Mat("SmokeNear", psh, tex, unlitBlend), -.12f / 9.81f, .08f, 6.7f, false, 700);
+            var fireTex = T("fire.png", "Fire"); var glowTex = T("glow.png", "Glow");
+            if (fireTex != null)
+            {
+                fx.fire = Ps(go.transform, "Fire", Mat("FireOld", psh, fireTex, unlitAdd), -.5f / 9.81f, .5f, 1f, false, 300);
+                var sl = fx.fire.sizeOverLifetime; sl.enabled = true; sl.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0, 1, 1, .6f));
+            }
+            if (glowTex != null) fx.glow = Ps(go.transform, "Glow", Mat("GlowOld", psh, glowTex, unlitAdd), 0f, 0f, 1f, false, 120);
+            foreach (var p2 in new[] { fx.smoke, fx.fire, fx.glow }) if (p2 != null) { var c2 = p2.colorOverLifetime; c2.color = Fade(); }
             var pf = PrefabUtility.SaveAsPrefabAsset(go, PlumePrefabPath);
             Object.DestroyImmediate(go);
             AssetDatabase.SaveAssets();

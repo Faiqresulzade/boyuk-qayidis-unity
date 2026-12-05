@@ -279,10 +279,18 @@ namespace BQ.EditorTools
             var plPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.PlumePrefabPath);
             if (plPf != null && File.Exists(plPath))
             {
-                var arr = JArray.Parse(File.ReadAllText(plPath));
+                var pj = JObject.Parse(File.ReadAllText(plPath));
+                var arr = (JArray)pj["plumes"] ?? new JArray(); var ems = (JArray)pj["emitters"] ?? new JArray();
                 var pg = (GameObject)PrefabUtility.InstantiatePrefab(plPf); pg.transform.SetParent(root.transform, false);
-                pg.GetComponent<BQ.World.PlumeFx>().plumes = arr.OfType<JArray>().Select(a => new Vector4((float)(double)a[0], (float)(double)a[1], -(float)(double)a[2], (float)(double)a[3])).ToArray();
-                Debug.Log($"[BQ] uzaq tüstü sütunları: {arr.Count}");
+                var fx = pg.GetComponent<BQ.World.PlumeFx>();
+                fx.plumes = arr.OfType<JArray>().Select(a => new Vector4((float)(double)a[0], (float)(double)a[1], -(float)(double)a[2], (float)(double)a[3])).ToArray();
+                // near burning wrecks / ruins: x, y, z (Unity), flags (1 fire, 2 smoke, 4 big), rate
+                fx.emitters = ems.OfType<JArray>().Select(a => new BQ.World.PlumeFx.Emitter
+                {
+                    pos = new Vector3((float)(double)a[0], (float)(double)a[1], -(float)(double)a[2]),
+                    fire = (double)a[3] > 0, smoke = (double)a[4] > 0, big = (double)a[5] > 0, rate = (float)(double)a[6],
+                }).ToArray();
+                Debug.Log($"[BQ] uzaq tüstü sütunları: {arr.Count}, yanan yer: {ems.Count}");
             }
 
             // ---- runtime: the map's collision world (MapRuntime) and the player at the main start (T4.1/T4.2);
