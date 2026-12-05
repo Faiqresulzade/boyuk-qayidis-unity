@@ -27,6 +27,7 @@ def onsets(x, n, skip):
     return [max(0, i - int(0.004 * SR)) for i in res[skip:skip + n]]
 
 made = 0
+count = {}
 for line in open(pick):
     line = line.strip()
     if not line or line.startswith("#"): continue
@@ -38,7 +39,7 @@ for line in open(pick):
     if "hp" in o: af.append(f"highpass=f={o['hp']}")
     if "lp" in o: af.append(f"lowpass=f={o['lp']}")
     if "rate" in o: af.append(f"asetrate={int(SR * float(o['rate']))},aresample={SR}")
-    ln = float(o.get("len", 1.0)); g = float(o.get("gain", 0)); k = 0
+    ln = float(o.get("len", 1.0)); g = float(o.get("gain", 0)); k = count.get(name, 0); k0 = k
     if "slice" in o:
         x = load(files[0], af)
         for on in onsets(x, int(o["slice"]), int(o.get("skip", 0))):
@@ -54,5 +55,6 @@ for line in open(pick):
                 f = min(len(y) // 4, int(.03 * SR)); y = y.copy()
                 if f > 0: y[-f:] *= np.linspace(1, 0, f)
             save(y, f"{out}/{name}_{k}.ogg", g); k += 1
-    print(name, k, "←", rel); made += k
+    count[name] = k
+    print(name, k - k0, "←", rel); made += k - k0
 print("made", made)
