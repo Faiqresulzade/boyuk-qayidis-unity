@@ -7,6 +7,7 @@
 // sounds, equip, knife, throw, smoke pop, alert, stage, ui.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using BQ.Core.Audio;
 using UnityEngine;
@@ -23,6 +24,8 @@ namespace BQ.Gameplay
         public Func<(double x, double y, double z, double yaw)> listener;   // old coordinates
 
         readonly Dictionary<string, AudioClip[]> clips = new Dictionary<string, AudioClip[]>();
+        readonly Dictionary<string, AudioClip[]> real = new Dictionary<string, AudioClip[]>();
+        public int RealCount => real.Count;
         readonly Dictionary<string, double> lastAt = new Dictionary<string, double>();
         sealed class Voice { public AudioSource src; public string name; public double t0, end; public int prio; public float g; }
         readonly List<Voice> live = new List<Voice>();
@@ -39,11 +42,17 @@ namespace BQ.Gameplay
             Current = this;
             rate = Application.isMobilePlatform ? 32000 : 44100;
             int r = rate;
+            // Q20: real recordings first (CC0 packs cut by tools/sounds into Resources/Sounds: <name>_<k>.ogg); the old
+            // synthesis only fills what has no recording yet
+            foreach (var g in Resources.LoadAll<AudioClip>("Sounds").GroupBy(c => c.name.Substring(0, Math.Max(0, c.name.LastIndexOf('_')))))
+                if (g.Key.Length > 0) real[g.Key] = g.OrderBy(c => c.name).ToArray();
+            var have = new HashSet<string>(real.Keys);
             job = Task.Run(() =>
             {
                 var d = new Dictionary<string, (float[][], int)>();
                 foreach (var def in SoundSynth.All())
                 {
+                    if (have.Contains(def.Name)) continue;
                     var v = new float[def.N][];
                     for (int k = 0; k < def.N; k++) v[k] = SoundSynth.Make(def.Name, k, r);
                     d[def.Name] = (v, SoundSynth.SampleRate(def.Name, r));
@@ -67,8 +76,9 @@ namespace BQ.Gameplay
                     }
                     clips[kv.Key] = arr;
                 }
+                foreach (var kv in real) clips[kv.Key] = kv.Value;
                 job = null; Ready = true;
-                Debug.Log($"[BQ] səslər hazırdır: {clips.Count} səs, {rate} Hz");
+                Debug.Log($"[BQ] səslər hazırdır: {clips.Count} səs ({real.Count} real yazı, {clips.Count - real.Count} köhnə sintez), {rate} Hz");
             }
             double now = AudioSettings.dspTime;
             for (int i = live.Count - 1; i >= 0; i--) if (live[i].end < now) { Free(live[i]); live.RemoveAt(i); }
@@ -160,7 +170,8 @@ namespace BQ.Gameplay
                 case "rifle":
                     if (indoor) { Play("rifleIn", null, .9, O(prio: 3, minGap: .04, cap: 4)); break; }
                     Play("rifle", null, .92, O(prio: 3, minGap: .04, cap: 3));
-                    Play(env == "city" ? "tailCity" : env == "hills" ? "tailHills" : "tailOpen", null, .8, O(prio: 3, minGap: .05, cap: 3, jit: .04));
+                    if (!real.ContainsKey("rifle"))   // a real recording carries its own tail
+                        Play(env == "city" ? "tailCity" : env == "hills" ? "tailHills" : "tailOpen", null, .8, O(prio: 3, minGap: .05, cap: 3, jit: .04));
                     break;
                 case "rifleSup": Play("rifleSup", null, .85, O(prio: 3, minGap: .04, cap: 4)); break;
                 case "enemyRifle": Fv("rifle", t); break;
