@@ -1,0 +1,34 @@
+# T4.13 (Q20): real CC0 sound recordings. Downloads the candidate packs (internet is only here, in CI), lists every file
+# with its length / loudness, and uploads short previews + the list as an artifact to choose from. Run by hand or by
+# changing tools/sounds/sounds.trigger.
+name: Sounds (CC0 packs)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/sounds/**", ".github/workflows/sounds.yml"]
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full ffmpeg >/dev/null
+      - name: Download packs
+        run: |
+          mkdir -p packs && cd packs
+          while read -r name url; do
+            [ -z "$name" ] && continue; case "$name" in \#*) continue;; esac
+            echo "== $name $url"
+            if [[ "$url" == git:* ]]; then git clone -q --depth 1 "${url#git:}" "$name" || echo "FAILED $name";
+            else curl -sSLf -A "Mozilla/5.0" -o "$name.pkg" "$url" && mkdir -p "$name" && (7z x -y -o"$name" "$name.pkg" >/dev/null || echo "UNPACK FAILED $name"); rm -f "$name.pkg"; fi
+          done < ../tools/sounds/packs.txt
+          du -sh * || true
+      - name: List and preview
+        run: python3 tools/sounds/survey.py packs out
+      - name: Pick (when a pick list exists)
+        run: if [ -f tools/sounds/pick.txt ]; then python3 tools/sounds/pick.py packs tools/sounds/pick.txt picked; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: sounds-survey, path: out, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('picked/**') != ''
+        with: { name: sounds-picked, path: picked, retention-days: 14 }
