@@ -22,7 +22,9 @@
 
 ## 2a. PRİORİTET (Q33, 6.12)
 **Oyunçu (player controller) ən önəmli sistemdir**: TPS bədəni + silah tutma, yeriş/qaçış/çöməlmə/uzanma animasiyaları, TPS/FPS kamera,
-FPS qolları və animasiyaları. Başqa fazalardan əvvəl bu, detallı və vizual yoxlanaraq işlənir. Sürətli yoxlama dövrü: Blender CI-da
+FPS qolları və animasiyaları. Başqa fazalardan əvvəl bu, detallı və vizual yoxlanaraq işlənir.
+**Yerli iş (6.12-dən):** Faiq Claude Code-u öz kompüterində işlədir (Zed) — `tools/local/README.md`: `setup.sh` bir dəfə,
+sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). CI yekun yoxlama kimi qalır. Sürətli yoxlama dövrü: Blender CI-da
 (başsız), oyunçu test səhnəsi (yaxın planda kadrlar), `tools/viewmodel` proqram renderi.
 
 ## 3. Sərt qaydalar
