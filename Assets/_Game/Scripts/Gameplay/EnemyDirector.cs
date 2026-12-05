@@ -50,7 +50,7 @@ namespace BQ.Gameplay
         { hit = default; return W != null && W.Bullet(x, y, z, dx, dy, dz, len, out hit); }
         public double Ground(double x, double z) => W != null ? W.Ground(x, z) : 0;
 
-        /// <summary>$i without the old nav grid yet: dry, and no solid box at body height within .35 m.</summary>
+        /// <summary>$i where the map has no nav grid: dry, and no solid box at body height within .35 m.</summary>
         public bool Walkable(double x, double z)
         {
             var w = W; if (w == null) return true;
@@ -59,6 +59,16 @@ namespace BQ.Gameplay
             w.Query(x - .35, z - .35, x + .35, z + .35, q);
             foreach (int id in q) { var b = w.Boxes[id]; if (b.Solid && b.MaxY > g + .45 && b.MinY < g + 1.6 && b.Ray == null) return false; }
             return true;
+        }
+        public NavGrid Nav => player != null && player.map != null ? player.map.Nav : null;
+        public CoverGrid Covers => player != null && player.map != null ? player.map.Covers : null;
+        public int PathBudget { get; set; }
+        public int CoverBudget { get; set; }
+        public void Settle(ref double x, ref double y, ref double z)
+        {
+            var w = W; if (w == null) return;
+            w.Collide(ref x, ref z, .33, y, y + 1.7);
+            y = w.Support(x, z, y + .1, .3);
         }
 
         public IReadOnlyList<AiSound> Sounds => sounds;
@@ -124,7 +134,10 @@ namespace BQ.Gameplay
             {
                 MapRuntime.ToOld(so.transform.position, out double x, out _, out double z);
                 double yaw = -so.transform.eulerAngles.y * Mathf.Deg2Rad;
-                var b = new EnemyBrain(this, id++, so.mg ? "mg" : so.role, x, z, yaw) { Tag = so };
+                double[][] pat = null;
+                if (so.patrol != null && so.patrol.Length >= 4) { pat = new double[so.patrol.Length / 2][]; for (int k = 0; k < pat.Length; k++) pat[k] = new double[] { so.patrol[2 * k], so.patrol[2 * k + 1] }; }
+                var b = new EnemyBrain(this, id++, so.mg ? "mg" : so.role, x, z, yaw, so.isStatic, false, null, pat) { Tag = so };
+                if (!float.IsNaN(so.fixedY)) { b.FixedY = so.fixedY; b.Y = so.fixedY; }
                 string key = so.group > 0 ? "g" + so.group : "p" + b.Id;
                 if (!squads.TryGetValue(key, out var sq)) squads[key] = sq = new Squad(key);
                 sq.Add(b);
@@ -133,7 +146,8 @@ namespace BQ.Gameplay
                 so.Brain = b; so.Director = this;
                 brains.Add(b);
             }
-            if (brains.Count > 0) Debug.Log($"[BQ-AI] {brains.Count} düşmən, {squads.Count} dəstə ({diffKey})");
+            Covers?.Reset();
+            if (brains.Count > 0) Debug.Log($"[BQ-AI] {brains.Count} düşmən, {squads.Count} dəstə ({diffKey}), nav {(Nav != null ? $"{Nav.W}×{Nav.D}" : "yoxdur")}, örtük nöqtəsi {Covers?.All.Count ?? 0}");
         }
 
         static readonly Dictionary<Soldier, Transform> muzzles = new Dictionary<Soldier, Transform>();
@@ -177,6 +191,9 @@ namespace BQ.Gameplay
             }
             if (aiEnabled)
             {
+                // the old per-frame budgets (desktop 4 paths / 3 cover searches / 7000 A* nodes; phones 2 / 2 / 3500)
+                bool phone = Application.isMobilePlatform;
+                PathBudget = phone ? 2 : 4; CoverBudget = phone ? 2 : 3; Nav?.Budget(phone ? 3500 : 7000);
                 FireTokens.Update(this, dt);
                 foreach (var s in squads.Values) s.Update(this, dt);
                 foreach (var b in brains) b.Update(this, dt);

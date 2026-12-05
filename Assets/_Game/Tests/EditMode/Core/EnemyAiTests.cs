@@ -33,6 +33,11 @@ namespace BQ.Tests
             }
             public double Ground(double x, double z) => 0;
             public bool Walkable(double x, double z) => true;
+            public NavGrid Nav { get; set; }
+            public CoverGrid Covers { get; set; }
+            public int PathBudget { get; set; } = 4;
+            public int CoverBudget { get; set; } = 3;
+            public void Settle(ref double x, ref double y, ref double z) { y = 0; }
             public readonly List<AiSound> sounds = new List<AiSound>(); public int seq;
             public IReadOnlyList<AiSound> Sounds => sounds;
             public int SoundSeq => seq;
@@ -60,7 +65,7 @@ namespace BQ.Tests
                 double t0 = T;
                 while (T - t0 < limit && !done())
                 {
-                    T += 1 / 60.0; FireTokens.Update(this, 1 / 60.0);
+                    T += 1 / 60.0; PathBudget = 4; CoverBudget = 3; Nav?.Budget(7000); FireTokens.Update(this, 1 / 60.0);
                     foreach (var e in enemies) { e.Squad.Update(this, 1 / 60.0); e.Update(this, 1 / 60.0); }
                 }
                 return T - t0;
@@ -143,6 +148,35 @@ namespace BQ.Tests
             bool died = false; e.Died += _ => died = true;
             Assert.IsFalse(e.Damage(w, 60, 0, -40)); Assert.That(e.State, Is.EqualTo("combat").Or.EqualTo("flee"));
             Assert.IsTrue(e.Damage(w, 60, 0, -40)); Assert.IsTrue(died && e.Dead);
+        }
+
+        [Test]
+        public void NavGrid_PathAroundWall()
+        {
+            int W = 40, D = 40; var b = new byte[W * D];
+            for (int z = 0; z < 35; z++) b[z * W + 20] = 1;               // a wall at x 30–31.5 m, open above z 52.5 m
+            var nav = new NavGrid(0, 0, 1.5, W, D, b);
+            Assert.IsFalse(nav.Line(5, 5, 55, 5));
+            var p = nav.Path(5, 5, 55, 5);
+            Assert.IsNotNull(p); Assert.That(p.Count, Is.GreaterThan(1));
+            double len = 0, px = 5, pz = 5;
+            foreach (var q in p) { Assert.IsTrue(nav.Free(q[0], q[1])); Assert.IsTrue(nav.Line(px, pz, q[0], q[1]), $"leg to {q[0]:0.0},{q[1]:0.0}"); len += Math.Sqrt((q[0] - px) * (q[0] - px) + (q[1] - pz) * (q[1] - pz)); px = q[0]; pz = q[1]; }
+            Assert.AreEqual(55, px, 1e-9); Assert.AreEqual(5, pz, 1e-9);
+            Assert.That(len, Is.GreaterThan(90));                          // up past z 52.5 and back down
+        }
+
+        [Test]
+        public void TakesCover_FacingThePlayer()
+        {
+            var w = new Field(5); var e = w.Enemy(); w.Stand(0, -40);
+            var cp = new CoverPoint { X = 3, Z = -3, Nx = 0, Nz = 1, Low = true };
+            w.Covers = new CoverGrid(new[] { cp }, null);
+            w.Wall = (a, b2, c, d, f, g) => Math.Abs(d - 3) < .01 && Math.Abs(g + 3) < .01;   // the cover hides its spot from the player
+            e.EnterCombat(w, true);
+            w.Run(12, () => e.Cover == cp && e.Tac == "hide");
+            Assert.AreSame(cp, e.Cover, "cover not taken");
+            Assert.AreEqual(3, e.X, .8); Assert.AreEqual(-3, e.Z, .8);
+            Assert.AreSame(e, cp.Occ);
         }
     }
 }

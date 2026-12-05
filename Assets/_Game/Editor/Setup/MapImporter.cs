@@ -201,6 +201,12 @@ namespace BQ.EditorTools
                     AssetDatabase.ImportAsset($"{dst}/Data/water.bytes");
                     info.waterBytes = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dst}/Data/water.bytes");
                 }
+                if (File.Exists(Path.Combine(src, "walk.u8")))
+                {
+                    File.Copy(Path.Combine(src, "walk.u8"), $"{dst}/Data/walk.bytes", true);
+                    AssetDatabase.ImportAsset($"{dst}/Data/walk.bytes");
+                    info.walkBytes = AssetDatabase.LoadAssetAtPath<TextAsset>($"{dst}/Data/walk.bytes");
+                }
             }
             info.missions.Clear();
             var misGo = Child(root, "Missions");
@@ -246,7 +252,7 @@ namespace BQ.EditorTools
                         if (e is JObject o && o["x"] != null && o["x"].Type != JTokenType.Null)
                         {
                             var em = Marker(ug.transform, "Enemy_" + ((string)o["role"] ?? "rifle"), Ground(terrain, (double)o["x"], (double)o["z"]), M("m_enemy"), 0.6f);
-                            if (enemyPf != null) nEnemies += EnemyAt(em.transform, enemyPf, gunPf, idleCtl, start0, (string)o["role"] == "mg");
+                            if (enemyPf != null) nEnemies += EnemyAt(em.transform, enemyPf, gunPf, idleCtl, start0, o, (int?)u["group"] ?? 0);
                         }
                 }
             }
@@ -680,11 +686,13 @@ namespace BQ.EditorTools
         }
 
         /// <summary>An enemy soldier model standing at a spawn marker, facing the mission start, rifle idle, rifle in hands.</summary>
-        static int EnemyAt(Transform marker, GameObject pf, GameObject gunPf, RuntimeAnimatorController ctl, Vector3? face, bool mg)
+        static int EnemyAt(Transform marker, GameObject pf, GameObject gunPf, RuntimeAnimatorController ctl, Vector3? face, JObject o, int group)
         {
             var g = (GameObject)PrefabUtility.InstantiatePrefab(pf, marker);
             g.transform.localPosition = Vector3.zero;
-            if (face.HasValue) { var d = face.Value - marker.position; d.y = 0; if (d.sqrMagnitude > .01f) g.transform.rotation = Quaternion.LookRotation(d.normalized, Vector3.up); }
+            if (o["yaw"] != null && o["yaw"].Type != JTokenType.Null) g.transform.rotation = Quaternion.Euler(0, -(float)(double)o["yaw"] * Mathf.Rad2Deg, 0);   // old yaw → −yaw
+            else if (face.HasValue) { var d = face.Value - marker.position; d.y = 0; if (d.sqrMagnitude > .01f) g.transform.rotation = Quaternion.LookRotation(d.normalized, Vector3.up); }
+            string role = (string)o["role"] ?? "rifle"; bool mg = role == "mg";
             var an = g.GetComponent<Animator>();
             if (an != null && ctl != null) { an.runtimeAnimatorController = ctl; an.cullingMode = AnimatorCullingMode.CullUpdateTransforms; an.applyRootMotion = false; }
             var clip = PlayerSetup.RifleIdleAim();
@@ -693,7 +701,10 @@ namespace BQ.EditorTools
                 var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
                 PlayerSetup.PutGunInHands(an, gun.transform);
             }
-            var so = g.AddComponent<BQ.Gameplay.Soldier>(); so.mg = mg;
+            var so = g.AddComponent<BQ.Gameplay.Soldier>(); so.mg = mg; so.role = role; so.group = group;
+            if (o["y"] != null && o["y"].Type != JTokenType.Null) { so.fixedY = (float)(double)o["y"]; g.transform.position = new Vector3(marker.position.x, so.fixedY, marker.position.z); }
+            so.isStatic = o["static"] != null && o["static"].Type == JTokenType.Boolean && (bool)o["static"];
+            if (o["patrol"] is JArray pa) so.patrol = pa.OfType<JArray>().SelectMany(p => new[] { (float)(double)p[0], (float)(double)p[1] }).ToArray();
             return 1;
         }
 

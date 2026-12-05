@@ -3,6 +3,7 @@
 // map's playable bounds. Queries as the old ones: support height (ro), cylinder push-out (Ig), slope (uv), wire (zH), a ray
 // against the boxes (X_ without the ellipsoid rays). Uniform 8 m hash grid like the old Vf.
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
 
@@ -109,6 +110,10 @@ namespace BQ.Core.Player
                 ["v"] = 1, ["h"] = new JObject { ["x0"] = x0, ["z0"] = z0, ["w"] = w, ["d"] = d },
                 ["bounds"] = new JArray(b?["minX"] ?? x0, b?["maxX"] ?? (x0 + w - 1), b?["minZ"] ?? z0, b?["maxZ"] ?? (z0 + d - 1)),
                 ["boxes"] = boxes, ["kids"] = kids, ["wire"] = world["wire"] is JArray wa ? wa : new JArray(),
+                // T5.1: the old nav grid's frame (its cells are walk.u8) and the cover points [x, z, nx, nz, low, px, pz]
+                ["walk"] = world["walk"] is JObject wk ? new JObject { ["x0"] = wk["x0"], ["z0"] = wk["z0"], ["cs"] = wk["cs"], ["w"] = wk["w"], ["d"] = wk["d"] } : null,
+                ["cover"] = new JArray(((world["cover"] as JArray) ?? new JArray()).OfType<JObject>().Select(c =>
+                    new JArray((double)c["x"], (double)c["z"], (double)c["nx"], (double)c["nz"], c["low"] != null && (bool)c["low"] ? 1 : 0, (double?)c["px"] ?? 0, (double?)c["pz"] ?? 0))),
             };
         }
 

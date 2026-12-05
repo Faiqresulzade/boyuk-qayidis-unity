@@ -1,7 +1,7 @@
-// A squad of enemies (the old DM class): shared intel on the player, engagement, morale, who may move, and the roles.
-// The old assignRoles also picks flankers (W4 flank points) — that and cover come with T5.1b; here: fallback on low morale,
-// defend when the intel is far from home, search when the intel is old, otherwise the boldest mobile member assaults and
-// the rest hold.
+// A squad of enemies (the old DM class): shared intel on the player, engagement, morale, who may move, and the roles
+// (assignRoles: fallback on low morale, defend when the intel is far from home, search when it is old, else one flanker,
+// one suppressor when there is no mg, assault / hold by boldness and distance). A lone patrol survivor joins the nearest
+// engaged squad; intel older than 24 s calms the squad down. Not ported: territory presence and the squad radio lines.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,25 +54,70 @@ namespace BQ.Core.Ai
         {
             if (movers.Contains(t)) return true;
             int e = Alive().Count(s => !s.Static), i = Math.Max(1, e / 2);
-            movers.RemoveWhere(s => s.Dead || (s.Tac != "move" && s.Tac != "push" && s.Tac != "flankMove"));
+            movers.RemoveWhere(s => s.Dead || (s.Tac != "move" && s.Tac != "flankMove"));
             if (movers.Count >= i) return false;
             movers.Add(t); return true;
         }
 
         public void DoneMove(EnemyBrain t) => movers.Remove(t);
 
-        /// <summary>Per frame: stable time (intel position unchanged), role assignment.</summary>
+        /// <summary>Per frame (DM.update): lone patrol survivor merges, morale regains .012/s, stable time of the intel spot
+        /// (moved < 3 m), roles every 3.5–5 s, calm down after 24 s without news.</summary>
         public void Update(IAiWorld world, double dt)
         {
             w = world;
             if (!Engaged) return;
-            double dx = IntelX - lastIx, dz = IntelZ - lastIz;
-            if (dx * dx + dz * dz > 9) { StableT = 0; lastIx = IntelX; lastIz = IntelZ; } else StableT += dt;
+            var e = Alive().ToList();
+            if (e.Count == 0) return;
+            if (e.Count == 1 && Id.StartsWith("p") && world.Time - EngageT > 1)
+            {
+                var s = e[0]; Squad r = null; double a = 45;
+                foreach (var o in world.Enemies.Select(x => x.Squad).Distinct())
+                {
+                    if (o == this || o == null || !o.Engaged || !o.Alive().Any()) continue;
+                    double l = o.Alive().Min(c => AiMath.G(c.X - s.X, c.Z - s.Z));
+                    if (l < a) { a = l; r = o; }
+                }
+                if (r != null) { Members.Remove(s); movers.Remove(s); r.Add(s); r.RoleT = .2; return; }
+            }
+            Morale = AiMath.Clamp(Morale + dt * .012, 0, 1);
+            if (AiMath.G(IntelX - lastIx, IntelZ - lastIz) < 3) StableT += dt; else { StableT = 0; lastIx = IntelX; lastIz = IntelZ; }
             RoleT -= dt;
-            if (RoleT <= 0) { RoleT = 2.5; AssignRoles(world); }
-            if (Alive().All(m => m.State != "combat") && IntelAge(world) > 30) { Engaged = false; State = "calm"; movers.Clear(); IntelT = -99; StableT = 0; }
+            if (RoleT <= 0) { RoleT = Rt(world, 3.5, 5); AssignRoles(world); }
+            if (IntelAge(world) > 24)
+            {
+                Engaged = false; State = "calm"; Morale = Math.Max(Morale, .6);
+                foreach (var m in e) m.CalmDown(world);
+                movers.Clear(); IntelT = -99; StableT = 0;
+            }
         }
         double lastIx, lastIz;
+
+        public double[] Centroid()
+        {
+            double e = 0, i = 0; int n = 0;
+            foreach (var a in Alive()) { e += a.X; i += a.Z; n++; }
+            return new[] { e / Math.Max(1, n), i / Math.Max(1, n) };
+        }
+
+        /// <summary>W4: a flank spot 13–22 m from the target, swung 1.25 / 1.55 / 1.85 rad either side of the squad's bearing,
+        /// free, nearest to the flanker (random ±6 m of preference).</summary>
+        public double[] FlankPoint(IAiWorld world, double tx, double tz, EnemyBrain e)
+        {
+            var i = Centroid(); double s = i[0] - tx, r = i[1] - tz, a = AiMath.G(s, r); if (a == 0) a = 1;
+            s /= a; r /= a;
+            double o = AiMath.Clamp(a * .8, 13, 22), c = -1e9; double[] l = null;
+            foreach (int h in new[] { -1, 1 })
+                foreach (double d in new[] { 1.25, 1.55, 1.85 })
+                {
+                    double u = d * h, f = Math.Cos(u), p = Math.Sin(u), m = s * f - r * p, g = s * p + r * f, y = tx + m * o, b = tz + g * o;
+                    bool free = world.Nav != null ? world.Nav.Free(y, b) : world.Walkable(y, b);
+                    if (!free) continue;
+                    double v = -AiMath.G(y - e.X, b - e.Z) * .6 + world.Rand() * 6;
+                    if (v > c) { c = v; l = new[] { y, b }; }
+                }
+            return l;
+        }
 
         void AssignRoles(IAiWorld world)
         {
@@ -88,9 +133,39 @@ namespace BQ.Core.Ai
                 return;
             }
             State = "engaged";
-            var bold = i.OrderByDescending(h => h.Aggr).ToList();
-            int nAssault = Math.Max(1, i.Count / 2);
-            for (int d = 0; d < bold.Count; d++) bold[d].SetRole(world, d < nAssault && bold[d].Health > 50 ? "assault" : "hold");
+            bool r = e.Any(h => h.Role == "mg");
+            var l = new Dictionary<EnemyBrain, string>();
+            var c = i.FirstOrDefault(h => h.Role2 == "flank" && world.Time - h.RoleSince < 25);
+            if (c != null) l[c] = "flank";
+            else if (i.Count >= 3 && world.Time - EngageT > 4)
+            {
+                EnemyBrain h = null; double d = -1;
+                foreach (var p in i)
+                {
+                    if (p.FlankedT > -99 && world.Time - p.FlankedT < (StableT > 8 ? 12 : 30)) continue;
+                    double m = p.Aggr + world.Rand() * .3;
+                    if (m > d) { d = m; h = p; }
+                }
+                if (h != null && d > .55) { l[h] = "flank"; h.FlankedT = world.Time; }
+            }
+            if (!r && i.Count >= 2)
+            {
+                EnemyBrain h = null; double d = -1e9;
+                foreach (var p in i)
+                {
+                    if (l.ContainsKey(p)) continue;
+                    double m = (p.CanSee || world.Time - p.LastSeenT < 3 ? 2 : 0) - p.Aggr + (p.Cover != null ? .5 : 0);
+                    if (m > d) { d = m; h = p; }
+                }
+                if (h != null) l[h] = "suppress";
+            }
+            foreach (var u in i)
+            {
+                if (l.ContainsKey(u)) continue;
+                double f = AiMath.G(u.X - IntelX, u.Z - IntelZ);
+                l[u] = u.Aggr > .45 || f > 35 || u.Wave || StableT > 12 ? "assault" : "hold";
+            }
+            foreach (var kv in l) kv.Key.SetRole(world, kv.Value);
         }
 
         static double Rt(IAiWorld w, double a, double b) => a + w.Rand() * (b - a);

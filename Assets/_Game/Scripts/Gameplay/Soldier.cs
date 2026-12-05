@@ -14,6 +14,9 @@ namespace BQ.Gameplay
         public bool mg;
         public string role = "rifle";
         public int group;
+        public bool isStatic;
+        public float[] patrol;          // old x, z pairs
+        public float fixedY = float.NaN; // old t.y (roof / tower)
         public double health = 100;
         public EnemyBrain Brain;
         public EnemyDirector Director;

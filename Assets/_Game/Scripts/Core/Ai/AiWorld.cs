@@ -41,7 +41,13 @@ namespace BQ.Core.Ai
         bool Smoke(double x, double y, double z, double tx, double ty, double tz);     // jo()
         bool Bullet(double x, double y, double z, double dx, double dy, double dz, double len, out BQ.Core.Player.BoxWorld.BulletHit hit);   // ao()
         double Ground(double x, double z);
-        bool Walkable(double x, double z);      // $i()
+        bool Walkable(double x, double z);      // $i() where there is no nav grid
+        NavGrid Nav { get; }                    // pi (null: straight lines, Walkable)
+        CoverGrid Covers { get; }               // x.coverGrid (null: no cover)
+        int PathBudget { get; set; }            // x.pathBudget: A* searches left this frame
+        int CoverBudget { get; set; }           // x.coverBudget: cover searches left this frame
+        /// <summary>Ig + ro: push a soldier body (r .33, 1.7 m tall) out of boxes and stand it on the ground / box top.</summary>
+        void Settle(ref double x, ref double y, ref double z);
         IReadOnlyList<AiSound> Sounds { get; }
         int SoundSeq { get; }
         IReadOnlyList<AiGrenade> Grenades { get; }

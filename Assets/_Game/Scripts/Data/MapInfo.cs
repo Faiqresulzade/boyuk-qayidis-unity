@@ -37,6 +37,7 @@ namespace BQ.Data
         public TextAsset collisionJson;   // Data/collision.json (BoxWorld.CollisionJson)
         public TextAsset heightBytes;     // Data/height.bytes (height.f32: w × d float32, 1 m, row = z)
         public TextAsset waterBytes;      // Data/water.bytes (water.u8 on the height grid), may be null
+        public TextAsset walkBytes;       // Data/walk.bytes (walk.u8: the old nav grid, 1 = blocked), may be null
 
         public MissionInfo Mission(string mid) => missions.Find(m => m.id == mid);
     }

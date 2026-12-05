@@ -11,6 +11,8 @@ namespace BQ.Gameplay
     {
         public MapInfo info;
         public BoxWorld World { get; private set; }
+        public BQ.Core.Ai.NavGrid Nav { get; private set; }          // the old nav grid (null on maps imported before T5.1b)
+        public BQ.Core.Ai.CoverGrid Covers { get; private set; }
         public static MapRuntime Current { get; private set; }
 
         public static Vector3 ToUnity(double x, double y, double z) => new Vector3((float)x, (float)y, (float)-z);
@@ -32,7 +34,10 @@ namespace BQ.Gameplay
                 Debug.LogWarning("[BQ] MapRuntime: xəritənin toqquşma datası yoxdur (MapImporter-i yenidən işlət)");
                 return null;
             }
-            World = BoxWorld.FromCollision(JObject.Parse(info.collisionJson.text), info.heightBytes.bytes, info.waterBytes != null ? info.waterBytes.bytes : null);
+            var col = JObject.Parse(info.collisionJson.text);
+            World = BoxWorld.FromCollision(col, info.heightBytes.bytes, info.waterBytes != null ? info.waterBytes.bytes : null);
+            Nav = BQ.Core.Ai.NavGrid.FromCollision(col, info.walkBytes != null ? info.walkBytes.bytes : null);
+            Covers = BQ.Core.Ai.CoverGrid.FromCollision(col, Nav);
             return World;
         }
     }

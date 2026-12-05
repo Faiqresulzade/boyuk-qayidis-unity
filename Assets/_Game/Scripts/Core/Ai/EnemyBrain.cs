@@ -1,9 +1,10 @@
 // One enemy soldier's mind — the old Pl class (perceive / hear / investigate / enterCombat / damage / burst / update),
 // engine-free, in old coordinates. Perception, hearing, the states idle / patrol / investigate / flee / combat, the fire
 // token, bursts, magazines and reloads, fleeing grenades, flinch and suppression are the old rules line for line.
-// Combat tactics without cover points (T5.1b brings findCover / hide / peek / flank): tac none → decide → push (walk at
-// the player while shooting), search (walk to the last-known spot), overwatch (hold, shoot what is seen); mg and sniper
-// stay put (combatStatic).
+// Combat tactics as the old combat() / decide(): cover points (findCover: advance / retreat / flank / normal scoring),
+// move → hide → peek → return, overwatch with strafing, push, search, flank moves; mg and sniper stay put (combatStatic).
+// Paths on the old nav grid (NavGrid, A* with the per-frame budgets), unstick. Not ported yet: garrison windows,
+// rescue / drag of the wounded, enemy grenades, ally-attack and retreat orders, animation-driven hit spheres.
 using System;
 using System.Collections.Generic;
 
@@ -19,6 +20,7 @@ namespace BQ.Core.Ai
         public readonly double[][] Patrol;
         public Squad Squad;
         public object Tag;                                   // the Unity soldier
+        public double? FixedY;                               // t.y: placed on a roof / tower
 
         public double X, Y, Z, Vx, Vz, Yaw, TargetYaw, AimPitch;
         public string State, Tac = "none", Role2 = "hold";
@@ -32,14 +34,18 @@ namespace BQ.Core.Ai
         public double AimT;                                  // sniper: time on target (the glint shows while > 0)
         public int Shots;                                    // rounds fired (for the driver's sound / flash)
         public bool Moving => AiMath.G(Vx, Vz) > .3;
-        double? pathX, pathZ; double progD = 1e9, progT, waitT; int patrolIdx;
+        List<double[]> path; int pathIdx; double[] pendingGoal; double progD = 1e9, progT, waitT, pathT = -9; int patrolIdx, stuckN;
+        public CoverPoint Cover;
+        public double PeekT, StrafeT, StrafeLeft, FlankedT = -99; public int PeekN; int strafeDir = 1;
+        public double HomeXNow, HomeZNow;
+        bool HasPath => path != null;
         public double DeathYaw;                              // fall direction (old yaw) when killed
 
         public EnemyBrain(IAiWorld w, int id, string role, double x, double z, double yaw = 0, bool isStatic = false, bool wave = false, double? aggr = null, double[][] patrol = null)
         {
             Id = id; Role = role ?? "rifle";
             Static = isStatic || Role == "sniper" || Role == "mg";
-            Wave = wave; HomeX = x; HomeZ = z; HomeYaw = yaw; Patrol = patrol;
+            Wave = wave; HomeX = HomeXNow = x; HomeZ = HomeZNow = z; HomeYaw = yaw; Patrol = patrol;
             Aggr = aggr ?? Rt(w, .1, 1); React = Rt(w, .85, 1.25); Patience = Rt(w, .7, 1.35);
             X = x; Z = z; Y = w.Ground(x, z); Yaw = TargetYaw = LookBase = yaw;
             Reset(w);
@@ -51,7 +57,7 @@ namespace BQ.Core.Ai
             Health = (Role == "mg" ? 130 : 100) * (w.DiffKey == "hard" ? 1.3 : 1);
             State = Patrol != null ? "patrol" : "idle";
             Awareness = 0; LastX = X; LastY = Y; LastZ = Z; LastSeenT = -99; CanSee = false;
-            pathX = pathZ = null; patrolIdx = 0; Tac = "none"; Crouch = false; CrouchT = 0; ReactT = 0;
+            path = null; pathIdx = 0; patrolIdx = 0; Tac = "none"; Cover = null; stuckN = 0; Crouch = false; CrouchT = 0; ReactT = 0;
             BurstLeft = BurstIdx = 0; BurstCd = FireT = 0; Suppression = 0; NextThink = Rt(w, 0, .2);
             LastSoundSeq = w.SoundSeq; Grenades = Static ? 0 : w.DiffKey == "hard" ? 2 : 1;
             Mag = MagSize; ReloadT = 0; AlertIn = -1; Role2 = "hold"; RoleSince = w.Time;
@@ -174,7 +180,7 @@ namespace BQ.Core.Ai
         public void Investigate(IAiWorld w, double x, double z)
         {
             if (State == "combat") return;
-            State = "investigate"; InvX = x; InvZ = z; InvT = Rt(w, 6, 10) * Patience; pathX = pathZ = null;
+            State = "investigate"; InvX = x; InvZ = z; InvT = Rt(w, 6, 10) * Patience; path = null; pathT = -9;
             TargetYaw = AiMath.YawTo(X, Z, x, z);
         }
 
@@ -197,11 +203,19 @@ namespace BQ.Core.Ai
 
         double Dist3(EnemyBrain o) { double a = o.X - X, b = o.Y - Y, c = o.Z - Z; return Math.Sqrt(a * a + b * b + c * c); }
 
+        /// <summary>calmDown(): back to investigating the last-known spot (static ones idle, half aware).</summary>
+        public void CalmDown(IAiWorld w)
+        {
+            if (Dead || Static) { if (!Dead) { State = "idle"; Awareness = .5; } return; }
+            ReleaseCover(); Tac = "none"; Squad.DoneMove(this);
+            State = "investigate"; InvX = LastX; InvZ = LastZ; InvT = 5; Awareness = .5;
+        }
+
         public void SetRole(IAiWorld w, string t)
         {
             if (t == Role2) return;
             Role2 = t; RoleSince = w.Time;
-            if (t == "flank" || t == "fallback" || t == "search") { Tac = "none"; DecideT = 0; Squad.DoneMove(this); }
+            if (t == "flank" || t == "fallback" || t == "search") { Tac = "none"; DecideT = 0; ReleaseCover(); Squad.DoneMove(this); }
         }
 
         public void Suppress(IAiWorld w, double t, double? x, double? z)
@@ -234,11 +248,11 @@ namespace BQ.Core.Ai
                 if (Squad.IntelAge(w) > 2) Squad.Report(w, fromX.Value + Rt(w, -3, 3), w.Player.Y, fromZ.Value + Rt(w, -3, 3), false);
             }
             EnterCombat(w, false);
-            if (Tac == "overwatch" || Tac == "push" || Tac == "none") Tac = "none";
+            if (Tac == "peek" || Tac == "overwatch" || Tac == "push" || Tac == "none") { Tac = "none"; ReleaseCover(); }
             if (Health < 40 && !Static && Role2 != "fallback") SetRole(w, "fallback");
             if (!Static && Health < 45 && fromX.HasValue && State == "combat" && w.Rand() < .45)
             {
-                State = "flee"; FleeX = fromX.Value; FleeZ = fromZ.Value; FleeT = PanicT = Rt(w, 2.2, 3.5); pathX = pathZ = null; Squad.DoneMove(this);
+                State = "flee"; FleeX = fromX.Value; FleeZ = fromZ.Value; FleeT = PanicT = Rt(w, 2.2, 3.5); ReleaseCover(); path = null; Squad.DoneMove(this);
             }
             return false;
         }
@@ -247,7 +261,7 @@ namespace BQ.Core.Ai
 
         void Die(IAiWorld w, double? fromX, double? fromZ, bool silent)
         {
-            Dead = true; Health = 0;
+            Dead = true; Health = 0; ReleaseCover();
             DeathYaw = fromX.HasValue ? Math.Atan2(X - fromX.Value, Z - fromZ.Value) : Yaw;
             Squad.OnDeath(this);
             Died?.Invoke(this);
@@ -291,7 +305,7 @@ namespace BQ.Core.Ai
                 foreach (var o in w.Grenades)
                     if (AiMath.G(o.X - X, o.Z - Z) < 6.5 && o.Fuse > .35 && o.Owner != this && !o.Smoke)
                     {
-                        State = "flee"; FleeX = o.X; FleeZ = o.Z; FleeT = o.Fuse + .4; pathX = pathZ = null; Squad.DoneMove(this); break;
+                        State = "flee"; FleeX = o.X; FleeZ = o.Z; FleeT = o.Fuse + .4; ReleaseCover(); path = null; Squad.DoneMove(this); break;
                     }
             switch (State)
             {
@@ -299,9 +313,9 @@ namespace BQ.Core.Ai
                 case "patrol":
                 {
                     Crouch = false;
-                    if (waitT > 0 && pathX == null) { waitT -= t; LookT -= t; if (LookT <= 0) { LookT = Rt(w, 1.5, 3); TargetYaw += Rt(w, -1, 1); } break; }
-                    if (pathX == null) { var p = Patrol[patrolIdx]; GoTo(w, p[0], p[1]); }
-                    if (FollowPath(w, t, 1.6 * (.9 + React * .1))) { pathX = pathZ = null; patrolIdx = (patrolIdx + 1) % Patrol.Length; waitT = Rt(w, 2, 6) * Patience; }
+                    if (waitT > 0) { waitT -= t; LookT -= t; if (LookT <= 0) { LookT = Rt(w, 1.5, 3); TargetYaw += Rt(w, -1, 1); } break; }
+                    if (path == null) { var p = Patrol[patrolIdx]; GoTo(w, p[0], p[1]); }
+                    if (FollowPath(w, t, 1.6 * (.9 + React * .1))) { path = null; patrolIdx = (patrolIdx + 1) % Patrol.Length; waitT = Rt(w, 2, 6) * Patience; }
                     break;
                 }
                 case "investigate":
@@ -309,13 +323,13 @@ namespace BQ.Core.Ai
                     if (Static) TargetYaw = AiMath.YawTo(X, Z, InvX, InvZ);
                     else
                     {
-                        if (pathX == null && AiMath.G(InvX - X, InvZ - Z) > 2) GoTo(w, InvX, InvZ);
+                        if (path == null && AiMath.G(InvX - X, InvZ - Z) > 2) GoTo(w, InvX, InvZ);
                         if (FollowPath(w, t, Crouch ? 1.8 : 2.4)) { LookT -= t; if (LookT <= 0) { LookT = Rt(w, 1, 2); TargetYaw += Rt(w, -1.5, 1.5); } }
                     }
                     if (InvT <= 0)
                     {
-                        State = Patrol != null ? "patrol" : "idle"; pathX = pathZ = null; Crouch = false;
-                        if (Patrol == null && !Static && AiMath.G(HomeX - X, HomeZ - Z) > 2.5) GoTo(w, HomeX, HomeZ);
+                        State = Patrol != null ? "patrol" : "idle"; path = null; Crouch = false;
+                        if (Patrol == null && !Static && AiMath.G(HomeXNow - X, HomeZNow - Z) > 2.5) GoTo(w, HomeXNow, HomeZNow);
                     }
                     break;
                 case "flee":
@@ -344,22 +358,22 @@ namespace BQ.Core.Ai
             Crouch = false; LookT -= t;
             if (LookT <= 0) { LookT = Rt(w, 2, 5); TargetYaw = LookBase + Rt(w, -1.1, 1.1); }
             if (Static) return;
-            if (pathX != null) { if (FollowPath(w, t, 1.1)) { pathX = pathZ = null; TargetYaw = LookBase + Rt(w, -.6, .6); } return; }
+            if (path != null) { if (FollowPath(w, t, 1.1)) { path = null; TargetYaw = LookBase + Rt(w, -.6, .6); } return; }
             WanderT -= t;
             if (WanderT <= 0)
             {
                 WanderT = Rt(w, 7, 15);
-                bool e = AiMath.G(X - HomeX, Z - HomeZ) > 2;
-                double i = e ? HomeX : HomeX + Rt(w, -3, 3), s = e ? HomeZ : HomeZ + Rt(w, -3, 3);
-                if (w.Walkable(i, s) && !w.Blocked(X, Y + .6, Z, i, w.Ground(i, s) + .6, s)) { pathX = i; pathZ = s; progD = 1e9; progT = w.Time; }
+                bool e = AiMath.G(X - HomeXNow, Z - HomeZNow) > 2;
+                double i = e ? HomeXNow : HomeXNow + Rt(w, -3, 3), s = e ? HomeZNow : HomeZNow + Rt(w, -3, 3);
+                if (Free(w, i, s) && Line(w, X, Z, i, s)) { path = new List<double[]> { new[] { i, s } }; pathIdx = 0; progD = 1e9; progT = w.Time; }
             }
         }
 
-        void Combat(IAiWorld w, double t, double distP)
+        void Combat(IAiWorld w, double t, double e)
         {
             double i = Known(w);
             if (Static) { CombatStatic(w, t, i); return; }
-            double a = AiMath.G(LastX - X, LastZ - Z);
+            var s = Squad; double a = AiMath.G(LastX - X, LastZ - Z);
             DecideT -= t;
             switch (Tac)
             {
@@ -368,59 +382,209 @@ namespace BQ.Core.Ai
                     if (CanSee) TryShoot(w, t);
                     if (DecideT <= 0) Decide(w, i, a);
                     break;
-                case "push":
+                case "move":
                 {
-                    Crouch = false; HideT -= t;
-                    if (CanSee && distP < 40) TryShoot(w, t);
-                    bool done = FollowPath(w, t, CanSee ? 4.3 * .72 : 4.3);
-                    if (done || HideT <= 0) { Squad.DoneMove(this); Tac = "none"; DecideT = 0; Vx *= .3; Vz *= .3; }
+                    Crouch = Suppression > .35 && Aggr < .85;
+                    double o = (Suppression > .45 || !CanSee ? 5.2 : 4.3) * (Crouch ? .78 : 1);
+                    if (CanSee && e < 40 && Role2 != "flank") { TryShoot(w, t); o *= .72; }
+                    if (FollowPath(w, t, o)) { s.DoneMove(this); Tac = "hide"; HideT = HideTime(w); PeekN = 0; }
+                    else if (w.Time - pathT > 14) { s.DoneMove(this); Tac = "none"; DecideT = 0; }
                     break;
                 }
-                case "searchMove":
-                    Crouch = false;
-                    if (CanSee) { TryShoot(w, t); Tac = "none"; DecideT = Rt(w, .2, .5); break; }
-                    if (FollowPath(w, t, 2.6)) { HideT -= t; LookT -= t; if (LookT <= 0) { LookT = Rt(w, .8, 1.6); TargetYaw += Rt(w, -1.4, 1.4); } if (HideT <= 0) { Tac = "none"; DecideT = 0; } }
+                case "flankMove":
+                    Crouch = e < 30 && !CanSee;
+                    if (CanSee && e < 16)
+                    {
+                        TryShoot(w, t); Vx *= .5; Vz *= .5;
+                        if (ReactT <= 0 && BurstIdx > 2) { SetRole(w, "assault"); Tac = "none"; break; }
+                    }
+                    if (FollowPath(w, t, Crouch ? 3.8 : 5)) { s.DoneMove(this); Tac = Cover != null ? "hide" : "none"; HideT = .3; Role2 = "assault"; RoleSince = w.Time; }
+                    else if (w.Time - pathT > 22) { s.DoneMove(this); SetRole(w, "assault"); }
                     break;
-                default:    // overwatch
-                    HideT -= t; Crouch = Suppression > .3 || (!CanSee && Aggr < .5);
-                    if (CanSee) TryShoot(w, t); else { LookAtKnown(); if (i < 2.5) BlindFire(w, t); }
+                case "hide":
+                    Crouch = true; HideT -= t;
+                    if (Suppression > .5) HideT = Math.Max(HideT, .35);
+                    LookAtKnown();
+                    if (CoverCompromised(w)) { Tac = "none"; DecideT = 0; ReleaseCover(); break; }
+                    if (HideT <= 0)
+                    {
+                        Tac = "peek"; PeekT = Role2 == "suppress" ? Rt(w, 2.6, 4.2) : Rt(w, 1.3, 2.4) * Patience;
+                        if (Cover != null && !Cover.Low) { path = new List<double[]> { new[] { Cover.X + Cover.Px * 1.2, Cover.Z + Cover.Pz * 1.2 } }; pathIdx = 0; }
+                        ReactT = Math.Max(ReactT, Rt(w, .15, .35) * w.Stats.React);
+                    }
+                    break;
+                case "peek":
+                {
+                    Crouch = false; PeekT -= t;
+                    if (Cover != null && !Cover.Low) FollowPath(w, t, 2.5);
+                    if (CanSee) TryShoot(w, t); else if (Role2 == "suppress" && i < 2.5) BlindFire(w, t); else LookAtKnown();
+                    if (CanSee && !HasTok) PeekT -= t;
+                    bool o = CanSee && BurstLeft <= 0 && BurstIdx > 0 && BurstCd > .3 && Role2 != "suppress";
+                    if (PeekT <= 0 || o || Suppression > .75)
+                    {
+                        PeekN++; BurstIdx = 0;
+                        if ((Role2 == "assault" && PeekN >= 1 && a > 9) || (!CanSee && PeekN >= 2 && i > 4)) { Tac = "none"; DecideT = 0; break; }
+                        Tac = "hide"; HideT = HideTime(w) + Suppression * 1.2;
+                        if (Cover != null && !Cover.Low) { path = new List<double[]> { new[] { Cover.X, Cover.Z } }; pathIdx = 0; Tac = "return"; }
+                    }
+                    break;
+                }
+                case "return":
+                    Crouch = false; if (FollowPath(w, t, 3)) Tac = "hide";
+                    break;
+                case "overwatch":
+                    Crouch = !CanSee || Suppression > .3 || Aggr < .6;
+                    HideT -= t; StrafeT -= t;
+                    if (CanSee) TryShoot(w, t); else if (Role2 == "suppress" && i < 2.5) BlindFire(w, t); else LookAtKnown();
+                    if (CanSee && !HasTok) Crouch = true;
+                    if (StrafeT <= 0) { StrafeT = Rt(w, 1.8, 3.2); strafeDir = w.Rand() < .5 ? -1 : 1; StrafeLeft = Rt(w, .5, .9); }
+                    if (StrafeLeft > 0)
+                    {
+                        StrafeLeft -= t;
+                        double o = AiMath.YawTo(X, Z, LastX, LastZ) + Math.PI / 2 * strafeDir, l = -Math.Sin(o) * 2.6, c = -Math.Cos(o) * 2.6;
+                        if (Free(w, X + l * .4, Z + c * .4)) { Vx = l; Vz = c; Crouch = false; }
+                    }
                     if (HideT <= 0) { Tac = "none"; DecideT = 0; }
+                    break;
+                case "push":
+                    Crouch = false; HideT -= t;
+                    if (CanSee) TryShoot(w, t);
+                    if (a > 6.5 && FollowPath(w, t, 2.2)) path = null;
+                    if (a <= 6.5) { Vx = Vz = 0; }
+                    if (HideT <= 0 || (!CanSee && i > 1.5)) { Tac = "none"; DecideT = .2; }
+                    break;
+                case "searchMove":
+                    Crouch = Aggr < .45;
+                    if (CanSee) { Tac = "none"; DecideT = 0; s.RoleT = 0; break; }
+                    if (FollowPath(w, t, 2.3))
+                    {
+                        LookT -= t; if (LookT <= 0) { LookT = Rt(w, .8, 1.6); TargetYaw += Rt(w, -1.6, 1.6); }
+                        HideT -= t;
+                        if (HideT <= 0)
+                        {
+                            double o = Rt(w, 0, Math.PI * 2), l = Rt(w, 4, 11), c = LastX + Math.Cos(o) * l, h = LastZ + Math.Sin(o) * l;
+                            if (Free(w, c, h)) GoTo(w, c, h);
+                            HideT = Rt(w, 2, 4);
+                        }
+                    }
                     break;
             }
         }
 
-        /// <summary>decide() without cover points: push in when bold, close, healthy and allowed to fire; move up when far;
-        /// search the last-known spot; fall back away from it; otherwise overwatch.</summary>
-        void Decide(IAiWorld w, double known, double e)
+        double HideTime(IAiWorld w) => (Role2 == "suppress" ? Rt(w, .4, .9) : Role2 == "assault" ? Rt(w, .5, 1.2) : Rt(w, .9, 1.9)) * Patience;
+
+        bool CoverCompromised(IAiWorld w)
         {
-            DecideT = Rt(w, .25, .5);
-            switch (Role2)
-            {
-                case "search":
-                    GoTo(w, LastX + Rt(w, -3, 3), LastZ + Rt(w, -3, 3)); Tac = "searchMove"; HideT = Rt(w, 1.5, 3); return;
-                case "fallback":
-                {
-                    double ang = Math.Atan2(X - LastX, Z - LastZ) + Rt(w, -.5, .5), l = Rt(w, 8, 14);
-                    double c = X + Math.Sin(ang) * l, h = Z + Math.Cos(ang) * l;
-                    if (w.Walkable(c, h) && Squad.RequestMove(this)) { GoTo(w, c, h); Tac = "push"; HideT = Rt(w, 2, 3); return; }
-                    Tac = "overwatch"; HideT = Rt(w, 2, 3); return;
-                }
-                case "assault":
-                    if (e < 13 && CanSee && HasTok && Aggr > .65 && Health > 60) { GoTo(w, LastX, LastZ); Tac = "push"; HideT = Rt(w, 1.8, 2.8); return; }
-                    if ((e > 9 || e > EffRange() * .85) && Squad.RequestMove(this))
-                    {
-                        Squad.DoneMove(this);
-                        if (e <= 20) break;
-                        double o = Math.Atan2(LastX - X, LastZ - Z) + Rt(w, -.6, .6), l = Rt(w, 5, 9);
-                        double c = X + Math.Sin(o) * l, h = Z + Math.Cos(o) * l;
-                        if (w.Walkable(c, h)) { GoTo(w, c, h); Tac = "push"; HideT = Rt(w, 1.5, 2.5); SignalT = .9; return; }
-                    }
-                    break;
-            }
-            if (Squad.State == "defend" && AiMath.G(X - Squad.HomeX, Z - Squad.HomeZ) > 16 && Squad.RequestMove(this))
-            { GoTo(w, Squad.HomeX + Rt(w, -4, 4), Squad.HomeZ + Rt(w, -4, 4)); Tac = "push"; HideT = 6; return; }
-            Tac = "overwatch"; HideT = Rt(w, 2, 3.5);
+            var t = Cover; if (t == null) return true;
+            double i = LastX - t.X, s = LastZ - t.Z, r = AiMath.G(i, s); if (r == 0) r = 1;
+            if ((i * -t.Nx + s * -t.Nz) / r < .05 || (CanSee && !t.Low)) return true;
+            return CanSee && t.Low && CrouchT > .8 && w.Rand() < .02;
         }
+
+        /// <summary>The old decide(): flank / search / fallback / assault orders first, then stay in a good cover, defend the
+        /// squad's home, take the best cover near, or overwatch. Every call spends a cover budget (none left: overwatch).</summary>
+        void Decide(IAiWorld w, double t, double e)
+        {
+            var i = Squad; string s = Role2;
+            DecideT = Rt(w, .25, .5);
+            if (w.CoverBudget <= 0) { Tac = "overwatch"; HideT = Rt(w, .6, 1.2); return; }
+            w.CoverBudget--;
+            if (s == "flank")
+            {
+                if (!i.RequestMove(this)) { Tac = "overwatch"; HideT = Rt(w, 1, 2); return; }
+                var o = i.FlankPoint(w, LastX, LastZ, this);
+                if (o != null && FindCoverAndGo(w, "flank", o)) { Tac = "flankMove"; return; }
+                if (o != null) { ReleaseCover(); GoTo(w, o[0], o[1]); Tac = "flankMove"; return; }
+                i.DoneMove(this); SetRole(w, "assault"); s = Role2;
+            }
+            if (s == "search") { GoTo(w, LastX + Rt(w, -3, 3), LastZ + Rt(w, -3, 3)); Tac = "searchMove"; HideT = Rt(w, 1.5, 3); return; }
+            if (s == "fallback")
+            {
+                if (FindCoverAndGo(w, "retreat")) { i.RequestMove(this); return; }
+                Tac = "overwatch"; HideT = Rt(w, 2, 3); return;
+            }
+            if (s == "assault")
+            {
+                if (e < 13 && CanSee && HasTok && Aggr > .65 && Health > 60) { GoTo(w, LastX, LastZ); Tac = "push"; HideT = Rt(w, 1.8, 2.8); return; }
+                if ((e > 9 || e > EffRange() * .85) && i.RequestMove(this))
+                {
+                    if (FindCoverAndGo(w, "advance")) { SignalT = .9; return; }
+                    i.DoneMove(this);
+                    if (e > 20)
+                    {
+                        double o = Math.Atan2(LastX - X, LastZ - Z) + Rt(w, -.6, .6), l = Rt(w, 5, 9), c = X + Math.Sin(o) * l, h = Z + Math.Cos(o) * l;
+                        if (Free(w, c, h)) { GoTo(w, c, h); Tac = "push"; HideT = Rt(w, 1.5, 2.5); return; }
+                    }
+                }
+            }
+            if (Cover != null && !CoverCompromised(w) && AiMath.G(Cover.X - X, Cover.Z - Z) < 1.5) { Tac = "hide"; HideT = HideTime(w) * .6; return; }
+            if (i.State == "defend" && AiMath.G(X - i.HomeX, Z - i.HomeZ) > 16)
+            {
+                if (FindCoverAndGo(w, "normal", new[] { i.HomeX, i.HomeZ })) return;
+                GoTo(w, i.HomeX + Rt(w, -4, 4), i.HomeZ + Rt(w, -4, 4)); Tac = "move"; return;
+            }
+            if (!FindCoverAndGo(w, "normal")) { Tac = "overwatch"; HideT = Rt(w, 2, 3.5); }
+        }
+
+        static readonly double[] su = new double[7]; static readonly CoverPoint[] mp = new CoverPoint[7];
+
+        /// <summary>findCover(kind, around): the 7 best-scored free cover points within 24 (flank 30, retreat 34) m whose cover
+        /// faces the last-known spot (≥ 6 m from it), then the best one the spot cannot see at crouch height; one whose peek
+        /// spot cannot see the spot either scores −9 (suppressors −20).</summary>
+        CoverPoint FindCover(IAiWorld w, string t, double[] e)
+        {
+            var u = w.Covers; if (u == null) return null;
+            double ix = LastX, iz = LastZ, s = LastY + 1.5, r = AiMath.G(X - ix, Z - iz);
+            int a = 0; double o = t == "retreat" ? 34 : t == "flank" ? 30 : 24, l = e != null ? e[0] : X, c = e != null ? e[1] : Z;
+            var held = new List<CoverPoint>();
+            foreach (var A in w.Enemies) if (A != this && !A.Dead && A.Cover != null) held.Add(A.Cover);
+            long g = (long)Math.Floor((l - o) / CoverGrid.C), y = (long)Math.Floor((l + o) / CoverGrid.C), b = (long)Math.Floor((c - o) / CoverGrid.C), v = (long)Math.Floor((c + o) / CoverGrid.C);
+            for (long T = g; T <= y; T++)
+                for (long A = b; A <= v; A++)
+                {
+                    var z = u.Cell(T, A); if (z == null) continue;
+                    foreach (var M in z)
+                    {
+                        if ((M.Occ != null && M.Occ != this && !M.Occ.Dead) || (M.Bad > 0 && M.Bad > w.Time)) continue;
+                        double S = AiMath.G(M.X - l, M.Z - c); if (S > o) continue;
+                        double k = ix - M.X, C = iz - M.Z, I = AiMath.G(k, C);
+                        if (I < 6 || (k * -M.Nx + C * -M.Nz) / I < .3) continue;
+                        double D = -S * (e != null ? 1.1 : .7);
+                        if (t == "advance") D += (r - I) * 1.3 - (I < 9 ? 12 : 0);
+                        else if (t == "retreat") D += (I - r) * 1.5;
+                        else D -= Math.Abs(I - 18) * .4;
+                        foreach (var W in held) { double X_ = W.X - M.X, st = W.Z - M.Z; if (X_ * X_ + st * st < 16) D -= 7; }
+                        foreach (var W in w.Grenades) if (AiMath.G(W.X - M.X, W.Z - M.Z) < 7) D -= 30;
+                        if (a < 7 || D > su[a - 1])
+                        {
+                            int B = a < 7 ? a++ : 6;
+                            while (B > 0 && su[B - 1] < D) { su[B] = su[B - 1]; mp[B] = mp[B - 1]; B--; }
+                            su[B] = D; mp[B] = M;
+                        }
+                    }
+                }
+            CoverPoint best = null; double bs = -1e9;
+            for (int T = 0; T < a; T++)
+            {
+                double A = su[T]; var z = mp[T]; mp[T] = null;
+                double E = w.Ground(z.X, z.Z);
+                if (!Free(w, z.X, z.Z) || !w.Blocked(ix, s, iz, z.X, E + .95, z.Z)) continue;
+                double M = A, S = z.Low ? z.X : z.X + z.Px * 1.2, k = z.Low ? z.Z : z.Z + z.Pz * 1.2;
+                if (w.Blocked(S, E + 1.5, k, ix, s, iz)) M -= Role2 == "suppress" ? 20 : 9;   // the peek spot cannot see the spot
+                if (M > bs) { bs = M; best = z; }
+            }
+            return best;
+        }
+
+        bool FindCoverAndGo(IAiWorld w, string t = "normal", double[] e = null)
+        {
+            var i = FindCover(w, t, e);
+            ReleaseCover();
+            if (i == null) return false;
+            Cover = i; i.Occ = this; GoTo(w, i.X, i.Z); Tac = "move"; return true;
+        }
+
+        public void ReleaseCover() { if (Cover != null && Cover.Occ == this) Cover.Occ = null; Cover = null; }
 
         void CombatStatic(IAiWorld w, double t, double e)
         {
@@ -498,26 +662,73 @@ namespace BQ.Core.Ai
         void AimYawTo(double x, double y, double z) { TargetYaw = AiMath.YawTo(X, Z, x, z); AimPitch = Math.Atan2(y - EyeY, AiMath.G(x - X, z - Z)); }
         void LookAtKnown() => TargetYaw = AiMath.YawTo(X, Z, LastX, LastZ);
 
-        // ---------------------------------------------------------------- moving (straight lines; the grid paths come with T5.1b)
+        // ---------------------------------------------------------------- moving
 
-        void GoTo(IAiWorld w, double x, double z) { pathX = x; pathZ = z; progD = 1e9; progT = w.Time; }
+        bool Free(IAiWorld w, double x, double z) => w.Nav != null ? w.Nav.Free(x, z) : w.Walkable(x, z);
+        bool Line(IAiWorld w, double x, double z, double tx, double tz) => w.Nav == null || w.Nav.Line(x, z, tx, tz);
 
-        bool FollowPath(IAiWorld w, double t, double speed)
+        /// <summary>goTo(): a straight line when close or clear, else an A* path; with no path budget left this frame the goal
+        /// waits (pendingGoal) and followPath retries it.</summary>
+        void GoTo(IAiWorld w, double t, double e)
         {
-            if (pathX == null) { Vx = Vz = 0; return true; }
-            double s = pathX.Value, r = pathZ.Value, a = s - X, o = r - Z, l = AiMath.G(a, o);
-            if (l < .55 || (l < 1.6 && !w.Walkable(s, r))) { pathX = pathZ = null; Vx = Vz = 0; return true; }
+            if (AiMath.G(t - X, e - Z) < 1.2) { path = new List<double[]> { new[] { t, e } }; pathIdx = 0; pendingGoal = null; progD = 1e9; progT = w.Time; return; }
+            if (w.PathBudget <= 0) { pendingGoal = new[] { t, e }; return; }
+            w.PathBudget--; pendingGoal = null;
+            path = Line(w, X, Z, t, e) || w.Nav == null ? new List<double[]> { new[] { t, e } } : (w.Nav.Path(X, Z, t, e) ?? new List<double[]> { new[] { t, e } });
+            pathIdx = 0; pathT = w.Time; progD = 1e9; progT = w.Time;
+        }
+
+        bool FollowPath(IAiWorld w, double t, double e)
+        {
+            if (pendingGoal != null) { GoTo(w, pendingGoal[0], pendingGoal[1]); if (pendingGoal != null) return false; }
+            if (path == null || pathIdx >= path.Count) { Vx = Vz = 0; return true; }
+            var i = path[pathIdx]; double s = i[0], r = i[1], a = s - X, o = r - Z, l = AiMath.G(a, o);
+            bool c = pathIdx == path.Count - 1;
+            if (l < (c ? .55 : .7) || (c && l < 1.6 && !Free(w, s, r)))
+            {
+                pathIdx++; stuckN = 0; progD = 1e9; progT = w.Time;
+                if (pathIdx >= path.Count) { Vx = Vz = 0; return true; }
+                return false;
+            }
             if (l < progD - .3) { progD = l; progT = w.Time; }
-            else if (w.Time - progT > 1) { pathX = pathZ = null; Vx = Vz = 0; return true; }   // stuck: give up (unstick in T5.1b)
+            else if (w.Time - progT > 1)
+            {
+                if (c && l < 1.7) { pathIdx = path.Count; Vx = Vz = 0; stuckN = 0; return true; }
+                Unstick(w); return false;
+            }
             double k = Math.Min(1, t * 8);
-            Vx = AiMath.Lerp(Vx, a / l * speed, k); Vz = AiMath.Lerp(Vz, o / l * speed, k);
+            Vx = AiMath.Lerp(Vx, a / l * e, k); Vz = AiMath.Lerp(Vz, o / l * e, k);
             if (!CanSee || State != "combat") TargetYaw = Math.Atan2(-a, -o);
             return false;
         }
 
+        /// <summary>unstick(): 1st time a side step (1.5–3 m) then on; 2nd time a fresh path; 3rd time give the goal up (a cover
+        /// is marked bad for 25 s) and do what the state does when it cannot get there.</summary>
+        void Unstick(IAiWorld w)
+        {
+            stuckN++; progD = 1e9; progT = w.Time;
+            var t = path != null && path.Count > 0 ? path[path.Count - 1] : null;
+            if (stuckN == 1 && t != null)
+            {
+                for (int e = 0; e < 8; e++)
+                {
+                    double i = Rt(w, 0, Math.PI * 2), s = Rt(w, 1.5, 3), r = X + Math.Cos(i) * s, a = Z + Math.Sin(i) * s;
+                    if (Free(w, r, a) && Line(w, X, Z, r, a)) { path = new List<double[]> { new[] { r, a }, t }; pathIdx = 0; return; }
+                }
+                GoTo(w, t[0], t[1]); return;
+            }
+            if (stuckN == 2 && t != null) { GoTo(w, t[0], t[1]); return; }
+            if (Cover != null) { Cover.Bad = w.Time + 25; ReleaseCover(); }
+            path = null; stuckN = 0;
+            if (State == "combat") { Tac = "none"; DecideT = Rt(w, .2, .6); Squad.DoneMove(this); }
+            else if (State == "patrol") { patrolIdx = (patrolIdx + 1) % Patrol.Length; waitT = 1; }
+            else if (State == "investigate") { InvX = X; InvZ = Z; InvT = Math.Min(InvT, 2.5); HomeXNow = X; HomeZNow = Z; }
+            else if (State == "idle") { WanderT = 30; HomeXNow = X; HomeZNow = Z; }
+        }
+
         void Move(IAiWorld w, double t)
         {
-            if (Static) { Y = w.Ground(X, Z); Vx = Vz = 0; return; }
+            if (Static) { Y = FixedY ?? w.Ground(X, Z); Vx = Vz = 0; return; }
             if (AiMath.G(Vx, Vz) > .01)
             {
                 foreach (var o in w.Enemies)
@@ -528,10 +739,10 @@ namespace BQ.Core.Ai
                     double d = Math.Sqrt(h); Vx += l / d * 1.5; Vz += c / d * 1.5;
                 }
                 double s = X + Vx * t, r = Z + Vz * t;
-                if (w.Walkable(s, r) || !w.Walkable(X, Z)) { X = s; Z = r; }
-                else if (w.Walkable(s, Z)) X = s;
-                else if (w.Walkable(X, r)) Z = r;
-                Y = w.Ground(X, Z);
+                if (Free(w, s, r) || !Free(w, X, Z)) { X = s; Z = r; }
+                else if (Free(w, s, Z)) X = s;
+                else if (Free(w, X, r)) Z = r;
+                double x = X, y = Y, z = Z; w.Settle(ref x, ref y, ref z); X = x; Y = y; Z = z;
             }
             if (State != "flee") { Vx *= .9; Vz *= .9; }
         }
