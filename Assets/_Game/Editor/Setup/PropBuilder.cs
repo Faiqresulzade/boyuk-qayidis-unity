@@ -73,9 +73,9 @@ namespace BQ.EditorTools
                     if (g == "ConeGeometry" || g == "SphereGeometry") return new Spec { Col = c, Smooth = 0.45f, Metal = 0.55f };
                     return new Spec { Tex = "worn_corrugated_iron", Col = c, Tile = 2f, TintK = 0.6f };
                 case "stone":
-                    string t = k == "ruin" || k == "lowWall" ? "rough_block_wall"
+                    string t = k == "ruin" ? "rough_block_wall" : k == "lowWall" ? "stone_brick_wall_001"
                         : l >= 0.8f ? "white_sandstone_bricks" : l >= 0.62f ? "large_sandstone_blocks_01" : "stone_brick_wall_001";
-                    return new Spec { Tex = t, Col = c, Tile = 2.5f, TintK = 0.85f };
+                    return new Spec { Tex = t, Col = c, Tile = 2.5f, TintK = k == "lowWall" ? 1f : 0.85f };
             }
             // plain / soft: flat-coloured pieces in the old game — read the colour
             if (v < 0.13f && s < 0.4f) return new Spec { Col = c, Smooth = 0.25f };                                     // rubber, black

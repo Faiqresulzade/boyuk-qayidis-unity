@@ -93,7 +93,7 @@ namespace BQ.EditorTools
             var pines = Pf("Veg_pine_pack_Pine_big*.prefab", "Veg_pine_pack_Pine_large*.prefab", "Veg_pine_pack_Pine_medium*.prefab", "Veg_pine_pack_Pine_small*.prefab", "Veg_fir_pack_Large*.prefab", "Veg_fir_pack_Medium*.prefab");
             if (pines.Count == 0) pines = Pf("Pine_*.prefab");
             var broad = Pf("Veg_oak_pack_Big*.prefab", "Veg_oak_pack_Large*.prefab", "Veg_oak_pack_Medium*.prefab", "Veg_oak_pack_Small*.prefab", "Veg_linden.prefab",
-                           "Veg_maple_pack_Acer_large*.prefab", "Veg_maple_pack_Acer_medium*.prefab", "Veg_maple_pack_Acer_small*.prefab", "Veg_poplar.prefab");
+                           "Veg_poplar.prefab");
             var hgt = pines.Concat(broad).Distinct().ToDictionary(g => g, PrefabHeight);
             Debug.Log($"[BQ] ağac prefabları: {pines.Count} iynəyarpaq ({Range(pines, hgt)}), {broad.Count} enliyarpaq ({Range(broad, hgt)})");
             var treeList = new List<OldTree>();
@@ -553,7 +553,7 @@ namespace BQ.EditorTools
             // the old rings' colours: the near ring fog × .8, the far one lerp(horizon, sky, .25) × .72
             Color fog = p != null ? p.fog : new Color(0.6f, 0.65f, 0.7f), sky = p != null ? p.sky : new Color(0.5f, 0.6f, 0.75f);
             Color hor = p != null ? p.horizon : Color.Lerp(fog, sky, 0.5f);
-            Color low = fog * 0.8f, high = Color.Lerp(hor, sky, 0.25f) * 0.72f; low.a = high.a = 1;
+            Color low = fog * 0.55f, high = Color.Lerp(hor, sky, 0.25f) * 0.6f;   // the old rings ×.8 / ×.72, darker here (no fog on them, the old frames read darker) low.a = high.a = 1;
             mat.SetColor("_Low", low); mat.SetColor("_High", high);
             mat.SetVector("_H", new Vector4(hmin, Mathf.Max(hmin + 50, hmax), 0, 0));
             mat.SetFloat("_Detail", 0.3f); mat.SetFloat("_Tile", 180f);

@@ -122,6 +122,37 @@ namespace BQ.Gameplay
 
         void LateUpdate() => Align();
 
+        Transform lUp, lLow, lHand, lMid, fore;
+        /// <summary>The left hand onto the handguard (the Fore mark): a two-bone IK on the left arm, the elbow down and out
+        /// as the old sleeve came in from the lower left. The clip only holds the gun in the right hand.</summary>
+        void LeftHandOnGun(Transform cam)
+        {
+            if (lUp == null)
+            {
+                lUp = body.GetBoneTransform(HumanBodyBones.LeftUpperArm); lLow = body.GetBoneTransform(HumanBodyBones.LeftLowerArm);
+                lHand = body.GetBoneTransform(HumanBodyBones.LeftHand); lMid = body.GetBoneTransform(HumanBodyBones.LeftMiddleProximal);
+                fore = gun.Find("Fore");
+            }
+            if (lUp == null || lLow == null || lHand == null || fore == null) return;
+            var palm = lMid != null ? Vector3.Lerp(lHand.position, lMid.position, .55f) : lHand.position;
+            var target = fore.position - (palm - lHand.position) - cam.up * .03f;
+            Vector3 A = lUp.position, B = lLow.position, C = lHand.position;
+            float la = (B - A).magnitude, lb = (C - B).magnitude;
+            var t = target - A;
+            float d = Mathf.Clamp(t.magnitude, Mathf.Abs(la - lb) + 1e-3f, la + lb - 1e-3f);
+            var dir = t.normalized;
+            var pole = A - cam.up * .5f - cam.right * .35f;
+            var nrm = Vector3.Cross(dir, pole - A); if (nrm.sqrMagnitude < 1e-8f) return;
+            var bend = Vector3.Cross(nrm.normalized, dir).normalized;
+            float cosA = Mathf.Clamp((la * la + d * d - lb * lb) / (2 * la * d), -1, 1), angA = Mathf.Acos(cosA);
+            var Bw = A + (dir * Mathf.Cos(angA) + bend * Mathf.Sin(angA)) * la;
+            lUp.rotation = Quaternion.FromToRotation(B - A, Bw - A) * lUp.rotation;
+            B = lLow.position; C = lHand.position;
+            lLow.rotation = Quaternion.FromToRotation(C - B, A + dir * d - B) * lLow.rotation;
+            // palm up under the handguard: turn the hand about the forearm so its palm normal faces the gun's up
+            lHand.rotation = Quaternion.FromToRotation(lHand.position - lLow.position, gun.forward) * lHand.rotation;
+        }
+
         /// <summary>Moves the arms so the gun in the right hand sits on the old pose in front of the world camera.</summary>
         public void Align()
         {
@@ -141,6 +172,7 @@ namespace BQ.Gameplay
             var b = body.transform;
             var d = wantRot * Quaternion.Inverse(gun.rotation);
             b.SetPositionAndRotation(want + d * (b.position - gun.position), d * b.rotation);
+            LeftHandOnGun(cam);
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);

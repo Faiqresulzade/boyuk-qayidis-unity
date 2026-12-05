@@ -30,7 +30,7 @@ namespace BQ.World
             mr.GetPropertyBlock(mpb);
             mpb.SetFloat("_RainT", t);
             mpb.SetFloat("_RainAmt", Mathf.Clamp(amount, .15f, 1f));
-            mpb.SetFloat("_Opacity", .35f * amount);
+            mpb.SetFloat("_Opacity", .2f * amount);   // the old .35 × amount, matched to the old frames (thin lines read brighter here)
             mpb.SetFloat("_Density", Application.isMobilePlatform ? 1100f / 2600f : 1f);
             mr.SetPropertyBlock(mpb);
         }
