@@ -76,9 +76,14 @@ namespace BQ.Core.Player
         static double Hypot(double a, double b) => Math.Sqrt(a * a + b * b);
 
         /// <summary>The old takeDamage for the motor's own damage (falls): every hit counts twice.</summary>
-        public double TakeDamage(double amount)
+        /// <summary>Helmet and vest (T4.7); null = none.</summary>
+        public Armor Armor;
+
+        /// <summary>The old takeDamage: the armour takes its share (hits with a body part, blasts), the rest × 2.</summary>
+        public double TakeDamage(double amount, string part = null, bool blast = false)
         {
             if (Dead || Time < InvulnUntil) return 0;
+            if (Armor != null && (part != null || blast)) amount = Armor.Reduce(amount, part, blast);
             amount *= 2;
             Health -= amount; LastDmg = Time;
             Damaged?.Invoke(amount);
