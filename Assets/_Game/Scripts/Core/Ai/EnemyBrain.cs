@@ -32,6 +32,7 @@ namespace BQ.Core.Ai
         public double MuzzleX, MuzzleY, MuzzleZ;
         public bool OutRange;
         public double AimT;                                  // sniper: time on target (the glint shows while > 0)
+        public double ThrowT = -1; double[] throwJob;        // a grenade throw in progress (released at .55 s)
         public int Shots;                                    // rounds fired (for the driver's sound / flash)
         public bool Moving => AiMath.G(Vx, Vz) > .3;
         List<double[]> path; int pathIdx; double[] pendingGoal; double progD = 1e9, progT, waitT, pathT = -9; int patrolIdx, stuckN;
@@ -261,7 +262,7 @@ namespace BQ.Core.Ai
 
         void Die(IAiWorld w, double? fromX, double? fromZ, bool silent)
         {
-            Dead = true; Health = 0; ReleaseCover();
+            Dead = true; Health = 0; ReleaseCover(); throwJob = null; ThrowT = -1;
             DeathYaw = fromX.HasValue ? Math.Atan2(X - fromX.Value, Z - fromZ.Value) : Yaw;
             Squad.OnDeath(this);
             Died?.Invoke(this);
@@ -291,6 +292,7 @@ namespace BQ.Core.Ai
             if (far) { Turn(t); return; }
             Suppression = Math.Max(0, Suppression - t * .35); ExclaimT -= t; SignalT -= t; PanicT -= t;
             if (ReloadT > 0) { ReloadT -= t; if (ReloadT <= 0) Mag = MagSize; }
+            if (ThrowT >= 0) StepThrow(w, t);
             if (AlertIn > 0)
             {
                 AlertIn -= t;
@@ -374,6 +376,8 @@ namespace BQ.Core.Ai
             double i = Known(w);
             if (Static) { CombatStatic(w, t, i); return; }
             var s = Squad; double a = AiMath.G(LastX - X, LastZ - Z);
+            if (Grenades > 0 && (!CanSee || s.StableT > 9) && i < 7 && s.StableT > 3.5 && a > 8 && a < 28 && w.Time > w.NextEnemyGrenade && w.Rand() < t * .6)
+                ThrowAt(w, LastX, LastZ, a);
             DecideT -= t;
             switch (Tac)
             {
@@ -469,6 +473,31 @@ namespace BQ.Core.Ai
                     }
                     break;
             }
+        }
+
+        /// <summary>throwAt(): a frag at the last-known spot (±1.5 m), flight time clamp(d/14, .8, 1.6) s, fuse that + .8–1.3 s;
+        /// thrown .55 s later; assaulters hiding nearby hold in cover. (The old aimed at a house's door / ground-floor window
+        /// when the player was inside one — not yet.)</summary>
+        void ThrowAt(IAiWorld w, double tx, double tz, double e)
+        {
+            Grenades--; w.NextEnemyGrenade = w.Time + Rt(w, 14, 22);
+            double i = X, s = Y + 1.7, r = Z, a = tx + Rt(w, -1.5, 1.5), o = tz + Rt(w, -1.5, 1.5), l = w.Ground(a, o), c = AiMath.Clamp(e / 14, .8, 1.6);
+            double d = c, u = (a - i) / d, p = (o - r) / d, f = (l + .2 - s + .5 * 18 * d * d) / d;   // Y4
+            throwJob = new[] { i, s, r, u, f, p, d + Rt(w, .8, 1.3) };
+            ThrowT = 0; Crouch = false; Squad.StableT = 0;
+            foreach (var m in Squad.Alive()) if (m != this && m.Role2 == "assault" && m.Tac == "hide") { m.HideT = .5; m.PeekN = 5; }
+        }
+
+        void StepThrow(IAiWorld w, double t)
+        {
+            ThrowT += t;
+            if (throwJob != null && ThrowT >= .55)
+            {
+                var e = throwJob; throwJob = null;
+                w.EnemyGrenade(this, e[0], e[1], e[2], e[3], e[4], e[5], e[6]);
+                Flinch = .6;
+            }
+            if (ThrowT >= 1) ThrowT = -1;
         }
 
         double HideTime(IAiWorld w) => (Role2 == "suppress" ? Rt(w, .4, .9) : Role2 == "assault" ? Rt(w, .5, 1.2) : Rt(w, .9, 1.9)) * Patience;
@@ -630,7 +659,8 @@ namespace BQ.Core.Ai
         void Burst(IAiWorld w, double t, double acc, bool blind = false)
         {
             BurstCd -= t; FireT -= t;
-            if (ReloadT > 0) return;
+            if (ReloadT > 0) { if (Cover != null) Crouch = true; return; }
+            if (ThrowT >= 0) return;
             bool s = Role2 == "suppress" || Role == "mg";
             if (BurstLeft <= 0 && BurstCd <= 0) { BurstLeft = Role == "mg" ? (int)Math.Floor(Rt(w, 6, 11)) : (int)Math.Floor(s ? Rt(w, 4, 8) : Rt(w, 3, 6)); BurstIdx = 0; }
             if (BurstLeft > 0 && FireT <= 0)

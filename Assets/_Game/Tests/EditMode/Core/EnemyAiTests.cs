@@ -38,6 +38,9 @@ namespace BQ.Tests
             public int PathBudget { get; set; } = 4;
             public int CoverBudget { get; set; } = 3;
             public void Settle(ref double x, ref double y, ref double z) { y = 0; }
+            public double NextEnemyGrenade { get; set; }
+            public int Thrown;
+            public void EnemyGrenade(EnemyBrain e, double x, double y, double z, double vx, double vy, double vz, double fuse) { Thrown++; }
             public readonly List<AiSound> sounds = new List<AiSound>(); public int seq;
             public IReadOnlyList<AiSound> Sounds => sounds;
             public int SoundSeq => seq;
@@ -177,6 +180,19 @@ namespace BQ.Tests
             Assert.AreSame(cp, e.Cover, "cover not taken");
             Assert.AreEqual(3, e.X, .8); Assert.AreEqual(-3, e.Z, .8);
             Assert.AreSame(e, cp.Occ);
+        }
+
+        [Test]
+        public void ThrowsGrenade_AtHiddenPlayer()
+        {
+            var w = new Field(6); var e = w.Enemy(); w.Stand(0, -15);
+            w.Wall = (a, b2, c, d, f, g) => true;                              // the player is behind a wall
+            e.EnterCombat(w, true); e.Squad.Report(w, 0, 0, -15);
+            double next = 0;
+            w.Run(20, () => { if (w.T > next) { next = w.T + 2; e.Squad.Report(w, 0, 0, -15); } return w.Thrown > 0; });
+            Assert.AreEqual(1, w.Thrown, "no grenade at a stable, hidden player 15 m away");
+            Assert.AreEqual(0, e.Grenades);
+            Assert.That(w.NextEnemyGrenade, Is.GreaterThan(w.T + 13));
         }
     }
 }

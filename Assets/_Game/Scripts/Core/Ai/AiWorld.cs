@@ -55,6 +55,9 @@ namespace BQ.Core.Ai
         /// <summary>An enemy rifle round (M2): hit → the player takes the damage; the world draws the tracer / impact.</summary>
         void EnemyShot(EnemyBrain e, EnemyShot.Result r);
         void Noise(double x, double y, double z, double radius, string type, string src);   // Er()
+        double NextEnemyGrenade { get; set; }   // x.nextEnemyGrenade: one enemy grenade every 14–22 s map-wide
+        /// <summary>w2(): an enemy frag leaves the hand (old coordinates, velocity, fuse).</summary>
+        void EnemyGrenade(EnemyBrain e, double x, double y, double z, double vx, double vy, double vz, double fuse);
     }
 
     static class AiMath

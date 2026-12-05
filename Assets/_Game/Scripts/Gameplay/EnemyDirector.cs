@@ -71,6 +71,14 @@ namespace BQ.Gameplay
             y = w.Support(x, z, y + .1, .3);
         }
 
+        public double NextEnemyGrenade { get; set; }
+        public void EnemyGrenade(EnemyBrain e, double x, double y, double z, double vx, double vy, double vz, double fuse)
+        {
+            if (player == null) return;
+            var g = player.Nades.Spawn(x, y, z, vx, vy, vz, fuse, false, false); g.Owner = e;
+            if (player.sound != null) player.sound.Oe("throw");
+        }
+
         public IReadOnlyList<AiSound> Sounds => sounds;
         public int SoundSeq => seq;
         public IReadOnlyList<AiGrenade> Grenades => grenades;
@@ -168,7 +176,7 @@ namespace BQ.Gameplay
 
         void OnBlast(Grenade g)
         {
-            Noise(g.X, g.Y, g.Z, g.Smoke ? 20 : 120 + Grenades.Radius * 4, g.Smoke ? "impact" : "explosion", "player");
+            Noise(g.X, g.Y, g.Z, g.Smoke ? 20 : 120 + Grenades.Radius * 4, g.Smoke ? "impact" : "explosion", g.ByPlayer ? "player" : "enemy");
             if (g.Smoke || W == null) return;
             foreach (var b in brains)
             {
@@ -195,7 +203,7 @@ namespace BQ.Gameplay
                 ap.Vx = m.Vx; ap.Vz = m.Vz; ap.EyeH = m.EyeH; ap.Crouch = m.Crouch; ap.Prone = m.Prone; ap.Sprinting = m.Sprinting;
                 ap.LeanT = m.LeanT; ap.Dead = m.Dead || !player.Spawned; ap.Hidden = false;
                 grenades.Clear();
-                foreach (var g in player.Nades.Live) grenades.Add(new AiGrenade { X = g.X, Z = g.Z, Fuse = g.Fuse, Smoke = g.Smoke, Owner = player });
+                foreach (var g in player.Nades.Live) grenades.Add(new AiGrenade { X = g.X, Z = g.Z, Fuse = g.Fuse, Smoke = g.Smoke, Owner = g.Owner ?? player });
             }
             if (aiEnabled)
             {

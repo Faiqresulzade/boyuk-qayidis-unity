@@ -11,7 +11,7 @@ namespace BQ.Core.Player
 {
     public sealed class Grenade
     {
-        public double X, Y, Z, Vx, Vy, Vz, Fuse; public bool Rest, Smoke, ByPlayer; public int Bounces;
+        public double X, Y, Z, Vx, Vy, Vz, Fuse; public bool Rest, Smoke, ByPlayer; public int Bounces; public object Owner;
     }
 
     public sealed class Grenades
