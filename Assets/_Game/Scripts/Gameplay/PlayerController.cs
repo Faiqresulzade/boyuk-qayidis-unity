@@ -57,6 +57,7 @@ namespace BQ.Gameplay
             Gun.Fired += OnFired;
             if (grenadeFx == null) { grenadeFx = gameObject.AddComponent<GrenadeFx>(); grenadeFx.fx = shotFx; }
             Nades.Exploded += OnBlast;
+            WireSounds();
             Spawn(transform.position, transform.eulerAngles.y);
             if (!Application.isMobilePlatform && !useSimulated && (touch == null || !touch.forceShow)) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         }
@@ -87,7 +88,7 @@ namespace BQ.Gameplay
             inp.CanFire = Gun.ReloadT <= 0 && (Gun.Am.Mag > 0 || Motor.Holstered);
             Motor.Update(dt, inp, w);
             Gun.Update(dt, Motor, inp.Fire, rnd);
-            Nades.UpdateThrow(dt, Motor);
+            if (Nades.UpdateThrow(dt, Motor) != null && sound != null) sound.Oe("throw");
             Nades.Update(dt, w);
             if (grenadeFx != null) grenadeFx.Sync(Nades, (float)dt);
             Motor.UpdateCamera(dt, w, cam != null ? cam.aspect : 16f / 9f, weaponZoom);
@@ -118,6 +119,31 @@ namespace BQ.Gameplay
             }
         }
 
+        public SoundBank sound;
+
+        /// <summary>T4.11: the player's sounds by the old events (oe).</summary>
+        void WireSounds()
+        {
+            if (sound == null) sound = GetComponent<SoundBank>() ?? gameObject.AddComponent<SoundBank>();
+            sound.listener = () => (Motor.HeadX, Motor.HeadY, Motor.HeadZ, Motor.Yaw);
+            Gun.Fired += s => { if (lastSnd != Time.frameCount) { lastSnd = Time.frameCount; sound.Oe(s.Gun.Id == "pistol" ? "pistol" : s.Gun.Suppressed ? "rifleSup" : "rifle"); } };
+            Gun.Sound += n => sound.Oe(n);
+            Motor.Step += (vol, radius) => sound.Oe("step", MapRuntime.ToUnity(Motor.X, Motor.Y, Motor.Z), vol, Surface(Motor.X, Motor.Z, Motor.Y));
+            Motor.Damaged += _ => sound.Oe("hurt");
+            Nades.Bounced += g => sound.Oe("bounce", MapRuntime.ToUnity(g.X, g.Y, g.Z));
+            Nades.Exploded += g => sound.Oe(g.Smoke ? "smokePop" : "explosion", MapRuntime.ToUnity(g.X, g.Y, g.Z));
+            SoldierHit += (so, head) => { sound.Oe("hit", head: head); if (so.Dead) sound.Oe("kill"); };
+            if (casings != null) casings.Struck += (p, k) => { MapRuntime.ToOld(p, out double x, out double y, out double z); sound.Oe("casing", p, .6 + .4 * k, Surface(x, z, y)); };
+        }
+        int lastSnd = -1;
+
+        /// <summary>The old player.surface(): a box top's material, else water / dirt on the ground.</summary>
+        public string Surface(double x, double z, double y)
+        {
+            var w = map != null ? map.World : null; if (w == null) return "dirt";
+            return w.TopMat(x, z, y) ?? (w.Water(x, z) ? "water" : "dirt");
+        }
+
         void OnFired(Shot s)
         {
             Vector3 from = MapRuntime.ToUnity(s.Ox, s.Oy, s.Oz), dir = new Vector3((float)s.Dx, (float)s.Dy, (float)-s.Dz);
@@ -138,11 +164,13 @@ namespace BQ.Gameplay
                     hitS.Damage(SoldierHits.Damage(s.Gun.Dmg, part, maxT), from, part == 0 ? "head" : null);
                     ShotHit?.Invoke(from, hp, null, s.Gun);
                     if (shotFx != null) shotFx.Blood(hp, -dir);
+                    if (sound != null) sound.Oe("impact", hp, kind: "flesh");
                     SoldierHit?.Invoke(hitS, part == 0);
                     goto kick;
                 }
                 var at = bh ? from + dir * (float)b.T : from + dir * 300f;
                 ShotHit?.Invoke(from, at, null, s.Gun);
+                if (bh && sound != null && b.Mat != "water") sound.Oe("impact", at, kind: b.Terrain ? "dirt" : b.Mat, near: b.T < 6);
                 if (bh && shotFx != null) shotFx.Play(at, new Vector3((float)b.Nx, (float)b.Ny, (float)-b.Nz), b.Mat == "wood" || b.Mat == "metal" || b.Mat == "water" || b.Mat == "dirt" ? b.Mat : "stone");
             }
             else

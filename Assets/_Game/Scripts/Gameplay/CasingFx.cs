@@ -51,6 +51,9 @@ namespace BQ.Gameplay
         void Update() => Step(Time.deltaTime);
 
         /// <summary>Advances every flying case (shots call this in the editor).</summary>
+        /// <summary>A case struck something: where, and how hard (0..1) — the casing tinkle.</summary>
+        public event System.Action<Vector3, float> Struck;
+
         public void Step(float dt)
         {
             if (pool == null) return;
@@ -65,6 +68,7 @@ namespace BQ.Gameplay
                 if (Physics.Raycast(p, d.normalized, out var h, d.magnitude + .006f, mask, QueryTriggerInteraction.Ignore))
                 {
                     c.t.position = h.point + h.normal * .006f;
+                    if (c.v.magnitude > .5f) Struck?.Invoke(h.point, Mathf.Clamp01(c.v.magnitude / 3f));
                     c.v = Vector3.Reflect(c.v, h.normal) * .3f; c.w *= .5f;
                     if (c.v.magnitude < .6f && h.normal.y > .6f)
                     {

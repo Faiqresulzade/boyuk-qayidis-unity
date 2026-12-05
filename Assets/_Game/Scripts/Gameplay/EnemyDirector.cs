@@ -89,15 +89,23 @@ namespace BQ.Gameplay
             Vector3 from = MapRuntime.ToUnity(r.Mx, r.My, r.Mz), to = MapRuntime.ToUnity(r.Ex, r.Ey, r.Ez);
             if (so != null) { var mz = Muzzle(so); if (mz != null) from = mz.position; }
             Tracer(from, to);
+            var snd = player != null ? player.sound : null;
+            if (snd != null) snd.Oe(e.Role == "mg" ? "mg" : e.Role == "sniper" ? "sniper" : "enemyRifle", from);
             if (r.Hit && player != null && !player.Motor.Dead)
             {
                 HitsOnPlayer++;
                 player.Motor.TakeDamage(r.Damage, r.Part);
                 player.shake = Mathf.Max(player.shake, .35f);
             }
-            else if (r.Impact && player != null && player.shotFx != null)
-                player.shotFx.Play(MapRuntime.ToUnity(r.Ix, r.Iy, r.Iz), new Vector3((float)r.Surface.Nx, (float)r.Surface.Ny, (float)-r.Surface.Nz), r.Surface.Mat);
-            if (r.Whiz && player != null) player.shake = Mathf.Max(player.shake, .12f);
+            else if (r.Impact && player != null)
+            {
+                var ip = MapRuntime.ToUnity(r.Ix, r.Iy, r.Iz);
+                if (player.shotFx != null) player.shotFx.Play(ip, new Vector3((float)r.Surface.Nx, (float)r.Surface.Ny, (float)-r.Surface.Nz), r.Surface.Mat);
+                double tt = Math.Sqrt((r.Ix - ap.X) * (r.Ix - ap.X) + (r.Iy - ap.Y) * (r.Iy - ap.Y) + (r.Iz - ap.Z) * (r.Iz - ap.Z));
+                if (tt < 14 && snd != null && r.Surface.Mat != "water") snd.Oe("impact", ip, .75, r.Surface.Terrain ? "dirt" : r.Surface.Mat, tt < 6);
+            }
+            if (r.Hit && snd != null) snd.Oe("impact", MapRuntime.ToUnity(ap.HeadX, ap.HeadY - .4, ap.HeadZ), .7, "flesh");
+            if (r.Whiz && player != null) { player.shake = Mathf.Max(player.shake, .12f); if (snd != null) snd.Oe("whiz", MapRuntime.ToUnity(ap.HeadX, ap.HeadY, ap.HeadZ)); }
             PlayerShotAt?.Invoke(r);
         }
 
@@ -141,7 +149,7 @@ namespace BQ.Gameplay
                 string key = so.group > 0 ? "g" + so.group : "p" + b.Id;
                 if (!squads.TryGetValue(key, out var sq)) squads[key] = sq = new Squad(key);
                 sq.Add(b);
-                b.Spotted += e => Spotted?.Invoke(e);
+                b.Spotted += e => { Spotted?.Invoke(e); if (player != null && player.sound != null) player.sound.Oe("alert"); };
                 b.Died += e => { Kills++; Killed?.Invoke(e); };
                 so.Brain = b; so.Director = this;
                 brains.Add(b);

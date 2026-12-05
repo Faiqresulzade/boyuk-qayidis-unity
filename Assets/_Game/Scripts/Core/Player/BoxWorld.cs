@@ -341,6 +341,22 @@ namespace BQ.Core.Player
             return v00 + (v10 - v00) * a + (v01 - v00) * o + (v00 - v10 - v01 + v11) * a * o;
         }
 
+        /// <summary>The old W_(): the material of a solid box top within .2 m of y under (x, z) (metal / wood / dirt kept, the
+        /// rest stone), null on the ground.</summary>
+        public string TopMat(double x, double z, double y)
+        {
+            Query(x - .2, z - .2, x + .2, z + .2, q);
+            string s = null; double r = -1e9;
+            foreach (int id in q)
+            {
+                var o = boxes[id];
+                if (!o.Solid || x < o.MinX || x > o.MaxX || z < o.MinZ || z > o.MaxZ) continue;
+                if (Math.Abs(o.MaxY - y) < .2 && o.MaxY > r) { r = o.MaxY; s = string.IsNullOrEmpty(o.Mat) ? "stone" : o.Mat; }
+            }
+            if (s == null || r <= Ground(x, z) + .05) return null;
+            return s == "metal" || s == "wood" || s == "dirt" ? s : "stone";
+        }
+
         public double Support(double x, double z, double y, double r)
         {
             double top = Ground(x, z);
