@@ -3,6 +3,7 @@
 // moves the soldier bodies, and turns enemy rounds into tracers, impacts and the player's damage.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BQ.Core;
 using BQ.Core.Ai;
 using BQ.Core.Player;
@@ -148,28 +149,38 @@ namespace BQ.Gameplay
         void Build()
         {
             brains.Clear(); squads.Clear(); FireTokens.Reset();
-            int id = 0;
-            foreach (var so in Soldier.All)
-            {
-                MapRuntime.ToOld(so.transform.position, out double x, out _, out double z);
-                double yaw = -so.transform.eulerAngles.y * Mathf.Deg2Rad;
-                double[][] pat = null;
-                if (so.patrol != null && so.patrol.Length >= 4) { pat = new double[so.patrol.Length / 2][]; for (int k = 0; k < pat.Length; k++) pat[k] = new double[] { so.patrol[2 * k], so.patrol[2 * k + 1] }; }
-                var b = new EnemyBrain(this, id++, so.mg ? "mg" : so.role, x, z, yaw, so.isStatic, false, null, pat) { Tag = so };
-                if (!float.IsNaN(so.fixedY)) { b.FixedY = so.fixedY; b.Y = so.fixedY; }
-                if (so.windows != null && so.windows.Length >= 4)
-                { b.Windows = new double[so.windows.Length / 4][]; for (int k = 0; k < b.Windows.Length; k++) b.Windows[k] = new double[] { so.windows[4 * k], so.windows[4 * k + 1], so.windows[4 * k + 2], so.windows[4 * k + 3] }; }
-                string key = so.group > 0 ? "g" + so.group : "p" + b.Id;
-                if (!squads.TryGetValue(key, out var sq)) squads[key] = sq = new Squad(key);
-                sq.Add(b);
-                b.Spotted += e => { Spotted?.Invoke(e); if (player != null && player.sound != null) player.sound.Oe("alert"); };
-                b.Died += e => { Kills++; Killed?.Invoke(e); };
-                so.Brain = b; so.Director = this;
-                brains.Add(b);
-            }
+            foreach (var so in Soldier.All.ToArray()) Add(so);
             Covers?.Reset();
-            if (brains.Count > 0) Debug.Log($"[BQ-AI] {brains.Count} düşmən, {squads.Count} dəstə ({diffKey}), nav {(Nav != null ? $"{Nav.W}×{Nav.D}" : "yoxdur")}, örtük nöqtəsi {Covers?.All.Count ?? 0}");
+            Debug.Log($"[BQ-AI] {brains.Count} düşmən, {squads.Count} dəstə ({diffKey}), nav {(Nav != null ? $"{Nav.W}×{Nav.D}" : "yoxdur")}, örtük nöqtəsi {Covers?.All.Count ?? 0}");
         }
+
+        int nextId;
+
+        /// <summary>A soldier joins the fight (at the start, or spawned by the mission later): its brain, its squad (the mission
+        /// group, or its own patrol squad).</summary>
+        public EnemyBrain Add(Soldier so)
+        {
+            if (so.Brain != null) return so.Brain;
+            MapRuntime.ToOld(so.transform.position, out double x, out _, out double z);
+            double yaw = -so.transform.eulerAngles.y * Mathf.Deg2Rad;
+            double[][] pat = null;
+            if (so.patrol != null && so.patrol.Length >= 4) { pat = new double[so.patrol.Length / 2][]; for (int k = 0; k < pat.Length; k++) pat[k] = new double[] { so.patrol[2 * k], so.patrol[2 * k + 1] }; }
+            var b = new EnemyBrain(this, nextId++, so.mg ? "mg" : so.role, x, z, yaw, so.isStatic, so.wave, null, pat) { Tag = so };
+            if (!float.IsNaN(so.fixedY)) { b.FixedY = so.fixedY; b.Y = so.fixedY; }
+            if (so.windows != null && so.windows.Length >= 4)
+            { b.Windows = new double[so.windows.Length / 4][]; for (int k = 0; k < b.Windows.Length; k++) b.Windows[k] = new double[] { so.windows[4 * k], so.windows[4 * k + 1], so.windows[4 * k + 2], so.windows[4 * k + 3] }; }
+            string key = so.group > 0 ? "g" + so.group : "p" + b.Id;
+            if (!squads.TryGetValue(key, out var sq)) squads[key] = sq = new Squad(key);
+            sq.Add(b);
+            if (so.wave) sq.Report(this, ap.X, ap.Y, ap.Z, false);
+            b.Spotted += e => { Spotted?.Invoke(e); if (player != null && player.sound != null) player.sound.Oe("alert"); };
+            b.Died += e => { Kills++; Killed?.Invoke(e); };
+            so.Brain = b; so.Director = this;
+            brains.Add(b);
+            return b;
+        }
+
+        public bool Engaged(int group) => squads.TryGetValue("g" + group, out var s) && s.Engaged;
 
         static readonly Dictionary<Soldier, Transform> muzzles = new Dictionary<Soldier, Transform>();
         static Transform Muzzle(Soldier so)
@@ -218,7 +229,7 @@ namespace BQ.Gameplay
                 PathBudget = phone ? 2 : 4; CoverBudget = phone ? 2 : 3; Nav?.Budget(phone ? 3500 : 7000);
                 FireTokens.Update(this, dt);
                 foreach (var s in squads.Values) s.Update(this, dt);
-                foreach (var b in brains) b.Update(this, dt);
+                foreach (var b in brains) if (!(b.Tag is Soldier so) || so.isActiveAndEnabled) b.Update(this, dt);
             }
             foreach (var so in Soldier.All) so.Sync(dt);
             for (int i = tracers.Count - 1; i >= 0; i--)

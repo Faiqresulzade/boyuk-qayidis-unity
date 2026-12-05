@@ -1,0 +1,145 @@
+// T6.1 — runs the map's main mission (BQ.Core.Mission.MissionRunner) in the scene: the imported soldiers wait switched
+// off until their group spawns (stage start or the player within 110 m), reserves and defend waves are cloned from them,
+// the player comes back at the stage checkpoint 3 s after dying, raise stages take [F] / the touch button near the flag.
+// The HUD here is a plain stand-in (banner, objective, hints, toasts) until the real HUD (T6.7).
+using System.Collections.Generic;
+using System.Linq;
+using BQ.Core.Mission;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace BQ.Gameplay
+{
+    public sealed class MissionDirector : MonoBehaviour, MissionRunner.IHost
+    {
+        public string missionId = "main";
+        public MissionRunner Runner { get; private set; }
+        PlayerController pc; EnemyDirector dir; MapRuntime map;
+        readonly Dictionary<JObject, Soldier> soldierOf = new Dictionary<JObject, Soldier>();
+        readonly List<Soldier> waveSoldiers = new List<Soldier>();
+        Soldier template;
+        readonly System.Random rng = new System.Random(11);
+        float deadT; double time;
+        string banner, bannerSub, hint, toast; float bannerT, hintT, toastT;
+
+        public double Time => time;
+        public double PlayerX => pc != null ? pc.Motor.X : 0;
+        public double PlayerZ => pc != null ? pc.Motor.Z : 0;
+        public double Rand() => rng.NextDouble();
+
+        /// <summary>Before anything starts: the mission's soldiers matched to its unit list (group and spot) and switched off.</summary>
+        void Awake()
+        {
+            map = GetComponent<MapRuntime>() ?? FindAnyObjectByType<MapRuntime>();
+            var mi = map != null && map.info != null ? map.info.Mission(missionId) : null;
+            if (mi == null || mi.json == null) { enabled = false; return; }
+            Runner = new MissionRunner(JObject.Parse(mi.json.text));
+            var root = transform.Find("Missions/Mission_" + missionId);
+            var all = root != null ? root.GetComponentsInChildren<Soldier>(true).ToList() : new List<Soldier>();
+            var used = new HashSet<Soldier>();
+            foreach (var u in Runner.Units)
+                foreach (var o in u.List)
+                {
+                    var at = MapRuntime.ToUnity((double)o["x"], 0, (double)o["z"]);
+                    Soldier best = null; float bd = 2.5f;
+                    foreach (var so in all) { if (used.Contains(so)) continue; var d = new Vector2(so.transform.position.x - at.x, so.transform.position.z - at.z).magnitude; if (d < bd) { bd = d; best = so; } }
+                    if (best != null) { soldierOf[o] = best; used.Add(best); best.gameObject.SetActive(false); }
+                }
+            template = all.FirstOrDefault(s => !s.isStatic && s.windows == null && float.IsNaN(s.fixedY));
+        }
+
+        void Start()
+        {
+            pc = FindAnyObjectByType<PlayerController>();
+            if (Runner == null || pc == null) { enabled = false; return; }
+            dir = pc.GetComponent<EnemyDirector>() ?? pc.gameObject.AddComponent<EnemyDirector>();
+            dir.player = pc;
+            Runner.Banner += (a, b) => { banner = a; bannerSub = b; bannerT = 4f; };
+            Runner.Hint += (a, s) => { hint = a; hintT = (float)s; };
+            Runner.Toast += (a, b) => { toast = $"{a}  {b}"; toastT = 2.5f; };
+            Runner.StageDone += _ => { if (pc.sound != null) pc.sound.Oe("stage"); };
+            Runner.Won += () => { var v = Runner.Map["victory"] as JObject; banner = (string)v?["title"] ?? "QƏLƏBƏ"; bannerSub = (string)v?["text"] ?? ""; bannerT = 30f; };
+            Runner.Start(this);
+            Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");
+        }
+
+        // ---------------------------------------------------------------- IHost
+
+        public void Spawn(MissionRunner.Unit u, IList<JObject> soldiers, bool reinforce, double atX, double atZ)
+        {
+            int i = 0;
+            foreach (var o in soldiers)
+            {
+                if (!soldierOf.TryGetValue(o, out var so) || so == null) continue;
+                if (reinforce)   // reserves come in from the group's edge (old reinfPoint: away from the player), not their posts
+                {
+                    double ang = System.Math.Atan2(atZ - PlayerZ, atX - PlayerX) + (i++ - 1) * .4, r = 12;
+                    double x = atX + System.Math.Cos(ang) * r, z = atZ + System.Math.Sin(ang) * r;
+                    so.transform.position = MapRuntime.ToUnity(x, map.World != null ? map.World.Ground(x, z) : so.transform.position.y, z);
+                    so.patrol = null; so.windows = null;
+                }
+                so.gameObject.SetActive(true);
+                if (dir != null) dir.Add(so);
+            }
+        }
+
+        public void SpawnWave(int group, double x, double z)
+        {
+            if (template == null) return;
+            var g = Instantiate(template.gameObject, template.transform.parent);
+            g.name = "Wave_" + group;
+            double y = map.World != null ? map.World.Ground(x, z) : 0;
+            g.transform.SetPositionAndRotation(MapRuntime.ToUnity(x, y, z), Quaternion.Euler(0, 180, 0));
+            var so = g.GetComponent<Soldier>(); so.Brain = null; so.wave = true; so.group = group; so.patrol = null; so.isStatic = false;
+            g.SetActive(true);
+            if (dir != null) dir.Add(so);
+            waveSoldiers.Add(so);
+        }
+
+        public int AliveIn(int group) => Soldier.All.Count(s => s.group == group && !s.Dead && !s.wave);
+        public int AliveWave() => waveSoldiers.Count(s => s != null && !s.Dead);
+        public bool Engaged(int group) => dir != null && dir.Engaged(group);
+
+        // ---------------------------------------------------------------- the frame
+
+        void Update()
+        {
+            if (Runner == null) return;
+            float dt = Mathf.Min(UnityEngine.Time.deltaTime, .05f); time += dt;
+            Runner.Update(this, dt);
+            // raise: [F] / touch within 3 m of the stage's flag
+            if (Runner.Phase == "raise" && Runner.Stage["flag"] is JObject fl)
+            {
+                double dx = PlayerX - (double)fl["x"], dz = PlayerZ - (double)fl["z"];
+                bool near = dx * dx + dz * dz < 9;
+                bool press = (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame) || (pc.useSimulated && near) || (Application.isMobilePlatform && near);
+                if (near && press) Runner.FlagRaised(this);
+            }
+            // death: back at the checkpoint after 3 s (old onPlayerRespawn)
+            if (pc.Motor.Dead)
+            {
+                deadT += dt;
+                if (deadT > 3f) { deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hint = "Yenidən başla — son nəzarət nöqtəsi"; hintT = 3; }
+            }
+            bannerT -= dt; hintT -= dt; toastT -= dt;
+        }
+
+        GUIStyle big, small, mid;
+        void OnGUI()
+        {
+            if (Runner == null) return;
+            if (big == null)
+            {
+                big = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(Screen.height * .045f), alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+                mid = new GUIStyle(big) { fontSize = Mathf.RoundToInt(Screen.height * .028f), fontStyle = FontStyle.Normal };
+                small = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(Screen.height * .024f), alignment = TextAnchor.UpperLeft, wordWrap = true };
+            }
+            float w = Screen.width, h = Screen.height;
+            GUI.Label(new Rect(w * .02f, h * .02f, w * .45f, h * .1f), $"<b>{Runner.StageIdx + 1}/{Runner.Total}</b>  {Runner.Objective}", small);
+            if (bannerT > 0) { GUI.Label(new Rect(0, h * .2f, w, h * .07f), banner, big); GUI.Label(new Rect(0, h * .27f, w, h * .05f), bannerSub, mid); }
+            if (hintT > 0) GUI.Label(new Rect(w * .2f, h * .78f, w * .6f, h * .1f), hint, mid);
+            if (toastT > 0) GUI.Label(new Rect(0, h * .34f, w, h * .05f), toast, mid);
+        }
+    }
+}

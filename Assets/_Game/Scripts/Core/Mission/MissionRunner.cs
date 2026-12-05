@@ -1,0 +1,227 @@
+// T6.1 — the old mission loop (class with buildUnits / pacing / spawnUnit / beginStage / completeStage / update), engine-free:
+// stage by stage, the stage's group spawned when it begins, other groups when the player comes within 110 m + their radius,
+// big groups (> 6) keep a reserve that reinforces (all of them down, or the engaged squad down to 2 with 8 s between), the
+// checkpoint moving with each stage, victory after the last. Stage kinds now: clear (default), raise (clear, then raise the
+// flag), reach, defend (waves from waveFrom), destroy without vehicles (= clear). Not yet: escort, overwatch, stealth,
+// rescue, recon, minefield, hold, endless, depots, timers, landmarks and collectables.
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+
+namespace BQ.Core.Mission
+{
+    public sealed class MissionRunner
+    {
+        public sealed class Unit
+        {
+            public int Group; public List<JObject> List = new List<JObject>(); public bool Spawned; public List<JObject> Reserve = new List<JObject>();
+            public double WaveCd, Cx, Cz, R; public int Total;
+        }
+
+        public interface IHost
+        {
+            double Time { get; }
+            double PlayerX { get; } double PlayerZ { get; }
+            /// <summary>Bring these soldiers of the mission's unit list into the world (spawnUnit).</summary>
+            void Spawn(Unit u, IList<JObject> soldiers, bool reinforce, double atX, double atZ);
+            /// <summary>Wave soldiers of a defend stage (new Pl({..., wave: true})) at (x, z).</summary>
+            void SpawnWave(int group, double x, double z);
+            int AliveIn(int group);           // aliveN
+            int AliveWave();                  // wave enemies not dead
+            bool Engaged(int group);          // its squad is engaged
+            double Rand();
+        }
+
+        public const double SpawnRange = 110;   // AH
+
+        public readonly JObject Map;
+        public readonly List<JObject> Stages;
+        public readonly List<Unit> Units = new List<Unit>();
+        readonly Dictionary<int, Unit> unitOf = new Dictionary<int, Unit>();
+        public int StageIdx; public string Phase = "clear";
+        public double CheckX, CheckZ, CheckYaw;
+        public int Wave; double waveT, waveClock; bool done;
+        double paceT;
+        public bool Victory;
+
+        public event Action<string, string> Banner;     // big text, small text
+        public event Action<string, double> Hint;       // text, seconds
+        public event Action<string, string> Toast;
+        public event Action<int> StageBegan;
+        public event Action<int> StageDone;
+        public event Action Won;
+
+        public JObject Stage => Stages[Math.Min(StageIdx, Stages.Count - 1)];
+        public int Total => Stages.Count;
+
+        public MissionRunner(JObject map)
+        {
+            Map = map;
+            Stages = ((JArray)map["stages"] ?? new JArray()).OfType<JObject>().ToList();
+            var st = map["start"] as JObject;
+            CheckX = (double?)st?["x"] ?? 0; CheckZ = (double?)st?["z"] ?? 0; CheckYaw = (double?)st?["yaw"] ?? 0;
+            BuildUnits();
+        }
+
+        void BuildUnits()
+        {
+            foreach (var u in ((JArray)Map["units"] ?? new JArray()).OfType<JObject>())
+                foreach (var o in ((JArray)u["list"] ?? new JArray()).OfType<JObject>())
+                {
+                    if (o["x"] == null || o["x"].Type == JTokenType.Null) continue;
+                    int g = (int?)o["group"] ?? (int?)u["group"] ?? 0;
+                    if (g != 0)
+                    {
+                        if (!unitOf.TryGetValue(g, out var s)) { s = new Unit { Group = g }; unitOf[g] = s; Units.Add(s); }
+                        s.List.Add(o);
+                    }
+                    else Units.Add(new Unit { Group = 0, List = { o } });
+                }
+            foreach (var i in Units)
+            {
+                double s = 0, r = 0;
+                foreach (var o in i.List) { s += (double)o["x"]; r += (double)o["z"]; }
+                s /= i.List.Count; r /= i.List.Count;
+                double a = 0;
+                foreach (var o in i.List) a = Math.Max(a, Math.Sqrt(Math.Pow((double)o["x"] - s, 2) + Math.Pow((double)o["z"] - r, 2)));
+                i.Cx = s; i.Cz = r; i.R = a; i.Total = i.List.Count;
+            }
+        }
+
+        static bool Fixed(JObject c) => (c["y"] != null && c["y"].Type != JTokenType.Null) || c["garrison"] != null ||
+            (c["static"] != null && c["static"].Type == JTokenType.Boolean && (bool)c["static"]) || (string)c["role"] == "mg" || (string)c["role"] == "sniper";
+
+        /// <summary>spawnUnit(): a group of more than 6 brings its fixed posts and max(2, 5 − posts) others; the rest wait.</summary>
+        public void SpawnUnit(IHost h, Unit t)
+        {
+            if (t.Spawned) return;
+            t.Spawned = true;
+            IList<JObject> i = t.List; var s = new List<JObject>();
+            if (t.Group != 0 && t.List.Count > 6)
+            {
+                var a = t.List.Where(Fixed).ToList(); var o = t.List.Where(c => !Fixed(c)).ToList();
+                int l = Math.Max(2, 5 - a.Count);
+                i = a.Concat(o.Take(l)).ToList(); s = o.Skip(l).ToList();
+            }
+            h.Spawn(t, i, false, 0, 0);
+            t.Reserve = s; t.WaveCd = 0;
+        }
+
+        public void SpawnGroup(IHost h, int g) { if (unitOf.TryGetValue(g, out var u)) SpawnUnit(h, u); }
+        public int ReserveOf(int g) => unitOf.TryGetValue(g, out var e) ? (e.Spawned ? e.Reserve.Count : e.List.Count) : 0;
+
+        /// <summary>pacing(): every .5 s — spawn groups the player nears; feed reserves to groups that are down.</summary>
+        void Pacing(IHost h, double t)
+        {
+            paceT -= t; if (paceT > 0) return; paceT = .5;
+            foreach (var s in Units)
+            {
+                if (!s.Spawned)
+                {
+                    double l = Math.Sqrt(Math.Pow(h.PlayerX - s.Cx, 2) + Math.Pow(h.PlayerZ - s.Cz, 2));
+                    if (l < SpawnRange + s.R) SpawnUnit(h, s);
+                    continue;
+                }
+                if (s.Reserve.Count == 0) continue;
+                s.WaveCd -= .5;
+                int r = s.Group != 0 ? h.AliveIn(s.Group) : 0;
+                if (r == 0 || (h.Engaged(s.Group) && r <= 2 && s.WaveCd <= 0))
+                {
+                    int n = Math.Min(s.Reserve.Count, 3);
+                    var take = s.Reserve.Take(n).ToList(); s.Reserve.RemoveRange(0, n);
+                    h.Spawn(s, take, true, s.Cx, s.Cz);
+                    s.WaveCd = 8;
+                }
+            }
+        }
+
+        public void Start(IHost h)
+        {
+            StageIdx = 0; Phase = "clear";
+            BeginStage(h, true);
+            Banner?.Invoke($"{(string)Map["mapId"] ?? ""} · MƏRHƏLƏ 1 / {Total}", (string)Stage["title"]);
+        }
+
+        void BeginStage(IHost h, bool first)
+        {
+            var e = Stage;
+            int g = (int?)e["group"] ?? 0;
+            if (g != 0) SpawnGroup(h, g);
+            done = false;
+            if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
+            else if (!first && e["hint"] != null) Hint?.Invoke((string)e["hint"], 7);
+            StageBegan?.Invoke(StageIdx);
+        }
+
+        void CompleteStage(IHost h)
+        {
+            var t = Stage;
+            Toast?.Invoke("Mərhələ tamamlandı", "+500");
+            if (t["flagAt"] != null) Hint?.Invoke($"{(string)t["title"]} azad edildi! Bayraq sancıldı.", 5);
+            else if (t["done"] != null) Hint?.Invoke((string)t["done"], 6);
+            if (t["cp"] is JArray cp) { CheckX = (double)cp[0]; CheckZ = (double)cp[1]; CheckYaw = cp.Count > 2 ? (double)cp[2] : 0; }
+            StageDone?.Invoke(StageIdx);
+            if (StageIdx >= Total - 1) { Victory = true; Won?.Invoke(); return; }
+            StageIdx++; Phase = "clear";
+            BeginStage(h, false);
+            Banner?.Invoke($"MƏRHƏLƏ {StageIdx + 1} / {Total}", (string)Stage["title"]);
+        }
+
+        /// <summary>The player raised the stage's flag (raise stages, after the area is clear).</summary>
+        public void FlagRaised(IHost h) { if (Phase == "raise") { Phase = "raised"; CompleteStage(h); } }
+
+        public void Update(IHost h, double t)
+        {
+            if (Victory || Total == 0) return;
+            Pacing(h, t);
+            var r = Stage; string type = (string)r["type"] ?? "clear"; int g = (int?)r["group"] ?? 0;
+            if (type == "defend")
+            {
+                var waves = (JArray)r["waves"] ?? new JArray(); int a = waves.Count;
+                if (waveT > 0)
+                {
+                    waveT -= t;
+                    if (waveT <= 0 && Wave < a)
+                    {
+                        var from = (JObject)r["waveFrom"]; int n = (int)waves[Wave]; Wave++;
+                        double fx = (double?)from?["x"] ?? h.PlayerX, fz = (double?)from?["z"] ?? h.PlayerZ, sp = (double?)from?["spread"] ?? 5, dp = (double?)from?["depth"] ?? 8;
+                        for (int s = 0; s < n; s++) h.SpawnWave(g, fx + (h.Rand() * 2 - 1) * sp, fz - h.Rand() * dp);
+                        Banner?.Invoke($"DALĞA {Wave} / {a}", "Düşmən yaxınlaşır");
+                    }
+                }
+                else if (Wave > 0)
+                {
+                    int o = h.AliveWave(); waveClock += t;
+                    if (Wave < a && (o <= 1 || waveClock > 40)) { waveClock = 0; waveT = 4; Hint?.Invoke($"Dalğa {Wave} dəf edildi. Növbəti dalğa gəlir!", 4); }
+                    else if (Wave >= a && o == 0 && !done) { done = true; CompleteStage(h); }
+                }
+                return;
+            }
+            if (type == "reach")
+            {
+                var at = (JObject)r["at"]; double rr = (double?)r["r"] ?? 6;
+                if (at != null && Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < rr) CompleteStage(h);
+                return;
+            }
+            if (Phase == "clear" && (g == 0 || (h.AliveIn(g) == 0 && ReserveOf(g) == 0)))
+            {
+                if (type == "raise") { Phase = "raise"; Toast?.Invoke("Ərazi təmizləndi", "+500"); Hint?.Invoke($"{(string)r["title"]} azaddır! Bayraq dirəyinə yaxınlaş və [F] ilə bayrağı qaldır.", 7); if (r["cp"] is JArray cp) { CheckX = (double)cp[0]; CheckZ = (double)cp[1]; } }
+                else CompleteStage(h);
+            }
+        }
+
+        /// <summary>The objective line (HUD): the stage's own text.</summary>
+        public string Objective => Victory ? "" : (string)Stage["obj"] ?? (string)Stage["title"] ?? "";
+
+        /// <summary>Where the stage points (stagePoint): defend target, reach spot, else the zone.</summary>
+        public double[] StagePoint()
+        {
+            var e = Stage;
+            if ((string)e["type"] == "defend" && e["target"] is JObject tg) return new[] { (double)tg["x"], (double)tg["z"] };
+            if (((string)e["type"] == "reach" || (string)e["type"] == "stealth") && e["at"] is JObject at) return new[] { (double)at["x"], (double)at["z"] };
+            if (e["zone"] is JArray z) return new[] { (double)z[0], (double)z[1] };
+            return null;
+        }
+    }
+}

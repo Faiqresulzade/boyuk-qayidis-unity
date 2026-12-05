@@ -296,6 +296,7 @@ namespace BQ.EditorTools
             // ---- runtime: the map's collision world (MapRuntime) and the player at the main start (T4.1/T4.2);
             //      without the Player prefab a plain camera stands there
             var rt = root.AddComponent<BQ.Gameplay.MapRuntime>(); rt.info = info;
+            root.AddComponent<BQ.Gameplay.MissionDirector>();   // T6.1: the main mission runs (groups spawn by stage / distance)
             var start = misGo.transform.Find("Mission_main/Start");
             var playerPf = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerSetup.PrefabPath);
             if (playerPf != null)

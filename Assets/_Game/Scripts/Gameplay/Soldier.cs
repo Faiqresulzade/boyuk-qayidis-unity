@@ -18,6 +18,7 @@ namespace BQ.Gameplay
         public float[] patrol;          // old x, z pairs
         public float fixedY = float.NaN; // old t.y (roof / tower)
         public float[] windows;         // garrison: x, z, nx, nz per window of its floor
+        public bool wave;               // a defend-stage wave soldier
         public double health = 100;
         public EnemyBrain Brain;
         public EnemyDirector Director;

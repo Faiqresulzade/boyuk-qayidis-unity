@@ -65,6 +65,8 @@ namespace BQ.Core.Ai
             LastSoundSeq = w.SoundSeq; Grenades = Static ? 0 : w.DiffKey == "hard" ? 2 : 1;
             Mag = MagSize; ReloadT = 0; AlertIn = -1; Role2 = "hold"; RoleSince = w.Time;
             waitT = Rt(w, 0, 2); Flinch = 0; AimPitch = 0; ExclaimT = 0; LookT = 0; LookBase = Yaw; WanderT = Rt(w, 4, 12); DecideT = 0; SignalT = 0; AimHold = 0; PanicT = 0;
+            if (Wave)   // a wave soldier comes fighting, knowing where the player is
+            { State = "combat"; Awareness = 1; LastX = w.Player.X; LastY = w.Player.Y; LastZ = w.Player.Z; LastSeenT = w.Time - 3; Role2 = "assault"; }
         }
 
         int MagSize => Role == "mg" ? 80 : Role == "sniper" ? 5 : 30;
