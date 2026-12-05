@@ -124,7 +124,10 @@ namespace BQ.Gameplay
         void Start()
         {
             if (player == null) player = FindAnyObjectByType<PlayerController>();
-            stats = Table(diffKey);
+            // Ss(): the yg row eased by map (Mincivan) and map order (__lvE); the new-player ease and co-op come with the save (Faz 6)
+            var info = player != null && player.map != null ? player.map.info : null;
+            var table = new Dictionary<string, EnemyStats> { { "easy", Table("easy") }, { "normal", Table("normal") }, { "hard", Table("hard") } };
+            stats = Difficulty.Resolve(table, new DifficultyContext { DiffKey = diffKey, MapId = info != null ? info.id : null, MapOrder = info != null ? info.order : 0, Variant = "std", SquadSize = 2 });
             Build();
             if (player != null)
             {
