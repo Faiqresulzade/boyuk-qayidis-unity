@@ -23,6 +23,7 @@ namespace BQ.Tests
             public int AliveIn(int g) => alive.TryGetValue(g, out var n) ? n : 0;
             public int AliveWave() => wave;
             public bool Engaged(int g) => false;
+            public bool Interact => true;
             public double Rand() => rng.NextDouble();
             public void Kill(int g) => alive[g] = 0;
         }

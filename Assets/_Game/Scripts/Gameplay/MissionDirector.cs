@@ -117,6 +117,7 @@ namespace BQ.Gameplay
         public int AliveIn(int group) => Soldier.All.Count(s => s.group == group && !s.Dead && !s.wave);
         public int AliveWave() => waveSoldiers.Count(s => s != null && !s.Dead);
         public bool Engaged(int group) => dir != null && dir.Engaged(group);
+        public bool Interact => (Keyboard.current != null && Keyboard.current.fKey.isPressed) || (pc != null && pc.useSimulated) || Application.isMobilePlatform;
 
         // ---------------------------------------------------------------- the frame
 

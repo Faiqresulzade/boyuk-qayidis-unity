@@ -3,7 +3,8 @@
 // big groups (> 6) keep a reserve that reinforces (all of them down, or the engaged squad down to 2 with 8 s between), the
 // checkpoint moving with each stage, victory after the last. Stage kinds now: clear (default), raise (clear, then raise the
 // flag), reach, defend (waves from waveFrom), hold (clear, then hold the zone while counter-attacks come), destroy without
-// vehicles (= clear). Not yet: escort, overwatch, stealth, rescue, recon, minefield, endless, depots, timers, landmarks.
+// vehicles (= clear), recon (hold [F] at the spot; the reveal groups spawn — not yet marked on screen). Not yet: escort,
+// overwatch, stealth, rescue, minefield, endless, depots, timers, landmarks.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,6 +29,7 @@ namespace BQ.Core.Mission
             /// <summary>Wave soldiers of a defend stage (new Pl({..., wave: true})) at (x, z).</summary>
             void SpawnWave(int group, double x, double z);
             int AliveIn(int group);           // aliveN
+            bool Interact { get; }            // [F] held (touch: the interact button) this frame
             int AliveWave();                  // wave enemies not dead
             bool Engaged(int group);          // its squad is engaged
             double Rand();
@@ -196,6 +198,18 @@ namespace BQ.Core.Mission
                     int o = h.AliveWave(); waveClock += t;
                     if (Wave < a && (o <= 1 || waveClock > 40)) { waveClock = 0; waveT = 4; Hint?.Invoke($"Dalğa {Wave} dəf edildi. Növbəti dalğa gəlir!", 4); }
                     else if (Wave >= a && o == 0 && !done) { done = true; CompleteStage(h); }
+                }
+                return;
+            }
+            if (type == "recon")
+            {
+                // stand at the spot and hold [F] for the binocular look (old interact → reconDone: the reveal groups come)
+                var at = (JObject)r["at"];
+                if (at != null && h.Interact && Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < 4)
+                {
+                    foreach (var rg in ((JArray)r["reveal"] ?? new JArray())) SpawnGroup(h, (int)rg);
+                    Toast?.Invoke("Kəşfiyyat", "düşmən mövqeləri aşkarlandı");
+                    CompleteStage(h);
                 }
                 return;
             }
