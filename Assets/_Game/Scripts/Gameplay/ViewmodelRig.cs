@@ -30,7 +30,7 @@ namespace BQ.Gameplay
         [Tooltip("Iron sights on the gun bone: aiming lines them up on the view axis")]
         public Transform sightRear, sightFront;
         /// <summary>Aiming: the rear sight this far ahead of the eye.</summary>
-        public float adsEye = .2f;
+        public float adsEye = .3f;
         [Tooltip("The modelled gloves and sleeves fitted round the gun (a child of it): the soldier's arms are hidden then")]
         public Transform hands;
         [Tooltip("The left glove + sleeve (a child of the gun): moved by the reload")] public Transform handL;

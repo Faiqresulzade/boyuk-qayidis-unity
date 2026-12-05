@@ -130,7 +130,7 @@ namespace BQ.EditorTools
                     var ch = tree.children; ch[ch.Length - 1].mirror = true; tree.children = ch;
                 }
                 var s = sm.AddState("ProneCrawl"); s.motion = tree;
-                float v = fwdC.averageSpeed.magnitude, use = v > .05f ? v : .25f;
+                float v = fwdC.averageSpeed.magnitude, use = Mathf.Max(v, .25f);   // the clip moves little: the old played the low crawl at ~3x
                 s.speed = 1f / use; s.speedParameter = GroundSpeed; s.speedParameterActive = true;
                 speeds.Add($"ProneCrawl {v:0.00} m/s");
                 nProne++;

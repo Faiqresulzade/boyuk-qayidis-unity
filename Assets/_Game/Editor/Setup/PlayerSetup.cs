@@ -282,7 +282,7 @@ namespace BQ.EditorTools
             // markers on the gun bone (its units; measured on the mesh — tools/viewmodel): the rear sight's notch, the
             // front post's tip, the muzzle, the ejection port
             Transform Mark(string nm, Vector3 at) { var mk = new GameObject(nm).transform; mk.SetParent(gunBone, false); mk.localPosition = at; return mk; }
-            var rear = Mark("SightRear", new Vector3(-.038f, .612f, 2.181f)); var front = Mark("SightFront", new Vector3(-.038f, .892f, 15.381f));
+            var rear = Mark("SightRear", new Vector3(-.038f, .79f, 2.181f)); var front = Mark("SightFront", new Vector3(-.038f, .93f, 15.381f));   // just over the notch / the post (the receiver cover filled the view)
             var muzzle = Mark("Muzzle", new Vector3(-.038f, -1.22f, 19.381f)); Mark("Eject", new Vector3(-.598f, .112f, -1.619f));
 
             // the clips as states

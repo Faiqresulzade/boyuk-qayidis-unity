@@ -175,7 +175,7 @@ jobs:
             echo "===== 4c_play (bot oynayır: PlayMode PlayTour)"
             (apt-get update -qq && apt-get install -y -qq xvfb xauth libgl1-mesa-dri libglx-mesa0 >/dev/null 2>&1) || echo "apt xətası"
             xvfb-run -a -s "-screen 0 1280x720x24" unity-editor -batchmode -force-glcore -projectPath /project -runTests -testPlatform PlayMode \
-              -testFilter PlayTour -testResults /project/ci-logs/play.xml -logFile /project/ci-logs/4c_play.log; PLC=$?
+              -testFilter "PlayTour|PlayerLab" -testResults /project/ci-logs/play.xml -logFile /project/ci-logs/4c_play.log; PLC=$?
             grep -E "\[BQ-PLAY\]|Exception|error CS" /project/ci-logs/4c_play.log | head -60
             grep -oE 'total="[0-9]+" passed="[0-9]+" failed="[0-9]+"' /project/ci-logs/play.xml | head -1 || true
             grep -A6 'result="Failed"' /project/ci-logs/play.xml | grep -E "message|CDATA" | head -10 || true
