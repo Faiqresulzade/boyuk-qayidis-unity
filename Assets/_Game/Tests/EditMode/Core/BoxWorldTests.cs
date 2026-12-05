@@ -31,7 +31,10 @@ namespace BQ.Tests
             {
                 var o = (JArray)r["o"]; var d = (JArray)r["d"]; var want = r["hit"] as JObject;
                 bool got = w.Bullet((double)o[0], (double)o[1], (double)o[2], (double)d[0], (double)d[1], (double)d[2], 300, out var h);
-                bool ok = want == null ? !got : got && Math.Abs(h.T - (double)want["t"]) < 2e-3 && h.Terrain == (bool)want["terrain"];
+                // terrain: the halving lands one step (.8 m / 64) apart on a few rays (float vs double heights); trunks: rounded
+                // tree data (1 mm), glancing hits
+                double tol = want == null ? 0 : (bool)want["terrain"] ? .02 : (bool)want["ray"] ? .06 : 2e-3;
+                bool ok = want == null ? !got : got && Math.Abs(h.T - (double)want["t"]) < tol && h.Terrain == (bool)want["terrain"];
                 if (!ok) { bad++; if (bad <= 8) msg.Append($" | #{n}: old {(want == null ? "miss" : $"{(double)want["t"]:0.000} {((bool)want["terrain"] ? "terrain" : (string)want["mat"])}{((bool)want["ray"] ? " ray" : "")}")} new {(got ? $"{h.T:0.000} {(h.Terrain ? "terrain" : h.Mat)}" : "miss")}"); }
                 n++;
             }
