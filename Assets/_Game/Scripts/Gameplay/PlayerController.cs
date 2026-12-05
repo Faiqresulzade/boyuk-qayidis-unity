@@ -156,6 +156,8 @@ namespace BQ.Gameplay
             Nades.Bounced += g => sound.Oe("bounce", MapRuntime.ToUnity(g.X, g.Y, g.Z));
             Nades.Exploded += g => sound.Oe(g.Smoke ? "smokePop" : "explosion", MapRuntime.ToUnity(g.X, g.Y, g.Z));
             SoldierHit += (so, head) => { sound.Oe("hit", head: head); if (so.Dead) sound.Oe("kill"); };
+            if (casings != null)
+                casings.ground = (x, z, y) => { var w = map != null ? map.World : null; return w == null ? float.NegativeInfinity : (float)w.Support(x, -z, y - .4, .02); };
             if (casings != null) casings.Struck += (p, k) => { MapRuntime.ToOld(p, out double x, out double y, out double z); sound.Oe("casing", p, .6 + .4 * k, Surface(x, z, y)); };
         }
         int lastSnd = -1;
