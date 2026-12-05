@@ -16,7 +16,7 @@ namespace BQ.Gameplay
         public Transform gun, muzzle, eject;
         Renderer[] rends;
         string pose;
-        static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ");
+        static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ"), GroundSpeedId = Animator.StringToHash("GroundSpeed");
 
         void Awake()
         {
@@ -50,8 +50,7 @@ namespace BQ.Gameplay
                 local.y = 0; local.Normalize();
                 an.SetFloat(MoveXId, local.x, .12f, dt); an.SetFloat(MoveZId, local.z, .12f, dt);
             }
-            an.speed = want == "Walk" ? Mathf.Clamp((float)sp / 1.6f, .7f, 1.8f) : want == "Run" ? Mathf.Clamp((float)sp / 4.3f, .8f, 1.3f)
-                     : want == "CrouchWalk" ? Mathf.Clamp((float)sp / 1.4f, .7f, 1.6f) : 1f;
+            an.SetFloat(GroundSpeedId, Mathf.Max(.5f, (float)sp));   // the gait plays at the real ground speed (no sliding)
             if (hold != null)
             {
                 // sprinting and holstered: the rifle is carried as the clip carries it; aiming, the spine follows the view

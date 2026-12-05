@@ -86,11 +86,11 @@ namespace BQ.Gameplay
             }
             if (hold == null) hold = GetComponentInChildren<GunHold>();
             if (hold != null) hold.pitch = aim ? Mathf.Clamp((float)Brain.AimPitch, -.9f, .9f) : 0;
-            if (an != null) an.speed = want == "Walk" ? Mathf.Clamp((float)sp / 1.6f, .6f, 1.6f) : want == "Run" ? Mathf.Clamp((float)sp / 4.3f, .7f, 1.3f) : 1f;
+            if (an != null) an.SetFloat(GroundSpeedId, Mathf.Max(.5f, (float)sp));   // the gait plays at the real speed (no sliding)
         }
 
         GunHold hold;
-        static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ");
+        static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ"), GroundSpeedId = Animator.StringToHash("GroundSpeed");
 
         void Play(string state, float fade)
         {
