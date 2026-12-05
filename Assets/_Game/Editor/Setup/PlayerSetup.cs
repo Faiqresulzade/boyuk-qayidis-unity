@@ -61,6 +61,9 @@ namespace BQ.EditorTools
                 pc.shotFx = imp.GetComponent<ShotFx>();
                 note += ", zərbə effektləri";
             }
+            // touch controls (on phones; forceShow for tests): a child that builds its canvas at run time
+            var tc = new GameObject("Touch"); tc.transform.SetParent(root.transform, false);
+            pc.touch = tc.AddComponent<TouchControls>();
             var casePf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.CasingPrefabPath);
             if (casePf != null)
             {

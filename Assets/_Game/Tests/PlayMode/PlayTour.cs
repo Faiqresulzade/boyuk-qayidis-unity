@@ -34,6 +34,7 @@ namespace BQ.Tests
             var pc = Object.FindAnyObjectByType<PlayerController>();
             Assert.IsNotNull(pc, "səhnədə Player yoxdur");
             pc.useSimulated = true;
+            if (pc.touch != null) pc.touch.Show();   // the phone's buttons in the video
             yield return null;
             Assert.IsTrue(pc.Spawned, "oyunçu yerləşmədi (MapRuntime / collision.json)");
             var m = pc.Motor; var w = pc.map.World;

@@ -33,6 +33,7 @@ namespace BQ.Gameplay
         public ViewmodelRig viewmodel;
         public ShotFx shotFx;
         public CasingFx casings;
+        public TouchControls touch;
         [Tooltip("What the bullets hit (the view model's layer is never hit)")]
         public LayerMask shotMask = ~(1 << ViewmodelRig.Layer);
         public float shotRange = 600f;
@@ -49,12 +50,13 @@ namespace BQ.Gameplay
             if (map == null) map = MapRuntime.Current ?? FindAnyObjectByType<MapRuntime>();
             if (cam == null) cam = GetComponentInChildren<Camera>();
             if (viewmodel == null) viewmodel = GetComponentInChildren<ViewmodelRig>(true);
+            if (touch == null) touch = GetComponentInChildren<TouchControls>(true);
             Gun.Touch = Application.isMobilePlatform;
             Gun.Fired += OnFired;
             if (grenadeFx == null) { grenadeFx = gameObject.AddComponent<GrenadeFx>(); grenadeFx.fx = shotFx; }
             Nades.Exploded += OnBlast;
             Spawn(transform.position, transform.eulerAngles.y);
-            if (!Application.isMobilePlatform && !useSimulated) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+            if (!Application.isMobilePlatform && !useSimulated && (touch == null || !touch.forceShow)) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         }
 
         /// <summary>Puts the player at a Unity position / yaw (degrees) on the ground.</summary>
@@ -182,7 +184,21 @@ namespace BQ.Gameplay
                 if (gp.buttonNorth.wasPressedThisFrame) Gun.SwitchTo(Motor, Gun.Wi == 0 ? 1 : 0);
                 lastLook += gp.rightStick.ReadValue() * new Vector2(12f, -9f);
             }
+            if (touch != null && touch.isActiveAndEnabled)
+            {
+                if (touch.StickActive) { inp.HasAnalog = true; inp.AnalogX = touch.Stick.x; inp.AnalogY = touch.Stick.y; inp.AnalogMag = Mathf.Min(1, touch.Stick.magnitude); }
+                inp.Sprint |= touch.Sprint; inp.Fire |= touch.Fire; inp.Aim |= touch.Aim;
+                lastLook += touch.LookDelta;
+                if (touch.CrouchPressed) { if (proneToggle) { proneToggle = false; crouchToggle = true; } else crouchToggle = !crouchToggle; }
+                if (touch.PronePressed) { proneToggle = !proneToggle; if (proneToggle) crouchToggle = false; }
+                if (touch.JumpPressed) { if (proneToggle || crouchToggle) { proneToggle = crouchToggle = false; Motor.CanJump = false; } else inp.Jump = true; }
+                if (touch.ReloadPressed) Gun.StartReload(Motor);
+                if (touch.GrenadePressed) Nades.StartThrow(false);
+                if (touch.SwapPressed) Gun.SwitchTo(Motor, Gun.Wi == 0 ? 1 : 0);
+                Motor.Prone = proneToggle; Motor.Crouch = !Motor.Prone && crouchToggle;
+            }
             if (Motor.Sprinting) { crouchToggle = false; Motor.Lean = 0; }
+            if (touch != null && touch.isActiveAndEnabled) touch.SetToggles(crouchToggle, proneToggle);
             return inp;
         }
 
