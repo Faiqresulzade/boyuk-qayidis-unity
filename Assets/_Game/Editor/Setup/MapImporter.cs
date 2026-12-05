@@ -454,7 +454,9 @@ namespace BQ.EditorTools
                 sunGo.transform.rotation = Quaternion.LookRotation(-dir, Vector3.up);
                 RenderSettings.ambientMode = AmbientMode.Trilight;
                 RenderSettings.ambientSkyColor = p.hemiSky * p.hemi * 0.5f * ka;
-                RenderSettings.ambientEquatorColor = p.horizon * 0.5f * ka;
+                // the old had only a hemisphere light: a wall (normal sideways) gets half sky + half ground, not the horizon / fog
+                // colour (that left the Shusha cliff and house walls near black at night)
+                RenderSettings.ambientEquatorColor = (p.hemiSky + p.hemiGround) * 0.5f * p.hemi * 0.5f * ka;
                 RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f * ka;
                 var ml = sunGo.AddComponent<BQ.World.MapLighting>();
                 ml.sky = RenderSettings.ambientSkyColor; ml.equator = RenderSettings.ambientEquatorColor; ml.ground = RenderSettings.ambientGroundColor;
