@@ -1,12 +1,15 @@
-// T4.2 — the Player prefab: PlayerController + camera (URP, post-processing on) + the first-person body (our soldier with
-// the rifle idle-aim controller, AK-74M in the hands). Needs the licensed assets (Char_soldier_az, Weapon_ak74m, the
-// rifle clips); without them the prefab is the controller + camera only (still playable).
+// T4.2 — the Player prefab: PlayerController + the world camera (URP) + the first-person view model (ViewmodelRig):
+// our soldier's arms (an arms-only copy of the model, its own camera stacked on the world camera, the old view-model
+// lighting) with the AK-74M in the right hand, the rifle idle-aim clip. Needs the licensed assets (Char_soldier_az,
+// Weapon_ak74m, the rifle clips); without them the prefab is the controller + camera only (still playable).
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using BQ.Gameplay;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 namespace BQ.EditorTools
@@ -15,6 +18,7 @@ namespace BQ.EditorTools
     {
         public const string PrefabPath = "Assets/_Game/Prefabs/Player.prefab";
         public const string AnimDir = "Assets/_Game/Art/Animation";
+        public const string VmDir = "Assets/_Game/Art/Generated/Player";
 
         /// <summary>An Animator controller with one looping state on a clip (cached by name).</summary>
         public static AnimatorController SingleClip(string name, AnimationClip clip)
@@ -26,9 +30,13 @@ namespace BQ.EditorTools
             return c;
         }
 
+        public static AnimationClip RifleIdleAim() =>
+            AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/animations/rifle/idle aiming.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
+
         public static GameObject BuildPrefab()
         {
             Directory.CreateDirectory(Path.GetDirectoryName(PrefabPath));
+            NameLayer(ViewmodelRig.Layer, "Viewmodel");
             var root = new GameObject("Player");
             var pc = root.AddComponent<PlayerController>();
             var camGo = new GameObject("Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
@@ -36,36 +44,197 @@ namespace BQ.EditorTools
             camGo.transform.localPosition = new Vector3(0, 1.65f, 0);
             var cam = camGo.GetComponent<Camera>();
             cam.nearClipPlane = 0.04f; cam.farClipPlane = 4000f; cam.fieldOfView = 67.7f;
+            cam.cullingMask &= ~(1 << ViewmodelRig.Layer);
             var acd = cam.GetUniversalAdditionalCameraData();
             acd.renderPostProcessing = true; acd.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             pc.cam = cam;
 
-            GameObject P(string n) => AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/{n}.prefab");
-            var bodyPf = P("Char_soldier_az") ?? P("Char_soldier_olive"); var gunPf = P("Weapon_ak74m");
-            var clip = AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/animations/rifle/idle aiming.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
             string note = "kamera + idarə";
-            if (bodyPf != null && clip != null)
-            {
-                var body = (GameObject)PrefabUtility.InstantiatePrefab(bodyPf);
-                body.name = "Body";
-                body.transform.SetParent(root.transform, false);
-                var an = body.GetComponent<Animator>();
-                an.runtimeAnimatorController = SingleClip("FP_RifleIdleAim", clip);
-                an.cullingMode = AnimatorCullingMode.AlwaysAnimate; an.applyRootMotion = false;
-                var fp = body.AddComponent<FirstPersonBody>();
-                fp.player = pc; fp.animator = an;
-                if (gunPf != null)
-                {
-                    var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
-                    gun.transform.SetParent(body.transform, false);
-                    fp.gun = gun.transform;
-                }
-                note = $"bədən {bodyPf.name}, silah {(gunPf != null ? gunPf.name : "yox")}, klip {clip.name}";
-            }
+            var rig = BuildViewmodel(cam, out string vmNote);
+            if (rig != null) { rig.transform.SetParent(root.transform, true); note = vmNote; }
             var pf = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
             Debug.Log($"[BQ] Player prefab: {note}");
             return pf;
+        }
+
+        /// <summary>The view model under a world camera: the overlay camera, the arms (arms-only meshes, view-model
+        /// materials, the idle-aim clip) and the gun in the right hand. Null without the licensed assets.</summary>
+        public static ViewmodelRig BuildViewmodel(Camera cam, out string note)
+        {
+            note = null;
+            GameObject P(string n) => AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/{n}.prefab");
+            var bodyPf = P("Char_soldier_az") ?? P("Char_soldier_olive"); var gunPf = P("Weapon_ak74m");
+            var clip = RifleIdleAim();
+            var sh = Shader.Find("BQ/Viewmodel");
+            if (bodyPf == null || gunPf == null || clip == null || sh == null)
+            {
+                note = $"görünüş modeli yoxdur (bədən {bodyPf != null}, silah {gunPf != null}, klip {clip != null}, şeyder {sh != null})";
+                Debug.LogWarning("[BQ] " + note);
+                return null;
+            }
+            Directory.CreateDirectory(VmDir);
+
+            // the overlay camera (old N2: fov 56, near .01, far 10), last in the stack: post-processing there, once
+            var vmGo = new GameObject("ViewmodelCamera", typeof(Camera));
+            vmGo.transform.SetParent(cam.transform, false);
+            var vmCam = vmGo.GetComponent<Camera>();
+            vmCam.fieldOfView = ViewmodelRig.Fov; vmCam.nearClipPlane = 0.01f; vmCam.farClipPlane = 10f;
+            vmCam.cullingMask = 1 << ViewmodelRig.Layer;
+            var vacd = vmCam.GetUniversalAdditionalCameraData();
+            vacd.renderType = CameraRenderType.Overlay; vacd.renderShadows = false; vacd.clearDepth = true;
+            vacd.renderPostProcessing = true; vacd.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
+            var acd = cam.GetUniversalAdditionalCameraData();
+            acd.cameraStack.Add(vmCam); acd.renderPostProcessing = false;
+
+            var body = (GameObject)PrefabUtility.InstantiatePrefab(bodyPf);
+            PrefabUtility.UnpackPrefabInstance(body, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            body.name = "ViewmodelArms";
+            var an = body.GetComponent<Animator>();
+            an.runtimeAnimatorController = SingleClip("FP_RifleIdleAim", clip);
+            an.cullingMode = AnimatorCullingMode.AlwaysAnimate; an.applyRootMotion = false;
+            ShotCapture.Pose(an, clip, Mathf.Min(0.5f, clip.length * 0.5f));
+
+            // bones of the arms (upper arm down) and of the hands (hand down): what stays, what gets the glove
+            var arms = new HashSet<Transform>(); var hands = new HashSet<Transform>();
+            foreach (var hb in new[] { HumanBodyBones.LeftUpperArm, HumanBodyBones.RightUpperArm })
+            { var t = an.GetBoneTransform(hb); if (t != null) foreach (var c in t.GetComponentsInChildren<Transform>(true)) arms.Add(c); }
+            foreach (var hb in new[] { HumanBodyBones.LeftHand, HumanBodyBones.RightHand })
+            { var t = an.GetBoneTransform(hb); if (t != null) foreach (var c in t.GetComponentsInChildren<Transform>(true)) hands.Add(c); }
+
+            int tris = 0, si = 0;
+            var mats = new Dictionary<Material, Material>();
+            // the mesh data must be readable here: the model is made readable for this step only
+            var smrs = body.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(x => x.sharedMesh != null).ToList();
+            var imps = smrs.Where(x => !x.sharedMesh.isReadable).Select(x => AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(x.sharedMesh)) as ModelImporter)
+                           .Where(x => x != null).Distinct().ToList();
+            foreach (var imp in imps) { imp.isReadable = true; imp.SaveAndReimport(); }
+            foreach (var r in body.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r is SkinnedMeshRenderer smr && smr.sharedMesh != null)
+                {
+                    var m = ArmsOnly(smr, arms, hands, si++, out int kept);
+                    tris += kept;
+                    if (kept == 0) { r.enabled = false; continue; }
+                    smr.sharedMesh = m; smr.updateWhenOffscreen = true;
+                }
+                else { r.enabled = false; continue; }   // helmets, eyes … on rigid children: not in a first-person view
+                r.sharedMaterials = r.sharedMaterials.Select(m => VmMat(m, mats)).ToArray();
+                r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
+                r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
+            foreach (var imp in imps) { imp.isReadable = false; imp.SaveAndReimport(); }
+
+            // the gun between the palms (grip in the right palm, handguard toward the left), then carried by the right hand
+            var gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
+            PrefabUtility.UnpackPrefabInstance(gun, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            var rHand = an.GetBoneTransform(HumanBodyBones.RightHand); var lHand = an.GetBoneTransform(HumanBodyBones.LeftHand);
+            Vector3 Palm(Transform h, HumanBodyBones mid) { var m = an.GetBoneTransform(mid); return m != null ? Vector3.Lerp(h.position, m.position, 0.55f) : h.position; }
+            Vector3 R = Palm(rHand, HumanBodyBones.RightMiddleProximal), L = Palm(lHand, HumanBodyBones.LeftMiddleProximal);
+            var grip = gun.transform.Find("Grip"); var fore = gun.transform.Find("Fore") ?? gun.transform.Find("Muzzle"); var muzzle = gun.transform.Find("Muzzle");
+            var dirLocal = (fore.localPosition - grip.localPosition).normalized; var dir = (L - R).normalized;
+            var q = Quaternion.FromToRotation(dirLocal, dir);
+            var wantUp = Vector3.ProjectOnPlane(body.transform.up, dir).normalized; var up = Vector3.ProjectOnPlane(q * Vector3.up, dir).normalized;
+            q = Quaternion.AngleAxis(Vector3.SignedAngle(up, wantUp, dir), dir) * q;
+            gun.transform.SetPositionAndRotation(R - q * grip.localPosition, q);
+            gun.transform.SetParent(rHand, true);
+            foreach (var r in gun.GetComponentsInChildren<Renderer>(true))
+            {
+                r.sharedMaterials = r.sharedMaterials.Select(m => VmMat(m, mats)).ToArray();
+                r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
+                r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
+
+            foreach (var t in body.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
+            var rig = body.AddComponent<ViewmodelRig>();
+            rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle;
+            rig.Align();
+            note = $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq) + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
+                   $"əllər arası {(L - R).magnitude:0.00} m";
+            return rig;
+        }
+
+        /// <summary>A copy of a skinned mesh with only the triangles of the arms (≥ 2 corners weighted > ½ to the arm
+        /// bones); vertex colour R = 0 where the hand bones carry the vertex (gloves). Saved as an asset.</summary>
+        static Mesh ArmsOnly(SkinnedMeshRenderer smr, HashSet<Transform> arms, HashSet<Transform> hands, int index, out int kept)
+        {
+            var src = smr.sharedMesh; var bones = smr.bones;
+            int vc = src.vertexCount;
+            var armW = new float[vc]; var handW = new float[vc];
+            var bpv = src.GetBonesPerVertex(); var bw = src.GetAllBoneWeights();
+            for (int v = 0, k = 0; v < vc; v++)
+                for (int j = 0; j < bpv[v]; j++, k++)
+                {
+                    var w = bw[k]; if (w.boneIndex < 0 || w.boneIndex >= bones.Length) continue;
+                    var bt = bones[w.boneIndex];
+                    if (arms.Contains(bt)) armW[v] += w.weight;
+                    if (hands.Contains(bt)) handW[v] += w.weight;
+                }
+            var mesh = Object.Instantiate(src); mesh.name = "VM_" + src.name;
+            kept = 0;
+            for (int s = 0; s < src.subMeshCount; s++)
+            {
+                var t = src.GetTriangles(s); var list = new List<int>(t.Length / 4);
+                for (int i = 0; i < t.Length; i += 3)
+                {
+                    int n = (armW[t[i]] > .5f ? 1 : 0) + (armW[t[i + 1]] > .5f ? 1 : 0) + (armW[t[i + 2]] > .5f ? 1 : 0);
+                    if (n >= 2) { list.Add(t[i]); list.Add(t[i + 1]); list.Add(t[i + 2]); }
+                }
+                mesh.SetTriangles(list, s, false); kept += list.Count / 3;
+            }
+            var cols = new Color32[vc];
+            for (int v = 0; v < vc; v++) cols[v] = handW[v] > .35f ? new Color32(0, 0, 0, 255) : new Color32(255, 255, 255, 255);
+            mesh.colors32 = cols;
+            string path = $"{VmDir}/VM_{index}_{Safe(smr.name)}.asset";
+            AssetDatabase.DeleteAsset(path);
+            AssetDatabase.CreateAsset(mesh, path);
+            return mesh;
+        }
+
+        /// <summary>The view-model copy of a material (URP Lit or glTF): base map + colour, normal map, metal / roughness.</summary>
+        static Material VmMat(Material src, Dictionary<Material, Material> done)
+        {
+            if (src == null) return null;
+            if (done.TryGetValue(src, out var have)) return have;
+            string path = $"{VmDir}/VM_{Safe(src.name)}_{Fnv(AssetDatabase.GetAssetPath(src) + "|" + src.name):x8}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var sh = Shader.Find("BQ/Viewmodel");
+            if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); } else m.shader = sh;
+            var names = src.GetTexturePropertyNames();
+            Texture T(params string[] keys)
+            {
+                foreach (var k in keys) foreach (var n in names)
+                    if (n.IndexOf(k, System.StringComparison.OrdinalIgnoreCase) >= 0 && src.GetTexture(n) != null) return src.GetTexture(n);
+                return null;
+            }
+            float? F(params string[] keys) { foreach (var k in keys) if (src.HasProperty(k)) return src.GetFloat(k); return null; }
+            var bc = T("baseColorTexture", "_BaseMap", "_MainTex", "baseColor", "diffuse", "albedo");
+            var nr = T("normalTexture", "_BumpMap", "normal");
+            var mr = T("metallicRoughnessTexture"); var mg = mr == null ? T("_MetallicGlossMap") : null;
+            Color col = src.HasProperty("_BaseColor") ? src.GetColor("_BaseColor") : src.HasProperty("baseColorFactor") ? src.GetColor("baseColorFactor")
+                      : src.HasProperty("_Color") ? src.GetColor("_Color") : Color.white;
+            m.SetTexture("_BaseMap", bc); m.SetColor("_BaseColor", col);
+            m.SetTexture("_BumpMap", nr); m.SetFloat("_BumpScale", nr != null ? (F("normalTexture_scale", "_BumpScale") ?? 1f) : 0f);
+            m.SetTexture("_MRMap", mr ?? mg); m.SetFloat("_MRMode", mr != null ? 1 : mg != null ? 2 : 0);
+            m.SetFloat("_Metallic", F("metallicFactor", "_Metallic") ?? 0f);
+            float? rough = F("roughnessFactor");
+            m.SetFloat("_Smoothness", rough.HasValue ? 1f - rough.Value : F("_Smoothness", "_Glossiness") ?? 0.4f);
+            EditorUtility.SetDirty(m);
+            return done[src] = m;
+        }
+
+        static uint Fnv(string s) { uint h = 2166136261; foreach (char c in s) { h ^= c; h *= 16777619; } return h; }
+
+        static string Safe(string s) => new string(s.Select(c => char.IsLetterOrDigit(c) || c == '_' || c == '-' ? c : '_').ToArray());
+
+        /// <summary>Names a user layer in the project's TagManager (cosmetic: the code uses the index).</summary>
+        public static void NameLayer(int index, string name)
+        {
+            var tm = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            var layers = tm.FindProperty("layers");
+            if (layers == null || index >= layers.arraySize) return;
+            var p = layers.GetArrayElementAtIndex(index);
+            if (p.stringValue != name) { p.stringValue = name; tm.ApplyModifiedPropertiesWithoutUndo(); }
         }
     }
 }

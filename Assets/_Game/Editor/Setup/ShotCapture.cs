@@ -55,13 +55,23 @@ namespace BQ.EditorTools
             foreach (var ml in UnityEngine.Object.FindObjectsByType<BQ.World.MapLighting>(FindObjectsSortMode.None)) ml.Apply();
             // the scene's own player would stand in the start frame: the shots bring their own first-person view
             foreach (var pc in UnityEngine.Object.FindObjectsByType<BQ.Gameplay.PlayerController>(FindObjectsSortMode.None)) pc.gameObject.SetActive(false);
+            foreach (var rf in UnityEngine.Object.FindObjectsByType<BQ.World.RainFx>(FindObjectsSortMode.None)) rf.gameObject.SetActive(false);   // the shots bring their own
             var cam = new GameObject("ShotCamera").AddComponent<Camera>();
             cam.fieldOfView = (float)(double)mp["fov"]; cam.nearClipPlane = 0.1f; cam.farClipPlane = 4000f;
             var acd = cam.GetUniversalAdditionalCameraData();
             acd.renderPostProcessing = true; acd.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             cam.nearClipPlane = 0.04f;
             int n = 0;
-            Viewmodel.Load();
+            // the first-person view: the Player prefab itself (its world camera + the view-model camera stacked on it)
+            var playerPf = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerSetup.PrefabPath);
+            var shooter = playerPf != null ? (GameObject)PrefabUtility.InstantiatePrefab(playerPf) : null;
+            var pcam = shooter != null ? shooter.GetComponent<BQ.Gameplay.PlayerController>()?.cam : null;
+            var rig = shooter != null ? shooter.GetComponentInChildren<BQ.Gameplay.ViewmodelRig>(true) : null;
+            var clip = PlayerSetup.RifleIdleAim();
+            if (rig != null && rig.body != null && clip != null) Pose(rig.body, clip, Mathf.Min(0.5f, clip.length * 0.5f));
+            Debug.Log($"[BQ-SHOT] FPS: {(rig != null ? $"Player prefab, görünüş kamerası {(rig.vmCam != null ? "var" : "yox")}" : pcam != null ? "Player prefab (silahsız)" : "yox — sadə kamera")}");
+            Camera rc = pcam != null ? pcam : cam;
+            if (pcam != null) { pcam.fieldOfView = cam.fieldOfView; pcam.nearClipPlane = 0.04f; pcam.farClipPlane = 4000f; }
             // the main mission's rain (old missions 0..1), as at the old frames
             var info = AssetDatabase.LoadAssetAtPath<BQ.Data.MapInfo>($"{MapImporter.MapsDir}/{id}/{id}_Info.asset");
             float rain = info != null ? info.missions.Where(m => m.id == "main").Select(m => m.rain).FirstOrDefault() : 0f;
@@ -69,11 +79,21 @@ namespace BQ.EditorTools
             foreach (var p in (JArray)mp["points"])
             {
                 string tag = (string)p["tag"];
-                cam.transform.position = new Vector3((float)p["x"], (float)p["y"], -(float)p["z"]);
-                cam.transform.rotation = Quaternion.Euler(-(float)p["pitch"] * Mathf.Rad2Deg, -(float)p["yaw"] * Mathf.Rad2Deg, 0f);
+                rc.transform.position = new Vector3((float)p["x"], (float)p["y"], -(float)p["z"]);
+                rc.transform.rotation = Quaternion.Euler(-(float)p["pitch"] * Mathf.Rad2Deg, -(float)p["yaw"] * Mathf.Rad2Deg, 0f);
+                if (rig != null)
+                {
+                    rig.Align();
+                    if (n == 0)
+                    {
+                        var g = rig.gun; var ct = rc.transform;
+                        Debug.Log($"[BQ-SHOT] FPS: lülə ucu kamerada {ct.InverseTransformPoint(rig.muzzle.position):F3}, " +
+                                  $"lülə istiqaməti {ct.InverseTransformDirection(g.forward):F2}, qollar {rig.body.GetComponentsInChildren<SkinnedMeshRenderer>().Count(r => r.enabled)} renderer");
+                    }
+                }
                 Texture2D tex;
-                var rainGo = FxBuilder.RainAt(cam, rain);
-                using (var vm = Viewmodel.Ready ? new Viewmodel(cam, n == 0) : null) tex = Render(cam);
+                var rainGo = FxBuilder.RainAt(rc, rain);
+                tex = Render(rc);
                 if (rainGo != null) UnityEngine.Object.DestroyImmediate(rainGo);
                 string oldPath = Path.Combine(DataImporter.ExportDir, "shots", id, tag + ".jpg");
                 var outTex = SideBySide(oldPath, tex);
@@ -85,59 +105,13 @@ namespace BQ.EditorTools
                 Debug.Log("[BQ-SHOT] " + path);
                 n++;
             }
-            n += Lineup(id, cam, (JObject)((JArray)mp["points"])[0]);
+            if (shooter != null) UnityEngine.Object.DestroyImmediate(shooter);
+            var p0 = (JObject)((JArray)mp["points"])[0];
+            cam.transform.position = new Vector3((float)p0["x"], (float)p0["y"], -(float)p0["z"]);
+            cam.transform.rotation = Quaternion.Euler(-(float)p0["pitch"] * Mathf.Rad2Deg, -(float)p0["yaw"] * Mathf.Rad2Deg, 0f);
+            n += Lineup(id, cam, p0);
             UnityEngine.Object.DestroyImmediate(cam.gameObject);
             return n;
-        }
-
-        /// <summary>First-person view for the shots (T3.9): our soldier (camo) posed with the rifle at the shoulder, eye at the
-        /// camera, head hidden, the AK-74M put into the hands (grip in the right palm, handguard toward the left palm).</summary>
-        sealed class Viewmodel : IDisposable
-        {
-            static GameObject bodyPf, gunPf; static AnimationClip clip;
-            public static bool Ready => bodyPf != null && gunPf != null && clip != null;
-            readonly GameObject body, gun;
-
-            public static void Load()
-            {
-                GameObject P(string n) => AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/{n}.prefab");
-                bodyPf = P("Char_soldier_az") ?? P("Char_soldier_olive"); gunPf = P("Weapon_ak74m");
-                clip = AssetDatabase.LoadAllAssetsAtPath(LicensedSetup.Root + "/animations/rifle/idle aiming.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
-                Debug.Log($"[BQ-SHOT] FPS görünüş: {(Ready ? $"{bodyPf.name} + {gunPf.name}, {clip.name}" : $"yoxdur (bədən {bodyPf != null}, silah {gunPf != null}, klip {clip != null})")}");
-            }
-
-            public Viewmodel(Camera cam, bool log)
-            {
-                body = (GameObject)PrefabUtility.InstantiatePrefab(bodyPf);
-                body.transform.SetPositionAndRotation(cam.transform.position - Vector3.up * 1.6f, Quaternion.Euler(0, cam.transform.eulerAngles.y, 0));
-                var an = body.GetComponent<Animator>();
-                if (an == null || an.avatar == null || !an.avatar.isHuman) { Debug.LogWarning("[BQ-SHOT] FPS: humanoid avatar yoxdur"); return; }
-                if (!Pose(an, clip, Mathf.Min(0.5f, clip.length * 0.5f))) Debug.LogWarning("[BQ-SHOT] FPS: poza tətbiq olunmadı");
-                var head = an.GetBoneTransform(HumanBodyBones.Head);
-                var eye = head.position + body.transform.up * 0.09f + body.transform.forward * 0.11f;
-                body.transform.position += cam.transform.position - eye;
-                Vector3 Palm(HumanBodyBones hand, HumanBodyBones mid)
-                {
-                    var h = an.GetBoneTransform(hand); var m = an.GetBoneTransform(mid);
-                    return m != null ? Vector3.Lerp(h.position, m.position, 0.55f) : h.position;
-                }
-                Vector3 R = Palm(HumanBodyBones.RightHand, HumanBodyBones.RightMiddleProximal), L = Palm(HumanBodyBones.LeftHand, HumanBodyBones.LeftMiddleProximal);
-                gun = (GameObject)PrefabUtility.InstantiatePrefab(gunPf);
-                var grip = gun.transform.Find("Grip"); var fore = gun.transform.Find("Fore") ?? gun.transform.Find("Muzzle");
-                var dirLocal = (fore.localPosition - grip.localPosition).normalized; var dir = (L - R).normalized;
-                var q = Quaternion.FromToRotation(dirLocal, dir);
-                var wantUp = Vector3.ProjectOnPlane(body.transform.up, dir).normalized; var up = Vector3.ProjectOnPlane(q * Vector3.up, dir).normalized;
-                q = Quaternion.AngleAxis(Vector3.SignedAngle(up, wantUp, dir), dir) * q;
-                gun.transform.rotation = q; gun.transform.position = R - q * grip.localPosition;
-                head.localScale = Vector3.one * 0.001f;   // no head / helmet in front of the eye
-                if (log) Debug.Log($"[BQ-SHOT] FPS: əllər arası {(L - R).magnitude:0.00} m, silah bucağı {Vector3.Angle(dir, cam.transform.forward):0} ° baxışa");
-            }
-
-            public void Dispose()
-            {
-                if (gun != null) UnityEngine.Object.DestroyImmediate(gun);
-                if (body != null) UnityEngine.Object.DestroyImmediate(body);
-            }
         }
 
         /// <summary>Poses a humanoid from a humanoid clip at time t without the Animator (works in batch mode, outside play

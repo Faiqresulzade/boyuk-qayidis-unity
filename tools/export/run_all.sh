@@ -36,6 +36,7 @@ VARIANTS_ONLY=1 node maps.js murovdag mercanli talis suqovusan cebrayil hadrut x
 node geo.js
 node props.js
 node ground.js
+node trees.js
 python3 topview.py
 node shots.js
 

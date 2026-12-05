@@ -83,51 +83,74 @@ namespace BQ.EditorTools
             // ---- grass clumps on the grass layer (T3.4), off houses / boxes / water
             GroundPainter.Grass(terrain, grassW, world, src);
 
-            // ---- trees [x, z, scale, colour, conifer]
+            // ---- trees: as the old renderer drew them (trees.json: broadleaf / conifer / burnt, drawn size, yaw, tilt,
+            //      colour); without it the planted list [x, z, scale, colour, keep] as broadleaf trees
             var treesGo = Child(root, "Trees");
             List<GameObject> Pf(params string[] patterns) => Directory.Exists(LicensedSetup.PrefabDir)
                 ? patterns.SelectMany(p => Directory.GetFiles(LicensedSetup.PrefabDir, p)).Distinct().OrderBy(f => f).Select(f => AssetDatabase.LoadAssetAtPath<GameObject>(f.Replace('\\', '/'))).Where(g => g != null).ToList()
                 : new List<GameObject>();
             // T3.4: licensed trees — conifers: pine + fir packs (Scots pines as fallback); broadleaf: oak, linden, maple, poplar
-            var pines = Pf("Veg_pine_pack_Pine_big*.prefab", "Veg_pine_pack_Pine_large*.prefab", "Veg_pine_pack_Pine_medium*.prefab", "Veg_fir_pack_Large*.prefab", "Veg_fir_pack_Medium*.prefab");
+            var pines = Pf("Veg_pine_pack_Pine_big*.prefab", "Veg_pine_pack_Pine_large*.prefab", "Veg_pine_pack_Pine_medium*.prefab", "Veg_pine_pack_Pine_small*.prefab", "Veg_fir_pack_Large*.prefab", "Veg_fir_pack_Medium*.prefab");
             if (pines.Count == 0) pines = Pf("Pine_*.prefab");
-            var broad = Pf("Veg_oak_pack_Big*.prefab", "Veg_oak_pack_Large*.prefab", "Veg_oak_pack_Medium*.prefab", "Veg_linden.prefab", "Veg_maple_pack_Acer_large*.prefab", "Veg_maple_pack_Acer_medium*.prefab", "Veg_poplar.prefab");
+            var broad = Pf("Veg_oak_pack_Big*.prefab", "Veg_oak_pack_Large*.prefab", "Veg_oak_pack_Medium*.prefab", "Veg_oak_pack_Small*.prefab", "Veg_linden.prefab",
+                           "Veg_maple_pack_Acer_large*.prefab", "Veg_maple_pack_Acer_medium*.prefab", "Veg_maple_pack_Acer_small*.prefab", "Veg_poplar.prefab");
             var hgt = pines.Concat(broad).Distinct().ToDictionary(g => g, PrefabHeight);
             Debug.Log($"[BQ] ağac prefabları: {pines.Count} iynəyarpaq ({Range(pines, hgt)}), {broad.Count} enliyarpaq ({Range(broad, hgt)})");
-            foreach (JArray tr in (JArray)world["trees"])
+            var treeList = new List<OldTree>();
+            string treesPath = Path.Combine(src, "trees.json");
+            if (File.Exists(treesPath))
             {
-                float x = (float)(double)tr[0], z = (float)(double)tr[1], s = (float)(double)tr[2];
-                bool con = tr.Count > 4 && tr[4].Type == JTokenType.Boolean && (bool)tr[4];
-                float y = terrain.SampleHeight(U(x, 0, z)) + terrain.transform.position.y;
-                var set = con ? pines : broad;
+                var tj = JObject.Parse(File.ReadAllText(treesPath));
+                float UnitH(string k) => tj["unit"]?[k] is JArray u ? (float)(double)u[4] : 5f;
+                foreach (var (k, kind) in new[] { ("dec", 0), ("con", 1), ("brn", 2) })
+                    foreach (JArray q in (JArray)tj[k] ?? new JArray())
+                        treeList.Add(new OldTree { x = (float)q[0], z = (float)q[2], h = UnitH(k) * (float)q[4], ry = (float)q[5], tilt = (float)q[6], col = "#" + (string)q[8], kind = kind });
+            }
+            else
+                foreach (JArray tr in (JArray)world["trees"])
+                    treeList.Add(new OldTree { x = (float)(double)tr[0], z = (float)(double)tr[1], h = 5.75f * (float)(double)tr[2], col = tr.Count > 3 && tr[3].Type == JTokenType.String ? (string)tr[3] : null });
+            int[] made = new int[3];
+            foreach (var t in treeList)
+            {
+                float y = terrain.SampleHeight(U(t.x, 0, t.z)) + terrain.transform.position.y;
+                var set = t.kind == 1 ? pines : broad;
                 if (set.Count > 0)
                 {
-                    // height ≈ the old tree (conifer 9·s m, broadleaf 7.5·s m): one of the 3 variants whose own height is
-                    // closest (natural proportions, scale 0.6–1.6), picked and turned by a hash of the position
-                    float target = (con ? 9f : 7.5f) * s;
+                    // height = the old drawn height; one of the 3 variants whose own height is closest (natural proportions,
+                    // scale 0.6–1.6), picked by a hash of the position; the old yaw and tilt
+                    float target = t.h;
                     var near = set.Where(g => hgt[g] > 0.5f).OrderBy(g => Mathf.Abs(Mathf.Log(hgt[g] / target))).Take(3).ToList();
                     if (near.Count == 0) near = set;
-                    var pf = near[(int)(Mathf.Abs(x * 7.13f + z * 3.71f)) % near.Count];
+                    var pf = near[(int)(Mathf.Abs(t.x * 7.13f + t.z * 3.71f)) % near.Count];
                     var pi = (GameObject)PrefabUtility.InstantiatePrefab(pf, treesGo.transform);
                     float ph = hgt[pf];
-                    pi.transform.position = U(x, y - 0.1f, z);
-                    pi.transform.rotation = Quaternion.Euler(0, Mathf.Abs(x * 13.7f + z * 7.9f) % 360f, 0);
-                    pi.transform.localScale = Vector3.one * (ph > 0.5f ? Mathf.Clamp(target / ph, 0.6f, 1.6f) : s);
-                    // the old tree colour: broadleaf trees turn yellow / orange / red-brown like the old autumn ones
-                    if (!con && tr.Count > 3 && tr[3].Type == JTokenType.String)
-                        foreach (var r in pi.GetComponentsInChildren<Renderer>())
+                    pi.name = (t.kind == 2 ? "Burnt_" : "") + pf.name;
+                    pi.transform.position = U(t.x, y - 0.1f, t.z);
+                    pi.transform.rotation = Quaternion.Euler(-t.tilt * Mathf.Rad2Deg, -t.ry * Mathf.Rad2Deg, t.tilt * Mathf.Rad2Deg);
+                    pi.transform.localScale = Vector3.one * (ph > 0.5f ? Mathf.Clamp(target / ph, 0.6f, 1.6f) : 1f);
+                    foreach (var r in pi.GetComponentsInChildren<Renderer>())
+                    {
+                        var ms = r.sharedMaterials; bool ch = false;
+                        for (int i = 0; i < ms.Length; i++)
                         {
-                            var ms = r.sharedMaterials; bool ch = false;
-                            for (int i = 0; i < ms.Length; i++) { var a = LicensedSetup.Autumn(ms[i], (string)tr[3]); if (a != ms[i]) { ms[i] = a; ch = true; } }
-                            if (ch) r.sharedMaterials = ms;
+                            // burnt: no leaves, charred bark; broadleaf: the old autumn yellow / orange / red-brown
+                            var a = t.kind == 2 ? (LicensedSetup.IsLeaf(ms[i]) ? Invisible() : Charred(ms[i])) : t.kind == 0 && t.col != null ? LicensedSetup.Autumn(ms[i], t.col) : ms[i];
+                            if (a != ms[i]) { ms[i] = a; ch = true; }
                         }
+                        if (ch) r.sharedMaterials = ms;
+                        if (t.kind == 2) r.shadowCastingMode = ShadowCastingMode.On;
+                    }
                     GameObjectUtility.SetStaticEditorFlags(pi, StaticEditorFlags.BatchingStatic);
+                    made[t.kind]++;
                     continue;
                 }
-                Prim(PrimitiveType.Cylinder, treesGo.transform, "Tree", U(x, y + 1.5f * s, z), new Vector3(0.35f, 1.5f, 0.35f) * s, M("wood"));
-                Prim(con ? PrimitiveType.Capsule : PrimitiveType.Sphere, treesGo.transform, "Crown", U(x, y + (con ? 5f : 4.2f) * s, z),
-                    con ? new Vector3(2.4f, 3.6f, 2.4f) * s : new Vector3(4.2f, 3.6f, 4.2f) * s, M("leaves"), true);
+                bool con = t.kind == 1;
+                Prim(PrimitiveType.Cylinder, treesGo.transform, "Tree", U(t.x, y + t.h * 0.25f, t.z), new Vector3(0.35f, t.h * 0.25f, 0.35f), M("wood"));
+                if (t.kind != 2)
+                    Prim(con ? PrimitiveType.Capsule : PrimitiveType.Sphere, treesGo.transform, "Crown", U(t.x, y + t.h * 0.7f, t.z),
+                        con ? new Vector3(t.h * 0.3f, t.h * 0.45f, t.h * 0.3f) : new Vector3(t.h * 0.75f, t.h * 0.6f, t.h * 0.75f), M("leaves"), true);
             }
+            if (treeList.Count > 0) Debug.Log($"[BQ] ağaclar ({(File.Exists(treesPath) ? "trees.json" : "world.json")}): {made[0]} enliyarpaq, {made[1]} iynəyarpaq, {made[2]} yanmış");
 
             // ---- labels (old 3D names), minimap rects are kept in data
             var labelsGo = Child(root, "Labels");
@@ -219,6 +242,15 @@ namespace BQ.EditorTools
             // the main mission's start staging (PropBuilder) belongs to that mission's group
             var staging = root.transform.Find("Staging"); var mainMis = misGo.transform.Find("Mission_main");
             if (staging != null && mainMis != null) staging.SetParent(mainMis, true);
+            // the main mission's rain (BQ.World.RainFx follows the camera at run time)
+            float mainRain = info.missions.Where(mm => mm.id == "main").Select(mm => mm.rain).FirstOrDefault();
+            var rainPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.RainPrefabPath);
+            if (rainPf != null && mainRain > 0.01f && rainPf.GetComponent<BQ.World.RainFx>() != null)
+            {
+                var rg = (GameObject)PrefabUtility.InstantiatePrefab(rainPf);
+                rg.transform.SetParent(mainMis != null ? mainMis : root.transform, false);
+                rg.GetComponent<BQ.World.RainFx>().amount = Mathf.Clamp01(mainRain);
+            }
 
             // ---- runtime: the map's collision world (MapRuntime) and the player at the main start (T4.1/T4.2);
             //      without the Player prefab a plain camera stands there
@@ -284,6 +316,37 @@ namespace BQ.EditorTools
 
         static string Range(List<GameObject> set, Dictionary<GameObject, float> h) =>
             set.Count == 0 ? "-" : $"{set.Min(g => h[g]):0.#}–{set.Max(g => h[g]):0.#} m";
+
+        sealed class OldTree { public float x, z, h, ry, tilt; public string col; public int kind; }   // kind: 0 broadleaf, 1 conifer, 2 burnt
+
+        static Material invisibleMat;
+        /// <summary>Draws nothing (leaf slots of the burnt trees).</summary>
+        static Material Invisible()
+        {
+            if (invisibleMat != null) return invisibleMat;
+            const string path = "Assets/_Game/Art/Generated/Trees/Invisible.mat";
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            invisibleMat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (invisibleMat == null) { invisibleMat = new Material(Shader.Find("BQ/Invisible")); AssetDatabase.CreateAsset(invisibleMat, path); }
+            return invisibleMat;
+        }
+
+        static readonly Dictionary<Material, Material> CharredCache = new Dictionary<Material, Material>();
+        /// <summary>The bark of a burnt tree: the same material, dark charcoal.</summary>
+        static Material Charred(Material m)
+        {
+            if (m == null) return null;
+            if (CharredCache.TryGetValue(m, out var c) && c != null) return c;
+            string path = $"Assets/_Game/Art/Generated/Trees/Charred_{new string(m.name.Select(ch => char.IsLetterOrDigit(ch) ? ch : '_').ToArray())}.mat";
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            c = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (c == null) { c = new Material(m); AssetDatabase.CreateAsset(c, path); } else c.CopyPropertiesFromMaterial(m);
+            if (c.HasProperty("_BaseColor")) c.SetColor("_BaseColor", new Color(0.2f, 0.18f, 0.16f));
+            if (c.HasProperty("baseColorFactor")) c.SetColor("baseColorFactor", new Color(0.2f, 0.18f, 0.16f));
+            if (c.HasProperty("_Smoothness")) c.SetFloat("_Smoothness", 0.1f);
+            EditorUtility.SetDirty(c);
+            return CharredCache[m] = c;
+        }
 
         /// <summary>Height of a prefab asset from its meshes (Renderer.bounds is not reliable on assets outside a scene).</summary>
         public static float PrefabHeight(GameObject pf) => PrefabBounds(pf).size.y;
@@ -430,6 +493,10 @@ namespace BQ.EditorTools
             var v = new Vector3[n * n];
             int hs = 17; foreach (char ch in id) hs = hs * 31 + ch;                    // deterministic per map
             float seed = (hs & 1023) * 0.37f, hmin = float.MaxValue, hmax = float.MinValue;
+            // the floor of the valley around the map: below the lowest playable ground (rivers, lakes stay visible)
+            float tMin = float.MaxValue;
+            { var hm = t.terrainData.GetHeights(0, 0, t.terrainData.heightmapResolution, t.terrainData.heightmapResolution);
+              foreach (var hv in hm) tMin = Mathf.Min(tMin, hv); tMin = tMin * sz.y + tp.y; }
             float Fbm(float x, float z)
             {
                 float a = 0, amp = 1, f = 1 / 900f, norm = 0;
@@ -447,8 +514,10 @@ namespace BQ.EditorTools
                     if (d <= 0) y = tp.y - 40f;                                            // under the playable terrain
                     else
                     {
+                        // the old game: low land beyond the edge, mountain rings ~0.5–0.7 km out (≤ ~250 m) seen as silhouettes
                         float m = Mathf.Pow(Fbm(x, z), 1.6f) * 1.9f;                      // 0 … ~1.4, ridged a little
-                        y = edge - 6f * (1 - Mathf.SmoothStep(0, 1, d / 80f)) + m * 300f * Mathf.SmoothStep(0, 1, (d - 40f) / 900f);
+                        float floorY = Mathf.Min(edge, tMin) - 14f;
+                        y = Mathf.Lerp(edge, floorY, Mathf.SmoothStep(0, 1, d / 140f)) + m * 210f * Mathf.SmoothStep(0, 1, (d - 260f) / 700f);
                     }
                     v[j * n + i] = new Vector3(x, y, z);
                     if (d > 0) { hmin = Mathf.Min(hmin, y); hmax = Mathf.Max(hmax, y); }
@@ -472,8 +541,11 @@ namespace BQ.EditorTools
             mat.shader = sh;
             var det = PolyHavenSetup.Mat("aerial_rocks_02") ?? PolyHavenSetup.Mat(GroundPainter.GrassL);
             if (det != null) mat.SetTexture("_BaseMap", det.GetTexture("_BaseMap"));
+            // the old rings' colours: the near ring fog × .8, the far one lerp(horizon, sky, .25) × .72
             Color fog = p != null ? p.fog : new Color(0.6f, 0.65f, 0.7f), sky = p != null ? p.sky : new Color(0.5f, 0.6f, 0.75f);
-            mat.SetColor("_Low", fog * 0.9f); mat.SetColor("_High", Color.Lerp(fog, sky, 0.4f) * 0.8f);
+            Color hor = p != null ? p.horizon : Color.Lerp(fog, sky, 0.5f);
+            Color low = fog * 0.8f, high = Color.Lerp(hor, sky, 0.25f) * 0.72f; low.a = high.a = 1;
+            mat.SetColor("_Low", low); mat.SetColor("_High", high);
             mat.SetVector("_H", new Vector4(hmin, Mathf.Max(hmin + 50, hmax), 0, 0));
             mat.SetFloat("_Detail", 0.3f); mat.SetFloat("_Tile", 180f);
             EditorUtility.SetDirty(mat);
@@ -573,10 +645,15 @@ namespace BQ.EditorTools
             return g;
         }
 
+        /// <summary>A mission point: an empty object on the ground with a scene-view icon (nothing drawn in the game —
+        /// the old game showed these as HUD markers and soldiers, not as world geometry).</summary>
         static GameObject Marker(Transform parent, string name, Vector3 pos, Material m, float size)
         {
-            var g = Prim(PrimitiveType.Sphere, parent, name, pos + Vector3.up * size * 0.5f, Vector3.one * size, m, true);
-            g.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+            var g = new GameObject(name);
+            g.transform.SetParent(parent, true);
+            g.transform.position = pos;
+            string icon = name.StartsWith("Enemy") ? "sv_icon_dot6_pix16_gizmo" : name.StartsWith("Stage") ? "sv_icon_dot4_pix16_gizmo" : "sv_icon_dot3_pix16_gizmo";
+            try { if (EditorGUIUtility.IconContent(icon)?.image is Texture2D tex) EditorGUIUtility.SetIconForObject(g, tex); } catch (Exception) { }
             return g;
         }
 

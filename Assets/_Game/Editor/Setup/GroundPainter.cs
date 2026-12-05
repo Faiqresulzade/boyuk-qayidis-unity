@@ -5,6 +5,7 @@
 // Grass on top (T3.4): a generated grass-clump texture on a crossed-quad mesh, as terrain detail (GPU instanced), where
 // the grass layer is, away from houses, walls, props and water; patchy by noise like real meadows.
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
@@ -72,6 +73,7 @@ namespace BQ.EditorTools
             float sizeX = td.size.x, sizeZ = td.size.z;
             var a = new float[Res, Res, 4];
             double sg = 0, sd = 0, sr = 0, sk = 0;
+            var colSum = new Vector4[4]; var wSum = new double[4];   // the old colour under each layer (sRGB), weighted
             for (int y = 0; y < Res; y++)
                 for (int x = 0; x < Res; x++)
                 {
@@ -87,11 +89,55 @@ namespace BQ.EditorTools
                     a[y, x, 0] = wg * k; a[y, x, 1] = wd * k; a[y, x, 2] = wr * k; a[y, x, 3] = rk;
                     gw[y, x] = wg * k;
                     sg += a[y, x, 0]; sd += a[y, x, 1]; sr += a[y, x, 2]; sk += a[y, x, 3];
+                    for (int l = 0; l < 4; l++) { float wl = a[y, x, l]; if (wl > 0.5f) { colSum[l] += col * wl; wSum[l] += wl; } }
                 }
-            td.SetAlphamaps(0, 0, a);
             double n = Res * Res;
+            // each layer's colour tint: its texture's mean albedo brought to the old colour of the ground it covers
+            // (TerrainLayer diffuse remap = a linear multiplier in URP's terrain shader) — on this map's own layer copies
+            var layers = new[] { grass, dirt, road, rock }; var tints = new List<string>();
+            string mapDir = Path.GetDirectoryName(AssetDatabase.GetAssetPath(td))?.Replace('\\', '/');
+            for (int l = 0; l < 4; l++)
+            {
+                var m = layers[l].diffuseRemapMax;
+                if (wSum[l] >= 50)
+                {
+                    var old = colSum[l] / (float)wSum[l]; var avg = TexAvg(layers[l].diffuseTexture);
+                    m = new Vector4(1, 1, 1, 1);
+                    for (int c = 0; c < 3; c++) m[c] = Mathf.Clamp(Mathf.Pow(old[c] / Mathf.Max(0.03f, avg[c]), 2.2f), 0.25f, 2.4f);
+                    tints.Add($"{layers[l].name} #{ColorUtility.ToHtmlStringRGB(new Color(old.x, old.y, old.z))}×({m.x:0.00},{m.y:0.00},{m.z:0.00})");
+                }
+                if (string.IsNullOrEmpty(mapDir)) continue;
+                string lp = $"{mapDir}/Ground_{l}_{layers[l].name}.terrainlayer";
+                var copy = AssetDatabase.LoadAssetAtPath<TerrainLayer>(lp);
+                if (copy == null) { copy = UnityEngine.Object.Instantiate(layers[l]); AssetDatabase.CreateAsset(copy, lp); }
+                else EditorUtility.CopySerialized(layers[l], copy);
+                copy.diffuseRemapMin = Vector4.zero; copy.diffuseRemapMax = m;
+                EditorUtility.SetDirty(copy);
+                layers[l] = copy;
+            }
+            td.terrainLayers = layers;
+            td.SetAlphamaps(0, 0, a);
+            Debug.Log("[BQ] torpaq rəngi (köhnə rəngə görə): " + string.Join(", ", tints));
             Debug.Log($"[BQ] torpaq (köhnə rəng xəritəsindən): ot {sg / n:P0}, torpaq {sd / n:P0}, yol {sr / n:P0}, qaya {sk / n:P0}");
             return gw;
+        }
+
+        static readonly Dictionary<string, Color> AvgCache = new Dictionary<string, Color>();
+        /// <summary>Mean colour (sRGB) of a texture, read from its image file.</summary>
+        static Color TexAvg(Texture tex)
+        {
+            string p = tex != null ? AssetDatabase.GetAssetPath(tex) : null;
+            if (string.IsNullOrEmpty(p) || !File.Exists(p)) return new Color(0.5f, 0.5f, 0.5f);
+            if (AvgCache.TryGetValue(p, out var c)) return c;
+            var t = new Texture2D(2, 2); Color acc = Color.black; int k = 0;
+            if (t.LoadImage(File.ReadAllBytes(p)))
+            {
+                int st = Math.Max(1, t.width / 64);
+                for (int y = 0; y < t.height; y += st) for (int x = 0; x < t.width; x += st) { acc += t.GetPixel(x, y); k++; }
+            }
+            UnityEngine.Object.DestroyImmediate(t);
+            c = k > 0 ? acc / k : new Color(0.5f, 0.5f, 0.5f);
+            return AvgCache[p] = c;
         }
 
         static float Steep(TerrainData td, int x, int y, float a, float b) =>

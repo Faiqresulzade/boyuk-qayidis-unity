@@ -63,10 +63,11 @@ namespace BQ.EditorTools
             float l = (Mathf.Max(c.r, c.g, c.b) + Mathf.Min(c.r, c.g, c.b)) / 2f;
             switch (b)
             {
-                case "bag": return new Spec { Tex = "hessian_230", Col = c, Tile = 0.45f, TintK = 0.9f };
+                // the old bags: Lambert, vertex colour × a dark seam texture × a .3 vertical gradient → ~.72 of the colour
+                case "bag": return new Spec { Tex = "hessian_230", Col = c * 0.72f, Tile = 0.45f, TintK = 1f };
                 case "brick": return new Spec { Tex = "red_brick_03", Col = Color.white, Tile = 1.6f, TintK = 0f };
                 case "facade": case "plasterD":
-                    return new Spec { Tex = k == "ruin" ? "castle_brick_broken_06" : "damaged_plaster", Col = c, Tile = 3f };
+                    return new Spec { Tex = k == "ruin" ? "castle_brick_broken_06" : "damaged_plaster", Col = c, Tile = 3f, TintK = 0.8f };
                 case "roof":
                     if (g == "BoxGeometry") return new Spec { Tex = "rusty_corrugated_iron", Col = c, Tile = 2f, TintK = 0.4f };
                     if (g == "ConeGeometry" || g == "SphereGeometry") return new Spec { Col = c, Smooth = 0.45f, Metal = 0.55f };
@@ -74,15 +75,15 @@ namespace BQ.EditorTools
                 case "stone":
                     string t = k == "ruin" || k == "lowWall" ? "rough_block_wall"
                         : l >= 0.8f ? "white_sandstone_bricks" : l >= 0.62f ? "large_sandstone_blocks_01" : "stone_brick_wall_001";
-                    return new Spec { Tex = t, Col = c, Tile = 2.5f };
+                    return new Spec { Tex = t, Col = c, Tile = 2.5f, TintK = 0.85f };
             }
             // plain / soft: flat-coloured pieces in the old game — read the colour
             if (v < 0.13f && s < 0.4f) return new Spec { Col = c, Smooth = 0.25f };                                     // rubber, black
             if (h > 0.09f && h < 0.17f && s > 0.45f && v > 0.5f) return new Spec { Col = c, Smooth = 0.65f, Metal = 0.9f }; // gold finials
             if ((h < 0.04f || h > 0.96f) && s > 0.5f || s < 0.15f && v > 0.82f) return new Spec { Col = c, Smooth = 0.45f }; // paint
-            if (k == "car" || k == "truck" || k == "z7") return new Spec { Tex = "rusty_metal_02", Col = c, Tile = 2f, TintK = 0.75f };
+            if (k == "car" || k == "truck" || k == "z7") return new Spec { Col = c, Smooth = 0.38f, Metal = 0.2f };          // painted bodies, as the old flat colours
             // landmarks and other buildings: grey pieces are masonry, not metal
-            if (Building(k) && s < 0.14f) return new Spec { Tex = v >= 0.45f ? "white_sandstone_bricks" : "stone_brick_wall_001", Col = c, Tile = 2.5f };
+            if (Building(k) && s < 0.14f) return new Spec { Tex = v >= 0.45f ? "white_sandstone_bricks" : "stone_brick_wall_001", Col = c, Tile = 2.5f, TintK = 0.85f };
             if (h > 0.04f && h < 0.15f && s >= 0.16f && v <= 0.6f) return new Spec { Tex = "weathered_brown_planks", Col = c, Tile = 1.6f, TintK = 0.6f };
             if (s < 0.12f) return v >= 0.3f ? new Spec { Tex = "cracked_concrete_wall", Col = c, Tile = 3f }
                                             : new Spec { Tex = "rusty_metal_02", Col = c, Tile = 2f, TintK = 0.75f };
@@ -530,7 +531,7 @@ namespace BQ.EditorTools
             if (staging.Count > 0)
             {
                 var stGo = new GameObject("Staging"); stGo.transform.SetParent(root, false);
-                var bagSpec = SpecFor("bag", "bagWall", null, new Color(0.69f, 0.6f, 0.42f));
+                var bagSpec = SpecFor("bag", "bagWall", null, new Color(0.576f, 0.498f, 0.365f));   // old #8c7c58 / #9a8962
                 string bkey = Resolve(bagSpec, out var bmat, out float btile);
                 var bagAcc = new MeshAcc(btile);
                 foreach (var (b, kind) in staging)

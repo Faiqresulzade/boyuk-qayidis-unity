@@ -41,6 +41,11 @@ PROP_HOOKS = [
     ('for(let key in L){let M=__mdl(key),A=L[key],',
      'for(let key in L){window.__PROPS&&L[key].forEach(([dx,dz,dy,ry,sc])=>__PROPS.push({b:"mdl",m:key,x:cx+dx,y:Z(cx+dx,cz+dz)+dy-.02,'
      'z:cz+dz,c:"",o:{rx:0,ry:ry,rz:0,sx:sc||1,sy:sc||1,sz:sc||1,grad:0},st:new Error().stack}));let M=__mdl(key),A=L[key],'),
+    # trees as the old renderer decided them (m_): broadleaf / conifer (coniferP, seeded) / burnt, with the drawn size,
+    # yaw, tilt and colour — world.json only has the planted list [x, z, scale, colour, keep]
+    ('{let T=1e9,A=1e9,z=-1e9,E=-1e9;for(let M of[l,c])',
+     'window.__TREEREC&&(window.__TREES=(()=>{const q=a=>a.map(o=>[o.x,o.y,o.z,o.sx,o.sy,o.ry,o.rx,o.rz,o.c.getHexString()]);'
+     'return{dec:q(l),con:q(c),brn:q(h)}})());{let T=1e9,A=1e9,z=-1e9,E=-1e9;for(let M of[l,c])'),
 ]
 
 
