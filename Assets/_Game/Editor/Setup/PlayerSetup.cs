@@ -51,7 +51,16 @@ namespace BQ.EditorTools
 
             string note = "kamera + idarə";
             var rig = BuildViewmodel(cam, out string vmNote);
-            if (rig != null) { rig.transform.SetParent(root.transform, true); note = vmNote; }
+            if (rig != null) { rig.transform.SetParent(root.transform, true); note = vmNote; pc.viewmodel = rig; }
+            // bullet impacts (dust, chips, sparks, holes): world-space effects owned by the player
+            var impPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.ImpactPrefabPath);
+            if (impPf != null)
+            {
+                var imp = (GameObject)PrefabUtility.InstantiatePrefab(impPf);
+                imp.transform.SetParent(root.transform, false);
+                pc.shotFx = imp.GetComponent<ShotFx>();
+                note += ", zərbə effektləri";
+            }
             var pf = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             Object.DestroyImmediate(root);
             Debug.Log($"[BQ] Player prefab: {note}");
@@ -82,7 +91,7 @@ namespace BQ.EditorTools
             vmCam.fieldOfView = ViewmodelRig.Fov; vmCam.nearClipPlane = 0.01f; vmCam.farClipPlane = 10f;
             vmCam.cullingMask = 1 << ViewmodelRig.Layer;
             var vacd = vmCam.GetUniversalAdditionalCameraData();
-            vacd.renderType = CameraRenderType.Overlay; vacd.renderShadows = false; vacd.clearDepth = true;
+            vacd.renderType = CameraRenderType.Overlay; vacd.renderShadows = false;   // overlays clear the depth by default (read-only in URP 17)
             vacd.renderPostProcessing = true; vacd.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
             var acd = cam.GetUniversalAdditionalCameraData();
             acd.cameraStack.Add(vmCam); acd.renderPostProcessing = false;
@@ -147,7 +156,7 @@ namespace BQ.EditorTools
 
             foreach (var t in body.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
             var rig = body.AddComponent<ViewmodelRig>();
-            rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle;
+            rig.worldCam = cam; rig.vmCam = vmCam; rig.body = an; rig.gun = gun.transform; rig.muzzle = muzzle; rig.sight = gun.transform.Find("Sight");
             rig.Align();
             note = $"görünüş modeli: {bodyPf.name} qolları ({tris} üçbucaq) + {gunPf.name}, {mats.Count} material, klip {clip.name}, " +
                    $"əllər arası {(L - R).magnitude:0.00} m";

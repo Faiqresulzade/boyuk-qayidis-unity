@@ -435,7 +435,12 @@ namespace BQ.EditorTools
                 RenderSettings.ambientGroundColor = p.hemiGround * p.hemi * 0.5f * ka;
                 var ml = sunGo.AddComponent<BQ.World.MapLighting>();
                 ml.sky = RenderSettings.ambientSkyColor; ml.equator = RenderSettings.ambientEquatorColor; ml.ground = RenderSettings.ambientGroundColor;
-                ml.reflections = Mathf.Clamp01(k); ml.Apply();
+                ml.reflections = Mathf.Clamp01(k);
+                // the view model's lights follow the world as in the old game (old intensities: hemi × 1.38, sun × 2.2)
+                ml.vmHemi = p.hemiSky; ml.vmHemiI = Mathf.Max(1f, p.hemi * 1.38f * .8f);
+                ml.vmKey = p.sunColor; ml.vmKeyI = Mathf.Max(.9f, p.sun * 2.2f * 1.1f);
+                ml.vmLight = Mathf.Clamp01(p.sun * 2.2f / 2.6f);
+                ml.Apply();
                 RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
                 RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.35f; RenderSettings.fogEndDistance = p.far * 4f;
             }

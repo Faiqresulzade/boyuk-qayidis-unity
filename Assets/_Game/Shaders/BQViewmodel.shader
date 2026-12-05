@@ -33,6 +33,9 @@ Shader "BQ/Viewmodel"
             float4 _BaseMap_ST; half4 _BaseColor; half _BumpScale; half _MRMode; half _Metallic; half _Smoothness;
             half4 _GloveColor; half _Exposure;
         CBUFFER_END
+        // the lights, from the map (BQ.World.MapLighting): hemisphere sky colour × intensity, key colour × intensity,
+        // x = fill intensity, y = environment intensity (linear); unset (0) → the old view-model scene's own values
+        float4 _VmHemiSky, _VmKey, _VmFillEnv;
         ENDHLSL
 
         Pass
@@ -91,15 +94,18 @@ Shader "BQ/Viewmodel"
                 const float3 L1 = float3(0.5031, 0.8384, 0.2096), L2 = float3(-0.795, 0.3478, 0.4969);
                 half nl1 = saturate(dot(n, L1)), nl2 = saturate(dot(n, L2));
                 half3 diffC = albedo * (1 - metal), specC = lerp(half3(0.04, 0.04, 0.04), albedo, metal);
-                half3 irr = lerp(HemiGround, HemiSky, n.y * 0.5 + 0.5) * 1.2 + KeyCol * (2.1 * nl1) + FillCol * (0.45 * nl2);
+                bool unset = dot(_VmKey.rgb, half3(1, 1, 1)) <= 0;
+                half3 hemiSky = unset ? HemiSky * 1.2 : _VmHemiSky.rgb, key = unset ? KeyCol * 2.1 : _VmKey.rgb;
+                half fillI = unset ? 0.45 : _VmFillEnv.x, envI = unset ? 1.4 : _VmFillEnv.y;
+                half3 irr = lerp(HemiGround * 1.2, hemiSky, n.y * 0.5 + 0.5) + key * nl1 + FillCol * (fillI * nl2);
                 half3 col = diffC * irr * INV_PI;
                 // key-light highlight (normalised Blinn-Phong)
                 half sp = exp2(10 * smooth + 1);
                 half nh = saturate(dot(n, normalize(L1 + v)));
-                col += specC * KeyCol * 2.1 * nl1 * pow(nh, sp) * (sp + 8) / (8 * PI);
+                col += specC * key * nl1 * pow(nh, sp) * (sp + 8) / (8 * PI);
                 // the environment: a sky / ground gradient seen in the reflection (Fresnel-lifted), stronger when smooth
                 float3 r = reflect(-v, n);
-                half3 env = lerp(half3(0.04, 0.035, 0.03), half3(0.42, 0.47, 0.55), saturate(r.y * 0.5 + 0.5)) * 1.4;
+                half3 env = lerp(half3(0.04, 0.035, 0.03), half3(0.42, 0.47, 0.55), saturate(r.y * 0.5 + 0.5)) * envI;
                 half fres = pow(1 - saturate(dot(n, v)), 5);
                 col += (specC + (1 - specC) * fres * smooth) * env * (0.25 + 0.75 * smooth);
                 return half4(col * _Exposure, 1);

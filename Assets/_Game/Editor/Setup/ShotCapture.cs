@@ -105,13 +105,46 @@ namespace BQ.EditorTools
                 Debug.Log("[BQ-SHOT] " + path);
                 n++;
             }
+            var pts = (JArray)mp["points"];
+            if (pts.Count > 4) n += FireTest(id, rc, rig, (JObject)pts[4]);
             if (shooter != null) UnityEngine.Object.DestroyImmediate(shooter);
-            var p0 = (JObject)((JArray)mp["points"])[0];
+            var p0 = (JObject)pts[0];
             cam.transform.position = new Vector3((float)p0["x"], (float)p0["y"], -(float)p0["z"]);
             cam.transform.rotation = Quaternion.Euler(-(float)p0["pitch"] * Mathf.Rad2Deg, -(float)p0["yaw"] * Mathf.Rad2Deg, 0f);
             n += Lineup(id, cam, p0);
             UnityEngine.Object.DestroyImmediate(cam.gameObject);
             return n;
+        }
+
+        /// <summary>Bullet impacts (T4.4 check): 14 shots with a small spread from a stage point (a wall in front), the
+        /// impact effects 0.12 s later and the holes, through the first-person view.</summary>
+        static int FireTest(string id, Camera rc, BQ.Gameplay.ViewmodelRig rig, JObject p)
+        {
+            var fxPf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.ImpactPrefabPath);
+            if (fxPf == null) return 0;
+            var fxGo = (GameObject)PrefabUtility.InstantiatePrefab(fxPf);
+            var fx = fxGo.GetComponent<BQ.Gameplay.ShotFx>();
+            rc.transform.position = new Vector3((float)p["x"], (float)p["y"], -(float)p["z"]);
+            rc.transform.rotation = Quaternion.Euler(-(float)p["pitch"] * Mathf.Rad2Deg, -(float)p["yaw"] * Mathf.Rad2Deg, 0f);
+            if (rig != null) rig.Align();
+            var t = rc.transform; var rnd = new System.Random(7); var hits = new System.Collections.Generic.List<string>();
+            for (int i = 0; i < 14; i++)
+            {
+                var dir = (t.forward + t.right * (float)(rnd.NextDouble() - .5) * .16f + t.up * (float)(rnd.NextDouble() - .5) * .1f - t.up * .03f).normalized;
+                if (Physics.Raycast(t.position, dir, out var h, 300f, ~(1 << BQ.Gameplay.ViewmodelRig.Layer), QueryTriggerInteraction.Ignore))
+                {
+                    string surf = BQ.Gameplay.ShotFx.SurfaceOf(h.collider);
+                    fx.Play(h.point, h.normal, surf);
+                    hits.Add($"{surf}@{h.distance:0.0}m");
+                }
+            }
+            foreach (var ps in fxGo.GetComponentsInChildren<ParticleSystem>()) ps.Simulate(0.12f, false, false);
+            var tex = Render(rc);
+            File.WriteAllBytes($"{OutDir}/{id}_fire.jpg", tex.EncodeToJPG(88));
+            UnityEngine.Object.DestroyImmediate(tex);
+            UnityEngine.Object.DestroyImmediate(fxGo);
+            Debug.Log($"[BQ-SHOT] {OutDir}/{id}_fire.jpg — {hits.Count}/14 dəydi: {string.Join(", ", hits)}");
+            return 1;
         }
 
         /// <summary>Poses a humanoid from a humanoid clip at time t without the Animator (works in batch mode, outside play

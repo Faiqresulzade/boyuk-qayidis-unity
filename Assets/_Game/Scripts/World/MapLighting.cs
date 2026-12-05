@@ -12,6 +12,12 @@ namespace BQ.World
     {
         public Color sky = Color.gray, equator = Color.gray, ground = Color.gray;
         [Range(0, 1)] public float reflections = 1f;
+        [Header("First-person view model (the old game lit it from the world: BQ/Viewmodel)")]
+        public Color vmHemi = new Color(0.533f, 0.6f, 0.667f);   // the world hemisphere's sky colour (#8899aa by default)
+        public float vmHemiI = 1.2f;                              // max(1, world hemi × .8)
+        public Color vmKey = new Color(1f, 0.957f, 0.886f);       // the world sun's colour (#fff4e2 by default)
+        public float vmKeyI = 2.1f;                               // max(.9, world sun × 1.1)
+        [Range(0, 1)] public float vmLight = 1f;                  // clamp(world sun / 2.6): env .45 + it, fill .12 + .4 · it
 
         void OnEnable() => Apply();
 #if UNITY_EDITOR
@@ -24,6 +30,15 @@ namespace BQ.World
             RenderSettings.ambientSkyColor = sky; RenderSettings.ambientEquatorColor = equator; RenderSettings.ambientGroundColor = ground;
             RenderSettings.ambientProbe = Probe(sky, equator, ground);
             RenderSettings.reflectionIntensity = reflections;
+            SetViewmodelLight(vmHemi, vmHemiI, vmKey, vmKeyI, vmLight);
+        }
+
+        /// <summary>The view-model lights as shader globals (linear colour × intensity; BQ/Viewmodel reads them).</summary>
+        public static void SetViewmodelLight(Color hemi, float hemiI, Color key, float keyI, float light)
+        {
+            Shader.SetGlobalVector("_VmHemiSky", (Vector4)(hemi.linear * hemiI));
+            Shader.SetGlobalVector("_VmKey", (Vector4)(key.linear * keyI));
+            Shader.SetGlobalVector("_VmFillEnv", new Vector4(.12f + .4f * light, .45f + light, 0, 0));
         }
 
         /// <summary>L2 probe for a sky / horizon / ground gradient: the mean as ambient, up/down difference as a vertical gradient.</summary>

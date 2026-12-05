@@ -1,7 +1,11 @@
-// T4.1 / T4.2 — the player: the old movement (BQ.Core.Player.PlayerMotor, parity-tested) in the old collision world
-// (MapRuntime.World), keyboard + mouse + gamepad as the old bindings (W A S D, Shift sprint, Space jump / stand up,
-// C crouch toggle, Ctrl hold crouch, Z prone toggle, Q / E lean, X holster, right mouse aim); touch comes with T4.10.
-// The camera follows the motor's eye (lean, bob, landing dip, roll, FOV). Old coordinates → Unity (x, y, −z), yaw → −yaw.
+// T4.1 / T4.2 / T4.4 — the player: the old movement (BQ.Core.Player.PlayerMotor) and the old gun handling
+// (BQ.Core.Player.Gunner), both parity-tested, in the old collision world (MapRuntime.World); keyboard + mouse + gamepad
+// as the old bindings (W A S D, Shift sprint, Space jump / stand up, C crouch toggle, Ctrl hold crouch, Z prone toggle,
+// Q / E lean, X holster, left mouse fire, right mouse aim, R reload, 1 / 2 rifle / pistol); touch comes with T4.10.
+// The camera follows the motor's eye (lean, bob, landing dip, roll, FOV); the view model (ViewmodelRig) gets the look
+// sway and the shot kicks. Shots: a ray from the eye through the old spread (Unity physics for now; the old bullet
+// world, penetration and damage come with the enemies). Old coordinates → Unity (x, y, −z), yaw → −yaw.
+using System;
 using BQ.Core.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,6 +25,15 @@ namespace BQ.Gameplay
         public double weaponZoom = 52;
 
         public readonly PlayerMotor Motor = new PlayerMotor();
+        public readonly Gunner Gun = new Gunner(GunDef.Ak74m(), GunDef.Pistol());
+        public ViewmodelRig viewmodel;
+        public ShotFx shotFx;
+        [Tooltip("What the bullets hit (the view model's layer is never hit)")]
+        public LayerMask shotMask = ~(1 << ViewmodelRig.Layer);
+        public float shotRange = 600f;
+        /// <summary>Every bullet: from, to (the hit point or the range), the hit (if any) and the gun.</summary>
+        public event Action<Vector3, Vector3, RaycastHit?, GunDef> ShotHit;
+        readonly IRandom rnd = new SysRandom(Environment.TickCount);
         /// <summary>Tests / bots: when set, the devices are ignored and this input is used each frame.</summary>
         public bool useSimulated; public MotorInput simulated; public Vector2 simulatedLook;
         public bool crouchToggle, proneToggle;
@@ -30,6 +43,9 @@ namespace BQ.Gameplay
         {
             if (map == null) map = MapRuntime.Current ?? FindAnyObjectByType<MapRuntime>();
             if (cam == null) cam = GetComponentInChildren<Camera>();
+            if (viewmodel == null) viewmodel = GetComponentInChildren<ViewmodelRig>(true);
+            Gun.Touch = Application.isMobilePlatform;
+            Gun.Fired += OnFired;
             Spawn(transform.position, transform.eulerAngles.y);
             if (!Application.isMobilePlatform && !useSimulated) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         }
@@ -52,11 +68,27 @@ namespace BQ.Gameplay
             double dt = Mathf.Min(Time.deltaTime, 0.05f);
             var inp = useSimulated ? simulated : ReadDevices(out _);
             Vector2 look = useSimulated ? simulatedLook : lastLook;
+            weaponZoom = Gun.Gun.Zoom;
             Motor.Look(look.x, look.y, sensitivity, sensitivityAds, weaponZoom, invertY);
+            if (viewmodel != null) viewmodel.Look(look.x, look.y);
+            inp.CanAim = Gun.ReloadT <= 0 && Gun.SwitchT <= 0;
+            inp.CanFire = Gun.ReloadT <= 0 && (Gun.Am.Mag > 0 || Motor.Holstered);
             Motor.Update(dt, inp, w);
+            Gun.Update(dt, Motor, inp.Fire, rnd);
             Motor.UpdateCamera(dt, w, cam != null ? cam.aspect : 16f / 9f, weaponZoom);
             Apply(dt);
+            if (viewmodel != null) viewmodel.Tick(Motor, Gun, (float)dt);
         }
+
+        void OnFired(Shot s)
+        {
+            Vector3 from = MapRuntime.ToUnity(s.Ox, s.Oy, s.Oz), dir = new Vector3((float)s.Dx, (float)s.Dy, (float)-s.Dz);
+            bool hit = Physics.Raycast(from, dir, out var h, shotRange, shotMask, QueryTriggerInteraction.Ignore);
+            ShotHit?.Invoke(from, hit ? h.point : from + dir * shotRange, hit ? h : (RaycastHit?)null, s.Gun);
+            if (hit && shotFx != null) shotFx.Play(h.point, h.normal, ShotFx.SurfaceOf(h.collider));
+            if (viewmodel != null && s.Gun != null && lastKick != Time.frameCount) { viewmodel.Shot(s.Gun.Id, s.Gun.Suppressed); lastKick = Time.frameCount; }
+        }
+        int lastKick = -1;   // one kick per trigger pull (pellets share it)
 
         Vector2 lastLook;
 
@@ -73,7 +105,10 @@ namespace BQ.Gameplay
                 inp.Jump = kb.spaceKey.isPressed;
                 if (kb.cKey.wasPressedThisFrame) { if (proneToggle) { proneToggle = false; crouchToggle = true; } else crouchToggle = !crouchToggle; }
                 if (kb.zKey.wasPressedThisFrame) { proneToggle = !proneToggle; if (proneToggle) crouchToggle = false; }
-                if (kb.xKey.wasPressedThisFrame) Motor.Holstered = !Motor.Holstered;
+                if (kb.xKey.wasPressedThisFrame) Gun.SetHolster(Motor, !Motor.Holstered);
+                if (kb.rKey.wasPressedThisFrame) Gun.StartReload(Motor);
+                if (kb.digit1Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 0);
+                if (kb.digit2Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 1);
                 Motor.Lean = (kb.qKey.isPressed ? -1 : 0) + (kb.eKey.isPressed ? 1 : 0);
                 // Space while down: stand up (the jump is used up), as the old main loop
                 if (inp.Jump && (proneToggle || crouchToggle)) { proneToggle = crouchToggle = false; inp.Jump = false; Motor.CanJump = false; }
@@ -92,6 +127,8 @@ namespace BQ.Gameplay
                 if (ls.magnitude > 0.08f) { inp.HasAnalog = true; inp.AnalogX = ls.x; inp.AnalogY = ls.y; inp.AnalogMag = Mathf.Min(1, ls.magnitude); }
                 inp.Sprint |= gp.leftStickButton.isPressed; inp.Jump |= gp.buttonSouth.isPressed;
                 inp.Aim |= gp.leftTrigger.isPressed; inp.Fire |= gp.rightTrigger.isPressed;
+                if (gp.buttonWest.wasPressedThisFrame) Gun.StartReload(Motor);
+                if (gp.buttonNorth.wasPressedThisFrame) Gun.SwitchTo(Motor, Gun.Wi == 0 ? 1 : 0);
                 lastLook += gp.rightStick.ReadValue() * new Vector2(12f, -9f);
             }
             if (Motor.Sprinting) { crouchToggle = false; Motor.Lean = 0; }

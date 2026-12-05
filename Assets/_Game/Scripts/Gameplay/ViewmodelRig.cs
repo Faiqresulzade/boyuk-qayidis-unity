@@ -1,11 +1,14 @@
 // T4.2 — the first-person view model as the old game drew it (N2 in the old code: a scene and a camera of its own):
 // the AK-74M in the lower right at the old hip pose, seen through a camera of its own (fov 56, near 1 cm, the depth
-// cleared — it never sinks into a wall) stacked on the world camera, lit by the old view-model lights (BQ/Viewmodel —
-// the same at noon and at night), held by our soldier's arms (an arms-only copy of the model, gloved hands).
-// Each frame the arms are placed so that the gun — carried by the right hand as the clip animates — lands on the old
-// pose: muzzle where the old muzzle was, barrel and up as the old gun pointed.
+// cleared — it never sinks into a wall) stacked on the world camera, lit by the old view-model lights (BQ/Viewmodel,
+// following the world's sun and sky as the old game did), held by our soldier's arms (an arms-only copy of the model,
+// gloved hands). Each frame the arms are placed so that the gun — carried by the right hand as the clip animates —
+// lands on the old pose: at the hip the muzzle where the old muzzle was, aiming the rear sight on the view axis 35 cm
+// ahead; on top the old N2.update terms — look sway, walk bob, breathing, sprint tilt, holster / switch / landing dips
+// and the five recoil springs kicked by every shot.
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using BQ.Core.Player;
 
 namespace BQ.Gameplay
 {
@@ -17,27 +20,46 @@ namespace BQ.Gameplay
 
         public Camera worldCam, vmCam;
         public Animator body;
-        public Transform gun, muzzle;
+        public Transform gun, muzzle, sight;
         [Range(0, 1)] public float ads;
         [Tooltip("The weapon's zoom (75 = none): the view-model FOV goes 56 → 56·(zoom/75)^.25 when aiming, as the old game")]
         public float zoom = 52;
-        /// <summary>Extra position / rotation on the old hip pose, three.js camera space (sway, bob, kick: N2.update terms).</summary>
-        [HideInInspector] public Vector3 offset, offsetRot;
 
         // the old AK-74M view-model pose (three.js camera space: x right, y up, looking down −Z): group at the rear sight
-        // base, rotation XYZ in radians; the muzzle .485 m ahead of the group origin
+        // base, rotation XYZ in radians; the muzzle .485 m ahead of the group origin; aiming: the sight .35 m ahead
         public static readonly Vector3 HipPos = new Vector3(.135f, -.155f, -.55f), HipRot = new Vector3(.05f, .08f, -.1f);
-        public const float MuzzleAhead = .485f, Fov = 56f;
+        public const float MuzzleAhead = .485f, AdsAhead = .35f, Fov = 56f;
+
+        // the old view-model state (player fields in the old code) and its springs (Rh: k, c)
+        sealed class Spring
+        {
+            readonly float k, c; public float X, V;
+            public Spring(float k, float c) { this.k = k; this.c = c; }
+            public float Step(float t)
+            {
+                int n = Mathf.Max(1, Mathf.CeilToInt(t / .008f)); float h = t / n;
+                for (int i = 0; i < n; i++) { V += (-k * X - c * V) * h; X += V * h; }
+                return X;
+            }
+        }
+        readonly Spring rz = new Spring(260, 22), ry = new Spring(220, 20), rp = new Spring(200, 16), rw = new Spring(160, 16), rr = new Spring(160, 14);
+        float swayX, swayY, sprintVK, holsterT, time;
+        Vector3 offPos, offRot;   // three.js camera space
 
         /// <summary>The old pose → Unity camera space (z forward): where the muzzle is and how the gun is turned.</summary>
         public static void Target(Vector3 pos, Vector3 rot, out Vector3 muzzlePos, out Quaternion gunRot)
         {
-            var q = Quaternion.AngleAxis(rot.x * Mathf.Rad2Deg, Vector3.right) * Quaternion.AngleAxis(rot.y * Mathf.Rad2Deg, Vector3.up)
-                  * Quaternion.AngleAxis(rot.z * Mathf.Rad2Deg, Vector3.forward);      // three.js Euler XYZ = Rx·Ry·Rz
+            var q = Euler3(rot);
             Vector3 m = pos + q * new Vector3(0, 0, -MuzzleAhead), f = q * Vector3.back, u = q * Vector3.up;
             muzzlePos = new Vector3(m.x, m.y, -m.z);
             gunRot = Quaternion.LookRotation(new Vector3(f.x, f.y, -f.z), new Vector3(u.x, u.y, -u.z));
         }
+
+        /// <summary>three.js Euler XYZ (radians) = Rx·Ry·Rz, in three.js axes.</summary>
+        static Quaternion Euler3(Vector3 r) => Quaternion.AngleAxis(r.x * Mathf.Rad2Deg, Vector3.right) * Quaternion.AngleAxis(r.y * Mathf.Rad2Deg, Vector3.up)
+                                             * Quaternion.AngleAxis(r.z * Mathf.Rad2Deg, Vector3.forward);
+        /// <summary>A three.js-space rotation as the same turn in Unity axes (z mirrored).</summary>
+        static Quaternion ToUnity(Quaternion q) => new Quaternion(-q.x, -q.y, q.z, q.w);
 
         void OnEnable() => SetStack(true);
         void OnDisable() => SetStack(false);
@@ -54,6 +76,50 @@ namespace BQ.Gameplay
             worldCam.cullingMask &= ~(1 << Layer);
         }
 
+        /// <summary>Mouse / stick look in the old pixel units (addLookDelta): the gun lags behind the turn.</summary>
+        public void Look(float dx, float dy)
+        {
+            swayX = Mathf.Clamp(swayX - dx * 15e-5f, -.03f, .03f);
+            swayY = Mathf.Clamp(swayY + dy * 15e-5f, -.03f, .03f);
+        }
+
+        /// <summary>A shot: the old N2.shot kicks (back, up, pitch, yaw, roll), softer when suppressed.</summary>
+        public void Shot(string gunId, bool suppressed)
+        {
+            float i = suppressed ? .55f : 1f;
+            if (gunId == "rpg") { rz.V += .9f; rp.V += 3.2f; rr.V += (Random.value - .5f) * 1.2f; return; }
+            if (gunId == "sam") { rz.V += .6f; rp.V += 2.2f; rr.V += (Random.value - .5f) * .8f; return; }
+            float s = gunId == "pistol" ? 1.25f : 1f;
+            rz.V += (.75f + Random.value * .25f) * s * i; ry.V += .18f * s * i; rp.V += (1.9f + Random.value * .6f) * s * i;
+            rw.V += (Random.value - .5f) * .9f * s * i; rr.V += (Random.value - .5f) * 2.2f * s * i;
+        }
+
+        /// <summary>The old N2.update for one frame, from the player's motor and gun (call before LateUpdate).</summary>
+        public void Tick(PlayerMotor m, Gunner g, float dt)
+        {
+            time += dt;
+            float u = (float)m.AdsT; ads = u;
+            sprintVK = Mathf.Lerp(sprintVK, m.Sprinting ? 1 : 0, Mathf.Min(1, dt * (m.Sprinting ? 8 : 20)));
+            holsterT = Mathf.Lerp(holsterT, m.Holstered ? 1 : 0, Mathf.Min(1, dt * 9));
+            swayX = Mathf.Lerp(swayX, 0, Mathf.Min(1, dt * 6)); swayY = Mathf.Lerp(swayY, 0, Mathf.Min(1, dt * 6));
+            float p = m.OnGround ? Mathf.Min(1, Mathf.Sqrt((float)(m.Vx * m.Vx + m.Vz * m.Vz)) / 5f) : 0;
+            float mz = rz.Step(dt), gy = ry.Step(dt), yp = rp.Step(dt), bw = rw.Step(dt), vr = rr.Step(dt);
+            float w = Mathf.Sin(time * 1.6f) * .0018f * (1 - u * .7f);
+            float bob = (float)m.Bob, bx = Mathf.Cos(bob) * .011f * p * (1 - u * .85f), by = Mathf.Abs(Mathf.Sin(bob)) * .011f * p * (1 - u * .85f);
+            float C = 1 - u * .55f;
+            float x = swayX * (1 - u * .85f) + bx;
+            float y = swayY * (1 - u * .85f) + by + w - .045f * sprintVK + gy * C;
+            float z = mz;
+            float rx = yp * .5f * C + w * 2, ryy = bw * .5f * C + .55f * sprintVK, rzz = vr * .5f + .32f * sprintVK;
+            float sw = g != null ? (float)System.Math.Max(0, g.SwitchT) : 0;
+            if (sw > 0) { y -= sw * .6f; rx -= sw * 1.2f; }
+            y -= holsterT * .42f; rx -= holsterT * .9f; ryy += holsterT * .6f;
+            y -= (float)m.LandT * .5f;
+            y -= (float)m.ProneT * .03f * (1 - u);
+            offPos = new Vector3(x, y, z); offRot = new Vector3(rx, ryy, rzz);
+            zoom = g != null ? (float)g.Gun.Zoom : zoom;
+        }
+
         void LateUpdate() => Align();
 
         /// <summary>Moves the arms so the gun in the right hand sits on the old pose in front of the world camera.</summary>
@@ -61,12 +127,20 @@ namespace BQ.Gameplay
         {
             if (worldCam == null || body == null || gun == null || muzzle == null) return;
             var cam = worldCam.transform;
-            Target(HipPos + offset, HipRot + offsetRot, out var mp, out var gr);
-            Vector3 want = cam.TransformPoint(mp); var wantRot = cam.rotation * gr;
+            // the gun root in Unity camera space: hip (muzzle on the old muzzle) → aim (rear sight on the axis)
+            Target(HipPos, HipRot * (1 - ads), out var mp, out var hr);
+            Vector3 hipRoot = mp - hr * muzzle.localPosition;
+            Vector3 sightLocal = sight != null ? sight.localPosition : new Vector3(0, .054f, muzzle.localPosition.z - MuzzleAhead);
+            Vector3 adsRoot = new Vector3(0, 0, AdsAhead) - sightLocal;
+            var rootRot = Quaternion.Slerp(hr, Quaternion.identity, ads);
+            var rootPos = Vector3.Lerp(hipRoot, adsRoot, ads);
+            // the old offsets (sway, bob, springs, dips) in three.js camera space → Unity
+            rootPos += new Vector3(offPos.x, offPos.y, -offPos.z);
+            rootRot = ToUnity(Euler3(offRot)) * rootRot;
+            Vector3 want = cam.TransformPoint(rootPos); var wantRot = cam.rotation * rootRot;
             var b = body.transform;
             var d = wantRot * Quaternion.Inverse(gun.rotation);
-            var pivot = muzzle.position;
-            b.SetPositionAndRotation(want + d * (b.position - pivot), d * b.rotation);
+            b.SetPositionAndRotation(want + d * (b.position - gun.position), d * b.rotation);
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);

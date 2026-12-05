@@ -34,8 +34,9 @@ namespace BQ.EditorTools
             DataImporter.ImportAll();
             PolyHavenSetup.Run();
             LicensedSetup.Run();
-            PlayerSetup.BuildPrefab();
             FxBuilder.RainPrefab();
+            FxBuilder.ImpactPrefab();
+            PlayerSetup.BuildPrefab();
             MapImporter.ImportFromEnv();
             CreateBootScene();
             UpdateBuildSettings();
