@@ -6,12 +6,13 @@
 # Env: BQ_ASSETS (default ../boyuk-qayidis-assets), UNITY (the editor executable; found automatically otherwise).
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd); cd "$ROOT"
+. "$ROOT/tools/local/env.sh"
 ASSETS=${BQ_ASSETS:-$ROOT/../boyuk-qayidis-assets}
 VER=$(grep -oE 'm_EditorVersion: \S+' ProjectSettings/ProjectVersion.txt | cut -d' ' -f2)
 find_unity() {
   for u in "/Applications/Unity/Hub/Editor/$VER/Unity.app/Contents/MacOS/Unity" \
            "/c/Program Files/Unity/Hub/Editor/$VER/Editor/Unity.exe" "C:/Program Files/Unity/Hub/Editor/$VER/Editor/Unity.exe" \
-           "$HOME/Unity/Hub/Editor/$VER/Editor/Unity"; do [ -x "$u" ] && { echo "$u"; return; }; done
+           "${HUBDIR:-/nonexistent}/$VER/Editor/Unity.exe" "$HOME/Unity/Hub/Editor/$VER/Editor/Unity"; do [ -x "$u" ] && { echo "$u"; return; }; done
 }
 UNITY=${UNITY:-$(find_unity)}
 [ -n "$UNITY" ] || { echo "Unity $VER tapılmadı — Unity Hub-dan qur və ya UNITY=... ver"; exit 1; }

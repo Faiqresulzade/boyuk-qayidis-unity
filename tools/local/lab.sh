@@ -3,8 +3,10 @@
 # with ALL=1) in batch mode, then the frames → Shots/play_lab_fuzuli.mp4 (ffmpeg). Run tools/local/setup.sh once before.
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd); cd "$ROOT"
+. "$ROOT/tools/local/env.sh"
 VER=$(grep -oE 'm_EditorVersion: \S+' ProjectSettings/ProjectVersion.txt | cut -d' ' -f2)
 for u in "/Applications/Unity/Hub/Editor/$VER/Unity.app/Contents/MacOS/Unity" "/c/Program Files/Unity/Hub/Editor/$VER/Editor/Unity.exe" \
+         "${HUBDIR:-/nonexistent}/$VER/Editor/Unity.exe" \
          "C:/Program Files/Unity/Hub/Editor/$VER/Editor/Unity.exe" "$HOME/Unity/Hub/Editor/$VER/Editor/Unity"; do [ -z "${UNITY:-}" ] && [ -x "$u" ] && UNITY=$u; done
 FILTER=${ALL:+PlayTour|PlayerLab}; FILTER=${FILTER:-PlayerLab}
 mkdir -p ci-logs
