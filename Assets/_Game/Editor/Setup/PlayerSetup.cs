@@ -117,7 +117,7 @@ namespace BQ.EditorTools
 
             // bones of the arms (upper arm down) and of the hands (hand down): what stays, what gets the glove
             var arms = new HashSet<Transform>(); var hands = new HashSet<Transform>();
-            foreach (var hb in new[] { HumanBodyBones.LeftLowerArm, HumanBodyBones.RightUpperArm })   // the left upper arm is never in view
+            foreach (var hb in new[] { HumanBodyBones.LeftUpperArm, HumanBodyBones.RightUpperArm })   // both whole arms (the left hand holds the handguard)
             { var t = an.GetBoneTransform(hb); if (t != null) foreach (var c in t.GetComponentsInChildren<Transform>(true)) arms.Add(c); }
             foreach (var hb in new[] { HumanBodyBones.LeftHand, HumanBodyBones.RightHand })
             { var t = an.GetBoneTransform(hb); if (t != null) foreach (var c in t.GetComponentsInChildren<Transform>(true)) hands.Add(c); }

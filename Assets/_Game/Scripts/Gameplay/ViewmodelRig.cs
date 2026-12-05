@@ -43,7 +43,7 @@ namespace BQ.Gameplay
             }
         }
         readonly Spring rz = new Spring(260, 22), ry = new Spring(220, 20), rp = new Spring(200, 16), rw = new Spring(160, 16), rr = new Spring(160, 14);
-        float swayX, swayY, sprintVK, holsterT, time;
+        float swayX, swayY, sprintVK, holsterT, time, moveK;
         Vector3 offPos, offRot;   // three.js camera space
 
         /// <summary>The old pose → Unity camera space (z forward): where the muzzle is and how the gun is turned.</summary>
@@ -102,7 +102,9 @@ namespace BQ.Gameplay
             sprintVK = Mathf.Lerp(sprintVK, m.Sprinting ? 1 : 0, Mathf.Min(1, dt * (m.Sprinting ? 8 : 20)));
             holsterT = Mathf.Lerp(holsterT, m.Holstered ? 1 : 0, Mathf.Min(1, dt * 9));
             swayX = Mathf.Lerp(swayX, 0, Mathf.Min(1, dt * 6)); swayY = Mathf.Lerp(swayY, 0, Mathf.Min(1, dt * 6));
-            float p = m.OnGround ? Mathf.Min(1, Mathf.Sqrt((float)(m.Vx * m.Vx + m.Vz * m.Vz)) / 5f) : 0;
+            // how much the walk shows: eased in and out (the raw speed made the gun jump on every start / stop)
+            moveK = Mathf.Lerp(moveK, m.OnGround ? Mathf.Min(1, Mathf.Sqrt((float)(m.Vx * m.Vx + m.Vz * m.Vz)) / 5f) : 0, Mathf.Min(1, dt * 7));
+            float p = moveK;
             float mz = rz.Step(dt), gy = ry.Step(dt), yp = rp.Step(dt), bw = rw.Step(dt), vr = rr.Step(dt);
             float w = Mathf.Sin(time * 1.6f) * .0018f * (1 - u * .7f);
             float bob = (float)m.Bob, bx = Mathf.Cos(bob) * .011f * p * (1 - u * .85f), by = Mathf.Abs(Mathf.Sin(bob)) * .011f * p * (1 - u * .85f);
@@ -110,7 +112,13 @@ namespace BQ.Gameplay
             float x = swayX * (1 - u * .85f) + bx;
             float y = swayY * (1 - u * .85f) + by + w - .045f * sprintVK + gy * C;
             float z = mz;
-            float rx = yp * .5f * C + w * 2, ryy = bw * .5f * C + .55f * sprintVK, rzz = vr * .5f + .32f * sprintVK;
+            // the step bob (the old one was only ±1 cm of position, which read as the gun sliding): a figure-of-eight that
+            // also tilts and rolls the gun with each step, larger when sprinting, nearly none while aiming
+            float stepAmp = p * (1 - u * .85f) * (1 + .9f * sprintVK);
+            x += Mathf.Sin(bob) * .012f * stepAmp; y -= Mathf.Abs(Mathf.Cos(bob)) * .01f * stepAmp; z += Mathf.Abs(Mathf.Sin(bob)) * .006f * stepAmp;
+            float rx = yp * .5f * C + w * 2 + Mathf.Abs(Mathf.Cos(bob)) * .035f * stepAmp,
+                  ryy = bw * .5f * C + .55f * sprintVK + Mathf.Sin(bob) * .03f * stepAmp,
+                  rzz = vr * .5f + .32f * sprintVK + Mathf.Sin(bob) * .045f * stepAmp;
             float sw = g != null ? (float)System.Math.Max(0, g.SwitchT) : 0;
             if (sw > 0) { y -= sw * .6f; rx -= sw * 1.2f; }
             y -= holsterT * .42f; rx -= holsterT * .9f; ryy += holsterT * .6f;
@@ -213,7 +221,8 @@ namespace BQ.Gameplay
             var b = body.transform;
             var d = wantRot * Quaternion.Inverse(gun.rotation);
             b.SetPositionAndRotation(want + d * (b.position - gun.position), d * b.rotation);
-            LeftHandOnGun(cam);
+            // the left hand stays where the rifle-aim clip holds it: on the handguard (the gun was fitted between both palms
+            // when the rig was built), the whole left arm kept — no more re-placing the forearm (it left the hand off the gun)
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);
