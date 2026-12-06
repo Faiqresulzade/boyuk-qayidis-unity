@@ -271,6 +271,7 @@ namespace BQ.Gameplay
                 // the spine takes the view's yaw the feet have not (yet) turned to
                 hold.aimYaw = Mathf.Clamp(Mathf.DeltaAngle(bodyYaw, view), -75, 75);
                 hold.lean = m.Dead || prone ? 0 : (float)m.LeanT;
+                hold.kick = g != null && !m.Dead ? (float)g.Kick * (prone ? .4f : 1) : 0; hold.kickRoll = g != null ? (float)g.KickRoll : 0;
                 bool reloadClip = clipAct && !fullBody && action.Contains("Reload");
                 bool throwClip = clipAct && !fullBody && action.Contains("Grenade");
                 hold.pitch = aimPose && !m.Holstered ? Mathf.Clamp((float)m.Pitch, -1.1f, 1.1f) : 0;

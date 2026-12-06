@@ -38,6 +38,9 @@ namespace BQ.Gameplay
         [Tooltip("Low ready (holstered, X): the right arm turned down at the shoulder, the rifle with it, the left hand kept on it")]
         public float lower;
         public const float LowerDeg = 38, LowerInDeg = 22;
+        [Tooltip("The shot's kick (Gunner.Kick: 1 on a shot, decaying) and its roll (−.5 … .5): the upper chest rocks back")]
+        public float kick, kickRoll;
+        public const float KickDeg = 4.5f, KickRollDeg = 3f;
         [Range(0, 1)]
         [Tooltip("The rifle in the left hand at low ready (grenade throw, knife): the right hand is free")]
         public float support;
@@ -96,6 +99,14 @@ namespace BQ.Gameplay
             if (Mathf.Abs(lean) > 1e-3f) Turn(Quaternion.AngleAxis(-lean * LeanDeg, transform.forward));
             if (aim > 1e-3f) Aim();
             else if (Mathf.Abs(pitch) > 1e-4f) Bend(pitch);
+            if (kick > 1e-3f)
+            {
+                // after the aim (not taken out by it): the shoulders rock back and roll, the left hand follows the rifle
+                var c = upperChest != null ? upperChest : chest != null ? chest : spine;
+                var aimRot = Quaternion.AngleAxis(aimYaw, transform.up);
+                if (c != null) c.rotation = Quaternion.AngleAxis(kickRoll * KickRollDeg * kick, aimRot * transform.forward)
+                                          * Quaternion.AngleAxis(-KickDeg * kick, aimRot * transform.right) * c.rotation;
+            }
             if (lower > 1e-3f && rUp != null)
             {
                 // the muzzle down and in across the body, about the right shoulder (the aim's frame: the spine already turned)

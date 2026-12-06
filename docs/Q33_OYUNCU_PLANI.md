@@ -35,11 +35,11 @@ Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controlle
 
 ## M3 — Silah tutma (TPS)
 - [ ] Sağ əl tutacaqda, şəhadət barmağı tətikdə; sol əl ön tutacaqda (IK) — bütün gait-lərdə, çöməlib, yeriyərkən
-- [ ] Lülə nişangahın baxdığı yerə: onurğa bucağı + silah istiqamətinin düzəlişi (pitch ±, yan ofset), atəş zamanı lülə alovu düzgün yerdə
-- [ ] Sprint / qobur pozası: silah aşağı/çiyində (`holster shoulder` klipləri), sonra geri nişana
-- [ ] Atəş geri təpməsi bədəndə (çiyin/silah zərbəsi), seriya
-- [ ] Aksiyalar üst bədəndə: reload (daraq sol əldə — vaxtlama), qumbara, bıçaq; uzanıb reload/qumbara
-- [ ] Tapança (slot 2) tutma, keçid animasiyası
+- [x] Lülə nişangahın baxdığı yerə: `GunHold.aim` (yaw / pitch dəqiq), lülə alovu `body.muzzle`-da (lab: nişanlı atəş kadrları)
+- [x] Qobur (X): aşağı hazır vəziyyət bütün yerişlərdə (`GunHold.lower`: sağ qol 38° aşağı, 22° içəri; `holster shoulder` klipi uyğun deyil — kürəyə atır); sprint: klipin öz daşıması
+- [x] Atəş geri təpməsi bədəndə: `Gunner.Kick` / `KickRoll` → yuxarı sinə 4.5° geri + 3° yana (nişan düzəlişindən sonra), sol əl IK ilə tüfəngdə; uzanmışda 40 %
+- [x] Aksiyalar: reload (nişan düzəlişi, yarım pitch), qumbara və bıçaq (tüfəng sol əldə, `support`), qumbara / bıçaq reload klipini kəsir; uzanıb reload / qumbara — klipin özü
+- [ ] Tapança (slot 2) tutma, keçid animasiyası — **model yoxdur**; Faiq: Sketchfab-dan pulsuz (Claude in Chrome ilə, 6.12)
 
 ## M4 — TPS kamera
 - [ ] Çiyin ofseti, divar toqquşması, sol/sağ çiyin (B, avtomatik), titrəmə yox
