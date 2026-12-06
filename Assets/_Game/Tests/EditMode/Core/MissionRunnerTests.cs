@@ -29,6 +29,22 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void Fuzuli_Main_StartsWithTheMinefield_FinishedAtTheExit()
+        {
+            var m = (JObject)TestData.Json("maps/fuzuli/mission_main.json");
+            var r = new MissionRunner(m); var h = new Host { X = r.CheckX, Z = r.CheckZ };
+            r.Start(h);
+            Assert.AreEqual("minefield", (string)r.Stage["type"]);
+            Assert.IsNotNull(r.Mines); Assert.AreEqual(44, r.Mines.Mines.Count);
+            var sp = r.StagePoint(); Assert.AreEqual(10, sp[0]); Assert.AreEqual(91, sp[1], "the objective is the exit");
+            for (int i = 0; i < 200; i++) r.Update(h, .05);
+            Assert.AreEqual(0, r.StageIdx, "it does not finish by itself (before: a group-less stage cleared at once)");
+            h.X = 10 + 5.5; h.Z = 91; r.Update(h, .05);
+            Assert.AreEqual(1, r.StageIdx, "inside the exit radius (r 6) it is done");
+            Assert.IsNull(r.Mines, "the next stage has no mines");
+        }
+
+        [Test]
         public void Shusha_Main_StageByStage()
         {
             var m = (JObject)TestData.Json("maps/shusha/mission_main.json");

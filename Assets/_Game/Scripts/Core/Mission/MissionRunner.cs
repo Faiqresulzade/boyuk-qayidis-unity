@@ -42,6 +42,8 @@ namespace BQ.Core.Mission
         public readonly List<Unit> Units = new List<Unit>();
         readonly Dictionary<int, Unit> unitOf = new Dictionary<int, Unit>();
         public int StageIdx; public string Phase = "clear";
+        /// <summary>The current stage's mines (a minefield stage), else null. The host feeds it the player each frame (MineField.Update).</summary>
+        public MineField Mines { get; private set; }
         public double CheckX, CheckZ, CheckYaw;
         public int Wave; double waveT, waveClock; bool done;
         public double HoldLeft; int holdWave; double holdWaveT; public bool OutZone; bool outHint;
@@ -152,6 +154,7 @@ namespace BQ.Core.Mission
             int g = (int?)e["group"] ?? 0;
             if (g != 0) SpawnGroup(h, g);
             done = false;
+            Mines = (string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
             else if (!first && e["hint"] != null) Hint?.Invoke((string)e["hint"], 7);
             StageBegan?.Invoke(StageIdx);
@@ -213,6 +216,13 @@ namespace BQ.Core.Mission
                 }
                 return;
             }
+            if (type == "minefield")
+            {
+                // the old: the exit's radius (5 m unless the stage says) finishes it — the mines are the host's to run
+                var ex = r["exit"] as JObject;
+                if (ex != null && Math.Sqrt(Math.Pow(h.PlayerX - (double)ex["x"], 2) + Math.Pow(h.PlayerZ - (double)ex["z"], 2)) < ((double?)ex["r"] ?? 5)) CompleteStage(h);
+                return;
+            }
             if (type == "reach")
             {
                 var at = (JObject)r["at"]; double rr = (double?)r["r"] ?? 6;
@@ -270,6 +280,7 @@ namespace BQ.Core.Mission
         {
             var e = Stage;
             if ((string)e["type"] == "defend" && e["target"] is JObject tg) return new[] { (double)tg["x"], (double)tg["z"] };
+            if ((string)e["type"] == "minefield" && e["exit"] is JObject mx) return new[] { (double)mx["x"], (double)mx["z"] };
             if (((string)e["type"] == "reach" || (string)e["type"] == "stealth") && e["at"] is JObject at) return new[] { (double)at["x"], (double)at["z"] };
             if (e["zone"] is JArray z) return new[] { (double)z[0], (double)z[1] };
             return null;

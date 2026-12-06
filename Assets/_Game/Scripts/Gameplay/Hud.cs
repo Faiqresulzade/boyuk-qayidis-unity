@@ -133,12 +133,12 @@ namespace BQ.Gameplay
 
             // ---- compass, hint, banner, toast
             compass = Txt("compass", root, TC, TC, new Vector2(0, -18), new Vector2(360, 30), 20, TextAnchor.UpperCenter, Color.white, FontStyle.Bold);
-            hint = Txt("hint", root, TC, TC, new Vector2(0, -52), new Vector2(620, 60), 18, TextAnchor.UpperCenter, Color.white);
+            hint = Txt("hint", root, TC, TC, new Vector2(0, -116), new Vector2(620, 60), 18, TextAnchor.UpperCenter, Color.white);
             hint.horizontalOverflow = HorizontalWrapMode.Wrap;
-            banner = Txt("banner", root, TC, TC, new Vector2(0, -150), new Vector2(900, 60), 46, TextAnchor.UpperCenter, Color.white, FontStyle.Bold);
-            bannerSub = Txt("bannerSub", root, TC, TC, new Vector2(0, -208), new Vector2(800, 60), 22, TextAnchor.UpperCenter, new Color(1, 1, 1, .92f));
+            banner = Txt("banner", root, TC, TC, new Vector2(0, -190), new Vector2(900, 60), 46, TextAnchor.UpperCenter, Color.white, FontStyle.Bold);
+            bannerSub = Txt("bannerSub", root, TC, TC, new Vector2(0, -248), new Vector2(800, 60), 22, TextAnchor.UpperCenter, new Color(1, 1, 1, .92f));
             bannerSub.horizontalOverflow = HorizontalWrapMode.Wrap;
-            toast = Txt("toast", root, TC, TC, new Vector2(0, -262), new Vector2(800, 30), 20, TextAnchor.UpperCenter, Gold, FontStyle.Bold);
+            toast = Txt("toast", root, TC, TC, new Vector2(0, -300), new Vector2(800, 30), 20, TextAnchor.UpperCenter, Gold, FontStyle.Bold);
 
             // ---- kill feed
             for (int i = 0; i < 4; i++) feed.Add(Txt("feed" + i, root, TR, TR, new Vector2(-26, -26 - i * 26), new Vector2(460, 26), 18, TextAnchor.UpperRight, Color.white));

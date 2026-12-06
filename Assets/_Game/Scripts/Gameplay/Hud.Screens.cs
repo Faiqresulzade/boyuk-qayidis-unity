@@ -49,6 +49,27 @@ namespace BQ.Gameplay
             winPay = Txt("pay", winPanel, CC, CC, new Vector2(150, -60), new Vector2(360, 150), 26, TextAnchor.UpperLeft, Gold, FontStyle.Bold);
             btnAgain = Button("btnAgain", winPanel, new Vector2(0, -170), new Vector2(320, 54), "YENİDƏN OYNA", true);
             winPanel.gameObject.SetActive(false);
+
+            // the hold prompt (defusing a mine …): under the crosshair, a text and a progress bar
+            promptText = Txt("prompt", root, CC, CC, new Vector2(0, -70), new Vector2(500, 28), 20, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
+            promptBg = Img("promptBg", root, CC, CC, new Vector2(0, -96), new Vector2(200, 7), new Color(1, 1, 1, .25f));
+            promptBar = Img("promptBar", root, CC, CC, new Vector2(-100, -96), new Vector2(0, 7), Gold);
+            promptBar.rectTransform.pivot = new Vector2(0, .5f);
+            promptText.gameObject.SetActive(false); promptBg.gameObject.SetActive(false); promptBar.gameObject.SetActive(false);
+        }
+
+        Text promptText; Image promptBg, promptBar; MineLayer mines;
+
+        void UpdatePrompt()
+        {
+            if (promptText == null || md == null) return;
+            if (mines == null) mines = md.GetComponent<MineLayer>();
+            string p = mines != null && !winShown ? mines.Prompt : null;
+            bool on = p != null && !pc.Motor.Dead;
+            if (promptText.gameObject.activeSelf != on) { promptText.gameObject.SetActive(on); promptBg.gameObject.SetActive(on); promptBar.gameObject.SetActive(on); }
+            if (!on) return;
+            promptText.text = $"<color=#ffd54a>[F]</color> basıb saxla — {p}";
+            promptBar.rectTransform.sizeDelta = new Vector2(200 * Mathf.Clamp01(mines.Progress), 7);
         }
 
         /// <summary>A tap / click / key this frame: its screen point (and true) or false.</summary>
@@ -68,6 +89,7 @@ namespace BQ.Gameplay
         void UpdateScreens(PlayerMotor m)
         {
             if (deadPanel == null) return;
+            UpdatePrompt();
             var kb = Keyboard.current; bool press = Pressed(out var at);
             // ---- death
             bool showDead = m.Dead && md != null && md.DeadTime > 1.1f && !winShown;

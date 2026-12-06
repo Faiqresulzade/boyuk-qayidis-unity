@@ -62,6 +62,11 @@ namespace BQ.Gameplay
         /// <summary>A real HUD is on screen: the plain stand-in below stays quiet.</summary>
         [System.NonSerialized] public bool hasHud;
 
+        /// <summary>For the mission's helpers (MineLayer …): score, the HUD's hint line and toast.</summary>
+        public void AddScore(int n) { Score += n; }
+        public void Say(string text, float secs) { hint = text; hintT = secs; }
+        public void Toast(string a, string b) { toast = $"{a}  {b}"; toastT = 2.5f; }
+
         public double Time => time;
         public double PlayerX => pc != null ? pc.Motor.X : 0;
         public double PlayerZ => pc != null ? pc.Motor.Z : 0;
@@ -103,6 +108,7 @@ namespace BQ.Gameplay
             dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
             Runner.StageDone += _ => Score += 500;
             Runner.Start(this);
+            gameObject.AddComponent<MineLayer>().Init(this, pc);   // the minefield stages (mines, signs, defusing)
             Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");
         }
 
