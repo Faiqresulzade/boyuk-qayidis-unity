@@ -187,6 +187,8 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       `PlayerController.UiForCapture()` canvas-ı əsas kameraya keçirir. Qalır: radio sətri, HVT etiketləri, dost işarələri (dəstə T5.4), mərhələ
       qutuları (E9), "İzlə / Art / ✚" dəstək sütunu, menyu düymələri, real şrift (Rajdhani-tipli), taymer, naviqasiya xətti, minimap kataloq
       qatı (relyef konturu).
+      (6.12) Ölüm ekranı ("ŞƏHİD OLDUN" + pulsuz "SON NÖQTƏDƏN DAVAM ET" / "YENİDƏN BAŞLA": Enter / Space / toxunma) və qələbə ekranı (köhnə
+      qələbə mətni, xal `VictoryScore`, öldürülən, başdan, vaxt, `WinCoins` + öldürmə coini, XP) — `Hud.Screens.cs`; coin / XP hələ profilə yazılmır (T9.x).
 - [ ] T6.2 Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
 - [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
 - [ ] T6.4 Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4

@@ -1,0 +1,110 @@
+// T6.4 / E3 / E4 — the mission's end screens, a part of the HUD (same overlay canvas):
+//   death     "ŞƏHİD OLDUN" and, after a moment, the free "SON NÖQTƏDƏN DAVAM ET" (Enter / Space / tap / click) and
+//             "YENİDƏN BAŞLA" (the map again). The ad revive buttons come with the ads (T12.1).
+//   victory   the mission's own eyebrow / title / text, then the score (VictoryScore: kills + the time bonus + the difficulty
+//             bonus), kills, head shots, time, the coins (WinCoins) and XP (WinXp) the win pays, and "YENİDƏN OYNA".
+// The coins and XP are shown, not yet banked: the profile / save screens (T9.x) take them from MissionDirector.Result.
+using BQ.Core;
+using BQ.Core.Player;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace BQ.Gameplay
+{
+    public sealed partial class Hud
+    {
+        /// <summary>What a win pays (computed once when the mission is won).</summary>
+        public struct MissionResult { public int Score, Kills, Heads, Seconds, Coins, Xp; }
+        public MissionResult Result { get; private set; }
+
+        RectTransform deadPanel, winPanel; Text winEyebrow, winTitle, winText, winStats, winPay;
+        RectTransform btnContinue, btnRestart, btnAgain; Image btnContinueBg;
+        bool winShown; float winT; CanvasGroup winGroup;
+
+        RectTransform Button(string name, Transform parent, Vector2 pos, Vector2 size, string label, bool primary)
+        {
+            var bg = Img(name, parent, CC, CC, pos, size, primary ? new Color(1f, .835f, .29f, .95f) : new Color(1, 1, 1, .16f));
+            var t = Txt("l", bg.transform, CC, CC, Vector2.zero, size, 19, TextAnchor.MiddleCenter, primary ? new Color(.1f, .1f, .08f) : Color.white, FontStyle.Bold, false);
+            t.text = label; return bg.rectTransform;
+        }
+
+        void BuildScreens()
+        {
+            // death: below "ŞƏHİD OLDUN"
+            deadPanel = Rt("deadPanel", root, CC, CC, Vector2.zero, Vector2.zero);
+            btnContinue = Button("btnContinue", deadPanel, new Vector2(0, -50), new Vector2(380, 54), "SON NÖQTƏDƏN DAVAM ET", true);
+            btnRestart = Button("btnRestart", deadPanel, new Vector2(0, -116), new Vector2(380, 46), "YENİDƏN BAŞLA", false);
+            deadPanel.gameObject.SetActive(false);
+
+            // victory
+            winPanel = Rt("winPanel", root, CC, CC, Vector2.zero, Vector2.zero); winGroup = winPanel.gameObject.AddComponent<CanvasGroup>();
+            var dim = Img("dim", winPanel, CC, CC, Vector2.zero, new Vector2(4000, 4000), new Color(0, 0, 0, .55f));
+            winEyebrow = Txt("eyebrow", winPanel, CC, CC, new Vector2(0, 190), new Vector2(900, 30), 20, TextAnchor.MiddleCenter, Gold, FontStyle.Bold);
+            winTitle = Txt("title", winPanel, CC, CC, new Vector2(0, 142), new Vector2(1000, 60), 46, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
+            winText = Txt("text", winPanel, CC, CC, new Vector2(0, 52), new Vector2(820, 90), 20, TextAnchor.UpperCenter, new Color(1, 1, 1, .92f));
+            winText.horizontalOverflow = HorizontalWrapMode.Wrap; winText.verticalOverflow = VerticalWrapMode.Overflow;
+            winStats = Txt("stats", winPanel, CC, CC, new Vector2(-150, -60), new Vector2(360, 150), 21, TextAnchor.UpperLeft, Color.white);
+            winPay = Txt("pay", winPanel, CC, CC, new Vector2(150, -60), new Vector2(360, 150), 26, TextAnchor.UpperLeft, Gold, FontStyle.Bold);
+            btnAgain = Button("btnAgain", winPanel, new Vector2(0, -170), new Vector2(320, 54), "YENİDƏN OYNA", true);
+            winPanel.gameObject.SetActive(false);
+        }
+
+        /// <summary>A tap / click / key this frame: its screen point (and true) or false.</summary>
+        static bool Pressed(out Vector2 at)
+        {
+            at = default;
+            var ts = Touchscreen.current;
+            if (ts != null && ts.primaryTouch.press.wasPressedThisFrame) { at = ts.primaryTouch.position.ReadValue(); return true; }
+            var ms = Mouse.current;
+            if (ms != null && ms.leftButton.wasPressedThisFrame) { at = ms.position.ReadValue(); return true; }
+            return false;
+        }
+        static bool Hit(RectTransform r, Vector2 at) => RectTransformUtility.RectangleContainsScreenPoint(r, at, null);
+
+        static void Restart() => SceneManager.LoadScene(SceneManager.GetActiveScene().path);
+
+        void UpdateScreens(PlayerMotor m)
+        {
+            if (deadPanel == null) return;
+            var kb = Keyboard.current; bool press = Pressed(out var at);
+            // ---- death
+            bool showDead = m.Dead && md != null && md.DeadTime > 1.1f && !winShown;
+            if (deadPanel.gameObject.activeSelf != showDead) deadPanel.gameObject.SetActive(showDead);
+            if (showDead)
+            {
+                if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) md.Respawn();
+                else if (press && Hit(btnContinue, at)) md.Respawn();
+                else if (press && Hit(btnRestart, at)) Restart();
+                else if (kb != null && kb.rKey.wasPressedThisFrame) Restart();
+            }
+            // ---- victory
+            if (md != null && md.Runner != null && md.Runner.Victory && !winShown) ShowWin();
+            if (!winShown) return;
+            winT += Time.unscaledDeltaTime;
+            float a = Mathf.Clamp01(winT / .8f);
+            winPanel.localScale = Vector3.one * Mathf.Lerp(.96f, 1, a); winGroup.alpha = a;
+            if (winT > 1f && ((kb != null && (kb.enterKey.wasPressedThisFrame)) || (press && Hit(btnAgain, at)))) Restart();
+        }
+
+        void ShowWin()
+        {
+            winShown = true; winT = 0;
+            var v = md.Runner.Map["victory"] as Newtonsoft.Json.Linq.JObject;
+            string diff = md.Difficulty;
+            int secs = Mathf.RoundToInt((float)md.Elapsed);
+            int score = Economy.VictoryScore(md.Score, secs, diff, 1);
+            int coins = Economy.WinCoins(diff, 1) + md.Kills * Economy.KillCoins(diff);
+            int xp = Economy.Xp(score, 0.1, false);
+            Result = new MissionResult { Score = score, Kills = md.Kills, Heads = md.Heads, Seconds = secs, Coins = coins, Xp = xp };
+            winEyebrow.text = Up((string)v?["eyebrow"] ?? "");
+            winTitle.text = (string)v?["title"] ?? "QƏLƏBƏ";
+            winText.text = (string)v?["text"] ?? "";
+            winStats.text = $"XAL\n<color=#ffffff><size=30><b>{score}</b></size></color>\nÖLDÜRÜLƏN  <b>{md.Kills}</b>\nBAŞDAN  <b>{md.Heads}</b>\nVAXT  <b>{secs / 60}:{secs % 60:00}</b>";
+            winPay.text = $"+{coins} COIN\n+{xp} XP";
+            deadPanel.gameObject.SetActive(false);
+            winPanel.SetAsLastSibling(); winPanel.gameObject.SetActive(true);
+        }
+    }
+}

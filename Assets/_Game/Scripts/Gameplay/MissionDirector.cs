@@ -22,6 +22,14 @@ namespace BQ.Gameplay
         Soldier template;
         readonly System.Random rng = new System.Random(11);
         float deadT; double time;
+        [System.NonSerialized] public bool RespawnRequested;
+        /// <summary>How long the player has been dead (s); 0 while alive. The death screen reads it.</summary>
+        public float DeadTime => deadT;
+        /// <summary>"Son nöqtədən davam et" — free, at the stage's checkpoint.</summary>
+        public void Respawn() { RespawnRequested = true; }
+        /// <summary>The mission's clock (s).</summary>
+        public double Elapsed => time;
+        public string Difficulty => (string)Runner?.Map["diff"] ?? "normal";
         string banner, bannerSub, hint, toast; float bannerT, hintT, toastT;
         public int Score, Kills, Heads;
         readonly List<(string text, float t)> feed = new List<(string, float)>();
@@ -155,7 +163,8 @@ namespace BQ.Gameplay
             if (pc.Motor.Dead)
             {
                 deadT += dt;
-                if (deadT > 3f) { deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hint = "Yenidən başla — son nəzarət nöqtəsi"; hintT = 3; }
+                // with the HUD the player chooses ("Son nöqtədən davam et": Respawn()); without one (tests, bots) it is automatic as before
+                if (RespawnRequested || deadT > (hasHud && !pc.useSimulated ? 30f : 3f)) { RespawnRequested = false; deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hint = "Yenidən başla — son nəzarət nöqtəsi"; hintT = 3; }
             }
             bannerT -= dt; hintT -= dt; toastT -= dt;
             for (int i = feed.Count - 1; i >= 0; i--) { var f = feed[i]; f.t -= dt; if (f.t <= 0) feed.RemoveAt(i); else feed[i] = f; }

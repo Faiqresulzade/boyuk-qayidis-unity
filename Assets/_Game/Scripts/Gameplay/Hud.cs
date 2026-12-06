@@ -17,7 +17,7 @@ using UnityEngine.UI;
 namespace BQ.Gameplay
 {
     [DefaultExecutionOrder(200)]
-    public sealed class Hud : MonoBehaviour
+    public sealed partial class Hud : MonoBehaviour
     {
         public const float MapRange = 170f;                       // E8: the enemy marks
         const float MapSize = 150, MapHalf = MapSize / 2 - 4;
@@ -179,6 +179,7 @@ namespace BQ.Gameplay
 
             dead = Txt("dead", root, CC, CC, new Vector2(0, 20), new Vector2(800, 80), 54, TextAnchor.MiddleCenter, new Color(1, .35f, .3f), FontStyle.Bold);
             dead.gameObject.SetActive(false);
+            BuildScreens();
             md = FindAnyObjectByType<MissionDirector>(); if (md != null) md.hasHud = true;
         }
 
@@ -258,7 +259,8 @@ namespace BQ.Gameplay
             // vignette: hit flash + low health
             float since = (float)(m.Time - m.LastDmg); float flash = Mathf.Clamp01(1 - since / .7f) * .75f, low = hp01 < .3f && !m.Dead ? (.18f + .14f * Mathf.Sin(Time.time * 6)) : 0;
             vignette.color = new Color(.85f, 0, 0, Mathf.Max(flash, low, m.Dead ? .55f : 0));
-            dead.gameObject.SetActive(m.Dead); if (m.Dead) dead.text = "ŞƏHİD OLDUN";
+            dead.gameObject.SetActive(m.Dead && !winShown); if (m.Dead) dead.text = "ŞƏHİD OLDUN";
+            UpdateScreens(m);
         }
 
         /// <summary>The objective diamond over the spot (in front of the camera) with its distance.</summary>

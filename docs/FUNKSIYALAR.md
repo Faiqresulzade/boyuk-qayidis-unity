@@ -52,8 +52,8 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 ## E. Missiya sistemi
 - [ ] E1 Mərhələ növləri: `destroy`, `reach`, `escort`, `raise` (bayraq), `defend` (dalğalar), `stealth`, `overwatch`, `hold` (taymer), `rescue`, `recon`, `minefield`, `artillery`, `grad`, `attack`, `endless` + xüsusi: `xt:snipe/demine/cover/evac`, `bt:drop/board/load/intercept`, `dr:spot/fly/intercept`, `jt:intercept`, `zr:ied`, antiterror `hostage/cqb/hvt/hevac`
 - [ ] E2 Taymerlər, uğursuzluq şərtləri (konvoy çatdı, girov öldü, dəstə itdi, Harop bitdi…)
-- [ ] E3 Checkpoint-dən davam ("Son nöqtədən davam et", pulsuz), reklamla dirilmə (5/missiya), pulsuz dirilmə reklam yoxdursa (3/missiya)
-- [ ] E4 Brifinq ekranı ("Reklam — əlavə təchizat": +2 qumbara, +1 aptek, +1 RPG, +1 PUA), qələbə ekranı (xal, XP, coin, "Reklam — xalı ikiqat"), uğursuzluq ekranı
+- [~] E3 (6.12: ölüm ekranında pulsuz "Son nöqtədən davam et" + "Yenidən başla" — `Hud.Screens.cs`; reklamla dirilmə reklamla gələcək) Checkpoint-dən davam ("Son nöqtədən davam et", pulsuz), reklamla dirilmə (5/missiya), pulsuz dirilmə reklam yoxdursa (3/missiya)
+- [~] E4 (6.12: qələbə ekranı — mətn, xal, öldürülən, başdan, vaxt, coin, XP: `Economy.VictoryScore / WinCoins / Xp`; qalır: brifinq, uğursuzluq, reklam düymələri) Brifinq ekranı ("Reklam — əlavə təchizat": +2 qumbara, +1 aptek, +1 RPG, +1 PUA), qələbə ekranı (xal, XP, coin, "Reklam — xalı ikiqat"), uğursuzluq ekranı
 - [ ] E5 Qələbə kinematikası, "Son vuruş" kamerası (×0.2 zaman 2.1 s, orbit, "SON VURUŞ", kadr paylaşma — HO §2.9.4)
 - [ ] E6 Sonsuz müdafiə rejimi (endless defence, revive limitsiz)
 - [ ] E7 Radio mesajları + səs (90 səsli xətt `vo/<fnv1a32>.mp3`, qalanları mətn), yazı maşını effekti
