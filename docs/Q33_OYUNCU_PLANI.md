@@ -23,7 +23,7 @@ Player prefabı gizli preview səhnəsində, kliplərdən pozalanır, `GunHold` 
       divar yanında kamera, diaqonal yeriş, qobur (X), tapança (2), ölüm
 
 ## M2 — TPS bədəni (hərəkət)
-- [ ] Lokomosiya: 8 istiqamət yeriş/qaçış/sprint — ayaq sürüşməsi yox, blend keçidləri hamar, sürətə uyğun
+- [~] Lokomosiya: 8 istiqamət, klip `GroundSpeed`-lə real sürətdə. Ölçmə (6.12, yerə basan ayağın üfüqi sürəti, ən aşağı 10 %): çöməlib .13 m/s (5 %), yana .35, geri .32 (~7 %) — yaxşı; qaçış / sprint üçün bu metod etibarsızdır (uçuş fazası, 30 fps-də təmas 3–6 kadr: eyni şəraitdə .26 və 1.27 m/s). Düzgün ölçmə: klipin öz ayaq-təmas əyriləri ilə — qalır
 - [x] Yerində dönmə: ayaqlar yerində, onurğa baxışı izləyir (`GunHold.aimYaw`); 50°-dən sonra `turn 90` / `crouching turn 90` klipləri, 145°/s (klipin 90°-si .62 s); hərəkət / nişan / atəş / aksiya zamanı bədən dərhal baxışa dönür
 - [x] Tullanma: `JumpUp` (Vy > 1.5) → `JumpLoop` (havada) → `JumpDown` (> .3 s düşmədən sonra .28 s); pilləkən enişi (.15 s-dən qısa) tullanma sayılmır
 - [x] Duruş keçidləri: `CrouchToProne` / `ProneToCrouch` motorun `ProneT` dəyişməsi boyunca (`PoseSpeed` 2.7: 1.8 s klip ≈ .67 s)
