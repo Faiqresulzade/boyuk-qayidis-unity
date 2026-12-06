@@ -16,11 +16,11 @@ namespace BQ.Tests
     {
         const int W = 960, H = 540;
 
-        [UnityTest, Timeout(900000)]
+        [UnityTest, Timeout(3000000)]   // 50 min: the CI renders in software (xvfb) — the Füzuli lab ran past 15 min in run 54
         public IEnumerator Fuzuli_PlayerLab() => Lab("fuzuli");
 
         /// <summary>Q33 M4: the same scenes in Şuşa's streets — walls by the camera, steps and slopes under the feet.</summary>
-        [UnityTest, Timeout(900000)]
+        [UnityTest, Timeout(3000000)]   // 50 min: the CI renders in software (xvfb) — the Füzuli lab ran past 15 min in run 54
         public IEnumerator Shusha_PlayerLab() => Lab("shusha");
 
         IEnumerator Lab(string map)
