@@ -91,3 +91,9 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   `manage_camera screenshot` overlay canvas-ı göstərmir — real pəncərə üçün `ScreenCapture.CaptureScreenshot`. Həmçinin: yarımçıq `git stash` yerli import
   fayllarını (material / meta / terrain / səhnə — 556 fayl) geri qaytarmışdı, dünya ağ görünürdü; `git checkout stash@{0} --pathspec-from-file` ilə
   bərpa olundu (stash ehtiyat nüsxə kimi qalır; **yerli dəyişikliklərə (~900 fayl) heç vaxt `git add -A` etmə**).
+- 2026-12-07 — oyun axını və missiya mərhələləri: **Boot səhnəsini aç → Play** = ana menyu (`GameFlow`) → xəritə brifinqi → BAŞLA → xəritə səhnəsi; Esc = pauza (menyuya qayıt).
+  HUD ekranları `Hud.Screens.cs` (ölüm "Son nöqtədən davam et", qələbə: xal / coin / XP, uğursuzluq "Yenidən cəhd et", pauza). Mərhələlər: **minefield** (`MineField`, köhnə
+  koddan node referansı ilə eyni minalar, [F] zərərsizləşdirmə) və **destroy** (`VehicleTarget`/`Charge`, taymer, uğursuzluq; texnika hələ yer tutan gövdədir) — Füzuli əsas
+  missiyası başdan axıra mərhələlərə malikdir (mina, səngər, türbə, karvansaray, Qrad, bayraq). Core testləri 98/98 (`dotnet test tools/dotnet/BQ.Core.Tests`). Qalır:
+  PUA zərbəsi, güllənin texnikaya zərəri, escort / overwatch / rescue / endless / stealth handler-ləri, missiya variantları (gecə / snayper).
+  Köhnə oyunun mənbəyi (məntiqi oxumaq üçün): `gh api repos/Faiqresulzade/boyuk-qayidis/contents/app/src/main/assets/game.html -H "Accept: application/vnd.github.raw"` (9 MB, tək fayl).
