@@ -19,6 +19,10 @@ namespace BQ.Tests
         [UnityTest, Timeout(900000)]
         public IEnumerator Fuzuli_PlayerLab() => Lab("fuzuli");
 
+        /// <summary>Q33 M4: the same scenes in Şuşa's streets — walls by the camera, steps and slopes under the feet.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Shusha_PlayerLab() => Lab("shusha");
+
         IEnumerator Lab(string map)
         {
 #if UNITY_EDITOR
