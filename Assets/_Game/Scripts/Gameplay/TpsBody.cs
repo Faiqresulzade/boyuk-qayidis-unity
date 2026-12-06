@@ -30,10 +30,46 @@ namespace BQ.Gameplay
             if (!rifleKnown) { rifleLeftPos = hold.leftPos; rifleLeftRot = hold.leftRot; rifleMag = hold.mag; rifleMuzzle = muzzle; rifleEject = eject; rifleKnown = true; }
             if (on) EndAction();
             pistolOut = on;
-            if (gun != null) gun.gameObject.SetActive(!on);
             pistol.gameObject.SetActive(on);
-            hold.SetGun(on ? pistol : gun, on ? pistolLeftPos : rifleLeftPos, on ? pistolLeftRot : rifleLeftRot, on ? null : rifleMag);
+            if (on)
+            {
+                hold.SetGun(pistol, pistolLeftPos, pistolLeftRot, null);   // (puts the rifle back on its home in the hand first)
+                Sling(true);
+            }
+            else
+            {
+                Sling(false);
+                hold.SetGun(gun, rifleLeftPos, rifleLeftRot, rifleMag);
+            }
             muzzle = on ? pistolMuzzle : rifleMuzzle; eject = on ? pistolEject : rifleEject;
+        }
+
+        [Tooltip("The rifle slung on the back while the pistol is out: its pose in the upper chest's space (fitted at setup); " +
+                 "zero = hidden instead")]
+        public Vector3 slingPos; public Quaternion slingRot = Quaternion.identity;
+        Transform rifleHand; Vector3 rifleHomePos; Quaternion rifleHomeRot;
+
+        /// <summary>The rifle onto the back (the upper chest carries it) or back into the right hand on its home pose.</summary>
+        void Sling(bool on)
+        {
+            if (gun == null) return;
+            if (slingPos == Vector3.zero) { gun.gameObject.SetActive(!on); return; }
+            var sl = gun.GetComponent<SlungRifle>();
+            if (on)
+            {
+                var chest = an.GetBoneTransform(HumanBodyBones.UpperChest) ?? an.GetBoneTransform(HumanBodyBones.Chest);
+                if (chest == null) { gun.gameObject.SetActive(false); return; }
+                rifleHand = gun.parent; rifleHomePos = gun.localPosition; rifleHomeRot = gun.localRotation;
+                gun.SetParent(transform, true);
+                if (sl == null) sl = gun.gameObject.AddComponent<SlungRifle>();
+                sl.body = transform; sl.chest = chest; sl.offset = slingPos; sl.rot = slingRot; sl.enabled = true;
+            }
+            else if (rifleHand != null)
+            {
+                if (sl != null) sl.enabled = false;
+                gun.SetParent(rifleHand, false); gun.SetLocalPositionAndRotation(rifleHomePos, rifleHomeRot);
+            }
+            gun.gameObject.SetActive(true);
         }
 
         void Upper(string state)

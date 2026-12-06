@@ -152,6 +152,18 @@ namespace BQ.EditorTools
             foreach (var r in p.GetComponentsInChildren<Renderer>(true)) { r.shadowCastingMode = ShadowCastingMode.On; r.receiveShadows = true; }
             p.SetActive(false);
             ShotCapture.Pose(an, rest, Mathf.Min(.5f, rest.length * .5f));
+            // the rifle slung on the back while the pistol is out: across the back, the stock by the right hip, the muzzle
+            // over the left shoulder, the sights away from the body; kept in the upper chest's space
+            var chest = an.GetBoneTransform(HumanBodyBones.UpperChest) ?? an.GetBoneTransform(HumanBodyBones.Chest);
+            if (chest != null)
+            {
+                var b = an.transform; Vector3 bf = b.forward, br = b.right, bu = b.up;
+                var muzzleDir = (bu * .85f - br * .5f).normalized;
+                var slung = Quaternion.LookRotation(muzzleDir, Vector3.Cross(muzzleDir, bf));   // flat on the back: its side to the body
+                var grip = chest.position - bf * .17f + br * .02f - bu * .18f;   // the muzzle about the top of the head
+                tb.slingPos = Quaternion.Inverse(b.rotation) * (grip - chest.position);   // the body's frame from the chest (SlungRifle)
+                tb.slingRot = Quaternion.Inverse(b.rotation) * slung;
+            }
             return "tapança (səsboğuculu, sol əl IK)";
         }
 
