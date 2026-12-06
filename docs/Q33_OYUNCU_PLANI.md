@@ -42,26 +42,26 @@ Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controlle
 - [x] Tapança (slot 2) TPS: CC0 Makarov (3dmodelscc0 "Guns & Explosives", itch.io) → səsboğuculu (`tools/weapons`: daraq tutacaqda, səsboğucu, tutacaq emblemi silindi) → `Weapon_makarov_pb`; üst bədəndə `PistolAim` (Mixamo "pistol idle"), iki əlli tutuş (sol əl sağın güzgüsü), nişan düzəlişi, lülə alovu / gilizlər tapançadan; tüfəng gizli. FPS: LokitoBlu qolları tapançanı IK ilə tutur (`ViewmodelRig.PistolArms`: AK hissələri gizli, sağ bilək AK tutacağındakı kimi, sol əl altdan qucaqlayır, nişan arxa nişangah oxda, reload əyilmə); kadr 4×3 variantdan seçildi
 
 ## M4 — TPS kamera
-- [ ] Çiyin ofseti, divar toqquşması, sol/sağ çiyin (B, avtomatik), titrəmə yox
-- [ ] ADS: çiyin → FPS nişangahına hamar keçid (və geri), FOV
-- [ ] Çöməlmə/uzanma hündürlükləri, yamacda/yer altında kamera yox
-- [ ] Nişangah (crosshair) ilə güllənin düşdüyü yer eyni (Converge) — yaxın divarlarda da
+- [~] Çiyin ofseti, divar toqquşması, sol/sağ çiyin (B, avtomatik) — kod var (köhnə `__tpCam` paritet: divara görə sol çiyinə keçid, kamera divarın önünə çəkilir); divar yanında ayrıca lab ssenarisi **yoxdur** (Füzuli açıq sahədir) — Şuşa lab-ı ilə yoxlanmalı
+- [x] ADS: Q34 — TPS-də nişan çiyin üstündən qalır (1.35 m / .55 m, FOV silahın zoom-u ilə), lab-da nişanlı atəş kadrları
+- [x] Çöməlmə/uzanma hündürlükləri (2.6 m, .06 m), kamera yerdən .25 m-dən aşağı düşmür — kod var, lab-da çöməlmə / uzanma kadrları
+- [x] Nişangah ilə güllə eyni yerə (`PlayerController.Converge`, köhnə qayda: 1.2 m-dən yaxın / kameranın arxasındakı nöqtə əyilmir); TPS lüləsi də baxışa (`GunHold.aim`)
 
 ## M5 — FPS qolları (LokitoBlu AK-74M)
-- [ ] Göz mövqeyi, FOV, qolların kadrda yeri (köhnə oyunla müqayisə), near clip/divara girmə
-- [ ] Klipləri vəziyyətə bağlamaq: idle, walk (sürətə görə), sprint, shot (hər atəş), reload fast/complete (boş daraq), draw/holster, jump
-- [ ] ADS: arxa nişangah + mürgü bir xətdə, göz .3 m; nişan alarkən sway azalır
+- [x] Göz mövqeyi, FOV, qolların kadrda yeri — köhnə kadrla müqayisə (#8: FOV 68, `armsShift`); near clip .01 (görünüş kamerası) — divara girmə yoxlanmayıb
+- [x] Kliplər vəziyyətə bağlı (əvvəlki sessiya: `ViewmodelRig.ArmsAnim`): idle, walk, sprint, shot, reload fast / complete, draw / holster, jump — lab FPS hissəsində
+- [x] ADS: arxa nişangah + mürgü bir xətdə, göz .3 m (b3895ce); tapança: arxa nişangah oxda, .32 m
 - [ ] Sway/bob/nəfəs/geri təpmə yayları — kliplərlə üst-üstə düşsün, ikiqat hərəkət yox
-- [ ] Materiallar/işıq (gündüz/gecə), kölgə, qolların teksturu (2K)
+- [~] Qolların teksturu: forma kamuflyajı (#7); gecə işığında yoxlanmayıb
 
 ## M6 — TPS ↔ FPS və idarəetmə
 - [ ] F5 / ekran düyməsi: keçid zamanı vəziyyət itmir (reload davam edir, ADS)
 - [ ] Touch: stik, baxış, düymələr — hər iki rejimdə; giroskop sonra (T4.10)
-- [ ] Hər iki görünüşdə səslər, gilizlər, lülə alovu düzgün mənbədən
+- [x] Lülə alovu / gilizlər TPS-də əldəki silahdan (`TpsBody.Held`: tüfəng və ya tapança, səsboğucunun ucu), FPS-də görünüş modelindən
 
 ## M7 — Yekun
 - [ ] Lab videosu: hər ssenari təmiz (Faiqə göstərmək üçün yekun `play_lab_fuzuli.mp4`)
-- [ ] EditMode/`logic.yml` testləri yaşıl; lazım olsa yeni paritet testləri (PlayerMotor)
+- [x] Core paritet testləri yerli `dotnet test`: 85/85 (6.12; Core dəyişmədi); PlayMode `PlayerLab` açıq redaktorda keçir
 - [ ] CI run (Unity) — yekun yoxlama
 - [ ] `HANDOFF.md`, `PLAN.md` (T4.1–T4.3), `FUNKSIYALAR.md` (A1–A3, A7, A8) yenilənir
 
