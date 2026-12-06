@@ -55,8 +55,8 @@ Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controlle
 - [~] Qolların teksturu: forma kamuflyajı (#7); gecə işığında yoxlanmayıb
 
 ## M6 — TPS ↔ FPS və idarəetmə
-- [ ] F5 / ekran düyməsi: keçid zamanı vəziyyət itmir (reload davam edir, ADS)
-- [ ] Touch: stik, baxış, düymələr — hər iki rejimdə; giroskop sonra (T4.10)
+- [x] F5 / ekran düyməsi: keçid zamanı vəziyyət itmir — play-də yoxlandı (6.12): reload TPS-də başlayıb FPS-ə keçəndə davam edir (`ReloadT` 1.65 → 1.30 → .96), FPS qolları `ReloadFast` vəziyyətində (animasiya gizlin də addımlayır); ADS motorun `AdsT`-sindədir, görünüşdən asılı deyil
+- [x] Touch: giriş `PlayerController.ReadDevices`-də görünüşdən asılı deyil; düymələr görünüş kamerasının qatındadır və TPS-də də çəkilir (`SetVisible` yalnız qolları / silahı gizlədir). Giroskop — T4.10
 - [x] Lülə alovu / gilizlər TPS-də əldəki silahdan (`TpsBody.Held`: tüfəng və ya tapança, səsboğucunun ucu), FPS-də görünüş modelindən
 
 ## M7 — Yekun
