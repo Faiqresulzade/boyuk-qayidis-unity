@@ -33,6 +33,10 @@ namespace BQ.Gameplay
         public ViewmodelRig viewmodel;
         [Header("View (T4.2): third person by default, first person in the settings (F5 switches)")]
         public TpsBody body;
+
+        /// <summary>The last hit's source (world) and body part ("head", null = blast / fall): the third-person death clip
+        /// falls away from it.</summary>
+        public void Hit(Vector3 from, string part) { if (body != null) { body.hitFrom = from; body.hitPart = part; body.hitAt = Motor.Time; } }
         public bool thirdPerson = true;
         public const string ViewPref = "bq.view.tps";
         /// <summary>The old __TP.k: 1 = over the shoulder, 0 = the eye; aiming down the sights goes to the first-person
@@ -174,6 +178,7 @@ namespace BQ.Gameplay
             {
                 double len = d, nx = -dx / len, ny = -dy / len, nz = -dz / len;
                 bool covered = map.World.Bullet(Motor.X, Motor.Y + 1, Motor.Z, nx, ny, nz, System.Math.Max(0, len - .4), out _);
+                Hit(at, null);
                 Motor.TakeDamage(Grenades.Damage(d, true, g.ByPlayer, covered), null, true);
             }
         }

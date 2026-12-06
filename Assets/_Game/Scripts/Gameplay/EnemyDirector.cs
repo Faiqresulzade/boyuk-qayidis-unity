@@ -103,6 +103,7 @@ namespace BQ.Gameplay
             if (r.Hit && player != null && !player.Motor.Dead)
             {
                 HitsOnPlayer++;
+                player.Hit(from, r.Part);
                 player.Motor.TakeDamage(r.Damage, r.Part);
                 player.shake = Mathf.Max(player.shake, .35f);
             }

@@ -70,10 +70,49 @@ namespace BQ.EditorTools
         public static AnimationClip Clip(string file) =>
             AssetDatabase.LoadAllAssetsAtPath($"{LicensedSetup.Root}/animations/rifle/{file}.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
 
+        /// <summary>Q33 M2: base-layer states added later (an existing controller gets them too): the jump, turning in place,
+        /// death from the side. state → clip (animations/rifle), state speed.</summary>
+        static readonly (string state, string clip, float speed)[] Extras =
+        {
+            ("JumpUp", "jump up", 1), ("JumpLoop", "jump loop", 1), ("JumpDown", "jump down", 1.3f),
+            ("TurnLeft", "turn 90 left", 1.6f), ("TurnRight", "turn 90 right", 1.6f),
+            ("CrouchTurnLeft", "crouching turn 90 left", 2f), ("CrouchTurnRight", "crouching turn 90 right", 2f),
+            ("DeathRight", "death from right", 1),
+        };
+        public const string PoseSpeed = "PoseSpeed";
+
+        /// <summary>The Extras states and the stance-change speed parameter (crouch ↔ prone played over the motor's own
+        /// change time), added where missing; true when the controller changed.</summary>
+        public static bool AddExtras(AnimatorController c)
+        {
+            bool changed = false;
+            if (!c.parameters.Any(p => p.name == PoseSpeed))
+            {
+                c.AddParameter(new AnimatorControllerParameter { name = PoseSpeed, type = AnimatorControllerParameterType.Float, defaultFloat = 1 });
+                changed = true;
+            }
+            var sm = c.layers[0].stateMachine;
+            foreach (var (state, file, speed) in Extras)
+            {
+                if (sm.states.Any(s => s.state.name == state)) continue;
+                var clip = Clip(file); if (clip == null) { Debug.LogWarning($"[BQ] animasiya yoxdur: {file}"); continue; }
+                var st = sm.AddState(state); st.motion = clip; st.speed = speed; changed = true;
+            }
+            if (!sm.states.Any(s => s.state.name == "DeathLeft") && Clip("death from right") != null)
+            {
+                var st = sm.AddState("DeathLeft"); st.motion = Clip("death from right"); st.mirror = true; changed = true;   // hit from the left
+            }
+            foreach (var cs in sm.states)
+                if ((cs.state.name == "CrouchToProne" || cs.state.name == "ProneToCrouch") && !cs.state.speedParameterActive)
+                { cs.state.speedParameter = PoseSpeed; cs.state.speedParameterActive = true; changed = true; }
+            if (changed) { EditorUtility.SetDirty(c); AssetDatabase.SaveAssets(); Debug.Log("[BQ] Animator: tullanma / dönmə / duruş keçidi vəziyyətləri əlavə olundu"); }
+            return changed;
+        }
+
         public static RuntimeAnimatorController Controller()
         {
             var have = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(ControllerPath);
-            if (have != null) return have;
+            if (have != null) { if (have is AnimatorController ac) AddExtras(ac); return have; }
             if (Clip("idle aiming") == null) return null;
             Directory.CreateDirectory(PlayerSetup.AnimDir);
             var c = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
@@ -146,6 +185,7 @@ namespace BQ.EditorTools
                 var s = am.AddState(state); s.motion = clip; s.speedParameter = ActionSpeed; s.speedParameterActive = true; nAct++;
             }
             c.AddLayer(new AnimatorControllerLayer { name = "Action", defaultWeight = 1f, avatarMask = UpperBody(c), stateMachine = am, blendingMode = AnimatorLayerBlendingMode.Override });
+            AddExtras(c);
             AssetDatabase.SaveAssets();
             Debug.Log($"[BQ] TPS hərəkət klipləri: {nAct} üst bədən, {nProne} uzanma");
             Debug.Log("[BQ] yeriş sürətləri (klip): " + string.Join(", ", speeds));

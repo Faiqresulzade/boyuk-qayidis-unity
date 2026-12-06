@@ -31,7 +31,7 @@ namespace BQ.Gameplay
             foreach (var r in rends) if (r != null) r.shadowCastingMode = on ? ShadowCastingMode.On : ShadowCastingMode.ShadowsOnly;
         }
 
-        static readonly int ActionSpeedId = Animator.StringToHash("ActionSpeed");
+        static readonly int ActionSpeedId = Animator.StringToHash("ActionSpeed"), PoseSpeedId = Animator.StringToHash("PoseSpeed");
         string action;        // the upper-body action playing (layer 1), null = none
         float actionEnd;      // its end in the action's own clock (s)
         float actT;           // time in the action
@@ -107,17 +107,76 @@ namespace BQ.Gameplay
 
         /// <summary>Follows the motor: feet, facing the aim, the clip for the gait and stance, the move direction, the
         /// aim pitch; the actions (reload, grenade, knife) as Mixamo clips on the upper body, as the old engine.</summary>
+        [System.NonSerialized] public Vector3 hitFrom;   // the last hit's source (PlayerController.Hit)
+        [System.NonSerialized] public string hitPart;
+        [System.NonSerialized] public double hitAt = -99;
+        string deathPose;
+
+        /// <summary>The death clip, chosen once: away from the last hit (≤ 1 s before) — from the front (the head: the
+        /// headshot clip), the back, the right, the left (the right one mirrored); prone, the prone death.</summary>
+        string Death(PlayerMotor m, bool prone)
+        {
+            if (deathPose != null) return deathPose;
+            string d = "DeathFront";
+            if (prone && Has(0, "DeathProne")) d = "DeathProne";
+            else if (m.Time - hitAt < 1)
+            {
+                var to = hitFrom - transform.position; to.y = 0;
+                if (to.sqrMagnitude > .01f)
+                {
+                    float a = Vector3.SignedAngle(transform.forward, to, Vector3.up);
+                    d = Mathf.Abs(a) < 60 ? (hitPart == "head" && Has(0, "DeathHead") ? "DeathHead" : "DeathFront")
+                        : Mathf.Abs(a) > 120 ? "DeathBack" : a > 0 ? "DeathRight" : "DeathLeft";
+                    if (!Has(0, d)) d = "DeathFront";
+                }
+            }
+            return deathPose = d;
+        }
+
+        float bodyYaw = float.NaN;   // the feet's facing (Unity degrees); standing still it lags the view
+        int turning;                 // turning in place: −1 left, 1 right, 0 no
+        float airT, landT;           // time off the ground; the landing clip's time left
+        public const float TurnStart = 50, TurnRate = 145;
+
+        /// <summary>The body's facing: moving, aiming, firing, in an action or prone it follows the view; standing idle the
+        /// feet stay put while the spine turns (GunHold.aimYaw), and past <see cref="TurnStart"/>° they step round (turn
+        /// clips, <see cref="TurnRate"/>°/s ≈ the clip's 90° in .62 s) until facing the view again.</summary>
+        float Facing(PlayerMotor m, bool engaged, double sp, float dt)
+        {
+            float view = (float)(-m.Yaw * Mathf.Rad2Deg);
+            if (float.IsNaN(bodyYaw)) bodyYaw = view;
+            bool idle = sp < .3 && m.OnGround && !m.Dead && m.ProneT < .1 && !engaged;
+            float d = Mathf.DeltaAngle(bodyYaw, view);
+            if (!idle) { turning = 0; bodyYaw = Mathf.MoveTowardsAngle(bodyYaw, view, 720 * dt); return view; }
+            if (turning == 0 && Mathf.Abs(d) > TurnStart) turning = d > 0 ? 1 : -1;
+            if (turning != 0)
+            {
+                bodyYaw = Mathf.MoveTowardsAngle(bodyYaw, view, TurnRate * dt);
+                if (Mathf.Abs(Mathf.DeltaAngle(bodyYaw, view)) < 4) turning = 0;
+            }
+            return view;
+        }
+
         public void Sync(PlayerMotor m, Gunner g, Grenades nades, float knifeT, float dt)
         {
-            transform.SetPositionAndRotation(MapRuntime.ToUnity(m.X, m.Y, m.Z), Quaternion.Euler(0, (float)(-m.Yaw * Mathf.Rad2Deg), 0));
-            if (an == null) return;
+            if (an == null) { transform.SetPositionAndRotation(MapRuntime.ToUnity(m.X, m.Y, m.Z), Quaternion.Euler(0, (float)(-m.Yaw * Mathf.Rad2Deg), 0)); return; }
             an.speed = GameClock(dt);
             double sp = System.Math.Sqrt(m.Vx * m.Vx + m.Vz * m.Vz);
             bool prone = m.ProneT > .5 && Has(0, "ProneIdle"), crouch = !prone && (m.Crouch || m.Prone);
             bool reloading = g != null && g.ReloadT > 0, throwing = nades != null && nades.ThrowT > 0, knifing = knifeT > 0;
+            bool engaged = action != null || reloading || throwing || knifing || m.AdsT > .1 || (g != null && g.FireCd > 0);
+            float view = Facing(m, engaged, sp, dt);
+            transform.SetPositionAndRotation(MapRuntime.ToUnity(m.X, m.Y, m.Z), Quaternion.Euler(0, bodyYaw, 0));
+            // the jump: off the ground after a take-off (or a fall longer than a step down); a landing clip after a real fall
+            if (!m.OnGround) airT += dt; else { if (airT > .3f) landT = .28f; airT = 0; }
+            landT = Mathf.Max(0, landT - dt);
+            bool air = !m.OnGround && !m.Dead && m.ProneT < .1 && (m.Vy > 2 || airT > .15f) && Has(0, "JumpLoop");
             // the action layer: start / finish
             if (action != null) actT += dt;
             if (action != null && (actT > actionEnd + .05f || (action.Contains("Reload") && !reloading))) EndAction();
+            // a throw or the knife during a reload clip (the game allows it, as the old one): the throw / stab is shown, the
+            // rest of the reload goes on with the view model's hand path
+            if (action != null && action.Contains("Reload") && ((throwing && nades.ThrowT > .45) || knifing)) EndAction();
             if (action == null && !m.Dead)
             {
                 float dur = g != null ? (float)(g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload) : 2.3f;
@@ -128,13 +187,26 @@ namespace BQ.Gameplay
             }
             // the knife is not a clip: GunHold's right-arm stab over the aim pose, the rifle in the left hand
             bool fullBody = action != null && action.StartsWith("Prone");
-            string want = m.Dead ? (prone && Has(0, "DeathProne") ? "DeathProne" : "DeathFront")
+            // stance changes: crouch → prone and back as their clips, played over the motor's change (ProneT eases in
+            // ~.67 s to 95 %: the 1.8 s clips at ×2.7)
+            bool down = !m.Dead && m.Prone && m.ProneT < .9 && Has(0, "CrouchToProne");
+            bool upT = !m.Dead && !m.Prone && m.ProneT > .1 && Has(0, "ProneToCrouch") && (pose == "ProneIdle" || pose == "ProneCrawl" || pose == "ProneToCrouch" || pose == "CrouchToProne");
+            an.SetFloat(PoseSpeedId, 2.7f);
+            string turn = turning == 0 ? null : crouch ? (turning > 0 ? "CrouchTurnRight" : "CrouchTurnLeft") : (turning > 0 ? "TurnRight" : "TurnLeft");
+            if (!m.Dead) deathPose = null;
+            string want = m.Dead ? Death(m, prone)
                 : fullBody ? action
+                : down ? "CrouchToProne" : upT ? "ProneToCrouch"
                 : prone ? (sp > .1 && Has(0, "ProneCrawl") ? "ProneCrawl" : "ProneIdle")
+                : air ? (m.Vy > 1.5 && airT < .3f && Has(0, "JumpUp") ? "JumpUp" : "JumpLoop")
+                : landT > 0 && sp < 3 && Has(0, "JumpDown") ? "JumpDown"
+                : turn != null && Has(0, turn) ? turn
                 : crouch ? (sp > .4 ? "CrouchWalk" : "CrouchAim")
                 : m.Sprinting ? "Sprint" : sp > 2.8 ? "Run" : sp > .4 ? "Walk"
                 : m.Holstered ? "Idle" : "Aim";
-            if (want != pose && Has(0, want)) { pose = want; an.CrossFadeInFixedTime(want, want.StartsWith("Death") ? .1f : want.StartsWith("Prone") ? .35f : .2f); }
+            if (want != pose && Has(0, want)) { pose = want; an.CrossFadeInFixedTime(want, want.StartsWith("Death") ? .1f : want.StartsWith("Prone") || want.Contains("ToProne") ? .3f : want.StartsWith("Jump") ? .1f : .2f); }
+            // a turn longer than the clip's 90°: step again
+            else if (want == turn && !an.IsInTransition(0) && an.GetCurrentAnimatorStateInfo(0).normalizedTime > .95f) an.CrossFadeInFixedTime(want, .15f, 0, 0);
             if (sp > .05)
             {
                 var local = Quaternion.Inverse(transform.rotation) * new Vector3((float)m.Vx, 0, (float)-m.Vz);
@@ -147,7 +219,11 @@ namespace BQ.Gameplay
                 bool clipAct = action != null;
                 // sprinting, holstered, prone and in an action clip: the rifle is carried as the clip carries it; aiming,
                 // the spine follows the view and the left hand stays on the handguard
-                bool aimPose = !clipAct && !prone && (want == "Aim" || want == "Walk" || want == "Run" || want == "CrouchAim" || want == "CrouchWalk");
+                bool aimPose = !clipAct && !prone && (want == "Aim" || want == "Walk" || want == "Run" || want == "CrouchAim" || want == "CrouchWalk"
+                    || want.StartsWith("Jump") || want == turn);
+                // the spine takes the view's yaw the feet have not (yet) turned to
+                hold.aimYaw = Mathf.Clamp(Mathf.DeltaAngle(bodyYaw, view), -75, 75);
+                hold.lean = m.Dead || prone ? 0 : (float)m.LeanT;
                 bool reloadClip = clipAct && !fullBody && action.Contains("Reload");
                 bool throwClip = clipAct && !fullBody && action.Contains("Grenade");
                 hold.pitch = aimPose ? Mathf.Clamp((float)m.Pitch, -1.1f, 1.1f) : 0;

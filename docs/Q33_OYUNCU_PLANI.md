@@ -24,13 +24,14 @@ Player prefabı gizli preview səhnəsində, kliplərdən pozalanır, `GunHold` 
 
 ## M2 — TPS bədəni (hərəkət)
 - [ ] Lokomosiya: 8 istiqamət yeriş/qaçış/sprint — ayaq sürüşməsi yox, blend keçidləri hamar, sürətə uyğun
-- [ ] Yerində dönmə: bədən kameranı dərhal izləmir — ayaqlar yerində, çiyin/onurğa döner, həddən sonra `turn 90` klipi
-- [ ] Tullanma: `jump up / loop / down` (indi yoxdur), enmə zərbəsi
-- [ ] Duruş keçidləri: ayaq üstə ↔ çöməlmə ↔ uzanma (`crouch to prone`, `prone to crouch` klipləri — indi sadə crossfade)
-- [ ] Sürünmə 4 istiqamət (irəli/geri/sağ/sol-güzgü), uzanıb dönmə
-- [ ] Lean (Q/E) bədəndə görünsün (indi yalnız kamerada)
+- [x] Yerində dönmə: ayaqlar yerində, onurğa baxışı izləyir (`GunHold.aimYaw`); 50°-dən sonra `turn 90` / `crouching turn 90` klipləri, 145°/s (klipin 90°-si .62 s); hərəkət / nişan / atəş / aksiya zamanı bədən dərhal baxışa dönür
+- [x] Tullanma: `JumpUp` (Vy > 1.5) → `JumpLoop` (havada) → `JumpDown` (> .3 s düşmədən sonra .28 s); pilləkən enişi (.15 s-dən qısa) tullanma sayılmır
+- [x] Duruş keçidləri: `CrouchToProne` / `ProneToCrouch` motorun `ProneT` dəyişməsi boyunca (`PoseSpeed` 2.7: 1.8 s klip ≈ .67 s)
+- [x] Sürünmə 4 istiqamət (sol = sağ strafe güzgü) — əvvəldən var idi, lab-da yoxlandı
+- [x] Lean (Q/E) bədəndə: onurğa bədənin önü ətrafında `LeanT × 26°` (lab: Q sola, E sağa görünür)
 - [ ] Foot IK: pilləkən/yamacda ayaqlar yerdə
 - [ ] Ölüm klipləri (istiqamətə görə), ölüm kamerası
+Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controller-ə də) əlavə olunur: JumpUp/Loop/Down, Turn*, CrouchTurn*, DeathRight, `PoseSpeed`.
 
 ## M3 — Silah tutma (TPS)
 - [ ] Sağ əl tutacaqda, şəhadət barmağı tətikdə; sol əl ön tutacaqda (IK) — bütün gait-lərdə, çöməlib, yeriyərkən

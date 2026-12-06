@@ -29,6 +29,11 @@ namespace BQ.Gameplay
         [Range(0, 1)]
         [Tooltip("How much of the barrel's pitch error the aim turn takes out (1 aiming; less in a reload clip, which tips the rifle up)")]
         public float aimPitch = 1;
+        [Tooltip("The aim's yaw relative to the body (degrees, + right): standing still the feet lag the view and the spine turns the rest")]
+        public float aimYaw;
+        [Tooltip("Lean (Q / E: −1 left … 1 right): the spine rolls about the body's forward")]
+        public float lean;
+        public const float LeanDeg = 26;
         [Range(0, 1)]
         [Tooltip("The rifle in the left hand at low ready (grenade throw, knife): the right hand is free")]
         public float support;
@@ -84,6 +89,7 @@ namespace BQ.Gameplay
             if (gun == null || an == null || !Bones() || !Seen()) return;
             // the rifle back in the right hand (a support pose moved it last frame)
             if (gun.parent == gunParent) gun.SetLocalPositionAndRotation(gunHomePos, gunHomeRot);
+            if (Mathf.Abs(lean) > 1e-3f) Turn(Quaternion.AngleAxis(-lean * LeanDeg, transform.forward));
             if (aim > 1e-3f) Aim();
             else if (Mathf.Abs(pitch) > 1e-4f) Bend(pitch);
             Stab();   // before the support pose: the rifle is still the right hand's child and is placed after it
@@ -106,10 +112,10 @@ namespace BQ.Gameplay
             for (int it = 0; it < 2; it++)
             {
                 var a = BarrelAngles();
-                float dYaw = Mathf.DeltaAngle(a.x, 0) * aim, dPitch = (pitch * Mathf.Rad2Deg - a.y) * aim * aimPitch;
+                float dYaw = Mathf.DeltaAngle(a.x, aimYaw) * aim, dPitch = (pitch * Mathf.Rad2Deg - a.y) * aim * aimPitch;
                 if (Mathf.Abs(dYaw) < .05f && Mathf.Abs(dPitch) < .05f) break;
                 Turn(Quaternion.AngleAxis(dYaw, transform.up));
-                Turn(Quaternion.AngleAxis(-dPitch, transform.right));
+                Turn(Quaternion.AngleAxis(-dPitch, Quaternion.AngleAxis(aimYaw, transform.up) * transform.right));   // about the aim's right
             }
         }
 
