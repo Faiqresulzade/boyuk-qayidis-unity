@@ -35,6 +35,10 @@ namespace BQ.Gameplay
         public float lean;
         public const float LeanDeg = 26;
         [Range(0, 1)]
+        [Tooltip("Low ready (holstered, X): the right arm turned down at the shoulder, the rifle with it, the left hand kept on it")]
+        public float lower;
+        public const float LowerDeg = 38, LowerInDeg = 22;
+        [Range(0, 1)]
         [Tooltip("The rifle in the left hand at low ready (grenade throw, knife): the right hand is free")]
         public float support;
         [Tooltip("The knife stab's phase 0…1 (the right arm); < 0 = no knife")]
@@ -92,6 +96,14 @@ namespace BQ.Gameplay
             if (Mathf.Abs(lean) > 1e-3f) Turn(Quaternion.AngleAxis(-lean * LeanDeg, transform.forward));
             if (aim > 1e-3f) Aim();
             else if (Mathf.Abs(pitch) > 1e-4f) Bend(pitch);
+            if (lower > 1e-3f && rUp != null)
+            {
+                // the muzzle down and in across the body, about the right shoulder (the aim's frame: the spine already turned)
+                var aimR = Quaternion.AngleAxis(aimYaw, transform.up);
+                float w = Mathf.SmoothStep(0, 1, lower);
+                var q = Quaternion.AngleAxis(-LowerInDeg * w, transform.up) * Quaternion.AngleAxis(LowerDeg * w, aimR * transform.right);
+                rUp.rotation = q * rUp.rotation;
+            }
             Stab();   // before the support pose: the rifle is still the right hand's child and is placed after it
             if (support > 1e-3f) Support();
             else if (weight > 0) LeftHand();

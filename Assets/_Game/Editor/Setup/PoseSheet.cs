@@ -19,9 +19,9 @@ namespace BQ.EditorTools
     {
         public struct Entry
         {
-            public string clip; public float t, pitch, aim, weight, aimPitch, support, stab;
-            public Entry(string clip, float t = .25f, float pitch = 0, float aim = 1, float weight = 1, float aimPitch = 1, float support = 0, float stab = -1)
-            { this.clip = clip; this.t = t; this.pitch = pitch; this.aim = aim; this.weight = weight; this.aimPitch = aimPitch; this.support = support; this.stab = stab; }
+            public string clip; public float t, pitch, aim, weight, aimPitch, support, stab, lower;
+            public Entry(string clip, float t = .25f, float pitch = 0, float aim = 1, float weight = 1, float aimPitch = 1, float support = 0, float stab = -1, float lower = 0)
+            { this.clip = clip; this.t = t; this.pitch = pitch; this.aim = aim; this.weight = weight; this.aimPitch = aimPitch; this.support = support; this.stab = stab; this.lower = lower; }
         }
 
         public static readonly Entry[] Default =
@@ -85,7 +85,7 @@ namespace BQ.EditorTools
                     if (clip == null) { report.AppendLine($"{e.clip}: klip yoxdur"); continue; }
                     ShotCapture.Pose(an, clip, clip.length * e.t);
                     body.localPosition = Vector3.zero; body.localRotation = Quaternion.identity;
-                    hold.weight = e.weight; hold.aim = e.aim; hold.pitch = e.pitch; hold.aimPitch = e.aimPitch; hold.support = e.support; hold.stab = e.stab; hold.reload = default;
+                    hold.weight = e.weight; hold.aim = e.aim; hold.pitch = e.pitch; hold.aimPitch = e.aimPitch; hold.support = e.support; hold.stab = e.stab; hold.lower = e.lower; hold.lean = 0; hold.aimYaw = 0; hold.reload = default;
                     hold.reload.Hand.R = Quaternion.identity; hold.reload.Mag.R = Quaternion.identity; hold.reload.MagVisible = true;
                     hold.Apply();
                     var a = hold.BarrelAngles();

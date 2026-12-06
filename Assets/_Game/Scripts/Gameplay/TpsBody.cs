@@ -250,7 +250,7 @@ namespace BQ.Gameplay
                 : turn != null && Has(0, turn) ? turn
                 : crouch ? (sp > .4 ? "CrouchWalk" : "CrouchAim")
                 : m.Sprinting ? "Sprint" : sp > 2.8 ? "Run" : sp > .4 ? "Walk"
-                : m.Holstered ? "Idle" : "Aim";
+                : "Aim";   // holstered too: the aim pose with the arm lowered (GunHold.lower)
             if (want != pose && Has(0, want)) { pose = want; an.CrossFadeInFixedTime(want, want.StartsWith("Death") ? .1f : want.StartsWith("Prone") || want.Contains("ToProne") ? .3f : want.StartsWith("Jump") ? .1f : .2f); }
             // a turn longer than the clip's 90°: step again
             else if (want == turn && !an.IsInTransition(0) && an.GetCurrentAnimatorStateInfo(0).normalizedTime > .95f) an.CrossFadeInFixedTime(want, .15f, 0, 0);
@@ -273,7 +273,8 @@ namespace BQ.Gameplay
                 hold.lean = m.Dead || prone ? 0 : (float)m.LeanT;
                 bool reloadClip = clipAct && !fullBody && action.Contains("Reload");
                 bool throwClip = clipAct && !fullBody && action.Contains("Grenade");
-                hold.pitch = aimPose ? Mathf.Clamp((float)m.Pitch, -1.1f, 1.1f) : 0;
+                hold.pitch = aimPose && !m.Holstered ? Mathf.Clamp((float)m.Pitch, -1.1f, 1.1f) : 0;
+                hold.lower = Mathf.MoveTowards(hold.lower, m.Holstered && aimPose && !m.Dead ? 1 : 0, dt * 5);   // X: low ready
                 // the barrel exactly along the view (the clips hold it ~21° left), eased in / out with the aim pose; in a
                 // reload clip the rifle faces forward too but keeps half of the clip's upward tip (magazine change)
                 hold.aim = Mathf.MoveTowards(hold.aim, aimPose || reloadClip ? 1 : 0, dt * 5);
@@ -284,7 +285,7 @@ namespace BQ.Gameplay
                 // without a reload clip: the view model's reload path for the left hand and the magazine
                 float rp = !clipAct && reloading ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
                 hold.reload = ViewmodelReload.At(rp, g != null && g.ReloadEmpty);
-                float w = m.Dead || m.Holstered || clipAct || prone ? 0 : 1;
+                float w = m.Dead || clipAct || prone ? 0 : 1;
                 hold.weight = Mathf.MoveTowards(hold.weight, w, dt * 6);
                 hold.magFree = clipAct && action.Contains("Reload");
                 if (hold.magFree) MagDuringReload(Mathf.Clamp01(actT / Mathf.Max(.05f, actionEnd)));
