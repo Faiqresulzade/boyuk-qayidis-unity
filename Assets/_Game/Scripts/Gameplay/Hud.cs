@@ -37,6 +37,7 @@ namespace BQ.Gameplay
         {
             pc = GetComponentInParent<PlayerController>();
             if (pc == null) { enabled = false; return; }
+            Time.timeScale = 1;   // a pause from the last scene must not carry over
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             Build();
         }

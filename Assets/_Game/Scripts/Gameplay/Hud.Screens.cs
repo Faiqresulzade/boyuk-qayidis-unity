@@ -50,6 +50,14 @@ namespace BQ.Gameplay
             btnAgain = Button("btnAgain", winPanel, new Vector2(0, -170), new Vector2(320, 54), "YENİDƏN OYNA", true);
             winPanel.gameObject.SetActive(false);
 
+            // the pause (Esc / the touch menu button later): the world stands still (timeScale 0), two choices
+            pausePanel = Rt("pausePanel", root, CC, CC, Vector2.zero, Vector2.zero);
+            Img("dim", pausePanel, CC, CC, Vector2.zero, new Vector2(4000, 4000), new Color(0, 0, 0, .62f));
+            Txt("title", pausePanel, CC, CC, new Vector2(0, 110), new Vector2(800, 60), 44, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold).text = "PAUZA";
+            btnResume = Button("btnResume", pausePanel, new Vector2(0, 20), new Vector2(380, 54), "DAVAM ET", true);
+            btnMenu = Button("btnMenu", pausePanel, new Vector2(0, -46), new Vector2(380, 46), "MENYUYA QAYIT", false);
+            pausePanel.gameObject.SetActive(false);
+
             // the stage clock (top right, under the kill feed's first lines it would clash: above them)
             clockText = Txt("clock", root, TR, TR, new Vector2(-26, -20), new Vector2(300, 28), 22, TextAnchor.UpperRight, Color.white, FontStyle.Bold);
             clockText.gameObject.SetActive(false);
@@ -73,7 +81,25 @@ namespace BQ.Gameplay
         }
 
         Text promptText; Image promptBg, promptBar;
-        RectTransform failPanel, btnRetry, btnRestart2; Text failText, clockText;
+        RectTransform failPanel, btnRetry, btnRestart2, pausePanel, btnResume, btnMenu; Text failText, clockText;
+        bool paused;
+
+        void SetPaused(bool on) { paused = on; Time.timeScale = on ? 0 : 1; pausePanel.gameObject.SetActive(on); }
+
+        /// <summary>Esc: pause / resume. Not while an end screen is up. Returns true while paused (the other screens wait).</summary>
+        bool UpdatePause()
+        {
+            var kb = Keyboard.current; bool press = Pressed(out var at);
+            bool endScreen = winShown || (md != null && md.Runner != null && md.Runner.IsFailed) || (pc != null && pc.Motor.Dead && md != null && md.DeadTime > 1.1f);
+            if (!paused)
+            {
+                if (!endScreen && kb != null && kb.escapeKey.wasPressedThisFrame) SetPaused(true);
+                return false;
+            }
+            if ((kb != null && (kb.escapeKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame)) || (press && Hit(btnResume, at))) SetPaused(false);
+            else if (press && Hit(btnMenu, at)) { Time.timeScale = 1; SceneManager.LoadScene(GameFlow.BootScene); }
+            return paused;
+        }
 
         void UpdateClockAndFail()
         {
@@ -128,6 +154,7 @@ namespace BQ.Gameplay
         void UpdateScreens(PlayerMotor m)
         {
             if (deadPanel == null) return;
+            if (UpdatePause()) return;
             UpdatePrompt(); UpdateClockAndFail();
             var kb = Keyboard.current; bool press = Pressed(out var at);
             // ---- death

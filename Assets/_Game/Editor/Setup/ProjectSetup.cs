@@ -195,8 +195,30 @@ namespace BQ.EditorTools
             var cam = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
             cam.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
             cam.GetComponent<Camera>().backgroundColor = new Color(0.08f, 0.09f, 0.1f);
-            new GameObject("Boot");
+            var boot = new GameObject("Boot");
+            // T6.9: the way into the game — the main menu and the brief (GameFlow) over the map catalog
+            boot.AddComponent<BQ.Gameplay.GameFlow>().catalog = BuildCatalog();
             EditorSceneManager.SaveScene(scene, BootScene);
+        }
+
+        public const string CatalogPath = "Assets/_Game/Data/MapCatalog.asset";
+
+        /// <summary>The maps whose scenes exist, in the old menu order (MapInfo.order).</summary>
+        public static BQ.Data.MapCatalog BuildCatalog()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(CatalogPath));
+            var cat = AssetDatabase.LoadAssetAtPath<BQ.Data.MapCatalog>(CatalogPath);
+            if (cat == null) { cat = ScriptableObject.CreateInstance<BQ.Data.MapCatalog>(); AssetDatabase.CreateAsset(cat, CatalogPath); }
+            var all = AssetDatabase.FindAssets("t:MapInfo").Select(g => AssetDatabase.LoadAssetAtPath<BQ.Data.MapInfo>(AssetDatabase.GUIDToAssetPath(g))).Where(m => m != null).ToList();
+            foreach (var m in all)
+            {
+                string sp = $"{MapImporter.MapsDir}/{m.id}/{m.id}.unity";
+                if (File.Exists(sp) && m.scenePath != sp) { m.scenePath = sp; EditorUtility.SetDirty(m); }   // the scene the importer built
+            }
+            cat.maps = all.Where(m => !string.IsNullOrEmpty(m.scenePath) && File.Exists(m.scenePath)).OrderBy(m => m.order).ToList();
+            EditorUtility.SetDirty(cat); AssetDatabase.SaveAssets();
+            Debug.Log($"[BQ] xəritə kataloqu: {string.Join(", ", cat.maps.Select(m => m.id))}");
+            return cat;
         }
 
         public static void UpdateBuildSettings()

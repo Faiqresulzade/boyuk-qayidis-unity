@@ -200,12 +200,12 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       Testlər 98/98. **Qalır:** PUA zərbəsi (T6.8: mərhələ ipucundakı "B / PUA"), güllənin texnikaya zərəri (köhnə zireh cədvəli), real texnika modelləri (T8.8), `escort`, `overwatch`,
       `rescue`, `endless`, `stealth` handler-ləri.
 - [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
-- [ ] T6.4 Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
+- [~] T6.4 (6.12: ölüm, qələbə, uğursuzluq, pauza ✅; brifinq ✅ xəritə brifinqi; reklam düymələri və "əlavə təchizat" qalır) Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
 - [ ] T6.5 Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5
 - [ ] T6.6 Radio + VO + yazı effekti — E7
 - [ ] T6.7 HUD: kompas, minimap, naviqasiya, işarələr, HVT etiketləri, mərhələ qutuları — E8, E9
 - [ ] T6.8 Dəstək: PUA zərbəsi, ART (dron görünüşündən koordinat), HAVA, dron kəşfiyyatı, seriyalar — H8, I7
-- [ ] T6.9 Kampaniya ekranı (2 səhifə), icmal xəritəsi, jurnal, yan missiya kilidi — F18, E10
+- [~] T6.9 (6.12: ana menyu + xəritə brifinqi — `GameFlow`: 3 xəritə kartı köhnə sıra ilə, brifinq mətni / faktlar xəritənin öz verilənindən, "BAŞLA" səhnəni yükləyir; pauza menyusundan geri; qalır: 2 səhifəli kampaniya, icmal xəritəsi, jurnal, kilidlər, missiya variantları (gecə / snayper — səhnədə öz başlanğıc / tod / hava lazımdır)) Kampaniya ekranı (2 səhifə), icmal xəritəsi, jurnal, yan missiya kilidi — F18, E10
 - [ ] T6.10 Bot sürücüsü (köhnə `qa/sweep.js` portu) — hər missiyanı avtomatik keçir (CI-da)
 
 ## Faz 7 — Xəritələr (F3-də təsdiqlənmiş standartla)

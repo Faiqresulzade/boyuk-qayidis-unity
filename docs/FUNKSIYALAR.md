@@ -112,7 +112,7 @@ Hər xəritə: əsas missiya + 2–3 yan missiya, tarix/koordinat/işğal/azadl�
 
 ## K. UI / idarəetmə / parametrlər
 - [ ] K1 Əsas menyu: tablar Oyna / Əməliyyatlar / Onlayn / Mağaza / Reytinq + coin + idarəetmə + parametrlər; Oyna: Kampaniya, Gündəlik, Onlayn, Xüsusi tapşırıqlar, Antiterror, Döyüş meydanı, Dostunu çağır, rütbə kartı; Əməliyyatlar: heli, tank, BTR, PUA, zirehli, qırıcılar
-- [ ] K2 Ekranlar: loading, menu, campaign, brief, controls, settings, pause, death, victory, cine, map, journal, shop, online, ad, privacy
+- [~] K2 (6.12: menu, brief, pause, death, victory, fail ✅; loading, campaign, controls, settings, cine, map, journal, shop, online, ad, privacy qalır) Ekranlar: loading, menu, campaign, brief, controls, settings, pause, death, victory, cine, map, journal, shop, online, ad, privacy
 - [ ] K3 Touch HUD: sol joystick, sağda baxış sürüşdürməsi, atəş, ADS, tullanma, oturma, uzanma, reload, qumbara, bıçaq, çanta, silah slotları, aptek (✚ slotların solunda), can + zireh, dəstək sütunu (İZLƏ/HAVA/ART/✚ — toxunma ilə, ART/HAVA təsdiq), minimap, kompas, radio, PUA düyməsi (reklam nişanı)
 - [ ] K4 "Düymələrin yeri" layout redaktoru (bütün düymələr, dəstək düymələri də)
 - [ ] K5 Parametrlər: keyfiyyət (Min/Aşağı/Orta/Yüksək + avtomatik), FPS limiti, FPS göstər, GPU, həssaslıq, ADS həssaslığı, giroskop + giroskop həssaslığı, invert, avtomatik atəş, işarələr, naviqasiya, kamera (FPS/TPS), səs, dil (az/en), reklam razılığı düyməsi

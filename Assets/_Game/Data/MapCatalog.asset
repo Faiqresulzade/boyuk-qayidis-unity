@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd4c8098cefa3a74bb43b3dc562be285, type: 3}
+  m_Name: MapCatalog
+  m_EditorClassIdentifier: BQ.Data::BQ.Data.MapCatalog
+  maps:
+  - {fileID: 11400000, guid: 352487d283a85597ebe61540cabdf99a, type: 2}
+  - {fileID: 11400000, guid: 1eb3c57f6cf5bd9489068bcb5409eade, type: 2}
+  - {fileID: 11400000, guid: 66599309dc0516971973e0608e8d4e70, type: 2}
