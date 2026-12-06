@@ -215,6 +215,7 @@ namespace BQ.EditorTools
                 string sp = $"{MapImporter.MapsDir}/{m.id}/{m.id}.unity";
                 if (File.Exists(sp) && m.scenePath != sp) { m.scenePath = sp; EditorUtility.SetDirty(m); }   // the scene the importer built
             }
+            cat.tables = AssetDatabase.LoadAssetAtPath<BQ.Data.GameTables>(DataImporter.TablesAsset);
             cat.maps = all.Where(m => !string.IsNullOrEmpty(m.scenePath) && File.Exists(m.scenePath)).OrderBy(m => m.order).ToList();
             EditorUtility.SetDirty(cat); AssetDatabase.SaveAssets();
             Debug.Log($"[BQ] xəritə kataloqu: {string.Join(", ", cat.maps.Select(m => m.id))}");

@@ -230,7 +230,7 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T8.9 Texnika modelləri: pulsuz model + Blender (bayraqlar, nömrələr, Azərbaycan rəngləri; brend adı yox — HO §2.4.1)
 
 ## Faz 9 — Meta
-- [~] T9.1 Coin, XP, 19 rütbə + çiyin nişanları + mükafatlar — I1, I2 (qaydalar: `BQ.Core.Ranks`, `Upgrades`, `__rkMig` — paritet testli)
+- [~] T9.1 (6.12: `Profile` — coin / XP / rütbə / tamamlanan xəritələr PlayerPrefs-də; qələbə bankı bir dəfə yazır, keçilən rütbələrin coini ödənir, menyuda başlıq + "TAMAMLANDI"; qalır: köhnə saxlama formatı, çiyin nişanları, rütbə perkləri oyunda) Coin, XP, 19 rütbə + çiyin nişanları + mükafatlar — I1, I2 (qaydalar: `BQ.Core.Ranks`, `Upgrades`, `__rkMig` — paritet testli)
 - [~] T9.2 Mağaza: silahlar, upgrade, texnika (missiya kilidi), formalar, rənglər — I3 (qaydalar: `BQ.Core.Economy` — coin, qələbə xalı, sonsuz əmsal, yeni mağaza; paritet testli)
 - [~] T9.3 Gündəlik: seriya, qayıdış, günün missiyası, tapşırıqlar, sandıq — I4 (qaydalar: `BQ.Core.Daily` — 120 gün paritet testli; UI qalır)
 - [~] T9.4 Adın divarda + hədiyyə kodları — I5 (qaydalar: `BQ.Core.Walls` — həftə açarı köhnə oyunla ortaq, ad filtri; paritet testli)

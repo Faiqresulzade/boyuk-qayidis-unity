@@ -7,5 +7,6 @@ namespace BQ.Data
     public class MapCatalog : ScriptableObject
     {
         public List<MapInfo> maps = new List<MapInfo>();
+        public GameTables tables;   // the ranks (Profile) and the rest of the old tables
     }
 }

@@ -19,7 +19,7 @@ namespace BQ.Gameplay
         public struct MissionResult { public int Score, Kills, Heads, Seconds, Coins, Xp; }
         public MissionResult Result { get; private set; }
 
-        RectTransform deadPanel, winPanel; Text winEyebrow, winTitle, winText, winStats, winPay;
+        RectTransform deadPanel, winPanel; Text winEyebrow, winTitle, winText, winStats, winPay, winRank;
         RectTransform btnContinue, btnRestart, btnAgain; Image btnContinueBg;
         bool winShown; float winT; CanvasGroup winGroup;
 
@@ -47,7 +47,8 @@ namespace BQ.Gameplay
             winText.horizontalOverflow = HorizontalWrapMode.Wrap; winText.verticalOverflow = VerticalWrapMode.Overflow;
             winStats = Txt("stats", winPanel, CC, CC, new Vector2(-150, -60), new Vector2(360, 150), 21, TextAnchor.UpperLeft, Color.white);
             winPay = Txt("pay", winPanel, CC, CC, new Vector2(150, -60), new Vector2(360, 150), 26, TextAnchor.UpperLeft, Gold, FontStyle.Bold);
-            btnAgain = Button("btnAgain", winPanel, new Vector2(0, -170), new Vector2(320, 54), "YENİDƏN OYNA", true);
+            winRank = Txt("rank", winPanel, CC, CC, new Vector2(0, -128), new Vector2(900, 28), 20, TextAnchor.MiddleCenter, new Color(1, 1, 1, .9f), FontStyle.Bold);
+            btnAgain = Button("btnAgain", winPanel, new Vector2(0, -186), new Vector2(320, 54), "YENİDƏN OYNA", true);
             winPanel.gameObject.SetActive(false);
 
             // the pause (Esc / the touch menu button later): the world stands still (timeScale 0), two choices
@@ -216,7 +217,10 @@ namespace BQ.Gameplay
             winTitle.text = (string)v?["title"] ?? "QƏLƏBƏ";
             winText.text = (string)v?["text"] ?? "";
             winStats.text = $"XAL\n<color=#ffffff><size=30><b>{score}</b></size></color>\nÖLDÜRÜLƏN  <b>{md.Kills}</b>\nBAŞDAN  <b>{md.Heads}</b>\nVAXT  <b>{secs / 60}:{secs % 60:00}</b>";
-            winPay.text = $"+{coins} COIN\n+{xp} XP";
+            var aw = Profile.AwardWin(Result, md.Map != null && md.Map.info != null ? md.Map.info.id : null);
+            winPay.text = $"+{coins + aw.RankCoins} COIN\n+{xp} XP";
+            winRank.text = aw.NewRank != null ? $"YENİ RÜTBƏ: <color=#ffd54a>{aw.NewRank}</color>" + (string.IsNullOrEmpty(aw.Reward) ? "" : $"   ·   {aw.Reward}")
+                : $"RÜTBƏ: {Profile.RankName}" + (Profile.XpToNext > 0 ? $"   ·   növbətiyə {Profile.XpToNext} XP" : "");
             deadPanel.gameObject.SetActive(false);
             winPanel.SetAsLastSibling(); winPanel.gameObject.SetActive(true);
         }

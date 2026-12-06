@@ -27,16 +27,18 @@ namespace BQ.Gameplay
         readonly List<MBtn> mbtns = new List<MBtn>();
         Canvas canvas; RectTransform menu, brief, btnStart, btnBack, mission; Image startBg;
         Text bEye, bName, bText, bFacts; MapInfo cur; int sel, msel; bool inBrief;
-        SettingsPanel settings; RectTransform btnSettings;
+        SettingsPanel settings; RectTransform btnSettings; Text profile;
 
         void Start()
         {
             Time.timeScale = 1; Cursor.lockState = CursorLockMode.None; Cursor.visible = true;   // back from a mission: the mouse is free
             GameSettings.Apply();
+            if (catalog != null) Profile.Tables = catalog.tables;
             if (catalog == null || catalog.maps.Count == 0) { Debug.LogWarning("[BQ] GameFlow: xəritə kataloqu boşdur"); enabled = false; return; }
             canvas = Canvas("Menu", transform);
             Build();
             settings = new SettingsPanel(canvas.transform, false, null);
+            profile.text = $"COIN {Profile.Coins}    ·    {Up(Profile.RankName)}    ·    XP {Profile.Xp}" + (Profile.XpToNext > 0 ? $" / {Profile.Xp + Profile.XpToNext}" : "");
             Show(false);
         }
 
@@ -61,6 +63,7 @@ namespace BQ.Gameplay
             menu = Rt("menu", root, CC, CC, Vector2.zero, Vector2.zero); Stretch(menu);
             Txt("eyebrow", menu, TC, TC, new Vector2(0, -70), new Vector2(900, 28), 20, TextAnchor.MiddleCenter, Gold, FontStyle.Bold).text = "AZƏRBAYCAN · QARABAĞ";
             Txt("title", menu, TC, TC, new Vector2(0, -104), new Vector2(1100, 90), 74, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold).text = "BÖYÜK QAYIDIŞ";
+            profile = Txt("profile", menu, TR, TR, new Vector2(-40, -26), new Vector2(700, 24), 18, TextAnchor.MiddleRight, new Color(1, 1, 1, .85f), FontStyle.Bold);
             Txt("sub", menu, TC, TC, new Vector2(0, -206), new Vector2(900, 28), 20, TextAnchor.MiddleCenter, new Color(1, 1, 1, .75f)).text = "XƏRİTƏ SEÇ";
             var maps = catalog.maps.Where(m => m != null).OrderBy(m => m.order).ToList();
             float w = 330, gap = 26, total = maps.Count * w + (maps.Count - 1) * gap;
@@ -74,6 +77,7 @@ namespace BQ.Gameplay
                 var ms = m.missions != null ? m.missions.Count(q => q.id != "endless") : 0;
                 Txt("meta", bg.transform, BC, BC, new Vector2(0, 54), new Vector2(w - 30, 22), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .7f)).text = m.coords ?? "";
                 Txt("count", bg.transform, BC, BC, new Vector2(0, 26), new Vector2(w - 30, 22), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .7f)).text = ms + " missiya";
+                if (Profile.IsDone(m.id)) Txt("done", bg.transform, BC, BC, new Vector2(0, 96), new Vector2(w - 30, 22), 16, TextAnchor.MiddleCenter, new Color(.55f, .9f, .5f), FontStyle.Bold).text = "✔  TAMAMLANDI";
                 cards.Add(new Card { map = m, rt = bg.rectTransform, bg = bg });
             }
             Txt("hint", menu, BC, BC, new Vector2(0, 30), new Vector2(900, 24), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .55f)).text = "← →  seç  ·  Enter  ·  P  parametrlər  ·  və ya toxun";
