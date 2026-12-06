@@ -40,7 +40,7 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   (`Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` + `Claude-Session: <cari sessiya url>`).
 - Köhnə WebView oyunu **dondurulub** (Q7): yalnız xəta düzəlişi + bir dəfəlik köçürmə export yeniləməsi (T1.10).
 
-## 4. Cari vəziyyət (5 dekabr 2026)
+## 4. Cari vəziyyət (5 dekabr 2026; oyunçu işi 6.12 — §6 sonu və docs/Q33_OYUNCU_PLANI.md)
 | | |
 |---|---|
 | Faz | Faz 1–2 bitib. **Faz 3 (görünüş) və Faz 4 (oyunçu/silah) paralel gedir** — Faiq: "fazaları ardıcıl, dayanmadan; özün test et, düzəlt, davam et" |
@@ -80,3 +80,9 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   kamera köhnə `__tpCam` kimi; F5 / ekran düyməsi, `PlayerPrefs bq.view.tps`). Düşmənlər: 8 istiqamətli blend tree + real sürətlə
   oynatma (sürüşmə yox) + `GunHold`. Gilizlər/güllə izləri oyunçunun altında gəzirdi (uşaq obyekt idi) — düzəldi. Terrain lightmap-static
   idi (Şuşa qayası qara) — düzəldi. Səslər: UI/ürək/od/helikopter/radio CC0 yazılarla.
+- 2026-12-06 — Q33 oyunçu (yerli, Unity açıq, **MCP for Unity** stdio ilə): `GunHold.aim` (Mixamo nişan klipləri lüləni ~21° sola tuturdu → onurğa
+  lüləni baxışa çevirir), reload / qumbara / bıçaq (tüfəng sol əldə `support`, prosedur bıçaq), Animator oyun saatında (`GameClock`: <20 fps-də klip
+  qabağa qaçırdı), yerində dönmə, tullanma, uzanma keçidləri, lean bədəndə, ölüm zərbədən uzağa, foot IK, qobur = aşağı hazır, atəş təpməsi;
+  FPS: forma kamuflyajı qollar, köhnə kadra uyğun kompozisiya (FOV 68); **səsboğuculu tapança** (CC0 Makarov, itch.io-dan brauzersiz yüklənib,
+  `tools/weapons` ilə emal, assets reposunda) TPS + FPS. Yoxlama alətləri: `BQ → Lab → Pose sheet` (PoseSheet), lab PlayMode testi açıq redaktorda
+  MCP `run_tests` ilə (`lab.sh` redaktor bağlı olanda). Ətraflı: docs/Q33_OYUNCU_PLANI.md.
