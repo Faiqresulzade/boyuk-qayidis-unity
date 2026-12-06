@@ -19,6 +19,10 @@ namespace BQ.Gameplay
         [Range(0, 1)] public float weight = 1;
         [Tooltip("Aim pitch (radians, up +): bent into the spine")]
         public float pitch;
+        [Range(0, 1)]
+        [Tooltip("Aiming: the spine is turned until the barrel points straight along the body's forward at the aim pitch " +
+                 "(the Mixamo aim clips hold the rifle ~21° to the left and a few degrees low). 0 = the clip's own aim + pitch bend")]
+        public float aim;
         /// <summary>The reload pose (gun space): the hand's path and the magazine (identity = none).</summary>
         public ViewmodelReload.State reload;
         public Transform mag;
@@ -56,12 +60,48 @@ namespace BQ.Gameplay
             return false;
         }
 
-        void LateUpdate()
+        void LateUpdate() { if (an != null && an.isActiveAndEnabled) Apply(); }
+
+        /// <summary>The hold on the pose the animator (or an editor pose sampler) left this frame.</summary>
+        public void Apply()
         {
-            if (gun == null || an == null || !an.isActiveAndEnabled || !Bones() || !Seen()) return;
-            if (Mathf.Abs(pitch) > 1e-4f) Bend(pitch);
+            if (gun == null || an == null || !Bones() || !Seen()) return;
+            if (aim > 1e-3f) Aim();
+            else if (Mathf.Abs(pitch) > 1e-4f) Bend(pitch);
             if (weight > 0) LeftHand();
             Magazine();
+        }
+
+        /// <summary>The barrel's yaw / pitch in the body's frame (degrees; yaw + = right, pitch + = up).</summary>
+        public Vector2 BarrelAngles()
+        {
+            var d = transform.InverseTransformDirection(gun.forward);
+            return new Vector2(Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, Mathf.Asin(Mathf.Clamp(d.y, -1, 1)) * Mathf.Rad2Deg);
+        }
+
+        /// <summary>The spine turned (30 / 30 / 40 %) about the body's up and right until the barrel points along the body's
+        /// forward at the aim pitch; twice, the yaw and pitch turns being about different axes. The hips and legs keep the clip.</summary>
+        void Aim()
+        {
+            for (int it = 0; it < 2; it++)
+            {
+                var a = BarrelAngles();
+                float dYaw = Mathf.DeltaAngle(a.x, 0) * aim, dPitch = (pitch * Mathf.Rad2Deg - a.y) * aim;
+                if (Mathf.Abs(dYaw) < .05f && Mathf.Abs(dPitch) < .05f) break;
+                Turn(Quaternion.AngleAxis(dYaw, transform.up));
+                Turn(Quaternion.AngleAxis(-dPitch, transform.right));
+            }
+        }
+
+        void Turn(Quaternion q)
+        {
+            float ang; Vector3 axis; q.ToAngleAxis(out ang, out axis);
+            if (ang > 180) ang -= 360;
+            if (Mathf.Abs(ang) < 1e-4f) return;
+            if (upperChest == null && chest == null) { if (spine != null) spine.rotation = q * spine.rotation; return; }
+            if (spine != null) spine.rotation = Quaternion.AngleAxis(ang * .3f, axis) * spine.rotation;
+            if (chest != null) chest.rotation = Quaternion.AngleAxis(ang * (upperChest != null ? .3f : .7f), axis) * chest.rotation;
+            if (upperChest != null) upperChest.rotation = Quaternion.AngleAxis(ang * .4f, axis) * upperChest.rotation;
         }
 
         /// <summary>The aim pitch spread over the spine (30 / 30 / 40 %), about the body's right.</summary>

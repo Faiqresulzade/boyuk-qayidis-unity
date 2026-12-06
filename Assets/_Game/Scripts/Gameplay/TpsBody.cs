@@ -140,6 +140,8 @@ namespace BQ.Gameplay
                 // the spine follows the view and the left hand stays on the handguard
                 bool aimPose = !clipAct && !prone && (want == "Aim" || want == "Walk" || want == "Run" || want == "CrouchAim" || want == "CrouchWalk");
                 hold.pitch = aimPose ? Mathf.Clamp((float)m.Pitch, -1.1f, 1.1f) : 0;
+                // the barrel exactly along the view (the clips hold it ~21° left), eased in / out with the aim pose
+                hold.aim = Mathf.MoveTowards(hold.aim, aimPose ? 1 : 0, dt * 5);
                 // without a reload clip: the view model's reload path for the left hand and the magazine
                 float rp = !clipAct && reloading ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
                 hold.reload = ViewmodelReload.At(rp, g != null && g.ReloadEmpty);

@@ -3,6 +3,11 @@
 Tarix: 6.12.2026. Yerli iş (`D:\BoyukQayidis`). Hər dövr: dəyişiklik → `tools/local/lab.sh` → videodan kadrları çıxarıb
 baxmaq → düzəliş → commit + push (main). Bir dövr = bir problem qrupu, kiçik commit-lər.
 
+**Unity açıq olanda (MCP for Unity, stdio):** pozanı oyunsuz yoxlamaq — `BQ → Lab → Pose sheet` (və ya `PoseSheet.Render` kodla):
+Player prefabı gizli preview səhnəsində, kliplərdən pozalanır, `GunHold` tətbiq olunur, yan / ön / çiyin üstündən kadrlar →
+`Temp/poselab/pose_sheet.png` + lülə bucaqları və sol əl xətası. Açıq səhnəyə toxunmur. `lab.sh` redaktor bağlı olanda işləyir
+(layihə kilidi). Qeyd: Unity Hub PATH-i açılanda götürür — Python / uv quraşdırılandan sonra Hub tam bağlanıb (tray → Quit) açılmalıdır.
+
 ## M0 — Mühit (Unity qurulan kimi)
 - [ ] Unity 6000.3.30f1 + Android (D:\Unity\Editor), lisenziya aktivləşməsi (Hub-a giriş — Faiq)
 - [ ] `setup.sh`-ın Windows-da işləməsi: `python3` (WindowsApps stub-u yox, real Python), `7z` PATH-də, `sha256sum`/`stat -c` (Git Bash) — lazım olsa skriptlərə Windows düzəlişi
@@ -65,7 +70,7 @@ baxmaq → düzəliş → commit + push (main). Bir dövr = bir problem qrupu, k
 | # | Harada | Nə görünür | Ehtimal səbəb | Mərhələ |
 |---|---|---|---|---|
 | 1 ✅ | TPS, bütün kadrlar | AK-74M ağ-mavi parlaq metal kimi (FPS-də isə tünd, düzgün) | TPS silahının glTF materialı (metallic/base map) düzgün çevrilmir | M3 |
-| 2 | TPS durur / yeriyir (f8–60) | Tüfəng sinədən çəpinə, lülə yana baxır; durarkən üzə yaxın, yuxarı | sağ əl tutuşu (aim pozada uyğunlaşdırma) + onurğa bucağı; yeriş klipləri ilə uyğun deyil | M3 |
+| 2 ✅ | TPS durur / yeriyir (f8–60) | Tüfəng sinədən çəpinə, lülə yana baxır; durarkən üzə yaxın, yuxarı | Ölçüldü: Mixamo nişan kliplərində lülə bədənin önündən ~21° sola, 3–5° aşağı (durur / yeriş / qaçış / çöməlmə). Düzəliş: `GunHold.aim` — animasiyadan sonra onurğa (30/30/40 %) lülə baxış istiqamətinə (yaw 0, pitch = nişan) düşənə qədər döndərilir, ayaqlar klipdə qalır; düşmənlərdə də. Yoxlama: `BQ → Lab → Pose sheet` — lülə 0.0°, ±34° nişan dəqiq, sol əl qundaqda (0 sm) | M3 |
 | 3 | TPS bıçaq (f475) | Qollar T-poza kimi açılır, tüfəng əldə yana atılır | `dualwield_attack_stab_right` klipi tüfəng avatarına uyğun deyil | M3 |
 | 4 | TPS qumbara (f450–460) | Atma hərəkəti görünmür — nişan pozası qalır | klipin .30–.72 aralığı / üst bədən maskası | M3 |
 | 5 | TPS reload (f345–410) | Tüfəng yuxarı-şaquli, bədən geri əyilir; yeriyərək reload-da daraq havada | Mixamo reload + GunHold bucağı toqquşur | M3 |

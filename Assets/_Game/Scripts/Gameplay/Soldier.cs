@@ -61,7 +61,7 @@ namespace BQ.Gameplay
             bool fromFront = Vector3.Dot(away, transform.forward) < 0;
             Play(part == "head" ? "DeathHead" : fromFront ? "DeathFront" : "DeathBack", .1f);
             if (hold == null) hold = GetComponentInChildren<GunHold>();
-            if (hold != null) { hold.weight = 0; hold.pitch = 0; }
+            if (hold != null) { hold.weight = 0; hold.pitch = 0; hold.aim = 0; }
         }
 
         /// <summary>Body follows the brain (old → Unity coordinates, yaw → −yaw), and the pose.</summary>
@@ -85,7 +85,11 @@ namespace BQ.Gameplay
                 an.SetFloat(MoveXId, local.x, .15f, dt); an.SetFloat(MoveZId, local.z, .15f, dt);
             }
             if (hold == null) hold = GetComponentInChildren<GunHold>();
-            if (hold != null) hold.pitch = aim ? Mathf.Clamp((float)Brain.AimPitch, -.9f, .9f) : 0;
+            if (hold != null)
+            {
+                hold.pitch = aim ? Mathf.Clamp((float)Brain.AimPitch, -.9f, .9f) : 0;
+                hold.aim = Mathf.MoveTowards(hold.aim, aim && want != "Sprint" ? 1 : 0, dt * 4);   // the barrel on the target
+            }
             if (an != null) an.SetFloat(GroundSpeedId, Mathf.Max(.5f, (float)sp));   // the gait plays at the real speed (no sliding)
         }
 
