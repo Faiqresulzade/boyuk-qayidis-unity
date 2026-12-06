@@ -1,0 +1,170 @@
+			LogAssemblyErrors (0ms)
+    com.unity.cloud.gltfast@6.21.0 (location: /project/Library/PackageCache/com.unity.cloud.gltfast@15da4aaf9675)
+    com.unity.shadergraph@17.3.0 (location: /project/Library/PackageCache/com.unity.shadergraph@0435051d3822)
+[40m[1m[33mwarn[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+[40m[1m[33mwarn[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+			LogAssemblyErrors (0ms)
+Default Renderer is missing, make sure there is a Renderer assigned as the default on the current Universal RP asset:URP_High
+UnityEngine.Debug:LogError (object,UnityEngine.Object)
+UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset:get_defaultShader () (at ./Library/PackageCache/com.unity.render-pipelines.universal@18b516defec3/Runtime/Data/UniversalRenderPipelineAsset.DefaultResources.cs:117)
+UnityEngine.Rendering.GraphicsSettings:GetDefaultShader (UnityEngine.Rendering.DefaultShaderType) (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsSettings.bindings.cs:133)
+Default Renderer is missing, make sure there is a Renderer assigned as the default on the current Universal RP asset:URP_High
+UnityEngine.Debug:LogError (object,UnityEngine.Object)
+Default Renderer is missing, make sure there is a Renderer assigned as the default on the current Universal RP asset:URP_High
+UnityEngine.Debug:LogError (object,UnityEngine.Object)
+UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset:get_defaultShader () (at ./Library/PackageCache/com.unity.render-pipelines.universal@18b516defec3/Runtime/Data/UniversalRenderPipelineAsset.DefaultResources.cs:117)
+UnityEngine.Rendering.GraphicsSettings:GetDefaultShader (UnityEngine.Rendering.DefaultShaderType) (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsSettings.bindings.cs:133)
+Default Renderer is missing, make sure there is a Renderer assigned as the default on the current Universal RP asset:URP_High
+UnityEngine.Debug:LogError (object,UnityEngine.Object)
+Start importing Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeSamplingDebugMesh.fbx using Guid(20be25aac4e22ee49a7db76fb3df6de2) (FBXImporter)WARNING: Couldn't open libxml2.so.16 (error=libxml2.so.16: cannot open shared object file: No such file or directory). Trying libxml2.so.2...
+[BQ] GameTables: 27 silah, 3 çətinlik, 19 rütbə, 16 vaxt preseti, 13 reklam limiti.
+[BQ] Poly Haven: 40 material, 14 terrain qatı, 8 səma.
+[BQ] Veg_fir_pack_Large_tree_1: 9.3 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Large_tree_2: 9.2 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Large_tree_3: 8.0 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Medium_tree_1: 4.4 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Medium_tree_2: 4.2 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Medium_tree_3: 6.6 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Small_tree_1: 1.5 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Small_tree_2: 1.3 m, LOD 4, 7 renderer
+[BQ] Veg_fir_pack_Small_tree_3: 1.5 m, LOD 4, 7 renderer
+[BQ] Veg_grass06: 15.1 m, LOD 1, 1 renderer
+[BQ] Veg_lilac_pack_Lilac_bush_1: 5.1 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_bush_2: 4.7 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_bush_3: 3.9 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_sapling_1: 2.1 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_sapling_2: 2.2 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_sapling_3: 2.7 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_single_tree_1: 7.2 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_single_tree_2: 6.8 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_single_tree_3: 6.7 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_small_bush_1: 4.2 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_small_bush_2: 2.2 m, LOD 4, 7 renderer
+[BQ] Veg_lilac_pack_Lilac_small_bush_3: 3.5 m, LOD 4, 7 renderer
+[BQ] Veg_linden: 18.0 m, LOD 1, 2 renderer
+[BQ] Veg_lowpoly_veg_1: 9.0 m, LOD 1, 2 renderer
+[BQ] Veg_lowpoly_veg_2: 10.3 m, LOD 1, 2 renderer
+[BQ] Veg_lowpoly_veg_3: 0.6 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_4: 0.5 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_5: 8.8 m, LOD 1, 2 renderer
+[BQ] Veg_lowpoly_veg_6: 0.7 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_7: 0.7 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_8: 0.8 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_9: 0.7 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_10: 0.9 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_11: 1.0 m, LOD 1, 1 renderer
+[BQ] Veg_lowpoly_veg_12: 7.3 m, LOD 1, 2 renderer
+[BQ] Veg_maple_pack_Acer_Sapling_1: 3.9 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_Sapling_2: 3.3 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_Sapling_3: 3.5 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_large_1: 20.8 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_large_2: 24.1 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_large_3: 18.4 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_medium_1: 12.6 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_medium_2: 13.5 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_medium_3: 10.3 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_small_1: 6.9 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_small_2: 6.4 m, LOD 4, 7 renderer
+[BQ] Veg_maple_pack_Acer_small_3: 6.0 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Big_oak_tree__001: 19.6 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Big_oak_tree__002: 20.4 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Big_oak_tree__003: 19.2 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Big_oak_tree__004: 21.5 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Large_oak_tree_001: 26.5 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Large_oak_tree_002: 27.0 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Large_oak_tree_003: 28.0 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Large_oak_tree_004: 24.9 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Medium_oak_tree__001: 10.5 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Medium_oak_tree__002: 10.4 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Medium_oak_tree__003: 12.7 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Sapling_oak_tree_001: 1.1 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Sapling_oak_tree_002: 1.2 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Sapling_oak_tree_003: 1.2 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Small_oak_tree__001: 5.7 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Small_oak_tree__002: 5.4 m, LOD 4, 7 renderer
+[BQ] Veg_oak_pack_Small_oak_tree__003: 5.4 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_big_1: 16.9 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_big_2: 16.2 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_big_3: 19.6 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_large_1: 31.8 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_large_2: 31.6 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_large_3: 30.1 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_medium_1: 13.9 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_medium_2: 12.8 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_medium_3: 10.5 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_sapling_1: 1.5 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_sapling_2: 1.6 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_sapling_3: 1.5 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_small_1: 4.4 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_small_2: 4.0 m, LOD 4, 7 renderer
+[BQ] Veg_pine_pack_Pine_small_3: 4.7 m, LOD 4, 7 renderer
+[BQ] Veg_poplar: 16.4 m, LOD 1, 2 renderer
+[BQ] şam materialları: Mat_Trunk, Mat_Foliage_1, Material #28, 01 - Default
+[BQ] Pine_0: hündürlük 3.5 m, en 2.3 m
+[BQ] Pine_1: hündürlük 4.0 m, en 4.6 m
+[BQ] Pine_2: hündürlük 4.3 m, en 2.5 m
+[BQ] Pine_3: hündürlük 6.4 m, en 0.2 m
+[BQ] Pine_4: hündürlük 3.4 m, en 2.7 m
+[BQ] Pine_5: hündürlük 4.4 m, en 4.7 m
+[BQ] Pine_6: hündürlük 4.6 m, en 2.9 m
+[BQ] Pine_7: hündürlük 6.6 m, en 0.2 m
+[BQ] Pine_8: hündürlük 5.8 m, en 2.3 m
+[BQ] Pine_9: hündürlük 2.9 m, en 4.5 m
+[BQ] Pine_10: hündürlük 2.2 m, en 2.8 m
+[BQ] Pine_11: hündürlük 6.6 m, en 0.4 m
+[BQ] Pine_12: hündürlük 4.1 m, en 2.2 m
+[BQ] Pine_13: hündürlük 3.6 m, en 3.7 m
+[BQ] Pine_14: hündürlük 2.5 m, en 2.2 m
+[BQ] Pine_15: hündürlük 6.2 m, en 0.2 m
+[BQ] Pine_16: hündürlük 4.7 m, en 4.1 m
+[BQ] Pine_17: hündürlük 5.6 m, en 5.5 m
+[BQ] Pine_18: hündürlük 4.8 m, en 4.2 m
+[BQ] Pine_19: hündürlük 6.3 m, en 0.2 m
+[BQ] Pine_20: hündürlük 5.5 m, en 3.5 m
+[BQ] Pine_21: hündürlük 7.3 m, en 6.8 m
+[BQ] Pine_22: hündürlük 5.0 m, en 5.0 m
+[BQ] Pine_23: hündürlük 6.6 m, en 0.3 m
+[BQ] Pine_24: hündürlük 4.8 m, en 2.3 m
+[BQ] Pine_25: hündürlük 4.6 m, en 4.4 m
+[BQ] Pine_26: hündürlük 4.2 m, en 2.5 m
+[BQ] Pine_27: hündürlük 7.3 m, en 0.3 m
+[BQ] Pine_28: hündürlük 3.6 m, en 2.9 m
+[BQ] Pine_29: hündürlük 5.3 m, en 0.2 m
+[BQ] Pine_30: hündürlük 3.8 m, en 1.7 m
+[BQ] Pine_31: hündürlük 3.1 m, en 3.6 m
+[BQ] Pine_32: hündürlük 3.0 m, en 2.1 m
+[BQ] Pine_33: hündürlük 6.6 m, en 0.2 m
+[BQ] Pine_34: hündürlük 0.2 m, en 13.4 m
+[BQ] Weapon_ak74m: 0.943 m uzun, 38 renderer, lülə ucu z=0.66
+[BQ] Weapon_makarov_pb: 0.258 m uzun, 8 renderer, lülə ucu z=0.14
+[BQ] Lisenziyalı: 6 personaj, 88 animasiya, 35 şam prefabı, 80 bitki prefabı (GLB paketlər), 2 silah.
+[BQ] Animator: tullanma / dönmə / duruş keçidi vəziyyətləri əlavə olundu
+[BQ] TPS hərəkət klipləri: 9 üst bədən, 7 uzanma
+[BQ] yeriş sürətləri (klip): Walk 1.70 m/s, Run 4.15 m/s, Sprint 5.89 m/s, CrouchWalk 1.55 m/s, ProneCrawl 0.09 m/s
+[BQ] görünüş modeli: FPS qolları (LokitoBlu, 10/10 animasiya, 25969 üçbucaq, 6 material; forma qolları: 1 bölünmüş mesh, 1 manjet, 1 saat gizli); kliplər: Draw 0.50s, Idle 10.67s, Loop_Jump 0.02s, Not_Draw 0.33s, Reload_Complete 2.83s, Reload_Fast 1.77s, Repose 0.02s, Shot 0.25s, Start_Jump 0.42s, Start_Walk 0.33s, Stop_Jump 0.42s, Stop_Walk 0.33s, Walk 10.67s
+[BQ] Player prefab: görünüş modeli: FPS qolları (LokitoBlu, 10/10 animasiya, 25969 üçbucaq, 6 material; forma qolları: 1 bölünmüş mesh, 1 manjet, 1 saat gizli), TPS bədəni Char_soldier_az + Weapon_ak74m (sol əl IK, daraq var; tapança (səsboğuculu, sol əl IK)), zərbə effektləri, gilizlər
+[BQ] torpaq rəngi (köhnə rəngə görə): aerial_grass_rock #5E6538×(0.66,1.09,2.40), brown_mud_leaves_01 #635E46×(0.96,1.30,2.05), patterned_cobblestone #6B6661×(1.85,1.92,2.22), gray_rocks (boz)×(1.83,2.11,2.40)
+[BQ] torpaq (köhnə rəng xəritəsindən): ot 83 %, torpaq 3 %, yol 8 %, qaya 6 %
+[BQ] shusha propları: 1768 parça (63 dəqiq geometriya), 487 kisə, 62 model, 157 qaya, 1 su, 1425 kollayder, 93 material, 307 renderer — house:663 bagWall:487 map:426 ruin:384 trench:69 car:66 minaret:32 z7:31 watchtower:29 lowWall:18 truck:18 bunker:18 checkpoint:14 — 1.7 s
+[BQ] ot: 301178 kol (458² hüceyrə, 1.83/m²)
+[BQ] ağac prefabları: 18 iynəyarpaq (4–31.8 m), 16 enliyarpaq (5.4–28 m)
+[BQ] ağaclar (trees.json): 631 enliyarpaq, 325 iynəyarpaq, 110 yanmış
+[BQ] işıq: vaxt preseti 0 (export), 16 preset
+[BQ] uzaq dağlar: 102×102 tor, hündürlük -15–251 m
+[BQ] düşmən əsgərlər: 92 (missiya qrupları üzrə)
+[BQ] qraffiti: 50 (missiyalar üzrə)
+[BQ] uzaq tüstü sütunları: 4, yanan yer: 5
+[BQ] Xəritə shusha: 344 divar, 91 ev, 0 qutu, 1066 ağac, 7 missiya — 8.4 s
+[BQ] torpaq rəngi (köhnə rəngə görə): aerial_grass_rock #8E8757×(1.63,2.03,2.40), brown_mud_leaves_01 #716950×(1.30,1.66,2.40), gray_rocks (boz)×(1.83,2.11,2.40)
+[BQ] torpaq (köhnə rəng xəritəsindən): ot 94 %, torpaq 5 %, yol 1 %, qaya 0 %
+[BQ] fuzuli propları: 1669 parça (240 dəqiq geometriya), 873 kisə, 50 model, 0 qaya, 0 su, 1284 kollayder, 69 material, 286 renderer — ruin:998 bagWall:873 trench:206 map:148 z7:133 watchtower:58 caravanserai:26 mosqueHall:19 mausoleum:18 bunker:18 house:12 car:12 truck:9 block:7 flagpole:3 lowWall:2 — 1.3 s
+[BQ] ot: 325415 kol (422² hüceyrə, 2.25/m²)
+[BQ] ağac prefabları: 18 iynəyarpaq (4–31.8 m), 16 enliyarpaq (5.4–28 m)
+[BQ] ağaclar (trees.json): 142 enliyarpaq, 6 iynəyarpaq, 57 yanmış
+[BQ] işıq: vaxt preseti 9 (export), 16 preset
+[BQ] uzaq dağlar: 101×101 tor, hündürlük 3–294 m
+[BQ] düşmən əsgərlər: 71 (missiya qrupları üzrə)
+[BQ] qraffiti: 0 (missiyalar üzrə)
+[BQ] uzaq tüstü sütunları: 4, yanan yer: 8
+[BQ] Xəritə fuzuli: 8 divar, 2 ev, 0 qutu, 205 ağac, 7 missiya — 2.7 s
+[BQ] Layihə quruldu.
