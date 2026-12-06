@@ -113,10 +113,46 @@ namespace BQ.EditorTools
             }
             var tb = go.AddComponent<TpsBody>();
             tb.an = an; tb.hold = hold; tb.gun = gun.transform; tb.muzzle = gun.transform.Find("Muzzle"); tb.eject = ej;
+            string pistolNote = AddPistol(an, tb, clip);
             // back to the bind pose's root (the pose sampling may move it)
             go.transform.localPosition = Vector3.zero; go.transform.localRotation = Quaternion.identity;
-            note = $"TPS bədəni {bodyPf.name} + {gunPf.name} (sol əl IK, daraq {(hold.mag != null ? "var" : "yox")})";
+            note = $"TPS bədəni {bodyPf.name} + {gunPf.name} (sol əl IK, daraq {(hold.mag != null ? "var" : "yox")}; {pistolNote})";
             return tb;
+        }
+
+        /// <summary>Q33: the silenced pistol (slot 2) for the third-person body — Weapon_makarov_pb fitted in the Mixamo
+        /// "pistol idle" pose (two hands): the grip in the right palm, the bore along the right forearm (a straight wrist),
+        /// upright; the left hand's place on it (pistol space) as the clip holds it, for GunHold's IK. Hidden until slot 2
+        /// is out (TpsBody.UsePistol). The body is put back in <paramref name="rest"/> after.</summary>
+        static string AddPistol(Animator an, TpsBody tb, AnimationClip rest)
+        {
+            var pf = AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/Weapon_makarov_pb.prefab");
+            var pclip = EnemySetup.PistolClip("pistol idle");
+            if (pf == null || pclip == null) return "tapança yoxdur";
+            ShotCapture.Pose(an, pclip, pclip.length * .5f);
+            var p = (GameObject)PrefabUtility.InstantiatePrefab(pf);
+            PrefabUtility.UnpackPrefabInstance(p, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            p.name = "Pistol";
+            var rHand = an.GetBoneTransform(HumanBodyBones.RightHand); var rLow = an.GetBoneTransform(HumanBodyBones.RightLowerArm);
+            var mid = an.GetBoneTransform(HumanBodyBones.RightMiddleProximal);
+            Vector3 palm = mid != null ? Vector3.Lerp(rHand.position, mid.position, .55f) : rHand.position;
+            var fwd = (rHand.position - rLow.position).normalized;
+            var up = Vector3.ProjectOnPlane(an.transform.up, fwd).normalized;
+            var q = Quaternion.LookRotation(fwd, up);
+            p.transform.SetPositionAndRotation(palm, q);   // the prefab's origin is the grip (LicensedSetup.Weapons)
+            p.transform.SetParent(rHand, true);
+            tb.pistol = p.transform; tb.pistolMuzzle = p.transform.Find("Muzzle");
+            // the Mixamo pistol idle is one-handed (the left fist at the chest): a soldier holds it in both — the left hand
+            // as the right one mirrored about the pistol's vertical plane, wrapped round it from the left, a little lower
+            var rp = p.transform.InverseTransformPoint(rHand.position); var rr = Quaternion.Inverse(p.transform.rotation) * rHand.rotation;
+            tb.pistolLeftPos = new Vector3(-rp.x - .025f, rp.y - .025f, rp.z - .01f);
+            tb.pistolLeftRot = new Quaternion(rr.x, -rr.y, -rr.z, rr.w);
+            var ej = new GameObject("Eject").transform; ej.SetParent(p.transform, false); ej.localPosition = new Vector3(.012f, .045f, .03f);   // the slide's port, right side
+            tb.pistolEject = ej;
+            foreach (var r in p.GetComponentsInChildren<Renderer>(true)) { r.shadowCastingMode = ShadowCastingMode.On; r.receiveShadows = true; }
+            p.SetActive(false);
+            ShotCapture.Pose(an, rest, Mathf.Min(.5f, rest.length * .5f));
+            return "tapança (səsboğuculu, sol əl IK)";
         }
 
         /// <summary>The left hand's place on the rifle (gun space) taken from the pose the rifle was fitted in, its palm

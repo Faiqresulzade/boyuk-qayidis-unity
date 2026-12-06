@@ -151,6 +151,9 @@ namespace BQ.EditorTools
             {
                 string id = Path.GetFileName(dir);
                 var file = Directory.GetFiles(dir, "*.gltf", SearchOption.AllDirectories).Concat(Directory.GetFiles(dir, "*.glb", SearchOption.AllDirectories)).FirstOrDefault();
+                // Q33: an FBX gun with loose PBR maps (<stem>_Base_Color / _Normal / _Metallic / _Roughness.png): the pistol
+                bool fbx = false;
+                if (file == null) { file = Directory.GetFiles(dir, "*.fbx", SearchOption.AllDirectories).FirstOrDefault(); fbx = file != null; }
                 if (file == null) continue;
                 var model = AssetDatabase.LoadAssetAtPath<GameObject>(file.Replace('\\', '/'));
                 if (model == null) { Debug.LogWarning("[BQ] silah yüklənmədi (glTFast?): " + file); continue; }
@@ -164,26 +167,32 @@ namespace BQ.EditorTools
                 float want = WeaponLength.TryGetValue(id, out var L) ? L : len > 10 ? len * 0.01f : len;
                 inst.transform.localScale *= want / len;
                 var barrel = Part("Barrel_", "Barrel"); var grip = Part("Handle_", "Grip", "Handle"); var fore = Part("Forend_", "Forend", "Handguard");
+                bool magGrip = false;
+                if (grip.Length == 0) { grip = Part("Magazine"); magGrip = grip.Length > 0; }   // a pistol: the magazine is in the grip
                 var sight = Part("SightBlock_", "Sight");
                 if (barrel.Length == 0 || grip.Length == 0) { Debug.LogWarning($"[BQ] {id}: lülə/tutacaq hissələri tapılmadı — prefab yoxdur"); UnityEngine.Object.DestroyImmediate(inst); continue; }
                 // muzzle → +Z (turn about the grip), then the grip to the origin
                 Vector3 gc = B(grip).center, bc = B(barrel).center, f = bc - gc; f.y = 0;
                 inst.transform.RotateAround(gc, Vector3.up, Vector3.SignedAngle(f, Vector3.forward, Vector3.up));
                 gc = B(grip).center;
+                if (magGrip) { var gb = B(grip); gc += Vector3.up * gb.size.y * .22f; }   // the hand round the grip's upper half
                 var root = new GameObject("Weapon_" + id);
                 inst.transform.SetParent(root.transform, true);
                 inst.transform.position -= gc;
                 Transform Mark(string name, Vector3 at) { var t = new GameObject(name).transform; t.SetParent(root.transform, false); t.position = at; return t; }
                 var bb = B(barrel);
                 Mark("Grip", Vector3.zero);
-                Mark("Muzzle", new Vector3(bb.center.x, bb.center.y, bb.max.z));
+                var sup = Part("Suppressor");   // a silenced gun: the flash and the shot leave the suppressor's end
+                Mark("Muzzle", new Vector3(bb.center.x, bb.center.y, sup.Length > 0 ? Mathf.Max(bb.max.z, B(sup).max.z) : bb.max.z));
                 if (fore.Length > 0) Mark("Fore", B(fore).center);
                 if (sight.Length > 0) { var sb = B(sight); Mark("Sight", new Vector3(sb.center.x, sb.max.y, sb.center.z)); }
+                else if (Part("Slide").Length > 0) { var sl = B(Part("Slide")); Mark("Sight", new Vector3(bb.center.x, sl.max.y, sl.min.z + .012f)); }   // the pistol's rear sight
                 var lit = new Dictionary<Material, Material>();
                 foreach (var r in rs)
                 {
                     r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true;
-                    r.sharedMaterials = r.sharedMaterials.Select(m => LitFromGltf(m, id, lit)).ToArray();
+                    r.sharedMaterials = fbx ? r.sharedMaterials.Select(m => LitFromMaps(m, file, id, lit)).ToArray()
+                                            : r.sharedMaterials.Select(m => LitFromGltf(m, id, lit)).ToArray();
                 }
                 PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/Weapon_{id}.prefab");
                 var fb = B(rs);
@@ -231,6 +240,66 @@ namespace BQ.EditorTools
             if (src.HasProperty("_Cull")) m.SetFloat("_Cull", src.GetFloat("_Cull"));
             EditorUtility.SetDirty(m);
             return done[src] = m;
+        }
+
+        /// <summary>An FBX gun's material as URP Lit from the loose maps next to the FBX (<stem>_Base_Color, _Normal,
+        /// _Metallic, _Roughness .png; metal + roughness packed to URP's metallic / smoothness map). A material with no
+        /// maps of its own name (the pistol's "Suppressor") keeps its colour: plain dark matte metal.</summary>
+        static Material LitFromMaps(Material src, string fbxPath, string id, Dictionary<Material, Material> done)
+        {
+            if (src == null) return null;
+            if (done.TryGetValue(src, out var have)) return have;
+            string dir = Root + "/_Mat"; Directory.CreateDirectory(dir);
+            string safe = new string(src.name.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
+            string path = $"{dir}/{id}_{safe}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var sh = Shader.Find("Universal Render Pipeline/Lit");
+            if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); } else m.shader = sh;
+            string fd = Path.GetDirectoryName(fbxPath).Replace('\\', '/'), stem = Path.GetFileNameWithoutExtension(fbxPath);
+            Texture2D Map(string sfx) => AssetDatabase.LoadAssetAtPath<Texture2D>($"{fd}/{stem}_{sfx}.png");
+            if (src.name.IndexOf("Suppressor", StringComparison.OrdinalIgnoreCase) >= 0 || Map("Base_Color") == null)
+            {
+                m.SetTexture("_BaseMap", null); m.SetColor("_BaseColor", new Color(.035f, .036f, .038f));
+                m.SetFloat("_Metallic", .6f); m.SetFloat("_Smoothness", .42f);
+            }
+            else
+            {
+                m.SetTexture("_BaseMap", Map("Base_Color")); m.SetColor("_BaseColor", Color.white);
+                var nrm = Map("Normal");
+                if (nrm != null)
+                {
+                    var ti = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(nrm));
+                    if (ti != null && ti.textureType != TextureImporterType.NormalMap) { ti.textureType = TextureImporterType.NormalMap; ti.SaveAndReimport(); }
+                    m.SetTexture("_BumpMap", nrm); m.SetFloat("_BumpScale", 1); m.EnableKeyword("_NORMALMAP");
+                }
+                var mt = Map("Metallic"); var rg = Map("Roughness");
+                var packed = mt != null && rg != null ? PackMetalRough(AssetDatabase.GetAssetPath(mt), AssetDatabase.GetAssetPath(rg), $"{dir}/{id}_metallicGloss.png") : null;
+                if (packed != null)
+                {
+                    m.SetTexture("_MetallicGlossMap", packed); m.EnableKeyword("_METALLICSPECGLOSSMAP");
+                    m.SetFloat("_Metallic", 1); m.SetFloat("_Smoothness", 1); m.SetFloat("_SmoothnessTextureChannel", 0);
+                }
+                else { m.SetFloat("_Metallic", .8f); m.SetFloat("_Smoothness", .4f); }
+            }
+            EditorUtility.SetDirty(m);
+            return done[src] = m;
+        }
+
+        /// <summary>Separate metal and roughness maps → URP (R metal, A smoothness = 1 − roughness).</summary>
+        static Texture2D PackMetalRough(string metalPath, string roughPath, string outPath)
+        {
+            var a = new Texture2D(2, 2, TextureFormat.RGBA32, false, true); var b = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            if (!a.LoadImage(File.ReadAllBytes(metalPath)) || !b.LoadImage(File.ReadAllBytes(roughPath))) return null;
+            if (a.width != b.width || a.height != b.height) { Debug.LogWarning("[BQ] metal / roughness ölçüləri fərqlidir"); return null; }
+            var pm = a.GetPixels32(); var pr = b.GetPixels32();
+            for (int i = 0; i < pm.Length; i++) pm[i] = new Color32(pm[i].r, 255, 0, (byte)(255 - pr[i].r));
+            var o = new Texture2D(a.width, a.height, TextureFormat.RGBA32, false, true); o.SetPixels32(pm); o.Apply();
+            File.WriteAllBytes(outPath, o.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(a); UnityEngine.Object.DestroyImmediate(b); UnityEngine.Object.DestroyImmediate(o);
+            AssetDatabase.ImportAsset(outPath);
+            var ti = (TextureImporter)AssetImporter.GetAtPath(outPath);
+            if (ti != null && ti.sRGBTexture) { ti.sRGBTexture = false; ti.SaveAndReimport(); }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(outPath);
         }
 
         /// <summary>glTF ORM (R occlusion, G roughness, B metal) → URP (R metal, G occlusion, A smoothness), the factors

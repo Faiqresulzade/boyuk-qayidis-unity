@@ -39,7 +39,7 @@ Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controlle
 - [x] Qobur (X): aşağı hazır vəziyyət bütün yerişlərdə (`GunHold.lower`: sağ qol 38° aşağı, 22° içəri; `holster shoulder` klipi uyğun deyil — kürəyə atır); sprint: klipin öz daşıması
 - [x] Atəş geri təpməsi bədəndə: `Gunner.Kick` / `KickRoll` → yuxarı sinə 4.5° geri + 3° yana (nişan düzəlişindən sonra), sol əl IK ilə tüfəngdə; uzanmışda 40 %
 - [x] Aksiyalar: reload (nişan düzəlişi, yarım pitch), qumbara və bıçaq (tüfəng sol əldə, `support`), qumbara / bıçaq reload klipini kəsir; uzanıb reload / qumbara — klipin özü
-- [ ] Tapança (slot 2) tutma, keçid animasiyası — **model yoxdur**; Faiq: Sketchfab-dan pulsuz (Claude in Chrome ilə, 6.12)
+- [x] Tapança (slot 2) TPS: CC0 Makarov (3dmodelscc0 "Guns & Explosives", itch.io) → səsboğuculu (`tools/weapons`: daraq tutacaqda, səsboğucu, tutacaq emblemi silindi) → `Weapon_makarov_pb`; üst bədəndə `PistolAim` (Mixamo "pistol idle"), iki əlli tutuş (sol əl sağın güzgüsü), nişan düzəlişi, lülə alovu / gilizlər tapançadan; tüfəng gizli. **FPS tapança qalır** (LokitoBlu qolları yalnız AK üçündür)
 
 ## M4 — TPS kamera
 - [ ] Çiyin ofseti, divar toqquşması, sol/sağ çiyin (B, avtomatik), titrəmə yox

@@ -317,7 +317,7 @@ namespace BQ.Gameplay
                 var vel = new Vector3((float)Motor.Vx, 0, (float)-Motor.Vz);
                 if (TpsOn && body != null && body.eject != null)
                 {
-                    if (casings != null) casings.EjectAt(body.eject.position, body.gun.right, body.gun.forward, vel, s.Gun.Id == "pistol" ? .5f : 1f);
+                    if (casings != null) casings.EjectAt(body.eject.position, body.Held.right, body.Held.forward, vel, s.Gun.Id == "pistol" ? .5f : 1f);
                     if (shotFx != null && body.muzzle != null) shotFx.Muzzle(body.muzzle.position, body.muzzle.forward, s.Gun.Suppressed);
                 }
                 else if (casings != null && cam != null) casings.Eject(cam.transform, vel, s.Gun.Id == "pistol" ? .5f : 1f);

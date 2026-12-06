@@ -14,6 +14,33 @@ namespace BQ.Gameplay
         public Animator an;
         public GunHold hold;
         public Transform gun, muzzle, eject;
+        [Header("The pistol (slot 2)")]
+        [Tooltip("The silenced pistol in the right hand (fitted in the Mixamo pistol-aim pose), hidden while the rifle is out")]
+        public Transform pistol, pistolMuzzle, pistolEject;
+        public Vector3 pistolLeftPos; public Quaternion pistolLeftRot = Quaternion.identity;
+        Vector3 rifleLeftPos; Quaternion rifleLeftRot = Quaternion.identity; Transform rifleMag, rifleMuzzle, rifleEject; bool rifleKnown, pistolOut;
+        string upper;         // the action layer's resting state: "Empty" or "PistolAim" (the pistol held up over any gait)
+        /// <summary>The weapon in the hand now (the shot's flash, the casings).</summary>
+        public Transform Held => pistolOut && pistol != null ? pistol : gun;
+
+        /// <summary>The rifle ↔ the pistol: which is shown, GunHold's weapon, the flash and casing marks.</summary>
+        void UsePistol(bool on)
+        {
+            if (pistol == null || hold == null || on == pistolOut) return;
+            if (!rifleKnown) { rifleLeftPos = hold.leftPos; rifleLeftRot = hold.leftRot; rifleMag = hold.mag; rifleMuzzle = muzzle; rifleEject = eject; rifleKnown = true; }
+            if (on) EndAction();
+            pistolOut = on;
+            if (gun != null) gun.gameObject.SetActive(!on);
+            pistol.gameObject.SetActive(on);
+            hold.SetGun(on ? pistol : gun, on ? pistolLeftPos : rifleLeftPos, on ? pistolLeftRot : rifleLeftRot, on ? null : rifleMag);
+            muzzle = on ? pistolMuzzle : rifleMuzzle; eject = on ? pistolEject : rifleEject;
+        }
+
+        void Upper(string state)
+        {
+            if (upper == state || !Has(1, state)) return;
+            upper = state; an.CrossFadeInFixedTime(state, .2f, 1);
+        }
         Renderer[] rends;
         string pose;
         static readonly int MoveXId = Animator.StringToHash("MoveX"), MoveZId = Animator.StringToHash("MoveZ"), GroundSpeedId = Animator.StringToHash("GroundSpeed");
@@ -48,7 +75,7 @@ namespace BQ.Gameplay
             float len = ClipLength(layer, state);
             an.SetFloat(ActionSpeedId, Mathf.Max(.05f, (to - from) * len / Mathf.Max(.05f, secs)));
             an.CrossFadeInFixedTime(state, .12f, layer, from * len);
-            if (layer == 0) pose = state;
+            if (layer == 0) pose = state; else upper = state;
             action = state; actT = 0; actionEnd = secs;
             return true;
         }
@@ -69,7 +96,8 @@ namespace BQ.Gameplay
         void EndAction()
         {
             if (action == null) return;
-            if (!action.StartsWith("Prone") && Has(1, "Empty")) an.CrossFadeInFixedTime("Empty", .2f, 1);
+            string rest = pistolOut && Has(1, "PistolAim") ? "PistolAim" : "Empty";
+            if (!action.StartsWith("Prone") && Has(1, rest)) { an.CrossFadeInFixedTime(rest, .2f, 1); upper = rest; }
             action = null; MagHome();
         }
 
@@ -210,6 +238,8 @@ namespace BQ.Gameplay
             double sp = System.Math.Sqrt(m.Vx * m.Vx + m.Vz * m.Vz);
             bool prone = m.ProneT > .5 && Has(0, "ProneIdle"), crouch = !prone && (m.Crouch || m.Prone);
             bool reloading = g != null && g.ReloadT > 0, throwing = nades != null && nades.ThrowT > 0, knifing = knifeT > 0;
+            UsePistol(g != null && g.Wi == 1 && !m.Dead);
+            if (pistolOut) pistol.gameObject.SetActive(!(throwing || knifing));   // throwing / the knife: the pistol put away a moment
             bool engaged = action != null || reloading || throwing || knifing || m.AdsT > .1 || (g != null && g.FireCd > 0);
             float view = Facing(m, engaged, sp, dt);
             transform.SetPositionAndRotation(MapRuntime.ToUnity(m.X, m.Y, m.Z), Quaternion.Euler(0, bodyYaw, 0));
@@ -227,13 +257,15 @@ namespace BQ.Gameplay
             if (action == null && !m.Dead)
             {
                 float dur = g != null ? (float)(g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload) : 2.3f;
-                if (reloading && g.ReloadT > dur - .2f)
+                if (reloading && g.ReloadT > dur - .2f && !pistolOut)
                     Act(prone ? "ProneReload" : crouch ? "ReloadCrouch" : sp > .6 ? "ReloadWalk" : "Reload", 0, 1, (float)g.ReloadT);
                 else if (throwing && nades.ThrowT > .45)
                     Act(prone ? "ProneGrenade" : crouch ? "GrenadeCrouch" : sp > .6 ? "GrenadeWalk" : "Grenade", .3f, .72f, (float)nades.ThrowT);
             }
             // the knife is not a clip: GunHold's right-arm stab over the aim pose, the rifle in the left hand
             bool fullBody = action != null && action.StartsWith("Prone");
+            // the action layer at rest: the pistol held up in both hands over any gait (the legs keep the rifle gaits)
+            if (action == null) Upper(pistolOut && !m.Dead && m.ProneT < .5 ? "PistolAim" : "Empty");
             // stance changes: crouch → prone and back as their clips, played over the motor's change (ProneT eases in
             // ~.67 s to 95 %: the 1.8 s clips at ×2.7)
             bool down = !m.Dead && m.Prone && m.ProneT < .9 && Has(0, "CrouchToProne");
@@ -281,12 +313,12 @@ namespace BQ.Gameplay
                 hold.aim = Mathf.MoveTowards(hold.aim, aimPose || reloadClip ? 1 : 0, dt * 5);
                 hold.aimPitch = Mathf.MoveTowards(hold.aimPitch, reloadClip ? .5f : 1, dt * 5);
                 // throwing and the knife: the rifle in the left hand at low ready, the right arm free
-                hold.support = Mathf.MoveTowards(hold.support, (throwClip || knifing) && !prone && !m.Dead ? 1 : 0, dt * 8);
+                hold.support = Mathf.MoveTowards(hold.support, (throwClip || knifing) && !prone && !m.Dead && !pistolOut ? 1 : 0, dt * 8);
                 hold.stab = knifing && !prone && !m.Dead ? Mathf.Clamp01(1 - knifeT / .5f) : -1;
                 // without a reload clip: the view model's reload path for the left hand and the magazine
                 float rp = !clipAct && reloading ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
                 hold.reload = ViewmodelReload.At(rp, g != null && g.ReloadEmpty);
-                float w = m.Dead || clipAct || prone ? 0 : 1;
+                float w = m.Dead || clipAct || prone || (pistolOut && (throwing || knifing)) ? 0 : 1;
                 hold.weight = Mathf.MoveTowards(hold.weight, w, dt * 6);
                 hold.magFree = clipAct && action.Contains("Reload");
                 if (hold.magFree) MagDuringReload(Mathf.Clamp01(actT / Mathf.Max(.05f, actionEnd)));

@@ -76,8 +76,21 @@ namespace BQ.Gameplay
             spine = an.GetBoneTransform(HumanBodyBones.Spine); chest = an.GetBoneTransform(HumanBodyBones.Chest);
             upperChest = an.GetBoneTransform(HumanBodyBones.UpperChest);
             rends = GetComponentsInChildren<SkinnedMeshRenderer>(true);
-            if (gun != null) { gunParent = gun.parent; gunHomePos = gun.localPosition; gunHomeRot = gun.localRotation; }
+            if (gun != null && gunParent == null) { gunParent = gun.parent; gunHomePos = gun.localPosition; gunHomeRot = gun.localRotation; }
             return hand != null && low != null && up != null;
+        }
+
+        /// <summary>Another weapon in the right hand (the rifle ↔ the pistol): the old one back on its home pose (a support
+        /// pose may have moved it), the new one's home, left-hand place and magazine taken.</summary>
+        public void SetGun(Transform g, Vector3 lp, Quaternion lr, Transform m)
+        {
+            if (g == gun) return;
+            if (gun != null && gunParent != null && gun.parent == gunParent) gun.SetLocalPositionAndRotation(gunHomePos, gunHomeRot);
+            if (mag != null && magHome && !magFree) { mag.SetPositionAndRotation(gun.TransformPoint(magHomePos), gun.rotation * magHomeRot); foreach (var r in magRends) r.enabled = true; }
+            gun = g; leftPos = lp; leftRot = lr; mag = m; magHome = false;
+            gunParent = g != null ? g.parent : null;
+            if (g != null) { gunHomePos = g.localPosition; gunHomeRot = g.localRotation; }
+            if (knife != null) knife.SetLocalPositionAndRotation(gunHomePos, gunHomeRot);
         }
 
         bool Seen()

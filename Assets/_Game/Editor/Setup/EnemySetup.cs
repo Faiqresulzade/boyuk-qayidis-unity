@@ -67,6 +67,9 @@ namespace BQ.EditorTools
             return m;
         }
 
+        public static AnimationClip PistolClip(string file) =>
+            AssetDatabase.LoadAllAssetsAtPath($"{LicensedSetup.Root}/animations/pistol/{file}.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
+
         public static AnimationClip Clip(string file) =>
             AssetDatabase.LoadAllAssetsAtPath($"{LicensedSetup.Root}/animations/rifle/{file}.fbx").OfType<AnimationClip>().FirstOrDefault(c => !c.name.StartsWith("__"));
 
@@ -103,6 +106,13 @@ namespace BQ.EditorTools
             if (!sm.states.Any(s => s.state.name == "DeathLeft") && Clip("death from right") != null)
             {
                 var st = sm.AddState("DeathLeft"); st.motion = Clip("death from right"); st.mirror = true; changed = true;   // hit from the left
+            }
+            // the pistol held up (action layer, the upper body over the rifle gaits): Mixamo "pistol idle" (looping)
+            var act = c.layers.Length > 1 ? c.layers[1].stateMachine : null;
+            var pclip = PistolClip("pistol idle");
+            if (act != null && pclip != null && !act.states.Any(s => s.state.name == "PistolAim"))
+            {
+                var st = act.AddState("PistolAim"); st.motion = pclip; changed = true;
             }
             foreach (var cs in sm.states)
                 if ((cs.state.name == "CrouchToProne" || cs.state.name == "ProneToCrouch") && !cs.state.speedParameterActive)
