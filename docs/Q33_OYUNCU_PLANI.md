@@ -29,8 +29,8 @@ Player prefabı gizli preview səhnəsində, kliplərdən pozalanır, `GunHold` 
 - [x] Duruş keçidləri: `CrouchToProne` / `ProneToCrouch` motorun `ProneT` dəyişməsi boyunca (`PoseSpeed` 2.7: 1.8 s klip ≈ .67 s)
 - [x] Sürünmə 4 istiqamət (sol = sağ strafe güzgü) — əvvəldən var idi, lab-da yoxlandı
 - [x] Lean (Q/E) bədəndə: onurğa bədənin önü ətrafında `LeanT × 26°` (lab: Q sola, E sağa görünür)
-- [ ] Foot IK: pilləkən/yamacda ayaqlar yerdə
-- [ ] Ölüm klipləri (istiqamətə görə), ölüm kamerası
+- [x] Foot IK: `TpsBody.OnAnimatorIK` — hər ayağın altına ray (Default qatı: terrain + proplar), klipin ayaq qaldırması saxlanır, altdakı ayağa görə kalça enir, ayaq yerin normalına (70 %); havada / uzanmış / sprint / enmədə sönür. Yoxlama: 24° yamacda yuxarıdakı ayaq IK-sız 9 sm batırdı, IK ilə hər iki topuq .11 m
+- [x] Ölüm klipləri son zərbədən uzağa (öndən / baş / arxa / sağ / sol = sağın güzgüsü; `PlayerController.Hit`); ölüm kamerası əvvəldən var. Play-də yoxlandı (sağdan → DeathRight)
 Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controller-ə də) əlavə olunur: JumpUp/Loop/Down, Turn*, CrouchTurn*, DeathRight, `PoseSpeed`.
 
 ## M3 — Silah tutma (TPS)

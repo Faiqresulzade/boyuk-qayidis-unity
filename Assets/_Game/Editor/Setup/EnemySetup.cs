@@ -91,6 +91,8 @@ namespace BQ.EditorTools
                 c.AddParameter(new AnimatorControllerParameter { name = PoseSpeed, type = AnimatorControllerParameterType.Float, defaultFloat = 1 });
                 changed = true;
             }
+            var layers = c.layers;
+            if (!layers[0].iKPass) { layers[0].iKPass = true; c.layers = layers; changed = true; }   // foot IK (TpsBody.OnAnimatorIK)
             var sm = c.layers[0].stateMachine;
             foreach (var (state, file, speed) in Extras)
             {

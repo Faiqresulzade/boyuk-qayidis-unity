@@ -133,6 +133,52 @@ namespace BQ.Gameplay
             return deathPose = d;
         }
 
+        // ---- foot IK (Q33 M2): on slopes and steps the feet stand on the ground the clip's flat floor assumed ----
+        [Tooltip("Foot IK on the ground under each foot (needs the base layer's IK pass)")]
+        public bool footIk = true;
+        public LayerMask groundMask = 1;   // Default: the terrain and the props' colliders (the player has none)
+        float footW;                       // eased in on the ground, out in the air / prone / dead
+        float hipDrop;                     // the hips lowered so the lower foot reaches (m, ≤ 0)
+        const float FootReach = .55f;      // how far below / above the root a foot may be put
+
+        void OnAnimatorIK(int layer)
+        {
+            if (layer != 0 || !footIk) return;
+            float dt = Time.deltaTime * an.speed;
+            footW = Mathf.MoveTowards(footW, footWant ? 1 : 0, dt * 6);
+            if (footW <= 1e-3f) { hipDrop = 0; return; }
+            float rootY = transform.position.y, lo = 0;
+            var lf = Foot(AvatarIKGoal.LeftFoot, rootY, ref lo); var rf = Foot(AvatarIKGoal.RightFoot, rootY, ref lo);
+            hipDrop = Mathf.Lerp(hipDrop, lo, Mathf.Min(1, dt * 12));
+            an.bodyPosition += Vector3.up * hipDrop * footW;
+            Place(AvatarIKGoal.LeftFoot, lf); Place(AvatarIKGoal.RightFoot, rf);
+        }
+
+        struct FootHit { public bool ok; public Vector3 pos; public Quaternion rot; }
+
+        /// <summary>The ground under a foot's animated place: its height above the flat floor (the root) kept, the sole
+        /// turned to the ground's normal; <paramref name="lo"/> = the lowest ground found below the root.</summary>
+        FootHit Foot(AvatarIKGoal goal, float rootY, ref float lo)
+        {
+            var p = an.GetIKPosition(goal); var r = an.GetIKRotation(goal);
+            var from = new Vector3(p.x, rootY + FootReach, p.z);
+            if (!Physics.Raycast(from, Vector3.down, out var hit, FootReach * 2, groundMask, QueryTriggerInteraction.Ignore) || hit.normal.y < .5f)
+                return default;
+            float d = hit.point.y - rootY;
+            lo = Mathf.Min(lo, d);
+            var up = Quaternion.FromToRotation(Vector3.up, hit.normal);
+            return new FootHit { ok = true, pos = new Vector3(p.x, p.y + d, p.z), rot = up * r };
+        }
+
+        void Place(AvatarIKGoal goal, FootHit h)
+        {
+            if (!h.ok) { an.SetIKPositionWeight(goal, 0); an.SetIKRotationWeight(goal, 0); return; }
+            an.SetIKPosition(goal, h.pos); an.SetIKRotation(goal, h.rot);
+            an.SetIKPositionWeight(goal, footW); an.SetIKRotationWeight(goal, footW * .7f);
+        }
+
+        bool footWant;
+
         float bodyYaw = float.NaN;   // the feet's facing (Unity degrees); standing still it lags the view
         int turning;                 // turning in place: −1 left, 1 right, 0 no
         float airT, landT;           // time off the ground; the landing clip's time left
@@ -171,6 +217,7 @@ namespace BQ.Gameplay
             if (!m.OnGround) airT += dt; else { if (airT > .3f) landT = .28f; airT = 0; }
             landT = Mathf.Max(0, landT - dt);
             bool air = !m.OnGround && !m.Dead && m.ProneT < .1 && (m.Vy > 2 || airT > .15f) && Has(0, "JumpLoop");
+            footWant = m.OnGround && !m.Dead && m.ProneT < .1 && !m.Sprinting && landT <= 0;
             // the action layer: start / finish
             if (action != null) actT += dt;
             if (action != null && (actT > actionEnd + .05f || (action.Contains("Reload") && !reloading))) EndAction();
