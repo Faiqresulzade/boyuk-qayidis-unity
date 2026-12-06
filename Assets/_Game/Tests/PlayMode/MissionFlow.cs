@@ -21,7 +21,6 @@ namespace BQ.Tests
 
         [UnityTest, Timeout(900000)]
         public IEnumerator Shusha_Main_AllStagesToTheWin() => Play("shusha");
-
         IEnumerator Play(string map)
         {
 #if UNITY_EDITOR
@@ -49,6 +48,10 @@ namespace BQ.Tests
                     var ex = (JObject)st["exit"];
                     Assert.IsNotNull(r.Mines, id + ": mina yoxdur");
                     pc.Spawn(MapRuntime.ToUnity((double)ex["x"], 0, (double)ex["z"]), 0); pc.Motor.InvulnUntil = 1e9;
+                }
+                else if (type == "recon" && st["at"] is JObject ra)
+                {
+                    pc.Spawn(MapRuntime.ToUnity((double)ra["x"], 0, (double)ra["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the spot: the simulated player holds [F]
                 }
                 else if (type == "destroy")
                 {

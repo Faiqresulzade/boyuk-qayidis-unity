@@ -98,3 +98,5 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   PUA zərbəsi, güllənin texnikaya zərəri, escort / overwatch / rescue / endless / stealth handler-ləri, missiya variantları (gecə / snayper).
   **Missiya axını testi** (`MissionFlow`, PlayMode): Füzuli (6 mərhələ: mina → səngər → türbə → karvansaray → Qrad → bayraq) və Şuşa (7, müdafiə dalğaları daxil) başdan qələbə ekranına qədər keçir — MCP `run_tests`.
   Köhnə oyunun mənbəyi (məntiqi oxumaq üçün): `gh api repos/Faiqresulzade/boyuk-qayidis/contents/app/src/main/assets/game.html -H "Accept: application/vnd.github.raw"` (9 MB, tək fayl).
+  Qeyd: yerli idxal yalnız Şuşa + Füzuli-ni qurur; **Murovdağ səhnəsi bu kompüterdə açılmır** (rock_07 / stone_01 / boulder_01 … Poly Haven prefabları yoxdur, `murovdag_Terrain.asset` yüklənmir) —
+  menyuda kart görünür, amma başlatmazdan əvvəl `BQ_MAPS="murovdag" bash tools/local/setup.sh` (və lazım olan Poly Haven modelləri) lazımdır.
