@@ -27,13 +27,16 @@ namespace BQ.Gameplay
         readonly List<MBtn> mbtns = new List<MBtn>();
         Canvas canvas; RectTransform menu, brief, btnStart, btnBack, mission; Image startBg;
         Text bEye, bName, bText, bFacts; MapInfo cur; int sel, msel; bool inBrief;
+        SettingsPanel settings; RectTransform btnSettings;
 
         void Start()
         {
-            Time.timeScale = 1;
+            Time.timeScale = 1; Cursor.lockState = CursorLockMode.None; Cursor.visible = true;   // back from a mission: the mouse is free
+            GameSettings.Apply();
             if (catalog == null || catalog.maps.Count == 0) { Debug.LogWarning("[BQ] GameFlow: xəritə kataloqu boşdur"); enabled = false; return; }
             canvas = Canvas("Menu", transform);
             Build();
+            settings = new SettingsPanel(canvas.transform, false, null);
             Show(false);
         }
 
@@ -73,7 +76,8 @@ namespace BQ.Gameplay
                 Txt("count", bg.transform, BC, BC, new Vector2(0, 26), new Vector2(w - 30, 22), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .7f)).text = ms + " missiya";
                 cards.Add(new Card { map = m, rt = bg.rectTransform, bg = bg });
             }
-            Txt("hint", menu, BC, BC, new Vector2(0, 30), new Vector2(900, 24), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .55f)).text = "← →  seç  ·  Enter  ·  və ya toxun";
+            Txt("hint", menu, BC, BC, new Vector2(0, 30), new Vector2(900, 24), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .55f)).text = "← →  seç  ·  Enter  ·  P  parametrlər  ·  və ya toxun";
+            btnSettings = Button("settings", menu, BR, new Vector2(-60, 60), new Vector2(240, 46), "PARAMETRLƏR", false, out _, 18);
 
             // ---- the brief
             brief = Rt("brief", root, CC, CC, Vector2.zero, Vector2.zero); Stretch(brief);
@@ -139,6 +143,7 @@ namespace BQ.Gameplay
         // ------------------------------------------------------------------------------------------------ input
         void Update()
         {
+            if (settings != null && settings.Open) { settings.Tick(); return; }
             var kb = Keyboard.current; Vector2 at = default; bool press = false;
             var ts = Touchscreen.current; var ms = Mouse.current;
             if (ts != null && ts.primaryTouch.press.wasPressedThisFrame) { at = ts.primaryTouch.position.ReadValue(); press = true; }
@@ -146,8 +151,10 @@ namespace BQ.Gameplay
 
             if (!inBrief)
             {
+                if (press && Hit(btnSettings, at)) { settings.Show(); return; }
                 if (kb != null)
                 {
+                    if (kb.pKey.wasPressedThisFrame) { settings.Show(); return; }
                     if (kb.rightArrowKey.wasPressedThisFrame) { sel = (sel + 1) % cards.Count; Hilite(); }
                     if (kb.leftArrowKey.wasPressedThisFrame) { sel = (sel + cards.Count - 1) % cards.Count; Hilite(); }
                     if (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame) OpenBrief(cards[sel].map);

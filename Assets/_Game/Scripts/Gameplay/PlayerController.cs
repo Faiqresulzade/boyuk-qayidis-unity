@@ -34,6 +34,14 @@ namespace BQ.Gameplay
         [Header("View (T4.2): third person by default, first person in the settings (F5 switches)")]
         public TpsBody body;
 
+        /// <summary>The saved settings (GameSettings): the look sensitivities, the inverted Y, the camera, the volume / quality.</summary>
+        public void ApplySettings()
+        {
+            sensitivity = GameSettings.Sens; sensitivityAds = GameSettings.SensAds; invertY = GameSettings.InvertY;
+            GameSettings.Apply();
+            bool tps = GameSettings.ThirdPerson; if (!Spawned || tps != TpsOn) SetView(tps);
+        }
+
         /// <summary>For frames and videos rendered into a texture (the lab, the tour): the HUD and the touch buttons are drawn by
         /// the camera — an overlay canvas is not part of a camera's texture.</summary>
         public void UiForCapture()
@@ -84,7 +92,7 @@ namespace BQ.Gameplay
             Nades.Exploded += OnBlast;
             WireSounds();
             if (body == null) body = GetComponentInChildren<TpsBody>(true);
-            SetView(PlayerPrefs.GetInt(ViewPref, 1) == 1);
+            ApplySettings();
             Spawn(transform.position, transform.eulerAngles.y);
             if (!Application.isMobilePlatform && !useSimulated && (touch == null || !touch.forceShow)) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
         }
@@ -142,7 +150,7 @@ namespace BQ.Gameplay
             var inp = useSimulated ? simulated : ReadDevices(out _);
             Vector2 look = useSimulated ? simulatedLook : lastLook;
             weaponZoom = Gun.Gun.Zoom;
-            Motor.Look(look.x, look.y, sensitivity, sensitivityAds, weaponZoom, invertY);
+            if (Time.timeScale > 0) Motor.Look(look.x, look.y, sensitivity, sensitivityAds, weaponZoom, invertY);   // (paused: the menu's mouse does not turn the view)
             if (viewmodel != null) viewmodel.Look(look.x, look.y);
             inp.CanAim = Gun.ReloadT <= 0 && Gun.SwitchT <= 0;
             inp.CanFire = Gun.ReloadT <= 0 && (Gun.Am.Mag > 0 || Motor.Holstered);

@@ -55,8 +55,12 @@ namespace BQ.Gameplay
             Img("dim", pausePanel, CC, CC, Vector2.zero, new Vector2(4000, 4000), new Color(0, 0, 0, .62f));
             Txt("title", pausePanel, CC, CC, new Vector2(0, 110), new Vector2(800, 60), 44, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold).text = "PAUZA";
             btnResume = Button("btnResume", pausePanel, new Vector2(0, 20), new Vector2(380, 54), "DAVAM ET", true);
-            btnMenu = Button("btnMenu", pausePanel, new Vector2(0, -46), new Vector2(380, 46), "MENYUYA QAYIT", false);
+            btnSettings = Button("btnSettings", pausePanel, new Vector2(0, -46), new Vector2(380, 46), "PARAMETRLƏR", false);
+            btnMenu = Button("btnMenu", pausePanel, new Vector2(0, -106), new Vector2(380, 46), "MENYUYA QAYIT", false);
             pausePanel.gameObject.SetActive(false);
+            settings = new SettingsPanel(root, true, () => pc.ApplySettings());
+            fpsText = Txt("fps", root, BR, BR, new Vector2(-26, 150), new Vector2(200, 22), 15, TextAnchor.LowerRight, new Color(1, 1, 1, .7f), FontStyle.Bold);
+            fpsText.gameObject.SetActive(false);
 
             // the stage clock (top right, under the kill feed's first lines it would clash: above them)
             clockText = Txt("clock", root, TR, TR, new Vector2(-26, -20), new Vector2(300, 28), 22, TextAnchor.UpperRight, Color.white, FontStyle.Bold);
@@ -81,14 +85,32 @@ namespace BQ.Gameplay
         }
 
         Text promptText; Image promptBg, promptBar;
-        RectTransform failPanel, btnRetry, btnRestart2, pausePanel, btnResume, btnMenu; Text failText, clockText;
-        bool paused;
+        RectTransform failPanel, btnRetry, btnRestart2, pausePanel, btnResume, btnMenu, btnSettings; Text failText, clockText, fpsText;
+        bool paused; SettingsPanel settings; float fpsT, fpsAcc; int fpsN;
+
+        /// <summary>A panel that needs the mouse is up (pause, settings, an end screen): the cursor is free; else locked for the look.</summary>
+        void UpdateCursor(bool uiOpen)
+        {
+            if (Application.isMobilePlatform || pc.useSimulated || (pc.touch != null && pc.touch.forceShow)) return;
+            var want = uiOpen ? CursorLockMode.None : CursorLockMode.Locked;
+            if (Cursor.lockState != want) Cursor.lockState = want;
+            if (Cursor.visible != uiOpen) Cursor.visible = uiOpen;
+        }
+
+        void UpdateFps()
+        {
+            bool on = GameSettings.ShowFps; if (fpsText.gameObject.activeSelf != on) fpsText.gameObject.SetActive(on);
+            if (!on) return;
+            fpsAcc += Time.unscaledDeltaTime; fpsN++;
+            if (fpsAcc >= .5f) { fpsText.text = Mathf.RoundToInt(fpsN / fpsAcc) + " FPS"; fpsAcc = 0; fpsN = 0; }
+        }
 
         void SetPaused(bool on) { paused = on; Time.timeScale = on ? 0 : 1; pausePanel.gameObject.SetActive(on); }
 
         /// <summary>Esc: pause / resume. Not while an end screen is up. Returns true while paused (the other screens wait).</summary>
         bool UpdatePause()
         {
+            if (settings.Open) { settings.Tick(); return true; }
             var kb = Keyboard.current; bool press = Pressed(out var at);
             bool endScreen = winShown || (md != null && md.Runner != null && md.Runner.IsFailed) || (pc != null && pc.Motor.Dead && md != null && md.DeadTime > 1.1f);
             if (!paused)
@@ -97,6 +119,7 @@ namespace BQ.Gameplay
                 return false;
             }
             if ((kb != null && (kb.escapeKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame)) || (press && Hit(btnResume, at))) SetPaused(false);
+            else if (press && Hit(btnSettings, at)) settings.Show();
             else if (press && Hit(btnMenu, at)) { Time.timeScale = 1; SceneManager.LoadScene(GameFlow.BootScene); }
             return paused;
         }
@@ -154,6 +177,9 @@ namespace BQ.Gameplay
         void UpdateScreens(PlayerMotor m)
         {
             if (deadPanel == null) return;
+            UpdateFps();
+            bool deadUi = pc.Motor.Dead && md != null && md.DeadTime > 1.1f;
+            UpdateCursor(paused || winShown || deadUi || (md != null && md.Runner != null && md.Runner.IsFailed));
             if (UpdatePause()) return;
             UpdatePrompt(); UpdateClockAndFail();
             var kb = Keyboard.current; bool press = Pressed(out var at);
