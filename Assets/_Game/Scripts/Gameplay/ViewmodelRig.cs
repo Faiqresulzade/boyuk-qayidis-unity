@@ -152,6 +152,92 @@ namespace BQ.Gameplay
             if (arms != null) ArmsAnim(m, g, dt);
             offPos = new Vector3(x, y, z) + reload.OffPos; offRot = new Vector3(rx, ryy, rzz) + reload.OffRot;
             zoom = g != null ? (float)g.Gun.Zoom : zoom;
+            pistolOut = pistol != null && g != null && g.Wi == 1;
+            pistolReload = pistolOut && g.ReloadT > 0 ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
+        }
+
+        // ---- the pistol (slot 2) in first person: the arms rig authored for the AK-74M carries it — the rifle parts hidden,
+        // the pistol held before the eye, both arms brought onto it by a two-bone IK after the clip (its walk / shot sway
+        // stays in the shoulders and the springs); the right hand on the grip as it holds the AK's, the left one mirrored
+        // round it. Sights: the rear notch and the front post on the slide (aiming: on the view axis, .32 m ahead).
+        [Header("Pistol (slot 2)")]
+        public Transform pistol;
+        [Tooltip("The AK-74M's renderers in this rig: hidden while the pistol is out")] public Renderer[] rifleParts;
+        [Tooltip("The pistol's grip at the hip, camera space (m), and its turn (degrees: pitch, yaw, roll)")]
+        // chosen on screen (Q33 M5, 4 × 3 framings): the slide top and its sights seen, the hands under it, the arms coming
+        // straight up from the lower corners; added to the arms' own shift (armsShift: .04, −.06, .12 → .06, −.075, .46)
+        public Vector3 pistolHip = new Vector3(.02f, -.015f, .34f), pistolHipRot = new Vector3(4f, -3f, 0);
+        public float pistolAdsEye = .32f;
+        [Tooltip("The right palm on the pistol (pistol space, m): below its origin so the hands stay under the slide")]
+        public Vector3 pistolPalm = new Vector3(0, -.03f, -.005f);
+        [Tooltip("The left wrist turned about its own bone axis after the mirror (degrees): the fingers round the right hand")]
+        public float pistolLeftTwist = -90f;   // of 0 / ±90 / 180: the left hand cups the right one from below
+        public Vector3 pistolLeftOffset = new Vector3(-.03f, -.025f, -.015f);
+        [System.NonSerialized] public bool pistolOut;
+        float pistolReload;
+        Transform pRUp, pRFo, pRWr, pLUp, pLFo, pLWr; Vector3 palmLocal; Quaternion wristOnGrip; bool pistolBones;
+
+        bool PistolBones()
+        {
+            if (pistolBones) return pRWr != null && pLWr != null;
+            pistolBones = true;
+            Transform F(string start) { foreach (var t in arms.GetComponentsInChildren<Transform>(true)) if (t.name.StartsWith(start)) return t; return null; }
+            pRUp = F("r_upperarm"); pRFo = F("r_forearm"); pRWr = F("r_wrist"); pLUp = F("l_upperarm"); pLFo = F("l_forearm"); pLWr = F("l_wrist");
+            var mid = F("r_middle_low");
+            if (pRWr == null || pLWr == null || pRFo == null || pLFo == null || gun == null) return false;
+            // measured once on the authored pose: the right wrist relative to the AK (as it holds its grip), the palm in the wrist
+            wristOnGrip = Quaternion.Inverse(gun.rotation) * pRWr.rotation;
+            palmLocal = mid != null ? pRWr.InverseTransformPoint(Vector3.Lerp(pRWr.position, mid.position, .55f)) : Vector3.zero;
+            return true;
+        }
+
+        void PistolArms(Transform cam, Vector3 eyePos, Quaternion eyeRot)
+        {
+            bool on = pistolOut && visible;
+            if (pistol != null && pistol.gameObject.activeSelf != on) pistol.gameObject.SetActive(on);
+            if (rifleParts != null) foreach (var r in rifleParts) if (r != null) r.enabled = !on;
+            if (!on || !PistolBones()) return;
+            // where the pistol is: at the hip (springs and sway from eyePos / eyeRot) → aimed (rear sight on the axis)
+            var hipRot = eyeRot * Quaternion.Euler(pistolHipRot);
+            // the reload: tipped up and in, lowered (the magazine change happens below the view)
+            float rl = Mathf.Sin(Mathf.Clamp01(pistolReload) * Mathf.PI);
+            hipRot = hipRot * Quaternion.Euler(-28 * rl, -18 * rl, 22 * rl);
+            var hipPos = eyePos + eyeRot * (pistolHip + new Vector3(-.03f, -.06f, -.04f) * rl);
+            Vector3 pos = hipPos; Quaternion rot = hipRot;
+            var sight = pistol.Find("Sight");
+            if (ads > .001f && sight != null)
+            {
+                var adsRot = cam.rotation; var sl = sight.localPosition;
+                var adsPos = cam.position + cam.forward * pistolAdsEye - adsRot * Vector3.Scale(sl, pistol.lossyScale);
+                pos = Vector3.Lerp(hipPos, adsPos, ads); rot = Quaternion.Slerp(hipRot, adsRot, ads);
+            }
+            pistol.SetPositionAndRotation(pos, rot);
+            // the right wrist: as on the AK's grip, the palm on the pistol's grip (its origin)
+            var rw = rot * wristOnGrip;
+            var rwPos = pos + rot * pistolPalm - rw * Vector3.Scale(palmLocal, pRWr.lossyScale);
+            // the left wrist: the right one mirrored about the pistol's vertical plane, wrapped round from the left, lower
+            var rl2 = Quaternion.Inverse(rot) * rw; var rp = Quaternion.Inverse(rot) * (rwPos - pos);
+            var lw = rot * new Quaternion(rl2.x, -rl2.y, -rl2.z, rl2.w) * Quaternion.AngleAxis(pistolLeftTwist, Vector3.up);
+            var lwPos = pos + rot * new Vector3(-rp.x + pistolLeftOffset.x, rp.y + pistolLeftOffset.y, rp.z + pistolLeftOffset.z);
+            Reach(pRUp, pRFo, pRWr, rwPos, rw);
+            Reach(pLUp, pLFo, pLWr, lwPos, lw);
+        }
+
+        /// <summary>Two-bone IK (upper arm → forearm → wrist), the elbow on the side the clip put it.</summary>
+        static void Reach(Transform a0, Transform a1, Transform a2, Vector3 T, Quaternion R)
+        {
+            if (a0 == null || a1 == null || a2 == null) return;
+            Vector3 S = a0.position;
+            float a = (a1.position - S).magnitude, b = (a2.position - a1.position).magnitude;
+            var d = T - S; float dl = Mathf.Clamp(d.magnitude, .01f, a + b - .001f); var dir = d.normalized;
+            var pole = Vector3.ProjectOnPlane(a1.position - S, dir);
+            if (pole.sqrMagnitude < 1e-8f) pole = Vector3.ProjectOnPlane(Vector3.down, dir);
+            pole.Normalize();
+            float x = (a * a - b * b + dl * dl) / (2 * dl), h = Mathf.Sqrt(Mathf.Max(0, a * a - x * x));
+            var E = S + dir * x + pole * h;
+            a0.rotation = Quaternion.FromToRotation(a1.position - S, E - S) * a0.rotation;
+            a1.rotation = Quaternion.FromToRotation(a2.position - a1.position, T - a1.position) * a1.rotation;
+            a2.rotation = R;
         }
 
         void LateUpdate() { if (visible) Align(); }
@@ -339,9 +425,10 @@ namespace BQ.Gameplay
             var offP = new Vector3(offPos.x, offPos.y, -offPos.z) * (1 - ads * .7f) + armsShift * (1 - ads);
             var offR = ToUnity(Euler3(offRot * (1 - ads * .6f)));
             var eyeRot = cam.rotation * offR; var eyePos = cam.position + cam.rotation * offP;
+            if (pistolOut && !pistolBones) { arms.rotation = eyeRot; arms.position = eyePos - (arms.TransformPoint(eyeLocal) - arms.position); PistolBones(); }
             arms.rotation = eyeRot;
             arms.position = eyePos - (arms.TransformPoint(eyeLocal) - arms.position);
-            if (ads > .001f && sightRear != null && sightFront != null)
+            if (ads > .001f && sightRear != null && sightFront != null && !pistolOut)
             {
                 Vector3 r = sightRear.position, f = sightFront.position;
                 var q = Quaternion.FromToRotation((f - r).normalized, cam.forward);
@@ -349,6 +436,7 @@ namespace BQ.Gameplay
                 adsPos += cam.position + cam.forward * adsEye - r;
                 arms.SetPositionAndRotation(Vector3.Lerp(arms.position, adsPos, ads), Quaternion.Slerp(arms.rotation, adsRot, ads));
             }
+            PistolArms(cam, eyePos, eyeRot);
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);

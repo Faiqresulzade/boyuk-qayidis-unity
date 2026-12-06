@@ -348,8 +348,31 @@ namespace BQ.EditorTools
                 if (r is SkinnedMeshRenderer sk) { sk.updateWhenOffscreen = true; if (sk.sharedMesh != null) tris += sk.sharedMesh.triangles.Length / 3; }
             }
             string sleeves = FpsSleeves(inst);
+            // Q33: the pistol (slot 2) for these arms — held by IK (ViewmodelRig.PistolArms), the AK's parts hidden then
+            Transform fpPistol = null;
+            var pistolPf = AssetDatabase.LoadAssetAtPath<GameObject>($"{LicensedSetup.PrefabDir}/Weapon_makarov_pb.prefab");
+            if (pistolPf != null)
+            {
+                var pg = (GameObject)PrefabUtility.InstantiatePrefab(pistolPf);
+                PrefabUtility.UnpackPrefabInstance(pg, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+                pg.name = "Pistol"; pg.transform.SetParent(rootGo.transform, false);
+                foreach (var r in pg.GetComponentsInChildren<Renderer>(true))
+                {
+                    r.sharedMaterials = r.sharedMaterials.Select(m => VmMat(m, mats)).ToArray();
+                    r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
+                    r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                }
+                pg.SetActive(false); fpPistol = pg.transform;
+            }
+            // the rifle's meshes: no vertex weighted to an arm bone (every mesh lists all the bones; the weights tell)
+            static bool ArmBone(string b) { b = b.ToLowerInvariant(); return b.StartsWith("l_") || b.StartsWith("r_") || b.Contains("watch"); }
+            var rifleParts = inst.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                .Where(s => s.sharedMesh != null && s.bones != null && s.sharedMesh.boneWeights.Length > 0
+                            && !s.sharedMesh.boneWeights.Any(w => { var t = s.bones[w.boneIndex0]; return t != null && ArmBone(t.name); }))
+                .Cast<Renderer>().ToArray();
             foreach (var t in rootGo.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
             var rig = rootGo.AddComponent<ViewmodelRig>();
+            rig.pistol = fpPistol; rig.rifleParts = rifleParts;
             rig.worldCam = cam; rig.vmCam = vmCam; rig.arms = inst.transform; rig.armsAnim = an; rig.eye = eye;
             rig.gun = gunBone; rig.muzzle = muzzle; rig.sight = rear; rig.sightRear = rear; rig.sightFront = front;
             rig.Align();
