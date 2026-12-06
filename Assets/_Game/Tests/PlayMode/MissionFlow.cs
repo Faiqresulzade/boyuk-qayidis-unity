@@ -1,0 +1,79 @@
+// T6.2 — a main mission played through stage by stage in its scene, the way the tour does not (the tour only walks and
+// shoots): each stage is finished by what the stage asks — the minefield by reaching its exit, a clear stage by clearing its
+// group, a destroy stage by planting the explosives, a raise stage by raising the flag — and the last one ends in the win
+// screen. Fails with the stage that stopped. (The player is invulnerable and teleports: this checks the mission's own flow,
+// the scene's spawning, the explosives, the HUD's end screen — not the fighting.)
+using System.Collections;
+using System.IO;
+using System.Linq;
+using BQ.Gameplay;
+using NUnit.Framework;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace BQ.Tests
+{
+    public class MissionFlow
+    {
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Fuzuli_Main_AllStagesToTheWin() => Play("fuzuli");
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Shusha_Main_AllStagesToTheWin() => Play("shusha");
+
+        IEnumerator Play(string map)
+        {
+#if UNITY_EDITOR
+            string scene = $"Assets/_Game/Maps/{map}/{map}.unity";
+            if (!File.Exists(scene)) Assert.Ignore("səhnə yoxdur: " + scene);
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(scene, new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+#else
+            Assert.Ignore("yalnız redaktorda"); yield break;
+#endif
+            yield return null; yield return null;
+            var pc = Object.FindAnyObjectByType<PlayerController>(); var md = Object.FindAnyObjectByType<MissionDirector>(); var hud = Object.FindAnyObjectByType<Hud>();
+            Assert.IsNotNull(pc); Assert.IsNotNull(md, "missiya yoxdur"); Assert.IsNotNull(md.Runner);
+            pc.useSimulated = true; pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
+            yield return null;
+            Assert.IsTrue(pc.Spawned); pc.Motor.InvulnUntil = 1e9;
+            var r = md.Runner; string log = "";
+            int guard = 0;
+            while (!r.Victory && guard++ < 40)
+            {
+                int idx = r.StageIdx; var st = r.Stage; string type = (string)st["type"] ?? "clear", id = (string)st["id"];
+                float t0 = Time.realtimeSinceStartup; int g = (int?)st["group"] ?? 0;
+                // the stage's own way
+                if (type == "minefield")
+                {
+                    var ex = (JObject)st["exit"];
+                    Assert.IsNotNull(r.Mines, id + ": mina yoxdur");
+                    pc.Spawn(MapRuntime.ToUnity((double)ex["x"], 0, (double)ex["z"]), 0); pc.Motor.InvulnUntil = 1e9;
+                }
+                else if (type == "destroy")
+                {
+                    foreach (var v in r.Targets(st)) { Assert.IsTrue(r.Plant(v), id + ": şarj qoyulmadı " + v.Key); }
+                }
+                // wait for it (with the help clear / raise stages need)
+                while (r.StageIdx == idx && !r.Victory && Time.realtimeSinceStartup - t0 < 60)
+                {
+                    pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
+                    if (type == "clear" || type == "hold" || type == "defend" || type == "raise" && r.Phase == "clear")
+                    {
+                        foreach (var so in Soldier.All.Where(s => s != null && s.group == g && !s.Dead).ToList()) so.Damage(100000, so.transform.position + Vector3.forward, null);
+                    }
+                    if (type == "raise" && r.Phase == "raise" && st["flag"] is JObject fl)
+                        pc.Spawn(MapRuntime.ToUnity((double)fl["x"] - 1.0, 0, (double)fl["z"]), 0);   // beside the flag: the simulated player holds [F]
+                    pc.Motor.InvulnUntil = 1e9;
+                    yield return null;
+                }
+                log += $"{id}({type}) {Time.realtimeSinceStartup - t0:0.0}s; ";
+                Assert.IsTrue(r.StageIdx != idx || r.Victory, $"mərhələ tıxandı: {id} ({type}), faza {r.Phase}; keçənlər: {log}");
+            }
+            Assert.IsTrue(r.Victory, "missiya qələbə ilə bitmədi: " + log);
+            for (int i = 0; i < 90; i++) yield return null;
+            Assert.IsNotNull(hud); Assert.Greater(hud.Result.Coins, 0, "qələbə ekranı nəticə hesablamadı");
+            Debug.Log($"[BQ-FLOW] {map}: {log}qələbə: xal {hud.Result.Score}, coin {hud.Result.Coins}, XP {hud.Result.Xp}");
+        }
+    }
+}

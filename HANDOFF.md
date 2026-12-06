@@ -96,4 +96,5 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   koddan node referansı ilə eyni minalar, [F] zərərsizləşdirmə) və **destroy** (`VehicleTarget`/`Charge`, taymer, uğursuzluq; texnika hələ yer tutan gövdədir) — Füzuli əsas
   missiyası başdan axıra mərhələlərə malikdir (mina, səngər, türbə, karvansaray, Qrad, bayraq). Core testləri 98/98 (`dotnet test tools/dotnet/BQ.Core.Tests`). Qalır:
   PUA zərbəsi, güllənin texnikaya zərəri, escort / overwatch / rescue / endless / stealth handler-ləri, missiya variantları (gecə / snayper).
+  **Missiya axını testi** (`MissionFlow`, PlayMode): Füzuli (6 mərhələ: mina → səngər → türbə → karvansaray → Qrad → bayraq) və Şuşa (7, müdafiə dalğaları daxil) başdan qələbə ekranına qədər keçir — MCP `run_tests`.
   Köhnə oyunun mənbəyi (məntiqi oxumaq üçün): `gh api repos/Faiqresulzade/boyuk-qayidis/contents/app/src/main/assets/game.html -H "Accept: application/vnd.github.raw"` (9 MB, tək fayl).
