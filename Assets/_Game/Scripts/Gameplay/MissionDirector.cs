@@ -67,6 +67,22 @@ namespace BQ.Gameplay
         public void Say(string text, float secs) { hint = text; hintT = secs; }
         public void Toast(string a, string b) { toast = $"{a}  {b}"; toastT = 2.5f; }
 
+        // the shared "[F] hold" prompt of the mission's helpers (mines, explosives): the last caller's text and progress, for the HUD
+        string promptText; float promptProgress; int promptFrame = -9;
+        public void SetPrompt(string text, float progress) { promptText = text; promptProgress = progress; promptFrame = UnityEngine.Time.frameCount; }
+        public string PromptText => UnityEngine.Time.frameCount - promptFrame <= 1 ? promptText : null;
+        public float PromptProgress => promptProgress;
+        /// <summary>The failed stage's text (null while playing).</summary>
+        public string FailText => Runner != null && Runner.IsFailed ? Runner.FailText : null;
+        /// <summary>"Yenidən cəhd et": the failed stage from its start, the player at the checkpoint with full health.</summary>
+        public void Retry()
+        {
+            if (Runner == null || !Runner.IsFailed) return;
+            Runner.RetryStage(this);
+            pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));
+            deadT = 0; bannerT = 0; hint = "Yenidən cəhd — son nəzarət nöqtəsi"; hintT = 3;
+        }
+
         public double Time => time;
         public double PlayerX => pc != null ? pc.Motor.X : 0;
         public double PlayerZ => pc != null ? pc.Motor.Z : 0;
@@ -108,7 +124,8 @@ namespace BQ.Gameplay
             dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
             Runner.StageDone += _ => Score += 500;
             Runner.Start(this);
-            gameObject.AddComponent<MineLayer>().Init(this, pc);   // the minefield stages (mines, signs, defusing)
+            gameObject.AddComponent<MineLayer>().Init(this, pc);     // the minefield stages (mines, signs, defusing)
+            gameObject.AddComponent<TargetLayer>().Init(this, pc);   // the destroy stages (the vehicles, the explosives)
             Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");
         }
 

@@ -44,6 +44,63 @@ namespace BQ.Tests
             Assert.IsNull(r.Mines, "the next stage has no mines");
         }
 
+        /// <summary>Füzuli's "qrad" destroy stage alone (its vehicles and the rest of the record kept).</summary>
+        static MissionRunner QradOnly(out Host h)
+        {
+            var m = (JObject)TestData.Json("maps/fuzuli/mission_main.json");
+            var stage = ((JArray)m["stages"]).First(s => (string)s["id"] == "qrad");
+            m["stages"] = new JArray(stage);
+            var r = new MissionRunner(m); h = new Host { X = 0, Z = 0 }; r.Start(h); return r;
+        }
+
+        [Test]
+        public void Destroy_NamedVehicles_FromTheVehicleList()
+        {
+            var r = QradOnly(out _);
+            Assert.AreEqual("destroy", (string)r.Stage["type"]);
+            Assert.AreEqual(2, r.TargetsLeft(r.Stage));
+            var q1 = r.Veh["qrad1"]; Assert.AreEqual("grad", q1.Type); Assert.AreEqual(800, q1.MaxHp); Assert.AreEqual(95, q1.X, 1e-9); Assert.AreEqual(-112, q1.Z, 1e-9);
+            Assert.AreEqual(240, r.Timer);
+        }
+
+        [Test]
+        public void Destroy_PlantedExplosives_FinishTheStage()
+        {
+            var r = QradOnly(out var h); bool won = false; r.Won += () => won = true; int blasts = 0; r.ChargeBlast += _ => blasts++;
+            Assert.IsTrue(r.Plant(r.Veh["qrad1"])); Assert.IsFalse(r.Plant(r.Veh["qrad1"]), "one explosive a vehicle");
+            for (int i = 0; i < 90; i++) r.Update(h, .05);   // 4.5 s
+            Assert.AreEqual(0, blasts); Assert.IsFalse(r.Veh["qrad1"].Dead);
+            for (int i = 0; i < 20; i++) r.Update(h, .05);   // 5.5 s: it goes off
+            Assert.AreEqual(1, blasts); Assert.IsTrue(r.Veh["qrad1"].Dead); Assert.IsFalse(won, "one gun left");
+            r.Plant(r.Veh["qrad2"]); for (int i = 0; i < 110; i++) r.Update(h, .05);
+            Assert.IsTrue(won, "both guns destroyed: the (last) stage is won");
+        }
+
+        [Test]
+        public void Destroy_TheClockRunsOut_Fails_RetryRestarts()
+        {
+            var r = QradOnly(out var h); string text = null; r.MissionFailed += t => text = t;
+            r.Plant(r.Veh["qrad1"]); for (int i = 0; i < 110; i++) r.Update(h, .05);   // one gun down
+            Assert.IsTrue(r.Veh["qrad1"].Dead);
+            for (int i = 0; i < 4800; i++) r.Update(h, .05);   // 240 s
+            Assert.IsTrue(r.IsFailed); Assert.AreEqual("«Qrad» qurğuları yeni yaylım atəşi açdı. Yenidən cəhd et.", text);
+            r.Update(h, .05); Assert.IsTrue(r.IsFailed, "stays failed");
+            r.RetryStage(h);
+            Assert.IsFalse(r.IsFailed); Assert.AreEqual(2, r.TargetsLeft(r.Stage)); Assert.AreEqual(800, r.Veh["qrad1"].Hp); Assert.AreEqual(240, r.Timer);
+            Assert.IsFalse(r.Veh["qrad1"].Charged);
+        }
+
+        [Test]
+        public void Explosion_ShareForVehicles_FallsOffFromTheEdge()
+        {
+            var r = QradOnly(out _); var g = r.Veh["qrad1"];
+            g.Blast(g.X + g.HalfW + 3.0, g.Z, 7.5);   // d = 3.0 − (min(hw, hd)=1.4 − 1.4)… measured from the centre minus the shorter half-side
+            double lost = g.MaxHp - g.Hp;
+            double d = Math.Max(0, (g.HalfW + 3.0) - Math.Min(g.HalfW, g.HalfD));
+            Assert.AreEqual(90 * (1 - d / 7.5), lost, 1e-9, "a Grad: vdmg 90 · (1 − d / R)");
+            g.Blast(g.X + 40, g.Z, 7.5); Assert.AreEqual(lost, g.MaxHp - g.Hp, 1e-12, "out of range: nothing");
+        }
+
         [Test]
         public void Shusha_Main_StageByStage()
         {

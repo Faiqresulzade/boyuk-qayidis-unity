@@ -189,11 +189,16 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       qatı (relyef konturu).
       (6.12) Ölüm ekranı ("ŞƏHİD OLDUN" + pulsuz "SON NÖQTƏDƏN DAVAM ET" / "YENİDƏN BAŞLA": Enter / Space / toxunma) və qələbə ekranı (köhnə
       qələbə mətni, xal `VictoryScore`, öldürülən, başdan, vaxt, `WinCoins` + öldürmə coini, XP) — `Hud.Screens.cs`; coin / XP hələ profilə yazılmır (T9.x).
-- [~] T6.2 (6.12: minefield ✅) Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
+- [~] T6.2 (6.12: minefield ✅, destroy ✅ qismən) Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
       (6.12) **minefield**: `BQ.Core.Mission.MineField` (köhnə `buildMinefield` / `updateMines`; mulberry32 e·977+seed — mina yerləri köhnə koddan `node` ilə
       alınmış referansla eyni: Füzuli 44 mina + x oxlu zolaq 30; 3.2 m aralıq, çıxışdan 4 m; 2 m / çömbəlib 4.6 m-də görünür; üstünə basanda klik, .4 s sonra partlayış;
       [F] 2.5 s tutaraq zərərsizləşdirmə +50) + `MissionRunner` (çıxış radiusunda bitir; əvvəl qrupsuz mərhələ dərhal keçilirdi) + `MineLayer` (səhnədə: mina, lövhələr,
-      partlayış, zərər, HUD halqası). Testlər 94/94. Qalır: `destroy` (hədəf texnika / topların modelləri T8), `escort`, `overwatch`, `rescue`, `endless`, `stealth` handler-i.
+      partlayış, zərər, HUD halqası). Testlər 94/94.
+      (6.12) **destroy** + taymer + uğursuzluq (E2): `VehicleTarget` / `Charge` (köhnə `plant` / `updateCharges`: [F] 2.5 s texnikanın uzunluğu/2 + 1.6 m-də, 5 s piltə, 5000 zərər;
+      partlayış payı `vdmg·(1−d/R)`: Qrad / BTR 90, yumşaq 260, qalan 40) + `MissionRunner` (stage `timer` → 30 s ipucu, 0-da `MissionFailed`; `TargetsLeft`; `RetryStage`) +
+      Füzuli "qrad" mərhələsi (800 HP Qrad ×2, 240 s) — `TargetLayer` (yer tutan Qrad gövdəsi + qurğu, şarj, qalıq) + HUD taymeri + uğursuzluq ekranı ("YENİDƏN CƏHD ET").
+      Testlər 98/98. **Qalır:** PUA zərbəsi (T6.8: mərhələ ipucundakı "B / PUA"), güllənin texnikaya zərəri (köhnə zireh cədvəli), real texnika modelləri (T8.8), `escort`, `overwatch`,
+      `rescue`, `endless`, `stealth` handler-ləri.
 - [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
 - [ ] T6.4 Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
 - [ ] T6.5 Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5

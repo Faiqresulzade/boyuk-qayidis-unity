@@ -50,6 +50,20 @@ namespace BQ.Gameplay
             btnAgain = Button("btnAgain", winPanel, new Vector2(0, -170), new Vector2(320, 54), "YENİDƏN OYNA", true);
             winPanel.gameObject.SetActive(false);
 
+            // the stage clock (top right, under the kill feed's first lines it would clash: above them)
+            clockText = Txt("clock", root, TR, TR, new Vector2(-26, -20), new Vector2(300, 28), 22, TextAnchor.UpperRight, Color.white, FontStyle.Bold);
+            clockText.gameObject.SetActive(false);
+
+            // the failure: the stage again from its start, or the map from the beginning
+            failPanel = Rt("failPanel", root, CC, CC, Vector2.zero, Vector2.zero);
+            Img("dim", failPanel, CC, CC, Vector2.zero, new Vector2(4000, 4000), new Color(0, 0, 0, .6f));
+            Txt("title", failPanel, CC, CC, new Vector2(0, 120), new Vector2(1000, 60), 44, TextAnchor.MiddleCenter, new Color(1, .35f, .3f), FontStyle.Bold).text = "TAPŞIRIQ UĞURSUZ OLDU";
+            failText = Txt("text", failPanel, CC, CC, new Vector2(0, 52), new Vector2(820, 90), 22, TextAnchor.UpperCenter, new Color(1, 1, 1, .95f));
+            failText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            btnRetry = Button("btnRetry", failPanel, new Vector2(0, -60), new Vector2(380, 54), "YENİDƏN CƏHD ET", true);
+            btnRestart2 = Button("btnRestart2", failPanel, new Vector2(0, -126), new Vector2(380, 46), "YENİDƏN BAŞLA", false);
+            failPanel.gameObject.SetActive(false);
+
             // the hold prompt (defusing a mine …): under the crosshair, a text and a progress bar
             promptText = Txt("prompt", root, CC, CC, new Vector2(0, -70), new Vector2(500, 28), 20, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             promptBg = Img("promptBg", root, CC, CC, new Vector2(0, -96), new Vector2(200, 7), new Color(1, 1, 1, .25f));
@@ -58,18 +72,43 @@ namespace BQ.Gameplay
             promptText.gameObject.SetActive(false); promptBg.gameObject.SetActive(false); promptBar.gameObject.SetActive(false);
         }
 
-        Text promptText; Image promptBg, promptBar; MineLayer mines;
+        Text promptText; Image promptBg, promptBar;
+        RectTransform failPanel, btnRetry, btnRestart2; Text failText, clockText;
+
+        void UpdateClockAndFail()
+        {
+            if (md == null || md.Runner == null || clockText == null) return;
+            var tm = md.Runner.Timer; bool showClock = tm != null && !winShown && !md.Runner.IsFailed;
+            if (clockText.gameObject.activeSelf != showClock) clockText.gameObject.SetActive(showClock);
+            if (showClock)
+            {
+                int s = Mathf.CeilToInt((float)tm.Value);
+                clockText.text = $"VAXT  {s / 60}:{s % 60:00}";
+                clockText.color = s < 30 ? Color.Lerp(new Color(1, .3f, .27f), Color.white, .5f + .5f * Mathf.Sin(Time.time * 8)) : Color.white;
+                for (int i = 0; i < feed.Count; i++) feed[i].rectTransform.anchoredPosition = new Vector2(-26, -58 - i * 26);   // the feed under the clock
+            }
+            else for (int i = 0; i < feed.Count; i++) feed[i].rectTransform.anchoredPosition = new Vector2(-26, -26 - i * 26);
+            bool failed = md.Runner.IsFailed && !winShown;
+            if (failPanel.gameObject.activeSelf != failed)
+            {
+                failPanel.gameObject.SetActive(failed);
+                if (failed) { failText.text = md.FailText ?? ""; deadPanel.gameObject.SetActive(false); }
+            }
+            if (!failed) return;
+            var kb = Keyboard.current; bool press = Pressed(out var at);
+            if ((kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame)) || (press && Hit(btnRetry, at))) md.Retry();
+            else if ((press && Hit(btnRestart2, at)) || (kb != null && kb.rKey.wasPressedThisFrame)) Restart();
+        }
 
         void UpdatePrompt()
         {
             if (promptText == null || md == null) return;
-            if (mines == null) mines = md.GetComponent<MineLayer>();
-            string p = mines != null && !winShown ? mines.Prompt : null;
+            string p = winShown ? null : md.PromptText;
             bool on = p != null && !pc.Motor.Dead;
             if (promptText.gameObject.activeSelf != on) { promptText.gameObject.SetActive(on); promptBg.gameObject.SetActive(on); promptBar.gameObject.SetActive(on); }
             if (!on) return;
             promptText.text = $"<color=#ffd54a>[F]</color> basıb saxla — {p}";
-            promptBar.rectTransform.sizeDelta = new Vector2(200 * Mathf.Clamp01(mines.Progress), 7);
+            promptBar.rectTransform.sizeDelta = new Vector2(200 * Mathf.Clamp01(md.PromptProgress), 7);
         }
 
         /// <summary>A tap / click / key this frame: its screen point (and true) or false.</summary>
@@ -89,10 +128,10 @@ namespace BQ.Gameplay
         void UpdateScreens(PlayerMotor m)
         {
             if (deadPanel == null) return;
-            UpdatePrompt();
+            UpdatePrompt(); UpdateClockAndFail();
             var kb = Keyboard.current; bool press = Pressed(out var at);
             // ---- death
-            bool showDead = m.Dead && md != null && md.DeadTime > 1.1f && !winShown;
+            bool showDead = m.Dead && md != null && md.DeadTime > 1.1f && !winShown && !(md.Runner != null && md.Runner.IsFailed);
             if (deadPanel.gameObject.activeSelf != showDead) deadPanel.gameObject.SetActive(showDead);
             if (showDead)
             {

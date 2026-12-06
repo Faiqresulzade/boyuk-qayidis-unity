@@ -44,6 +44,74 @@ namespace BQ.Core.Mission
         public int StageIdx; public string Phase = "clear";
         /// <summary>The current stage's mines (a minefield stage), else null. The host feeds it the player each frame (MineField.Update).</summary>
         public MineField Mines { get; private set; }
+
+        // ---- destroy stages (T6.2): the named vehicles, the planted explosives, the stage's clock and its failure
+        public readonly Dictionary<string, VehicleTarget> Veh = new Dictionary<string, VehicleTarget>();
+        public readonly List<Charge> Charges = new List<Charge>();
+        public double? Timer; public bool IsFailed; public string FailText; bool timerWarn;
+        public event Action<string> MissionFailed;          // the failure text ("Yenidən cəhd et")
+        public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
+
+        void BuildVehicles()
+        {
+            var names = map_("veh"); var recs = map_("vehicles");
+            if (names == null || recs == null) return;
+            for (int i = 0; i < names.Count && i < recs.Count; i++)
+            {
+                var o = recs[i] as JObject; if (o == null || o["pos"] == null) continue;
+                var v = new VehicleTarget
+                {
+                    Id = (string)o["id"], Key = (string)names[i], Type = (string)o["type"], Name = (string)o["name"],
+                    X = (double)o["pos"]["x"], Y = (double?)o["pos"]["y"] ?? 0, Z = (double)o["pos"]["z"], Yaw = (double?)o["yaw"] ?? 0,
+                    MaxHp = (double?)o["maxHp"] ?? 800, Static = (bool?)o["static"] ?? false
+                };
+                v.Hp = (double?)o["hp"] ?? v.MaxHp;
+                VehicleTarget.SizeOf(v.Type, out v.HalfW, out v.HalfD);
+                Veh[v.Key] = v;
+            }
+        }
+        JArray map_(string k) => Map[k] as JArray;
+
+        /// <summary>The stage's named vehicles still alive.</summary>
+        public int TargetsLeft(JObject stage)
+        {
+            if (!(stage["targets"] is JArray t)) return 0;
+            int n = 0; foreach (var k in t) if (Veh.TryGetValue((string)k, out var v) && !v.Dead) n++;
+            return n;
+        }
+        public IEnumerable<VehicleTarget> Targets(JObject stage)
+        {
+            if (stage["targets"] is JArray t) foreach (var k in t) if (Veh.TryGetValue((string)k, out var v)) yield return v;
+        }
+
+        /// <summary>[F] held long enough beside a static vehicle (Charge.PlantTime within its PlantRange): the explosive is on, 5 s.</summary>
+        public bool Plant(VehicleTarget v)
+        {
+            if (v == null || v.Dead || v.Charged) return false;
+            v.Charged = true; Charges.Add(new Charge { V = v });
+            Toast?.Invoke("Partlayıcı yerləşdirildi", "5 saniyə — uzaqlaş!");
+            return true;
+        }
+
+        void UpdateCharges(double t)
+        {
+            for (int i = Charges.Count - 1; i >= 0; i--)
+            {
+                var c = Charges[i]; c.T -= t; c.Beep -= t;
+                if (c.Beep <= 0) c.Beep = c.T > 2 ? 1 : .35;
+                if (c.T <= 0) { Charges.RemoveAt(i); c.V.Damage(Charge.Damage); ChargeBlast?.Invoke(c.V); }
+            }
+        }
+
+        void Fail(string text) { if (IsFailed) return; IsFailed = true; FailText = text; Phase = "failed"; MissionFailed?.Invoke(text); }
+
+        /// <summary>"Yenidən cəhd et": the failed stage again from its start — the clock, the vehicles' hit points, the explosives.</summary>
+        public void RetryStage(IHost h)
+        {
+            IsFailed = false; FailText = null; Phase = "clear"; Charges.Clear();
+            foreach (var v in Targets(Stage)) { v.Hp = v.MaxHp; v.Charged = false; }
+            BeginStage(h, true);
+        }
         public double CheckX, CheckZ, CheckYaw;
         public int Wave; double waveT, waveClock; bool done;
         public double HoldLeft; int holdWave; double holdWaveT; public bool OutZone; bool outHint;
@@ -66,7 +134,7 @@ namespace BQ.Core.Mission
             Stages = ((JArray)map["stages"] ?? new JArray()).OfType<JObject>().ToList();
             var st = map["start"] as JObject;
             CheckX = (double?)st?["x"] ?? 0; CheckZ = (double?)st?["z"] ?? 0; CheckYaw = (double?)st?["yaw"] ?? 0;
-            BuildUnits();
+            BuildUnits(); BuildVehicles();
         }
 
         void BuildUnits()
@@ -153,8 +221,8 @@ namespace BQ.Core.Mission
             var e = Stage;
             int g = (int?)e["group"] ?? 0;
             if (g != 0) SpawnGroup(h, g);
-            done = false;
-            Mines = (string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
+            done = false; Timer = (double?)e["timer"]; timerWarn = false;
+            Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
             else if (!first && e["hint"] != null) Hint?.Invoke((string)e["hint"], 7);
             StageBegan?.Invoke(StageIdx);
@@ -179,9 +247,18 @@ namespace BQ.Core.Mission
 
         public void Update(IHost h, double t)
         {
-            if (Victory || Total == 0) return;
+            if (Victory || Total == 0 || IsFailed) return;
             Pacing(h, t);
             var r = Stage; string type = (string)r["type"] ?? "clear"; int g = (int?)r["group"] ?? 0;
+            UpdateCharges(t);
+            // the stage's clock (the old this.timer): a hint under 30 s, the failure at 0 (not while the flag goes up)
+            if (Timer != null && Phase != "raising")
+            {
+                Timer -= t;
+                if (Timer < 30 && !timerWarn) { timerWarn = true; Hint?.Invoke($"Vaxt azalır: {Math.Ceiling(Math.Max(0, (double)Timer))} saniyə!", 4); }
+                if (Timer <= 0) { Timer = 0; Fail((string)r["failText"] ?? "Vaxt bitdi — tapşırıq yerinə yetirilmədi."); return; }
+            }
+            if (type == "destroy") { if (TargetsLeft(r) == 0) CompleteStage(h); return; }
             if (type == "defend")
             {
                 var waves = (JArray)r["waves"] ?? new JArray(); int a = waves.Count;

@@ -52,6 +52,7 @@ namespace BQ.Gameplay
                 }
             else Prompt = "Minanı zərərsizləşdir";
             Progress = (float)cur.DefuseProgress;
+            if (Prompt != null) md.SetPrompt(Prompt, Progress);
         }
 
         static Material defusedMat;
@@ -137,8 +138,8 @@ namespace BQ.Gameplay
             float d = Vector3.Distance(at, pc.transform.position + Vector3.up * .9f);
             if (d < MineField.BlastRadius && !pc.Motor.Dead)
             {
-                // the old Dr(…, {R: 3.6, pdmg: 95}): the player's share, falling off with the distance (full within ~half the radius)
-                double dmg = MineField.BlastHurtPlayer * Mathf.Clamp01(1.5f - d / (float)MineField.BlastRadius * 1.0f);
+                // the old Dr(…, {R: 3.6, pdmg: 95}): pdmg · (1 − d / R)^1.3 (× .25 behind cover, not modelled here); TakeDamage doubles it
+                double dmg = MineField.BlastHurtPlayer * System.Math.Pow(1 - d / MineField.BlastRadius, 1.3);
                 pc.Hit(at, null); pc.Motor.TakeDamage(dmg, null, true);
             }
             pc.shake = Mathf.Max(pc.shake, Mathf.Clamp01(1.2f - d / 20f));
