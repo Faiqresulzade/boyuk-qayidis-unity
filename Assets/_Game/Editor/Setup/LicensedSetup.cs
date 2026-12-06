@@ -179,7 +179,12 @@ namespace BQ.EditorTools
                 Mark("Muzzle", new Vector3(bb.center.x, bb.center.y, bb.max.z));
                 if (fore.Length > 0) Mark("Fore", B(fore).center);
                 if (sight.Length > 0) { var sb = B(sight); Mark("Sight", new Vector3(sb.center.x, sb.max.y, sb.center.z)); }
-                foreach (var r in rs) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true; }
+                var lit = new Dictionary<Material, Material>();
+                foreach (var r in rs)
+                {
+                    r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true;
+                    r.sharedMaterials = r.sharedMaterials.Select(m => LitFromGltf(m, id, lit)).ToArray();
+                }
                 PrefabUtility.SaveAsPrefabAsset(root, $"{PrefabDir}/Weapon_{id}.prefab");
                 var fb = B(rs);
                 Debug.Log($"[BQ] Weapon_{id}: {fb.size.z:0.000} m uzun, {rs.Length} renderer, lülə ucu z={bb.max.z:0.00}");
@@ -187,6 +192,75 @@ namespace BQ.EditorTools
                 n++;
             }
             return n;
+        }
+
+        /// <summary>A glTF (glTFast) material as URP Lit. glTF packs occlusion / roughness / metal in R / G / B; URP Lit wants
+        /// metal in R and smoothness in A (and its occlusion map in G): the packed map is rewritten once into
+        /// Licensed/_Mat/&lt;id&gt;_&lt;mat&gt;_metallicGloss.png. (The glTFast shader as-is showed the third-person AK-74M as
+        /// white-blue chrome; the first-person copy goes through the view-model shader and was right.)</summary>
+        static Material LitFromGltf(Material src, string id, Dictionary<Material, Material> done)
+        {
+            if (src == null) return null;
+            if (done.TryGetValue(src, out var have)) return have;
+            string dir = Root + "/_Mat"; Directory.CreateDirectory(dir);
+            string safe = new string(src.name.Select(c => char.IsLetterOrDigit(c) ? c : '_').ToArray());
+            string path = $"{dir}/{id}_{safe}.mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var sh = Shader.Find("Universal Render Pipeline/Lit");
+            if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); } else m.shader = sh;
+            var names = src.GetTexturePropertyNames();
+            Texture T(string key) { foreach (var n in names) if (n.IndexOf(key, StringComparison.OrdinalIgnoreCase) >= 0 && src.GetTexture(n) != null) return src.GetTexture(n); return null; }
+            float F(string key, float def) => src.HasProperty(key) ? src.GetFloat(key) : def;
+            var bc = T("baseColorTexture") ?? T("_BaseMap") ?? T("_MainTex");
+            var nr = T("normalTexture") ?? T("_BumpMap");
+            var mr = T("metallicRoughnessTexture");
+            var oc = T("occlusionTexture");
+            Color col = src.HasProperty("baseColorFactor") ? src.GetColor("baseColorFactor") : src.HasProperty("_BaseColor") ? src.GetColor("_BaseColor") : Color.white;
+            m.SetTexture("_BaseMap", bc); m.SetColor("_BaseColor", col);
+            if (nr != null) { m.SetTexture("_BumpMap", nr); m.SetFloat("_BumpScale", 1); m.EnableKeyword("_NORMALMAP"); }
+            float metal = F("metallicFactor", 1), rough = F("roughnessFactor", 1);
+            var packed = mr != null ? PackMetallicGloss(mr, oc == mr, metal, rough, $"{dir}/{id}_{safe}_metallicGloss.png") : null;
+            if (packed != null)
+            {
+                m.SetTexture("_MetallicGlossMap", packed); m.EnableKeyword("_METALLICSPECGLOSSMAP");
+                m.SetFloat("_Metallic", 1); m.SetFloat("_Smoothness", 1); m.SetFloat("_SmoothnessTextureChannel", 0);
+                if (oc == mr) { m.SetTexture("_OcclusionMap", packed); m.SetFloat("_OcclusionStrength", 1); m.EnableKeyword("_OCCLUSIONMAP"); }
+            }
+            else { m.SetFloat("_Metallic", mr == null ? metal : 0); m.SetFloat("_Smoothness", 1 - rough); }
+            m.doubleSidedGI = src.doubleSidedGI;
+            if (src.HasProperty("_Cull")) m.SetFloat("_Cull", src.GetFloat("_Cull"));
+            EditorUtility.SetDirty(m);
+            return done[src] = m;
+        }
+
+        /// <summary>glTF ORM (R occlusion, G roughness, B metal) → URP (R metal, G occlusion, A smoothness), the factors
+        /// baked in. Reads the source PNG from disk (the import need not be readable).</summary>
+        static Texture2D PackMetallicGloss(Texture src, bool occlusionInR, float metal, float rough, string outPath)
+        {
+            string sp = AssetDatabase.GetAssetPath(src);
+            if (!sp.EndsWith(".png", StringComparison.OrdinalIgnoreCase) && !sp.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase))
+            {
+                // glTFast keeps the textures as sub-assets of the .gltf: the file of that name next to it
+                string d = Path.GetDirectoryName(sp) ?? "";
+                sp = Directory.GetFiles(d, src.name + ".*", SearchOption.AllDirectories).FirstOrDefault(f => f.EndsWith(".png") || f.EndsWith(".jpg"));
+                if (sp == null) { Debug.LogWarning("[BQ] metal/roughness faylı tapılmadı: " + src.name); return null; }
+            }
+            var t = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            if (!t.LoadImage(File.ReadAllBytes(sp))) return null;
+            var px = t.GetPixels32();
+            for (int i = 0; i < px.Length; i++)
+            {
+                var p = px[i];
+                byte mt = (byte)Mathf.Clamp(p.b * metal, 0, 255), sm = (byte)Mathf.Clamp(255 - p.g * rough, 0, 255), ao = occlusionInR ? p.r : (byte)255;
+                px[i] = new Color32(mt, ao, 0, sm);
+            }
+            var o = new Texture2D(t.width, t.height, TextureFormat.RGBA32, false, true); o.SetPixels32(px); o.Apply();
+            File.WriteAllBytes(outPath, o.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(t); UnityEngine.Object.DestroyImmediate(o);
+            AssetDatabase.ImportAsset(outPath);
+            var ti = (TextureImporter)AssetImporter.GetAtPath(outPath);
+            if (ti != null && ti.sRGBTexture) { ti.sRGBTexture = false; ti.SaveAndReimport(); }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(outPath);
         }
 
         // ---------------------------------------------------------------- GLB tree / bush packs (glTFast) → one prefab per variant with a LODGroup

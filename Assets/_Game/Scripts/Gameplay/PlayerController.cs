@@ -38,6 +38,8 @@ namespace BQ.Gameplay
         /// <summary>The old __TP.k: 1 = over the shoulder, 0 = the eye; aiming down the sights goes to the first-person
         /// sight (k falls with the ADS blend) and back.</summary>
         public float TpsK { get; private set; }
+        /// <summary>Q34: the third-person aim blend (0 hip … 1 aiming over the shoulder).</summary>
+        public float TpsAds { get; private set; }
         /// <summary>The body is the view (old __TP.on: k > .35): the shots bend to the crosshair, the cases fly from it.</summary>
         public bool TpsOn { get; private set; }
         float shoulder = 1, side = float.NaN, deadT;
@@ -413,11 +415,13 @@ namespace BQ.Gameplay
             if (dt <= 0) { Motor.UpdateCamera(0, map.World, cam.aspect, weaponZoom); }
             var eye = MapRuntime.ToUnity(Motor.CamX, Motor.CamY, Motor.CamZ);
             var look = Quaternion.Euler((float)(-Motor.Pitch * Mathf.Rad2Deg), (float)(-Motor.Yaw * Mathf.Rad2Deg), 0);
-            // the old __tpCam: k from the ADS blend; the camera over the right shoulder (3 m back, .8 m right, .1 m up;
-            // crouching / prone 2.6 m and .06 m), a wall at the right shoulder → the left one, pulled in front of walls,
-            // never under the ground; aiming goes to the first-person sight
-            float k = thirdPerson ? Mathf.Clamp01(1 - ((float)Motor.AdsT - .15f) / .5f) : 0; k = k * k * (3 - 2 * k);
-            TpsK = k;
+            // the old __tpCam: the camera over the right shoulder (3 m back, .8 m right, .1 m up; crouching / prone 2.6 m
+            // and .06 m), a wall at the right shoulder → the left one, pulled in front of walls, never under the ground.
+            // Q34: aiming stays in the third person — the camera comes in over the shoulder (1.35 m back, .55 m right;
+            // low 1.2 m) and the FOV narrows with the weapon's zoom; the body and the rifle stay in view
+            float k = thirdPerson ? 1 : 0;
+            float ads = thirdPerson ? Mathf.Clamp01(((float)Motor.AdsT - .05f) / .6f) : 0; ads = ads * ads * (3 - 2 * ads);
+            TpsK = k; TpsAds = ads;
             ShowTps(thirdPerson && (k > .35f || Motor.Dead));
             if (thirdPerson && Motor.Dead)
             {
@@ -436,7 +440,7 @@ namespace BQ.Gameplay
             {
                 var w = map.World;
                 bool low = Motor.CrouchT > .5 || Motor.ProneT > .5;
-                float dist = (low ? 2.6f : 3f) * k, sideO = .8f * k, upO = (low ? .06f : .1f) * k;
+                float dist = Mathf.Lerp(low ? 2.6f : 3f, low ? 1.2f : 1.35f, ads), sideO = Mathf.Lerp(.8f, .55f, ads), upO = Mathf.Lerp(low ? .06f : .1f, .05f, ads);
                 var head = MapRuntime.ToUnity(Motor.HeadX, Motor.HeadY, Motor.HeadZ);
                 var p = head + Vector3.up * upO;
                 var right = look * Vector3.right; right.y = 0; right = right.sqrMagnitude > 1e-4f ? right.normalized * shoulder : Vector3.right;

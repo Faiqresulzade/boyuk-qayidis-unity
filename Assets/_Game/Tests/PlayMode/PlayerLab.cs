@@ -58,7 +58,9 @@ namespace BQ.Tests
                     orbit += 24f / 30f;
                     var target = MapRuntime.ToUnity(m.X, m.Y, m.Z) + Vector3.up * (m.ProneT > .5 ? .35f : m.CrouchT > .5 ? .8f : 1.05f);
                     float yaw = (float)(-m.Yaw * Mathf.Rad2Deg) + 120f + orbit;
-                    lc.transform.position = target + Quaternion.Euler(0, yaw, 0) * new Vector3(0, .2f, -3.4f);
+                    // prone: from above (at .35 m the grass hides him); crouched: a little higher
+                    var off = m.ProneT > .5 ? new Vector3(0, 1.6f, -2.6f) : m.CrouchT > .5 ? new Vector3(0, .5f, -3.2f) : new Vector3(0, .2f, -3.4f);
+                    lc.transform.position = target + Quaternion.Euler(0, yaw, 0) * off;
                     lc.transform.LookAt(target);
                     if (frame % 2 == 0)
                     {
@@ -91,11 +93,30 @@ namespace BQ.Tests
             yield return Run("sürünür", 2.5f, Go(1, 0), Vector2.zero, () => m.Prone = true);
             m.Prone = false;
             yield return Run("qalxır", 1.2f, idle, Vector2.zero);
+            yield return Run("yerində dönür (sağa)", 2f, idle, new Vector2(6, 0));
+            yield return Run("yerində dönür (sola)", 2f, idle, new Vector2(-6, 0));
+            int jf = 0;
+            yield return Run("tullanır", 1.6f, idle, Vector2.zero, () => { var j = idle; j.Jump = jf++ < 3; pc.simulated = j; });
+            jf = 0;
+            yield return Run("irəli tullanır", 1.6f, Go(1, 0), Vector2.zero, () => { var j = Go(1, 0); j.Jump = jf++ < 3; pc.simulated = j; });
+            yield return Run("sola əyilir (Q)", 1.2f, idle, Vector2.zero, () => m.Lean = -1);
+            yield return Run("sağa əyilir (E)", 1.2f, idle, Vector2.zero, () => m.Lean = 1);
+            m.Lean = 0;
+            float pt = 0;
+            yield return Run("yuxarı / aşağı baxır", 3f, idle, Vector2.zero, () => { pt += 1f / 30f; m.Pitch = .9 * Mathf.Sin(pt * Mathf.PI * 2 / 3f); });
+            m.Pitch = 0;
+            yield return Run("qobur (X)", 1.5f, idle, Vector2.zero, () => { if (!m.Holstered && pc.Gun.SwitchT <= 0) pc.Gun.SetHolster(m, true); });
+            yield return Run("qoburla yeriyir", 1.5f, Go(1, 0), Vector2.zero);
+            pc.Gun.SetHolster(m, false);
+            yield return Run("tapança (2)", 2f, idle, Vector2.zero, () => { if (pc.Gun.Wi != 1 && pc.Gun.SwitchT <= 0) pc.Gun.SwitchTo(m, 1); });
+            yield return Run("tapança ilə yeriyir", 1.5f, Go(1, 0), Vector2.zero);
+            yield return Run("tüfəngə qayıdır (1)", 1.5f, idle, Vector2.zero, () => { if (pc.Gun.Wi != 0 && pc.Gun.SwitchT <= 0) pc.Gun.SwitchTo(m, 0); });
             var hip = idle; hip.Fire = true;
             yield return Run("nişansız atəş", 1.5f, hip, Vector2.zero);
             yield return Run("daraq dəyişir", 3.2f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
             yield return Run("yeriyərək daraq", 3f, Go(1, 0), Vector2.zero, () => { if (pc.Gun.Am.Mag > 0 && pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag == pc.Gun.Gun.MagSize) pc.Gun.Am.Mag -= 5; if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
             yield return Run("qumbara atır", 1.8f, idle, new Vector2(0, -1), () => { if (pc.Nades.ThrowT <= 0 && pc.Nades.Frags == 3) pc.Nades.StartThrow(false); });
+            m.Pitch = 0;   // the throw looked up: level again (the rest was filmed at the sky)
             yield return Run("bıçaq", 1.2f, idle, Vector2.zero, () => { if (pc.knifeT <= 0 && frame < 99999) pc.Melee(); });
             var aim = idle; aim.Aim = true; var aimFire = aim; aimFire.Fire = true;
             yield return Run("nişan alıb atəş", 2f, aimFire, Vector2.zero);
@@ -107,6 +128,9 @@ namespace BQ.Tests
             yield return Run("FPS: nişan", 2f, aimFire, Vector2.zero);
             yield return Run("FPS: daraq", 3.2f, idle, Vector2.zero, () => { if (pc.Gun.ReloadT <= 0 && pc.Gun.Am.Mag < pc.Gun.Gun.MagSize) pc.Gun.StartReload(m); });
             pc.SetView(true);
+            yield return Run("TPS: yenə durur", 1f, idle, Vector2.zero);
+            m.InvulnUntil = -1;
+            yield return Run("ölür", 3f, idle, Vector2.zero, () => { if (!m.Dead) m.TakeDamage(1000); });
             Debug.Log($"[BQ-PLAY] laboratoriya {map}: {log}");
             Object.Destroy(rtA); Object.Destroy(rtB); Object.Destroy(tex); Object.Destroy(lc.gameObject);
             Time.captureFramerate = 0;

@@ -60,4 +60,22 @@ baxmaq → düzəliş → commit + push (main). Bir dövr = bir problem qrupu, k
 - [ ] `HANDOFF.md`, `PLAN.md` (T4.1–T4.3), `FUNKSIYALAR.md` (A1–A3, A7, A8) yenilənir
 
 ## Tapılanlar
-(M1-də doldurulur)
+İlk yerli lab (6.12, `08518df`, Füzuli) — kadrlar: game kamera | fırlanan kamera.
+
+| # | Harada | Nə görünür | Ehtimal səbəb | Mərhələ |
+|---|---|---|---|---|
+| 1 ✅ | TPS, bütün kadrlar | AK-74M ağ-mavi parlaq metal kimi (FPS-də isə tünd, düzgün) | TPS silahının glTF materialı (metallic/base map) düzgün çevrilmir | M3 |
+| 2 | TPS durur / yeriyir (f8–60) | Tüfəng sinədən çəpinə, lülə yana baxır; durarkən üzə yaxın, yuxarı | sağ əl tutuşu (aim pozada uyğunlaşdırma) + onurğa bucağı; yeriş klipləri ilə uyğun deyil | M3 |
+| 3 | TPS bıçaq (f475) | Qollar T-poza kimi açılır, tüfəng əldə yana atılır | `dualwield_attack_stab_right` klipi tüfəng avatarına uyğun deyil | M3 |
+| 4 | TPS qumbara (f450–460) | Atma hərəkəti görünmür — nişan pozası qalır | klipin .30–.72 aralığı / üst bədən maskası | M3 |
+| 5 | TPS reload (f345–410) | Tüfəng yuxarı-şaquli, bədən geri əyilir; yeriyərək reload-da daraq havada | Mixamo reload + GunHold bucağı toqquşur | M3 |
+| 6 ✅ Q34 | TPS ADS | Bədən yox olur (yalnız kölgə) — köhnə kimi FPS nişangahına keçir | dizayn (köhnə `__tpCam`); TPS nişanı üçün qərar lazımdır | M4 (sual) |
+| 7 | FPS bütün kadrlar | Qollar çılpaq dəri + saat (LokitoBlu modeli), əsgərin forması yox | FPS modelinin öz qolu; forma qolu / əlcək lazımdır | M5 |
+| 8 | FPS | Silah kadrın yarısını tutur, çox yaxın/böyük | görünüş modelinin göz nöqtəsi / FOV | M5 |
+| 9 ✅ | Lab | Qumbaradan sonra kamera göyə baxır (pitch sıfırlanmır) — FPS hissəsi göy fonunda | PlayerLab: qumbara addımında `look (0,-1)` | M1 |
+| 10 ✅ | Lab | Uzanma/sürünmə görünmür — fırlanan kamera .35 m, otun içində | PlayerLab kamera hündürlüyü | M1 |
+| 11 ✅ | Lab | Tullanma, yerində dönmə, lean, pitch, qobur, tapança, ölüm yoxdur | ssenari yoxdur | M1 |
+| 12 | Görünüş (Faz 3, qeyd) | Üfüqdə boz düz zolaq (uzaq dağ halqası teksturasız), ümumi işıq tutqun | uzaq dağ materialı / işıq | Faz 3 |
+
+İkinci lab (37 ssenari): AK TPS-də tünd metal (URP Lit, glTF ORM → metal/smoothness); TPS nişan çiyin üstündən (Q34), bədən görünür;
+uzanma/sürünmə yuxarıdan görünür; yeni: dönmə, tullanma (havada poza yoxdur → M2), Q/E (bədəndə görünmür → M2), pitch, qobur, tapança, ölüm (işləyir).
