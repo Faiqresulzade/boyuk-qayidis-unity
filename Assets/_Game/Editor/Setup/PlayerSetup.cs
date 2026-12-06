@@ -311,12 +311,13 @@ namespace BQ.EditorTools
                 r.lightProbeUsage = LightProbeUsage.Off; r.reflectionProbeUsage = ReflectionProbeUsage.Off;
                 if (r is SkinnedMeshRenderer sk) { sk.updateWhenOffscreen = true; if (sk.sharedMesh != null) tris += sk.sharedMesh.triangles.Length / 3; }
             }
+            string sleeves = FpsSleeves(inst);
             foreach (var t in rootGo.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = ViewmodelRig.Layer;
             var rig = rootGo.AddComponent<ViewmodelRig>();
             rig.worldCam = cam; rig.vmCam = vmCam; rig.arms = inst.transform; rig.armsAnim = an; rig.eye = eye;
             rig.gun = gunBone; rig.muzzle = muzzle; rig.sight = rear; rig.sightRear = rear; rig.sightFront = front;
             rig.Align();
-            note = $"görünüş modeli: FPS qolları (LokitoBlu, {n}/{ArmStates.Length} animasiya, {tris} üçbucaq, {mats.Count} material)";
+            note = $"görünüş modeli: FPS qolları (LokitoBlu, {n}/{ArmStates.Length} animasiya, {tris} üçbucaq, {mats.Count} material; {sleeves})";
             Debug.Log("[BQ] " + note + "; kliplər: " + string.Join(", ", clips.Select(c => $"{c.name} {c.length:0.00}s")));
             return rig;
         }
@@ -459,6 +460,61 @@ namespace BQ.EditorTools
             AssetDatabase.DeleteAsset(path);
             AssetDatabase.CreateAsset(mesh, path);
             return mesh;
+        }
+
+        /// <summary>Q33 M5 (#7): LokitoBlu's arms are bare skin with a wristwatch — our soldier's are in the uniform. The
+        /// forearm triangles (on the forearm-twist / watch bones) get the uniform camo, the hand ones (wrist, fingers) keep
+        /// the gloved texture; the sleeve cuff gets the camo; the watch is hidden. Judged by the skin weights, not names.</summary>
+        static string FpsSleeves(GameObject inst)
+        {
+            var camo = ArmCamo(); if (camo == null) return "forma teksturu yoxdur — qollar olduğu kimi";
+            static bool Hand(string b) { b = b.ToLowerInvariant(); return b.Contains("wrist") || b.Contains("pinky") || b.Contains("ring") || b.Contains("middle") || b.Contains("index") || b.Contains("thumb"); }
+            static bool Watch(string b) => b.ToLowerInvariant().Contains("watch");
+            int split = 0, cuffs = 0, hidden = 0;
+            foreach (var smr in inst.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var src = smr.sharedMesh; if (src == null || smr.bones == null || smr.bones.Length == 0) continue;
+                var bw = src.boneWeights; if (bw.Length != src.vertexCount) continue;
+                string B(int v) { var t = smr.bones[bw[v].boneIndex0]; return t != null ? t.name : ""; }
+                var bones = Enumerable.Range(0, src.vertexCount).Select(B).Distinct().ToList();
+                if (bones.All(Watch)) { smr.enabled = false; hidden++; continue; }                                   // the watch
+                if (bones.Any(b => b.ToLowerInvariant().Contains("gun") || b.ToLowerInvariant().Contains("mag"))) continue;   // the rifle
+                if (!bones.Any(Hand)) { smr.sharedMaterials = new[] { camo }; cuffs++; continue; }                       // the sleeve cuff
+                // skin + gloves: two submeshes — 0 the hands (the original material), 1 the forearms (camo)
+                var tris = src.triangles; var hand = new List<int>(); var arm = new List<int>();
+                for (int i = 0; i < tris.Length; i += 3)
+                {
+                    int h = (Hand(B(tris[i])) ? 1 : 0) + (Hand(B(tris[i + 1])) ? 1 : 0) + (Hand(B(tris[i + 2])) ? 1 : 0);
+                    (h >= 2 ? hand : arm).AddRange(new[] { tris[i], tris[i + 1], tris[i + 2] });
+                }
+                var mesh = Object.Instantiate(src); mesh.name = "VM_sleeved_" + src.name;
+                mesh.subMeshCount = 2; mesh.SetTriangles(hand, 0); mesh.SetTriangles(arm, 1);
+                string path = $"{VmDir}/VM_sleeved_{Safe(smr.name)}.asset";
+                AssetDatabase.DeleteAsset(path); AssetDatabase.CreateAsset(mesh, path);
+                smr.sharedMesh = mesh; smr.sharedMaterials = new[] { smr.sharedMaterial, camo };
+                split++;
+            }
+            return $"forma qolları: {split} bölünmüş mesh, {cuffs} manjet, {hidden} saat gizli";
+        }
+
+        /// <summary>The uniform's camo for the first-person sleeves: the soldier's camo atlas (Ch49_1002), a clean patch of
+        /// it (u .03–.27, v .78–.96: no seams) at about the body's camo scale on the arms' UVs.</summary>
+        static Material ArmCamo()
+        {
+            var guid = AssetDatabase.FindAssets("Ch49_1002_Diffuse t:Texture2D").FirstOrDefault();
+            if (guid == null) return null;
+            string path = $"{VmDir}/VM_arm_camo.mat";
+            var sh = Shader.Find("BQ/Viewmodel");
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, path); } else m.shader = sh;
+            m.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(guid)));
+            var ng = AssetDatabase.FindAssets("Ch49_1002_Normal t:Texture2D").FirstOrDefault();
+            m.SetTexture("_BumpMap", ng != null ? AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(ng)) : null);
+            m.SetFloat("_BumpScale", ng != null ? 1 : 0);
+            m.SetTextureScale("_BaseMap", new Vector2(.24f, .18f)); m.SetTextureOffset("_BaseMap", new Vector2(.03f, .78f));
+            m.SetColor("_BaseColor", Color.white); m.SetFloat("_Smoothness", .15f); m.SetFloat("_Metallic", 0); m.SetFloat("_MRMode", 0);
+            EditorUtility.SetDirty(m);
+            return m;
         }
 
         /// <summary>The view-model copy of a material (URP Lit or glTF): base map + colour, normal map, metal / roughness.</summary>

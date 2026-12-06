@@ -45,6 +45,10 @@ namespace BQ.Gameplay
         // base, rotation XYZ in radians; the muzzle .485 m ahead of the group origin; aiming: the sight .35 m ahead
         public static readonly Vector3 HipPos = new Vector3(.135f, -.155f, -.55f), HipRot = new Vector3(.05f, .08f, -.1f);
         public const float MuzzleAhead = .485f, AdsAhead = .35f, Fov = 56f;
+        [Tooltip("The FPS arms model (LokitoBlu): the view-model camera FOV at the hip (its author framed it wider than the old 56°)")]
+        public float armsFov = 68f;   // Q33 M5: matched to the old frame (the muzzle at ~57 % across, 57 % down; the rifle in the lower right)
+        [Tooltip("The FPS arms model: moved from its own eye (camera space, m) at the hip")]
+        public Vector3 armsShift = new Vector3(.04f, -.06f, .12f);
 
         // the old view-model state (player fields in the old code) and its springs (Rh: k, c)
         sealed class Spring
@@ -332,7 +336,7 @@ namespace BQ.Gameplay
         {
             var cam = worldCam.transform;
             if (!eyeKnown && eye != null) { eyeLocal = arms.InverseTransformPoint(eye.position); eyeKnown = true; }
-            var offP = new Vector3(offPos.x, offPos.y, -offPos.z) * (1 - ads * .7f);
+            var offP = new Vector3(offPos.x, offPos.y, -offPos.z) * (1 - ads * .7f) + armsShift * (1 - ads);
             var offR = ToUnity(Euler3(offRot * (1 - ads * .6f)));
             var eyeRot = cam.rotation * offR; var eyePos = cam.position + cam.rotation * offP;
             arms.rotation = eyeRot;
@@ -348,7 +352,7 @@ namespace BQ.Gameplay
             if (vmCam != null)
             {
                 vmCam.transform.SetPositionAndRotation(cam.position, cam.rotation);
-                vmCam.fieldOfView = Mathf.Lerp(Fov, Fov * Mathf.Pow(Mathf.Max(1f, zoom) / 75f, .25f), ads);
+                vmCam.fieldOfView = Mathf.Lerp(armsFov, armsFov * Mathf.Pow(Mathf.Max(1f, zoom) / 75f, .25f), ads);
             }
         }
 
