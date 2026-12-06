@@ -124,7 +124,13 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       sümüklü IK), onurğa baxış bucağı ilə əyilir, reload eyni yolla; kamera köhnə `__tpCam` kimi (sağ çiyin 3 m arxa / .8 m yan / .1 m
       yuxarı, çöməlib 2.6 m; sağda divar → sol çiyin; divar/yer toqquşması; nişan alanda FPS nişangahına keçir; ölüm kamerası; B — çiyin), güllələr nişangahın baxdığı nöqtəyə yönəlir, gilizlər silahın pəncərəsindən, lülə alovu. FPS-də bədən yalnız
       kölgə salır. Düşmənlərə də `GunHold` (sol əl + nişan bucağı). Qalır: FPS üçün Sketchfab "AK-74M Animations" qolları.
-- [ ] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
+      (6.12, Q33) FPS: LokitoBlu qolları forma kamuflyajında (saat gizli), köhnə kadra uyğun (FOV 68, `armsShift`); tapança IK ilə
+      (`ViewmodelRig.PistolArms`). TPS nişanı çiyin üstündən qalır (Q34). Lab Şuşada da (divarlar, gecə).
+- [~] T4.3 TPS animasiya: Mixamo klipləri (köhnə siyahı), lokomosiya blend tree, foot IK, aksiyalar, tüfəng çiyində, RPG/İqla, qobur — A3
+      (6.12, Q33 — docs/Q33_OYUNCU_PLANI.md) `GunHold.aim` (lülə baxışa: kliplər 21° sola tuturdu), reload / qumbara / bıçaq (tüfəng sol
+      əldə, prosedur bıçaq), Animator oyun saatında, yerində dönmə, tullanma, uzanma keçidləri, lean, ölüm zərbədən uzağa, foot IK,
+      qobur = aşağı hazır, atəş təpməsi; səsboğuculu tapança (TPS + FPS), tapança çıxanda tüfəng kürəkdə. Qalır: RPG / İqla
+      (modellər T4.12), sağ əlin barmaq tutuşu (tətik), ayaq sürüşməsinin ölçülməsi.
 - [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
       (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,
       zərbə effektləri (toz, qırıntı, qığılcım, iz), gilizlər; köhnə güllə dünyası (`ao`: qutular, qaya ellipsoidləri, ağac
