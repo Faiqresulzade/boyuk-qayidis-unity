@@ -37,6 +37,23 @@ namespace BQ.Gameplay
             Score += i; feed.Add(($"{t}  +{i}", 3.5f)); if (feed.Count > 4) feed.RemoveAt(0);
         }
 
+        // what the HUD (Hud.cs) reads: the banner / hint / toast while they last, the kill feed, the stage's remaining enemies
+        public string BannerText => bannerT > 0 ? banner : null;
+        public string BannerSubText => bannerT > 0 ? bannerSub : null;
+        public string HintText => hintT > 0 ? hint : null;
+        public string ToastText => toastT > 0 ? toast : null;
+        public IReadOnlyList<(string text, float t)> Feed => feed;
+        public MapRuntime Map => map;
+        /// <summary>Enemies left in the current clear stage (its group alive + its reserve); −1 when the stage is not one.</summary>
+        public int StageRemaining()
+        {
+            if (Runner == null || Runner.Victory) return -1;
+            var r = Runner.Stage; string type = (string)r["type"] ?? "clear"; int g = (int?)r["group"] ?? 0;
+            return g == 0 || type != "clear" ? -1 : AliveIn(g) + Runner.ReserveOf(g);
+        }
+        /// <summary>A real HUD is on screen: the plain stand-in below stays quiet.</summary>
+        [System.NonSerialized] public bool hasHud;
+
         public double Time => time;
         public double PlayerX => pc != null ? pc.Motor.X : 0;
         public double PlayerZ => pc != null ? pc.Motor.Z : 0;
@@ -147,7 +164,7 @@ namespace BQ.Gameplay
         GUIStyle big, small, mid;
         void OnGUI()
         {
-            if (Runner == null) return;
+            if (Runner == null || hasHud) return;
             if (big == null)
             {
                 big = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(Screen.height * .045f), alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };

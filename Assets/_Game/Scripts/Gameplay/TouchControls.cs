@@ -40,6 +40,15 @@ namespace BQ.Gameplay
             Build();
         }
 
+        public const int UiLayer = 5;
+        /// <summary>For frames rendered into a texture (the lab, the tour) the buttons are drawn by that camera (null = back to overlay).</summary>
+        public void UseCamera(Camera cam)
+        {
+            if (canvas == null) return;
+            if (cam == null) { canvas.renderMode = RenderMode.ScreenSpaceOverlay; return; }
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = cam; canvas.planeDistance = 1f;
+        }
+
         /// <summary>Shows the controls off phones (tests, videos).</summary>
         public void Show() { forceShow = true; if (canvas == null) Build(); enabled = true; }
 
@@ -63,22 +72,20 @@ namespace BQ.Gameplay
             u = Mathf.Clamp(Screen.height / dpr / 400f, .8f, 1.3f) * dpr;
             var go = new GameObject("TouchControls", typeof(Canvas), typeof(CanvasScaler));
             go.transform.SetParent(transform, false);
-            go.layer = ViewmodelRig.Layer;
+            go.layer = UiLayer;
             canvas = go.GetComponent<Canvas>();
-            var pc = GetComponentInParent<PlayerController>();
-            var vm = pc != null && pc.viewmodel != null ? pc.viewmodel.vmCam : null;
-            if (vm != null) { canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = vm; canvas.planeDistance = .05f; }
-            else canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            // an overlay canvas: always over the view model (a canvas on the overlay view-model camera was never drawn)
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             void Add(string id, string label, float right, float bottom, float size, bool toggle = false)
             {
                 var b = new Btn { id = id, label = label, right = right, bottom = bottom, size = size, toggle = toggle };
-                var o = new GameObject("tb-" + id, typeof(RectTransform), typeof(Image)); o.layer = ViewmodelRig.Layer;
+                var o = new GameObject("tb-" + id, typeof(RectTransform), typeof(Image)); o.layer = UiLayer;
                 o.transform.SetParent(go.transform, false);
                 b.rt = (RectTransform)o.transform; b.img = o.GetComponent<Image>(); b.img.sprite = Circle(); b.img.raycastTarget = false;
                 b.rt.anchorMin = b.rt.anchorMax = new Vector2(1, 0); b.rt.pivot = new Vector2(1, 0);
                 b.rt.anchoredPosition = new Vector2(-right * u, bottom * u); b.rt.sizeDelta = Vector2.one * size * u;
-                var tx = new GameObject("t", typeof(RectTransform), typeof(Text)); tx.layer = ViewmodelRig.Layer; tx.transform.SetParent(o.transform, false);
+                var tx = new GameObject("t", typeof(RectTransform), typeof(Text)); tx.layer = UiLayer; tx.transform.SetParent(o.transform, false);
                 var tt = tx.GetComponent<Text>(); tt.font = font; tt.text = label; tt.alignment = TextAnchor.MiddleCenter; tt.color = new Color(1, 1, 1, .9f);
                 tt.fontSize = Mathf.RoundToInt(size * u * .2f); tt.raycastTarget = false;
                 var trt = (RectTransform)tx.transform; trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one; trt.offsetMin = trt.offsetMax = Vector2.zero;
@@ -92,10 +99,10 @@ namespace BQ.Gameplay
             Add("reload", "DOLDUR", 240, 20, 46);
             Add("gren", "QUMBARA", 244, 92, 50);
             Add("swap", "SİLAH", 238, 168, 50);
-            var sb = new GameObject("stick", typeof(RectTransform), typeof(Image)); sb.layer = ViewmodelRig.Layer; sb.transform.SetParent(go.transform, false);
+            var sb = new GameObject("stick", typeof(RectTransform), typeof(Image)); sb.layer = UiLayer; sb.transform.SetParent(go.transform, false);
             stickBase = (RectTransform)sb.transform; sb.GetComponent<Image>().sprite = Circle(); sb.GetComponent<Image>().raycastTarget = false;
             stickBase.anchorMin = stickBase.anchorMax = Vector2.zero; stickBase.sizeDelta = Vector2.one * 124 * u;
-            var kn = new GameObject("knob", typeof(RectTransform), typeof(Image)); kn.layer = ViewmodelRig.Layer; kn.transform.SetParent(sb.transform, false);
+            var kn = new GameObject("knob", typeof(RectTransform), typeof(Image)); kn.layer = UiLayer; kn.transform.SetParent(sb.transform, false);
             stickKnob = (RectTransform)kn.transform; kn.GetComponent<Image>().sprite = Circle(); kn.GetComponent<Image>().raycastTarget = false;
             stickKnob.sizeDelta = Vector2.one * 52 * u;
             stickBase.anchoredPosition = new Vector2(160 * u, 120 * u);   // its rest place; it jumps to the thumb

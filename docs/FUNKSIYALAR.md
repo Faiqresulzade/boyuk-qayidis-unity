@@ -57,7 +57,7 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 - [ ] E5 Qələbə kinematikası, "Son vuruş" kamerası (×0.2 zaman 2.1 s, orbit, "SON VURUŞ", kadr paylaşma — HO §2.9.4)
 - [ ] E6 Sonsuz müdafiə rejimi (endless defence, revive limitsiz)
 - [ ] E7 Radio mesajları + səs (90 səsli xətt `vo/<fnv1a32>.mp3`, qalanları mətn), yazı maşını effekti
-- [ ] E8 Hədəf göstəricisi, naviqasiya nöqtəsi, kompas, minimap, düşmən işarələri (170 m), HVT işarələri (ad + məsafə)
+- [~] E8 (6.12: hədəf almazı + məsafə, kompas, minimap, düşmən işarələri 170 m — `Hud.cs`; HVT etiketləri qalır) Hədəf göstəricisi, naviqasiya nöqtəsi, kompas, minimap, düşmən işarələri (170 m), HVT işarələri (ad + məsafə)
 - [ ] E9 Mərhələ qutuları (crate), loot
 - [ ] E10 Yan missiyalar kilidi: növbəti xəritə yalnız əvvəlkilərin əsas + yan missiyaları bitəndə açılır (`__blk`, HO §2.0.1)
 - [ ] E11 Missiya vaxtı (`tod` = 16 `dc` presetindən biri), hava (yağış, duman), mərhələdə vaxt dəyişməsi (məs. 6→10)

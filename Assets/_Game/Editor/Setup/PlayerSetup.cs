@@ -67,6 +67,8 @@ namespace BQ.EditorTools
             // touch controls (on phones; forceShow for tests): a child that builds its canvas at run time
             var tc = new GameObject("Touch"); tc.transform.SetParent(root.transform, false);
             pc.touch = tc.AddComponent<TouchControls>();
+            // the HUD (T6.7): a child that builds its canvas at run time, as the touch controls
+            var hudGo = new GameObject("Hud"); hudGo.transform.SetParent(root.transform, false); hudGo.AddComponent<Hud>();
             var casePf = AssetDatabase.LoadAssetAtPath<GameObject>(FxBuilder.CasingPrefabPath);
             if (casePf != null)
             {

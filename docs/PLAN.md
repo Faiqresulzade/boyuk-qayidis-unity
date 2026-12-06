@@ -139,7 +139,8 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [~] T4.6 Qumbara, tüstü, bıçaq, RPG-7, İqla (hədəf kilidi) — A7, B1
       (5.12) Qumbara + tüstü: atış, uçuş (köhnə zE, 30 atış paritet), partlayış zərəri, effektlər. Qalır: bıçaq, RPG-7, İqla.
 - [~] T4.7 Can, zireh səviyyələri, aptek, ölüm — A4
-      (5.12) Dəbilqə/jilet (səviyyə, kəsmə payı, köhnəlmə) — `Armor`, testlər. Qalır: aptek, ölüm ekranı.
+      (5.12) Dəbilqə/jilet (səviyyə, kəsmə payı, köhnəlmə) — `Armor`, testlər. (6.12) HUD-da can + zireh göstəricisi, zərbə vinyeti, "ŞƏHİD OLDUN",
+      ölüm istiqamətli animasiya. Qalır: aptek animasiyası / səsi, ölüm ekranı (nəticə, yenidən başla düymələri).
 - [ ] T4.8 Çanta/inventar/loot, "Yaxınlıqda", silah slotları — A5, A6
 - [ ] T4.9 Durbin, mina detektoru, interaksiya [F], bayraq qaldırma — A10, A11
 - [~] T4.10 Touch idarəetmə (ergonomik default), layout redaktoru, giroskop, avtomatik atəş, auto-aim — K3, K4, A9
@@ -178,6 +179,14 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (5.12) Köhnə missiya dövrü Unity-siz (qruplar, 110 m yaxınlaşanda doğulma, ehtiyat/kömək, clear/raise/reach/defend dalğaları,
       checkpoint, qələbə; Şuşa testi) + `MissionDirector` (əsgərlər doğulana qədər söndürülü, ölümdən 3 s sonra checkpoint, [F]
       bayraq, müvəqqəti HUD). Qalır: qalan mərhələ növləri (T6.2), uğursuzluq, taymerlər.
+- [~] T6.7 HUD (E8 qismən, K3 qismən) — 6.12: `Hud.cs` (uGUI, işləmə zamanı qurulur; köhnə `workspace/hud` "təmiz" yerləşməsi): minimap (baxış yuxarı,
+      düşmən 170 m, hədəf kənarda), mərhələ bloku (xəritə · n/N, başlıq, tapşırıq · qalan düşmən · məsafə), kompas (ŞM/ŞQ/CN/QB · dərəcə),
+      "Qərargah:" ipucu, banner / toast, öldürmə lenti, dünyada hədəf almazı + məsafə, nişangah (TPS-də həmişə, FPS-də nişana qədər),
+      can + zireh, silah / daraq / ehtiyat / qumbara / aptek, silah slotları, zərbə / az can vinyeti, "ŞƏHİD OLDUN". Canvas **Screen Space Overlay**
+      (qolların üstündə; overlay görünüş kamerasına bağlı canvas heç vaxt çəkilmirdi — touch düymələri də). Lab / tur kadrları üçün
+      `PlayerController.UiForCapture()` canvas-ı əsas kameraya keçirir. Qalır: radio sətri, HVT etiketləri, dost işarələri (dəstə T5.4), mərhələ
+      qutuları (E9), "İzlə / Art / ✚" dəstək sütunu, menyu düymələri, real şrift (Rajdhani-tipli), taymer, naviqasiya xətti, minimap kataloq
+      qatı (relyef konturu).
 - [ ] T6.2 Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
 - [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
 - [ ] T6.4 Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4

@@ -34,6 +34,14 @@ namespace BQ.Gameplay
         [Header("View (T4.2): third person by default, first person in the settings (F5 switches)")]
         public TpsBody body;
 
+        /// <summary>For frames and videos rendered into a texture (the lab, the tour): the HUD and the touch buttons are drawn by
+        /// the camera — an overlay canvas is not part of a camera's texture.</summary>
+        public void UiForCapture()
+        {
+            foreach (var h in GetComponentsInChildren<Hud>(true)) h.UseCamera(cam);
+            if (touch != null) touch.UseCamera(cam);
+        }
+
         /// <summary>The last hit's source (world) and body part ("head", null = blast / fall): the third-person death clip
         /// falls away from it.</summary>
         public void Hit(Vector3 from, string part) { if (body != null) { body.hitFrom = from; body.hitPart = part; body.hitAt = Motor.Time; } }

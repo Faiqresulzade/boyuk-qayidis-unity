@@ -86,3 +86,8 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   FPS: forma kamuflyajı qollar, köhnə kadra uyğun kompozisiya (FOV 68); **səsboğuculu tapança** (CC0 Makarov, itch.io-dan brauzersiz yüklənib,
   `tools/weapons` ilə emal, assets reposunda) TPS + FPS. Yoxlama alətləri: `BQ → Lab → Pose sheet` (PoseSheet), lab PlayMode testi açıq redaktorda
   MCP `run_tests` ilə (`lab.sh` redaktor bağlı olanda). Ətraflı: docs/Q33_OYUNCU_PLANI.md.
+- 2026-12-06 (axşam) — HUD (`Hud.cs`, T6.7): köhnə "təmiz" HUD uGUI-də. **Qayda:** canvas Screen Space Overlay olmalıdır — overlay görünüş kamerasına bağlı
+  Screen Space Camera canvas URP-də çəkilmir (touch düymələri də belə idi); RT-yə çəkilişlər (lab / tur) üçün `PlayerController.UiForCapture()`.
+  `manage_camera screenshot` overlay canvas-ı göstərmir — real pəncərə üçün `ScreenCapture.CaptureScreenshot`. Həmçinin: yarımçıq `git stash` yerli import
+  fayllarını (material / meta / terrain / səhnə — 556 fayl) geri qaytarmışdı, dünya ağ görünürdü; `git checkout stash@{0} --pathspec-from-file` ilə
+  bərpa olundu (stash ehtiyat nüsxə kimi qalır; **yerli dəyişikliklərə (~900 fayl) heç vaxt `git add -A` etmə**).

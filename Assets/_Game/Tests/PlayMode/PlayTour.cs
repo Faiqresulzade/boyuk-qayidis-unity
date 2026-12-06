@@ -36,6 +36,7 @@ namespace BQ.Tests
             pc.useSimulated = true;
             pc.SetView(true);   // the default view: third person (the first-person part comes later in the tour)
             if (pc.touch != null) pc.touch.Show();   // the phone's buttons in the video
+            pc.UiForCapture();                       // …and the HUD: drawn by the camera, so the frames carry them
             yield return null;
             Assert.IsTrue(pc.Spawned, "oyunçu yerləşmədi (MapRuntime / collision.json)");
             var m = pc.Motor; var w = pc.map.World;

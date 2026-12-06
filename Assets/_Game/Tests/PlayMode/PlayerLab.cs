@@ -41,6 +41,7 @@ namespace BQ.Tests
             yield return null;
             Assert.IsTrue(pc.Spawned, "oyunçu yerləşmədi");
             pc.SetView(true);
+            pc.UiForCapture();   // the HUD in the frames (an overlay canvas is not in a camera texture)
             var m = pc.Motor; m.InvulnUntil = 1e9;
             string dir = $"Shots/play/lab_{map}"; Directory.CreateDirectory(dir);
             foreach (var f in Directory.GetFiles(dir)) File.Delete(f);
