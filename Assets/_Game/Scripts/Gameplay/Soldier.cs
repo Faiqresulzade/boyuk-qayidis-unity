@@ -68,6 +68,7 @@ namespace BQ.Gameplay
         public void Sync(float dt)
         {
             if (Brain == null) return;
+            if (an != null) an.speed = TpsBody.GameClock(dt);   // the clips on the game's clock (≤ .05 s a frame), the death too
             if (Brain.Dead) return;
             var p = MapRuntime.ToUnity(Brain.X, Brain.Y, Brain.Z);
             transform.SetPositionAndRotation(p, Quaternion.Euler(0, (float)(-Brain.Yaw * Mathf.Rad2Deg), 0));

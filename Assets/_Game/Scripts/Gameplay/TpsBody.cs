@@ -97,12 +97,21 @@ namespace BQ.Gameplay
             foreach (var r in magR) r.enabled = true;
         }
 
+        /// <summary>The animator's speed that plays it on the game's clock: the game steps at most .05 s a frame, the
+        /// animator the real frame time — below 20 fps the clips ran ahead of the game (a grenade throw over in a frame).</summary>
+        public static float GameClock(float gameDt)
+        {
+            float real = Time.deltaTime;
+            return real > 1e-5f ? Mathf.Clamp(gameDt / real, 0, 1) : 1;
+        }
+
         /// <summary>Follows the motor: feet, facing the aim, the clip for the gait and stance, the move direction, the
         /// aim pitch; the actions (reload, grenade, knife) as Mixamo clips on the upper body, as the old engine.</summary>
         public void Sync(PlayerMotor m, Gunner g, Grenades nades, float knifeT, float dt)
         {
             transform.SetPositionAndRotation(MapRuntime.ToUnity(m.X, m.Y, m.Z), Quaternion.Euler(0, (float)(-m.Yaw * Mathf.Rad2Deg), 0));
             if (an == null) return;
+            an.speed = GameClock(dt);
             double sp = System.Math.Sqrt(m.Vx * m.Vx + m.Vz * m.Vz);
             bool prone = m.ProneT > .5 && Has(0, "ProneIdle"), crouch = !prone && (m.Crouch || m.Prone);
             bool reloading = g != null && g.ReloadT > 0, throwing = nades != null && nades.ThrowT > 0, knifing = knifeT > 0;
@@ -116,8 +125,8 @@ namespace BQ.Gameplay
                     Act(prone ? "ProneReload" : crouch ? "ReloadCrouch" : sp > .6 ? "ReloadWalk" : "Reload", 0, 1, (float)g.ReloadT);
                 else if (throwing && nades.ThrowT > .45)
                     Act(prone ? "ProneGrenade" : crouch ? "GrenadeCrouch" : sp > .6 ? "GrenadeWalk" : "Grenade", .3f, .72f, (float)nades.ThrowT);
-                else if (knifing && knifeT > .4f) Act("Knife", .25f, .6f, knifeT);
             }
+            // the knife is not a clip: GunHold's right-arm stab over the aim pose, the rifle in the left hand
             bool fullBody = action != null && action.StartsWith("Prone");
             string want = m.Dead ? (prone && Has(0, "DeathProne") ? "DeathProne" : "DeathFront")
                 : fullBody ? action
@@ -139,9 +148,16 @@ namespace BQ.Gameplay
                 // sprinting, holstered, prone and in an action clip: the rifle is carried as the clip carries it; aiming,
                 // the spine follows the view and the left hand stays on the handguard
                 bool aimPose = !clipAct && !prone && (want == "Aim" || want == "Walk" || want == "Run" || want == "CrouchAim" || want == "CrouchWalk");
+                bool reloadClip = clipAct && !fullBody && action.Contains("Reload");
+                bool throwClip = clipAct && !fullBody && action.Contains("Grenade");
                 hold.pitch = aimPose ? Mathf.Clamp((float)m.Pitch, -1.1f, 1.1f) : 0;
-                // the barrel exactly along the view (the clips hold it ~21° left), eased in / out with the aim pose
-                hold.aim = Mathf.MoveTowards(hold.aim, aimPose ? 1 : 0, dt * 5);
+                // the barrel exactly along the view (the clips hold it ~21° left), eased in / out with the aim pose; in a
+                // reload clip the rifle faces forward too but keeps half of the clip's upward tip (magazine change)
+                hold.aim = Mathf.MoveTowards(hold.aim, aimPose || reloadClip ? 1 : 0, dt * 5);
+                hold.aimPitch = Mathf.MoveTowards(hold.aimPitch, reloadClip ? .5f : 1, dt * 5);
+                // throwing and the knife: the rifle in the left hand at low ready, the right arm free
+                hold.support = Mathf.MoveTowards(hold.support, (throwClip || knifing) && !prone && !m.Dead ? 1 : 0, dt * 8);
+                hold.stab = knifing && !prone && !m.Dead ? Mathf.Clamp01(1 - knifeT / .5f) : -1;
                 // without a reload clip: the view model's reload path for the left hand and the magazine
                 float rp = !clipAct && reloading ? (float)(1 - g.ReloadT / (g.ReloadDur > 0 ? g.ReloadDur : g.Gun.Reload)) : 0;
                 hold.reload = ViewmodelReload.At(rp, g != null && g.ReloadEmpty);
