@@ -284,3 +284,20 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T14.3 TikTok video pipeline-ı (Unity Recorder) — M2
 
 > 7.12 (yeniləmə): T6.2 — stealth, rescue, endless mərhələləri Core-da (`MissionRunner`) + host qatları (`StealthLayer`, `WoundedLayer`, endless `MissionDirector`-də); T6.8 — PUA zərbəsi (`DroneStrike`); T6.9 — yan missiyalar və variantlar (`GameFlow.MissionId`, `TodLook`); mərhələ başlanğıcında radio xətti (`radio` → `hint`-dən əvvəl). Core testləri 102/102; PlayMode: MissionFlow (Füzuli/Şuşa əsas + xətt/gecə/vaqif), DroneStrikeTests, EndlessTests, VariantTests. Qalır: escort, overwatch (dost dəstələr), ART/HAVA dəstəyi, gecə otunun parlaqlığı, real texnika modelləri (T8.8).
+
+---
+## Yerli iş planı (sıra ilə; model/servis tələb etməyən qalıqlar) — qurulub 7.12
+Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/PLAN/FUNKSIYALAR yenilənir → yalnız öz fayllarım commit+push. CI/APK yox.
+
+| # | Bənd | Plan bəndi | Qəbul meyarı |
+|---|------|-----------|--------------|
+| 1 | HAVA zərbəsi öz rejimində (10 seriya; Su-25 keçidi, xətt üzrə bombalama) | T6.8 / H8 | PlayMode: xətt üzrə düşmən ölür, ≥30 m qaydası |
+| 2 | Gecə variantında otun/torpağın parlaqlığı (TodLook-un materiallara təsiri) | T3.5 | Ekran görüntüsü: gecə kadrı köhnə ilə luma uyğun |
+| 3 | Çanta/inventar UI + "Yaxınlıqda" siyahısı (götürmə [F] siyahıdan) | A5 / T4.8 | PlayMode: siyahı açılır, element götürülür |
+| 4 | Düymələrin yeri redaktoru (toxunma layout, saxlanır) | K4 / T4.10 | Test: yer dəyişir, yenidən açanda qalır |
+| 5 | Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: əmr → dostlar yer dəyişir |
+| 6 | Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | Menyu dili dəyişir, saxlanır |
+| 7 | Bot sürücüsü: bütün missiyalar bir testdə (T6.10) | T6.10 | Tək test 13 missiyanı keçir |
+| 8 | Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | Ölçü + ekran görüntüsü |
+
+Asset tələb edənlər (silah/texnika/dost modelləri) və servislər (reklam, Firebase, Play Games, co-op) bu plandan kənardadır — Faiqin qərarı / hazır model lazımdır.
