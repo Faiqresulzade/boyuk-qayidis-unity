@@ -174,6 +174,8 @@ namespace BQ.Gameplay
             ammoNum = Txt("anum", ammoBox, BR, BR, new Vector2(0, 22), new Vector2(300, 64), 28, TextAnchor.LowerRight, Color.white);
             extras = Txt("extras", ammoBox, BR, BR, new Vector2(0, 0), new Vector2(300, 20), 14, TextAnchor.LowerRight, new Color(1, 1, 1, .75f));
 
+            // ---- the kill streak chip (from 2 kills: the count and the next reward)
+            streakChip = Txt("streak", root, BC, BC, new Vector2(0, 58), new Vector2(360, 22), 16, TextAnchor.LowerCenter, new Color(1f, .84f, .3f), FontStyle.Bold);
             // ---- the weapon slots
             int n = pc.Gun.Guns.Length;
             slotMark = Img("slotMark", root, BC, BC, new Vector2(0, 20), new Vector2(110, 3), Gold).rectTransform;
@@ -194,6 +196,7 @@ namespace BQ.Gameplay
         void LateUpdate()
         {
             if (root == null || pc == null || !pc.Spawned) return;
+            if (canvas != null && canvas.enabled == KillCam.Active) canvas.enabled = !KillCam.Active;   // the final-kill camera shows the world alone
             if (md == null) { md = FindAnyObjectByType<MissionDirector>(); if (md != null) md.hasHud = true; }
             var m = pc.Motor; var g = pc.Gun; var cam = pc.cam; if (cam == null) return;
             float heading = (cam.transform.eulerAngles.y % 360 + 360) % 360;   // Unity +Z = the old north, yaw clockwise
@@ -252,6 +255,12 @@ namespace BQ.Gameplay
             string ex = $"QUMBARA {pc.Nades.Frags}   ·   APTEK {pc.medkits}"; if (ex != lastExtras) { extras.text = ex; lastExtras = ex; }
             bool touch = pc.touch != null && pc.touch.isActiveAndEnabled;
             ammoBox.anchoredPosition = Vector2.Lerp(ammoBox.anchoredPosition, new Vector2(touch ? -470 : -40, touch ? 80 : 34), .25f);
+            if (md != null)
+            {
+                int sn = md.Streak.CurrentFor(md.Deaths); var nx = md.Streak.Next;
+                string st = sn < 2 ? "" : $"SERİYA {sn}" + (nx != null ? $"  ·  {nx.Value.name} {nx.Value.at - sn}" : "") + (md.Streak.UavT > 0 ? $"  ·  PUA {Mathf.CeilToInt((float)md.Streak.UavT)} san" : "");
+                if (streakChip.text != st) streakChip.text = st;
+            }
             for (int i = 0; i < slots.Count; i++) { slots[i].text = $"{i + 1} · {Short(g.Guns[i])}"; slots[i].color = new Color(1, 1, 1, i == g.Wi && !m.Holstered ? 1 : .45f); }
             if (g.Wi != lastSlot) { lastSlot = g.Wi; }
             slotMark.anchoredPosition = new Vector2((g.Wi - (slots.Count - 1) / 2f) * 118, 20); slotMark.gameObject.SetActive(!m.Holstered);
@@ -270,12 +279,12 @@ namespace BQ.Gameplay
         }
 
         readonly List<Image> revs = new List<Image>();
-        int hintSeq = -1; float hintType;
+        int hintSeq = -1; float hintType; Text streakChip;
         /// <summary>The recon stage's marks: a red diamond over each marked soldier still alive (the old revealGroups).</summary>
         void Reveals(Camera cam)
         {
             int n = 0;
-            if (md != null && md.Runner != null && md.Runner.RevealT > 0)
+            if (md != null && md.Runner != null && (md.Runner.RevealT > 0 || md.Streak.UavT > 0))
                 foreach (var so in Soldier.All)
                 {
                     if (n >= revs.Count) break;

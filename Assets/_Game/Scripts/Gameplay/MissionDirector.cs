@@ -35,8 +35,20 @@ namespace BQ.Gameplay
         readonly List<(string text, float t)> feed = new List<(string, float)>();
 
         /// <summary>The old onEnemyKilled: +100, a head shot +150, by grenade, the sniper / machine-gunner named; the kill feed.</summary>
+        /// <summary>The kill streak (5 drone recon, 10 air strike, 15 artillery) and the player's deaths in this mission.</summary>
+        public readonly KillStreak Streak = new KillStreak();
+        public int Deaths { get; private set; }
+        Soldier lastKill; double lastKillT = -99; bool wasDead;
+
         void OnKill(Soldier so, bool head, bool blast)
         {
+            lastKill = so; lastKillT = time;
+            switch (Streak.OnKill(Deaths))
+            {
+                case "uav": Toast("PUA kəşfiyyatı", "5 seriya · düşmənlər işarələndi"); Say("PUA havadadır, düşmənləri işarələyirik.", 4); break;
+                case "air": DroneStrike.Left++; Toast("Hava zərbəsi hazırdır", "10 seriya · B"); Say("Su-25 yoldadır. Hədəfi göstər — B.", 4); if (pc.sound != null) pc.sound.Oe("stage"); break;
+                case "arty": DroneStrike.Left++; Toast("Artilleriya dəstəyi", "15 seriya · +1 zərbə"); if (pc.sound != null) pc.sound.Oe("stage"); break;
+            }
             Kills++; int i = 100; string t = "Düşmən zərərsizləşdirildi";
             if (blast) t = "Qumbara ilə";
             else if (head) { Heads++; i += 50; t = "Başdan dəqiq atış"; }
@@ -150,6 +162,11 @@ namespace BQ.Gameplay
             Runner.Hint += (a, s) => Say(a, (float)s);
             Runner.Toast += (a, b) => { toast = $"{a}  {b}"; toastT = 2.5f; };
             Runner.StageDone += _ => { if (pc.sound != null) pc.sound.Oe("stage"); };
+            Runner.Won += () =>
+            {
+                // the final kill: the last stage cleared by a kill just now → the slow circle around him
+                if (lastKill != null && time - lastKillT < 1.5 && hasHud && !pc.useSimulated) KillCam.Play(lastKill.transform.position, pc.transform.position);
+            };
             Runner.Won += () => { var v = Runner.Map["victory"] as JObject; banner = (string)v?["title"] ?? "QƏLƏBƏ"; bannerSub = (string)v?["text"] ?? ""; bannerT = 30f; };
             pc.Notice += a => Say(a, 2f);
             dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
@@ -245,7 +262,12 @@ namespace BQ.Gameplay
         }
         public double EnemyDmg => dir != null && dir.Stats != null ? dir.Stats.Dmg : 9;
         /// <summary>A soldier of a group the recon stage marked (the binocular look), while the marks last.</summary>
-        public bool IsRevealed(Soldier so) => Runner != null && Runner.RevealT > 0 && so != null && !so.Dead && Runner.RevealGroups.Contains(so.group);
+        public bool IsRevealed(Soldier so)
+        {
+            if (Runner == null || so == null || so.Dead || !so.gameObject.activeInHierarchy) return false;
+            if (Runner.RevealT > 0 && Runner.RevealGroups.Contains(so.group)) return true;
+            return Streak.UavT > 0 && pc != null && (so.transform.position - pc.transform.position).sqrMagnitude < (float)(KillStreak.UavRange * KillStreak.UavRange);   // the streak's drone
+        }
         public bool Detected => dir != null && dir.AnyCombat();
         public void AlertGroup(int group) { if (group == 0) return; Runner.SpawnGroup(this, group); if (dir != null) dir.Alert(group); }
         public bool Engaged(int group) => dir != null && dir.Engaged(group);
@@ -278,6 +300,9 @@ namespace BQ.Gameplay
                 // with the HUD the player chooses ("Son nöqtədən davam et": Respawn()); without one (tests, bots) it is automatic as before
                 if (RespawnRequested || deadT > (hasHud && !pc.useSimulated ? 30f : 3f)) { RespawnRequested = false; deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hq.Clear(); hintT = 0; Say("Yenidən başla — son nəzarət nöqtəsi", 3); }
             }
+            Streak.Update(dt);
+            if (pc.Motor.Dead && !wasDead) Deaths++;
+            wasDead = pc.Motor.Dead;
             bannerT -= dt; hintT -= dt; toastT -= dt;
             if (hintT <= 0 && hq.Count > 0) { var q = hq[0]; hq.RemoveAt(0); hint = q.text; hintT = q.secs; hintAt = time; HintSeq++; }
             for (int i = feed.Count - 1; i >= 0; i--) { var f = feed[i]; f.t -= dt; if (f.t <= 0) feed.RemoveAt(i); else feed[i] = f; }

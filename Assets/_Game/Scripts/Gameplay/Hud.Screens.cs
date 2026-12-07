@@ -197,7 +197,7 @@ namespace BQ.Gameplay
                 else if (kb != null && kb.rKey.wasPressedThisFrame) Restart();
             }
             // ---- victory
-            if (md != null && md.Runner != null && md.Runner.Victory && !winShown) ShowWin();
+            if (md != null && md.Runner != null && md.Runner.Victory && !winShown && !KillCam.Active) ShowWin();
             if (!winShown) return;
             winT += Time.unscaledDeltaTime;
             float a = Mathf.Clamp01(winT / .8f);

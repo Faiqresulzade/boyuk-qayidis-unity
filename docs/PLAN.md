@@ -201,7 +201,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       `rescue`, `endless`, `stealth` handler-ləri.
 - [~] T6.3 (7.12: sonsuz müdafiə ✅ — `UpdateEndless`; pacing/ehtiyat T6.1-də) Pacing, dalğalar, sonsuz müdafiə — E6
 - [~] T6.4 (6.12: ölüm, qələbə, uğursuzluq, pauza ✅; brifinq ✅ xəritə brifinqi; reklam düymələri və "əlavə təchizat" qalır) Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
-- [ ] T6.5 Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5
+- [~] T6.5 (7.12: "SON VURUŞ" kamerası ✅ — `KillCam`: 1/5 sürət 2 s, ölən düşmənin ətrafında dairə, kadr `son_vurus.png`; paylaşma (native) Faz 12) Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5
 - [~] T6.6 (7.12: radio xətti — yazı effekti, statik səsi, köhnə növbə qaydası ✅; VO qalır) Radio + VO + yazı effekti — E7
 - [ ] T6.7 HUD: kompas, minimap, naviqasiya, işarələr, HVT etiketləri, mərhələ qutuları — E8, E9
 - [~] T6.8 Dəstək (PUA zərbəsi ✅ 7.12: `DroneStrike` — B ilə dron görünüşü, WASD hədəf, klik atəş, 3.2 s, R10; ART/HAVA qalır): PUA zərbəsi, ART (dron görünüşündən koordinat), HAVA, dron kəşfiyyatı, seriyalar — H8, I7

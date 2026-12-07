@@ -155,3 +155,9 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 
 ## 7.12 — düşmən meyitlərindən götürmə (A5)
 `Crate.ForCorpse(role)` (köhnə meyit lootu): avtomatçı 30 × 5.45 + 6 × 9 mm, pulemyotçu PKM + 100 × 7.62, snayper SVD + 20 × 7.62 (bizdə hələ silahları yoxdur — qalır), üstəlik 30% qumbara, yoxsa 12% tüstü. `CrateLayer.Corpses`: meyitin üstündən (1.6 m) keçəndə sığan özü götürülür (toast), yarımçıq qalan meyit oyunçu 3 m uzaqlaşıb qayıdana qədər gözləyir. Testlər: Core 105/105 (+Corpse), PlayMode `Fuzuli_Corpse_LootedByWalkingOver` keçdi.
+
+## 7.12 — seriya mükafatları və "SON VURUŞ" kamerası (köhnə 2.9.4)
+- **Core:** `KillStreak` — son ölümdən bəri öldürülənlər: 5 → PUA kəşfiyyatı (250 m-dəki hər düşmən 20 s işarələnir), 10 → hava zərbəsi, 15 → artilleriya. Test (Core 106/106).
+- **Host:** `MissionDirector.Streak/Deaths`; mükafat toast + Qərargah xətti; hava/artilleriya hələlik **+1 PUA zərbəsi** kimi (B) — ART/HAVA nişan rejimi gələnə qədər. HUD: slotların üstündə seriya çipi ("SERİYA n · növbəti · PUA saniyə"), işarələr `Hud.Reveals` ilə (recon + seriya PUA-sı).
+- **`KillCam`:** son mərhələni bitirən öldürmə (1.5 s ərzində) → vaxt 1/5, 2 s real vaxt düşmənin ətrafında dairəvi kamera, kino zolaqları, "SON VURUŞ", HUD gizlənir, 0.6 s-də kadr `persistentDataPath/son_vurus.png`; qələbə ekranı kamera bitənə qədər gözləyir. Paylaşma (Android share sheet) Faz 12-də.
+- Test: PlayMode `StreakTests` (5 → işarə, 10 → +1 zərbə, kamera vaxtı qaytarır, kadr saxlanır) keçdi; kadr `Temp/son_vurus.png`.

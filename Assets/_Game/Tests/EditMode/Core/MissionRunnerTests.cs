@@ -266,6 +266,19 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void KillStreak_RewardsAt5_10_15_AndADeathResets()
+        {
+            var k = new KillStreak(); string r = null;
+            for (int i = 0; i < 4; i++) Assert.IsNull(k.OnKill(0));
+            Assert.AreEqual("PUA", k.Next.Value.name); Assert.AreEqual(5, k.Next.Value.at);
+            Assert.AreEqual("uav", k.OnKill(0)); Assert.AreEqual(KillStreak.UavFor, k.UavT);
+            for (int i = 0; i < 4; i++) k.OnKill(0); Assert.AreEqual("air", k.OnKill(0));
+            for (int i = 0; i < 4; i++) k.OnKill(0); Assert.AreEqual("arty", k.OnKill(0)); Assert.IsNull(k.Next);
+            k.Update(25); Assert.That(k.UavT, Is.LessThanOrEqualTo(0));
+            r = k.OnKill(1); Assert.IsNull(r); Assert.AreEqual(1, k.N, "a death restarts the count"); Assert.AreEqual(15, k.Best);
+        }
+
+        [Test]
         public void Groups_SpawnWhenNear()
         {
             var m = (JObject)TestData.Json("maps/shusha/mission_main.json");
