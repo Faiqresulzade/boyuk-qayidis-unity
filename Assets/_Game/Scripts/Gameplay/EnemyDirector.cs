@@ -181,6 +181,20 @@ namespace BQ.Gameplay
             return b;
         }
 
+        /// <summary>Some live mission soldier (not a wave one) is in combat — the stealth stage's alarm.</summary>
+        public bool AnyCombat() { foreach (var b in brains) if (!b.Dead && !b.Wave && b.State == "combat") return true; return false; }
+
+        /// <summary>The old alertGroup: the group's soldiers go into combat knowing where the player is.</summary>
+        public void Alert(int group)
+        {
+            foreach (var b in brains)
+            {
+                var so = b.Tag as Soldier; if (b.Dead || so == null || so.group != group) continue;
+                b.LastX = ap.X; b.LastY = ap.Y; b.LastZ = ap.Z; b.LastSeenT = Time - 2; b.EnterCombat(this, false);
+                b.Squad.Report(this, ap.X, ap.Y, ap.Z, false);
+            }
+        }
+
         public bool Engaged(int group) => squads.TryGetValue("g" + group, out var s) && s.Engaged;
 
         static readonly Dictionary<Soldier, Transform> muzzles = new Dictionary<Soldier, Transform>();

@@ -120,9 +120,9 @@ namespace BQ.Gameplay
             bFacts.text = facts == null ? "" : string.Join("\n\n", facts.Select(f => "•  " + (string)f));
             foreach (var b in mbtns) Destroy(b.rt.gameObject);
             mbtns.Clear(); msel = 0;
-            // only the main mission for now: the night / sniper / side missions need their own start, time of day and weather in the
-            // scene (the map scene is built for "main") — they come with the map scenes' mission switching
-            var list = (m.missions ?? new List<MissionInfo>()).Where(q => q.id == "main").ToList();
+            // the main mission and the side missions made of the stage kinds the runner plays (the night / sniper variants need their own
+            // time of day and weather in the scene; endless, escort, overwatch, rescue come with their stage kinds)
+            var list = (m.missions ?? new List<MissionInfo>()).Where(q => q.id == "main" || (!q.id.Contains("@") && q.json != null && BQ.Core.Mission.MissionRunner.Supports(JObject.Parse(q.json.text)))).ToList();
             for (int i = 0; i < list.Count; i++)
             {
                 var rt = Button("m" + i, mission, TL, new Vector2(0, -36 - i * 54), new Vector2(380, 46), MissionTitle(list[i]), false, out var bg, 18);

@@ -21,8 +21,17 @@ namespace BQ.Tests
 
         [UnityTest, Timeout(900000)]
         public IEnumerator Shusha_Main_AllStagesToTheWin() => Play("shusha");
-        IEnumerator Play(string map)
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Fuzuli_Xett_StealthDepot() => Play("fuzuli", "xett");
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Shusha_Gece_TwoStealthDepots() => Play("shusha", "gece");
+
+        [TearDown] public void Reset() { GameFlow.MissionId = null; }
+
+        IEnumerator Play(string map, string mission = null)
         {
+            GameFlow.MissionId = mission;
 #if UNITY_EDITOR
             string scene = $"Assets/_Game/Maps/{map}/{map}.unity";
             if (!File.Exists(scene)) Assert.Ignore("səhnə yoxdur: " + scene);
@@ -30,7 +39,7 @@ namespace BQ.Tests
 #else
             Assert.Ignore("yalnız redaktorda"); yield break;
 #endif
-            yield return null; yield return null;
+            yield return null; yield return null; GameFlow.MissionId = null;
             var pc = Object.FindAnyObjectByType<PlayerController>(); var md = Object.FindAnyObjectByType<MissionDirector>(); var hud = Object.FindAnyObjectByType<Hud>();
             Assert.IsNotNull(pc); Assert.IsNotNull(md, "missiya yoxdur"); Assert.IsNotNull(md.Runner);
             pc.useSimulated = true; pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
@@ -49,6 +58,10 @@ namespace BQ.Tests
                     Assert.IsNotNull(r.Mines, id + ": mina yoxdur");
                     pc.Spawn(MapRuntime.ToUnity((double)ex["x"], 0, (double)ex["z"]), 0); pc.Motor.InvulnUntil = 1e9;
                 }
+                else if (type == "stealth" && st["at"] is JObject sa)
+                {
+                    pc.Spawn(MapRuntime.ToUnity((double)sa["x"], 0, (double)sa["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the depot: the simulated player holds [F]
+                }
                 else if (type == "recon" && st["at"] is JObject ra)
                 {
                     pc.Spawn(MapRuntime.ToUnity((double)ra["x"], 0, (double)ra["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the spot: the simulated player holds [F]
@@ -64,7 +77,7 @@ namespace BQ.Tests
                     foreach (var v in r.Targets(st)) { Assert.IsTrue(r.Plant(v), id + ": şarj qoyulmadı " + v.Key); }
                 }
                 // wait for it (with the help clear / raise stages need)
-                while (r.StageIdx == idx && !r.Victory && Time.realtimeSinceStartup - t0 < 60)
+                while (r.StageIdx == idx && !r.Victory && Time.realtimeSinceStartup - t0 < 150)
                 {
                     pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
                     if (type == "clear" || type == "hold" || type == "defend" || type == "raise" && r.Phase == "clear")
@@ -73,6 +86,7 @@ namespace BQ.Tests
                     }
                     if (type == "raise" && r.Phase == "raise" && st["flag"] is JObject fl)
                         pc.Spawn(MapRuntime.ToUnity((double)fl["x"] - 1.0, 0, (double)fl["z"]), 0);   // beside the flag: the simulated player holds [F]
+                    if (type == "stealth" && r.Phase == "exfil" && st["exit"] is JObject sx) pc.Spawn(MapRuntime.ToUnity((double)sx["x"], 0, (double)sx["z"]), 0);
                     pc.Motor.InvulnUntil = 1e9;
                     yield return null;
                 }

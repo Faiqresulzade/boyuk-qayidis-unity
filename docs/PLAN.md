@@ -197,7 +197,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (6.12) **destroy** + taymer + uğursuzluq (E2): `VehicleTarget` / `Charge` (köhnə `plant` / `updateCharges`: [F] 2.5 s texnikanın uzunluğu/2 + 1.6 m-də, 5 s piltə, 5000 zərər;
       partlayış payı `vdmg·(1−d/R)`: Qrad / BTR 90, yumşaq 260, qalan 40) + `MissionRunner` (stage `timer` → 30 s ipucu, 0-da `MissionFailed`; `TargetsLeft`; `RetryStage`) +
       Füzuli "qrad" mərhələsi (800 HP Qrad ×2, 240 s) — `TargetLayer` (yer tutan Qrad gövdəsi + qurğu, şarj, qalıq) + HUD taymeri + uğursuzluq ekranı ("YENİDƏN CƏHD ET").
-      Testlər 98/98. **Qalır:** PUA zərbəsi (T6.8: mərhələ ipucundakı "B / PUA"), real texnika modelləri (T8.8), `escort`, `overwatch`,
+      Testlər 98/98. **Qalır:** real texnika modelləri (T8.8), `escort`, `overwatch`,
       `rescue`, `endless`, `stealth` handler-ləri.
 - [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
 - [~] T6.4 (6.12: ölüm, qələbə, uğursuzluq, pauza ✅; brifinq ✅ xəritə brifinqi; reklam düymələri və "əlavə təchizat" qalır) Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4

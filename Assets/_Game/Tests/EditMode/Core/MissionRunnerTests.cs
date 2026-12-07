@@ -26,6 +26,8 @@ namespace BQ.Tests
             public bool Interact => true;
             public double Rand() => rng.NextDouble();
             public void Kill(int g) => alive[g] = 0;
+            public bool Detected { get; set; } public int Alerted;
+            public void AlertGroup(int g) => Alerted = g;
         }
 
         [Test]
@@ -126,6 +128,48 @@ namespace BQ.Tests
             }
             Assert.IsTrue(won); Assert.AreEqual(7, done);
             Assert.That(h.reinforced, Is.GreaterThan(0), "a big group (> 6) sent its reserve after it was cleared");
+        }
+
+        static MissionRunner Stealth(string map, string mission, int idx, out Host h)
+        {
+            var m = (JObject)TestData.Json($"maps/{map}/mission_{mission}.json");
+            m["stages"] = new JArray(m["stages"][idx]);
+            var r = new MissionRunner(m); h = new Host(); r.Start(h); return r;
+        }
+
+        [Test]
+        public void Stealth_Quiet_PlantFuseBlowExit()
+        {
+            var r = Stealth("fuzuli", "xett", 2, out var h);   // the Füzuli depot with an exit
+            Assert.AreEqual("sneak", r.Phase); var at = (JObject)r.Stage["at"]; var ex = (JObject)r.Stage["exit"];
+            int blown = 0, score = 0, beeps = 0; r.DepotBlown += (x, z) => blown++; r.Scored += p => score += p; r.ChargeBeep += (x, z, t) => beeps++;
+            Assert.That(r.Objective, Does.Contain("aşkar olunma"));
+            h.X = (double)at["x"]; h.Z = (double)at["z"];
+            for (int i = 0; i < 20; i++) r.Update(h, .1);   // 2 s: not yet
+            Assert.AreEqual("sneak", r.Phase); Assert.IsNotNull(r.PromptText); Assert.That(r.PromptProgress, Is.InRange(.5, .6));
+            for (int i = 0; i < 20; i++) r.Update(h, .1);   // 4 s: planted
+            Assert.AreEqual("charge", r.Phase);
+            Assert.That(r.Objective, Does.StartWith("Uzaqlaş"));
+            for (int i = 0; i < 90 && r.Phase == "charge"; i++) r.Update(h, .1);
+            Assert.AreEqual("exfil", r.Phase); Assert.AreEqual(1, blown); Assert.AreEqual(1600, score, "600 + 1000 for no alarm"); Assert.AreEqual(1, r.Silent);
+            Assert.That(beeps, Is.GreaterThan(5)); Assert.IsTrue(r.Alarm, "the blast wakes the rest");
+            var sp = r.StagePoint(); Assert.AreEqual((double)ex["x"], sp[0]);
+            Assert.IsFalse(r.Victory); h.X = (double)ex["x"]; h.Z = (double)ex["z"]; r.Update(h, .1);
+            Assert.IsTrue(r.Victory);
+        }
+
+        [Test]
+        public void Stealth_Detected_RaisesTheAlarmOnceAndWakesTheGroup()
+        {
+            var r = Stealth("shusha", "gece", 2, out var h);
+            int banners = 0; r.Banner += (a, b) => { if (a == "HƏYƏCAN!") banners++; };
+            r.Update(h, .1); Assert.IsFalse(r.Alarm);
+            h.Detected = true; r.Update(h, .1); r.Update(h, .1);
+            Assert.IsTrue(r.Alarm); Assert.AreEqual(1, banners); Assert.AreEqual(6, h.Alerted);
+            Assert.That(r.Objective, Does.Contain("HƏYƏCAN"));
+            var at = (JObject)r.Stage["at"]; h.X = (double)at["x"]; h.Z = (double)at["z"]; int score = 0; r.Scored += p => score += p;
+            for (int i = 0; i < 200 && r.Phase != "exfil"; i++) r.Update(h, .1);
+            Assert.AreEqual("exfil", r.Phase); Assert.AreEqual(600, score, "no bonus after an alarm"); Assert.AreEqual(0, r.Silent);
         }
 
         [Test]

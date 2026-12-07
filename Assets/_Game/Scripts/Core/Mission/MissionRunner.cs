@@ -33,9 +33,17 @@ namespace BQ.Core.Mission
             int AliveWave();                  // wave enemies not dead
             bool Engaged(int group);          // its squad is engaged
             double Rand();
+            /// <summary>Some live enemy is in combat (the stealth stage's alarm).</summary>
+            bool Detected => false;
+            /// <summary>The old alertGroup: the group is spawned and goes into combat knowing where the player is.</summary>
+            void AlertGroup(int group) { }
         }
 
         public const double SpawnRange = 110;   // AH
+
+        /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
+        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth" };
+        public static bool Supports(JObject mission) => ((JArray)mission["stages"] ?? new JArray()).OfType<JObject>().All(st => Array.IndexOf(SupportedTypes, (string)st["type"] ?? "clear") >= 0);
 
         public readonly JObject Map;
         public readonly List<JObject> Stages;
@@ -50,6 +58,14 @@ namespace BQ.Core.Mission
         public readonly List<Charge> Charges = new List<Charge>();
         public double? Timer; public bool IsFailed; public string FailText; bool timerWarn;
         public event Action<string> MissionFailed;          // the failure text ("Yenidən cəhd et")
+        // ---- stealth stages (T6.2): sneak to the depot, [F] 3.5 s plants the charge, the fuse, the blast, (exfil), done
+        public bool Alarm; public double ChargeT; double chargeBeep, holdT;
+        /// <summary>The hold prompt this frame (text, 0..1) or null — the host shows it.</summary>
+        public string PromptText; public double PromptProgress;
+        public event Action<double, double, double> ChargeBeep;   // the depot x, z; the seconds left (the host: the beep)
+        public event Action<double, double> DepotBlown;           // the depot x, z (the host: the blast, fire, the player's share)
+        public event Action<int> Scored;                          // points (the old stats.score)
+        public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
 
         void BuildVehicles()
@@ -222,6 +238,7 @@ namespace BQ.Core.Mission
             int g = (int?)e["group"] ?? 0;
             if (g != 0) SpawnGroup(h, g);
             done = false; Timer = (double?)e["timer"]; timerWarn = false;
+            Alarm = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak";
             Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
             else if (!first && e["hint"] != null) Hint?.Invoke((string)e["hint"], 7);
@@ -259,6 +276,7 @@ namespace BQ.Core.Mission
                 if (Timer <= 0) { Timer = 0; Fail((string)r["failText"] ?? "Vaxt bitdi — tapşırıq yerinə yetirilmədi."); return; }
             }
             if (type == "destroy") { if (TargetsLeft(r) == 0) CompleteStage(h); return; }
+            if (type == "stealth") { UpdateStealth(h, r, t); return; }
             if (type == "defend")
             {
                 var waves = (JArray)r["waves"] ?? new JArray(); int a = waves.Count;
@@ -322,6 +340,50 @@ namespace BQ.Core.Mission
             }
         }
 
+        void RaiseAlarm(IHost h, string text)
+        {
+            if (Alarm) return; Alarm = true;
+            Banner?.Invoke("HƏYƏCAN!", text ?? "Düşmən səni aşkar etdi");
+            if (Stage["alarm"] is JObject al) { h.AlertGroup((int?)al["group"] ?? 0); Hint?.Invoke((string)al["hint"] ?? "Həyəcan qalxdı — düşmənə əlavə qüvvə gəlir!", 5); }
+        }
+
+        /// <summary>The old updateStealth / sabotage / blowDepot.</summary>
+        void UpdateStealth(IHost h, JObject r, double t)
+        {
+            var at = (JObject)r["at"];
+            if ((Phase == "sneak" || Phase == "charge") && !Alarm && h.Detected) RaiseAlarm(h, (string)r["alarmText"]);
+            PromptText = null;
+            if (Phase == "sneak" && at != null)
+            {
+                bool near = Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < 3.6;
+                if (near && h.Interact)
+                {
+                    holdT += t;
+                    if (holdT >= 3.5) { holdT = 0; Phase = "charge"; ChargeT = (double?)r["fuse"] ?? 6; chargeBeep = 0; Toast?.Invoke("Partlayıcı quruldu", $"{Math.Round(ChargeT)} saniyə — uzaqlaş!"); }
+                }
+                else holdT = Math.Max(0, holdT - t * 2);
+                if (near && Phase == "sneak") { PromptText = (string)r["act"] ?? "Partlayıcı yerləşdir"; PromptProgress = holdT / 3.5; }
+            }
+            else if (Phase == "charge" && at != null)
+            {
+                ChargeT -= t; chargeBeep -= t;
+                if (chargeBeep <= 0) { chargeBeep = ChargeT > 2 ? 1 : .35; ChargeBeep?.Invoke((double)at["x"], (double)at["z"], ChargeT); }
+                if (ChargeT <= 0)
+                {
+                    DepotBlown?.Invoke((double)at["x"], (double)at["z"]);
+                    Scored?.Invoke(600);
+                    if (!Alarm) { Scored?.Invoke(1000); Silent++; Toast?.Invoke("Aşkar olunmadan", "+1000"); }
+                    RaiseAlarm(h, (string)r["boomText"] ?? "Partlayış! Düşmən ayağa qalxdı");
+                    if (r["exit"] != null) { Phase = "exfil"; Hint?.Invoke((string)r["exitHint"] ?? "Hədəf məhv edildi. İndi çıxış nöqtəsinə çat!", 6); }
+                    else CompleteStage(h);
+                }
+            }
+            else if (Phase == "exfil" && r["exit"] is JObject ex)
+            {
+                if (Math.Sqrt(Math.Pow(h.PlayerX - (double)ex["x"], 2) + Math.Pow(h.PlayerZ - (double)ex["z"], 2)) < ((double?)ex["r"] ?? 6)) CompleteStage(h);
+            }
+        }
+
         /// <summary>updateHold(): the clock runs only inside the zone (r 18 m); counter-attack waves every `every` (25) s from the
         /// `from` points while more than 10 s are left; when it runs out the stage is held.</summary>
         void UpdateHold(IHost h, JObject t, int g, double e)
@@ -350,12 +412,27 @@ namespace BQ.Core.Mission
         }
 
         /// <summary>The objective line (HUD): the stage's own text.</summary>
-        public string Objective => Victory ? "" : (string)Stage["obj"] ?? (string)Stage["title"] ?? "";
+        public string Objective
+        {
+            get
+            {
+                if (Victory) return "";
+                var s = Stage;
+                if ((string)s["type"] == "stealth")
+                {
+                    if (Phase == "charge") return $"Uzaqlaş! Partlayışa {Math.Ceiling(Math.Max(0, ChargeT))} san";
+                    if (Phase == "exfil") return (string)s["exitObj"] ?? "Çıxış nöqtəsinə çat";
+                    return (string)s["obj"] + (Alarm ? " · HƏYƏCAN QALXIB" : " · aşkar olunma");
+                }
+                return (string)s["obj"] ?? (string)s["title"] ?? "";
+            }
+        }
 
         /// <summary>Where the stage points (stagePoint): defend target, reach spot, else the zone.</summary>
         public double[] StagePoint()
         {
             var e = Stage;
+            if ((string)e["type"] == "stealth" && Phase == "exfil" && e["exit"] is JObject sx) return new[] { (double)sx["x"], (double)sx["z"] };
             if ((string)e["type"] == "defend" && e["target"] is JObject tg) return new[] { (double)tg["x"], (double)tg["z"] };
             if ((string)e["type"] == "minefield" && e["exit"] is JObject mx) return new[] { (double)mx["x"], (double)mx["z"] };
             if (((string)e["type"] == "reach" || (string)e["type"] == "stealth") && e["at"] is JObject at) return new[] { (double)at["x"], (double)at["z"] };
