@@ -26,7 +26,9 @@ namespace BQ.Gameplay
         public bool Sprint { get; private set; }
         public bool JumpPressed, CrouchPressed, PronePressed, ReloadPressed, GrenadePressed, SwapPressed;
         /// <summary>The support column (the old bqx row): the drone strike, the artillery, the medkit.</summary>
-        public bool DronePressed, ArtPressed, MedPressed, AirPressed, BagPressed;
+        public bool DronePressed, ArtPressed, MedPressed, AirPressed, BagPressed, OrderPressed;
+        /// <summary>QALDIR held (a downed squad mate within reach; the button shows only then).</summary>
+        public bool ReviveHeld;
         public bool Active => forceShow || Touchscreen.current != null && Application.isMobilePlatform;
 
         sealed class Btn { public string id, label; public float right, bottom, size, defRight, defBottom; public RectTransform rt; public Image img; public int finger = -1; public bool toggle, on; }
@@ -106,6 +108,8 @@ namespace BQ.Gameplay
             Add("med", "✚", 26, 232, 46);
             Add("air", "HAVA", 188, 232, 46);   // shown only while an air strike is ready (SetAir)
             Add("bag", "ÇANTA", 26, 286, 46);
+            Add("ord", "İZLƏ", 80, 286, 46);    // the squad order (the old bqx-ord: İZLƏ → QAL → HÜC)
+            Add("rev", "QALDIR", 134, 286, 46); // shown only by a downed mate (SetRevive), held 3 s
             var sb = new GameObject("stick", typeof(RectTransform), typeof(Image)); sb.layer = UiLayer; sb.transform.SetParent(go.transform, false);
             stickBase = (RectTransform)sb.transform; sb.GetComponent<Image>().sprite = Circle(); sb.GetComponent<Image>().raycastTarget = false;
             stickBase.anchorMin = stickBase.anchorMax = Vector2.zero; stickBase.sizeDelta = Vector2.one * 124 * u;
@@ -131,7 +135,7 @@ namespace BQ.Gameplay
         {
             if (Editing) { UpdateEdit(); return; }
             JumpPressed = CrouchPressed = PronePressed = ReloadPressed = GrenadePressed = SwapPressed = false;
-            DronePressed = ArtPressed = MedPressed = AirPressed = BagPressed = false;
+            DronePressed = ArtPressed = MedPressed = AirPressed = BagPressed = OrderPressed = false;
             var ld = Vector2.zero;
             var ts = Touchscreen.current;
             if (ts != null)
@@ -147,7 +151,7 @@ namespace BQ.Gameplay
                             if (b.toggle) b.on = !b.on;
                             switch (b.id) { case "jump": JumpPressed = true; break; case "crouch": CrouchPressed = true; break; case "prone": PronePressed = true; break;
                                             case "reload": ReloadPressed = true; break; case "gren": GrenadePressed = true; break; case "swap": SwapPressed = true; break;
-                                            case "pua": DronePressed = true; break; case "art": ArtPressed = true; break; case "med": MedPressed = true; break; case "air": AirPressed = true; break; case "bag": BagPressed = true; break; }
+                                            case "pua": DronePressed = true; break; case "art": ArtPressed = true; break; case "med": MedPressed = true; break; case "air": AirPressed = true; break; case "bag": BagPressed = true; break; case "ord": OrderPressed = true; break; }
                         }
                         else if (pos.x < Screen.width * .42f && stickFinger < 0) { stickFinger = id; stickOrigin = pos; }
                         else if (lookFinger < 0) { lookFinger = id; lookLast = pos; }
@@ -172,7 +176,8 @@ namespace BQ.Gameplay
             {
                 if (b.id == "fire") Fire = b.finger >= 0;
                 if (b.id == "ads") Aim = b.on;
-                b.img.color = b.finger >= 0 || b.on ? new Color(1, .86f, .5f, 1) : Color.white;
+                if (b.id == "rev") ReviveHeld = b.finger >= 0 && b.rt.gameObject.activeSelf;
+                b.img.color = b.finger >= 0 || b.on ? new Color(1, .86f, .5f, 1) : b.id == "ord" ? OrderColor(ordKey) : Color.white;
             }
             if (stickBase != null)
             {
@@ -183,6 +188,25 @@ namespace BQ.Gameplay
 
         /// <summary>The HAVA button only while an air strike is ready.</summary>
         public void SetAir(bool ready) { foreach (var b in btns) if (b.id == "air" && b.rt.gameObject.activeSelf != ready) b.rt.gameObject.SetActive(ready); }
+
+        /// <summary>The QALDIR button only while a downed squad mate is within reach.</summary>
+        public void SetRevive(bool show) { foreach (var b in btns) if (b.id == "rev" && b.rt.gameObject.activeSelf != show) { b.rt.gameObject.SetActive(show); if (!show) b.finger = -1; } }
+
+        /// <summary>The squad order button's label (İZLƏ / QAL / HÜC) and colour (hold amber, attack red); null hides it.</summary>
+        public void SetOrder(string label, string key)
+        {
+            ordKey = key;
+            foreach (var b in btns)
+            {
+                if (b.id != "ord") continue;
+                if (b.rt.gameObject.activeSelf != (label != null)) b.rt.gameObject.SetActive(label != null);   // no squad (the vehicle maps): no button
+                if (label == null) continue;
+                var tx = b.rt.GetComponentInChildren<Text>(); if (tx != null && tx.text != label) tx.text = label;
+            }
+        }
+
+        string ordKey = "follow";
+        static Color OrderColor(string key) => key == "hold" ? new Color(.75f, .59f, .24f, 1) : key == "attack" ? new Color(.78f, .24f, .18f, 1) : Color.white;
 
         /// <summary>The crouch / prone toggles' state set from outside (sprint, Space stand-up) so the buttons follow.</summary>
         public void SetToggles(bool crouch, bool prone)

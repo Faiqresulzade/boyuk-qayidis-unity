@@ -91,6 +91,19 @@ namespace BQ.Gameplay
             if (sounds.Count > 40) sounds.RemoveAt(0);
         }
 
+        /// <summary>The player's squad (SquadLayer): may take an enemy round instead of the player (the old x.psq.absorb).</summary>
+        public Func<EnemyBrain, bool, bool> AbsorbHook;
+        public bool Absorb(EnemyBrain e, bool sniper) => AbsorbHook != null && AbsorbHook(e, sniper);
+
+        /// <summary>An enemy round that went elsewhere (a squad mate): the tracer from the muzzle and the shot's sound.</summary>
+        public void ShotFx(EnemyBrain e, Vector3 to)
+        {
+            var so = e.Tag as Soldier; Vector3 from = MapRuntime.ToUnity(e.MuzzleX, e.MuzzleY, e.MuzzleZ);
+            if (so != null) { var mz = Muzzle(so); if (mz != null) from = mz.position; }
+            Tracer(from, to);
+            if (player != null && player.sound != null) player.sound.Oe(e.Role == "mg" ? "mg" : e.Role == "sniper" ? "sniper" : "enemyRifle", from);
+        }
+
         public void EnemyShot(EnemyBrain e, EnemyShot.Result r)
         {
             RoundsAtPlayer++;
@@ -255,7 +268,7 @@ namespace BQ.Gameplay
         }
 
         readonly Stack<LineRenderer> pool = new Stack<LineRenderer>();
-        void Tracer(Vector3 a, Vector3 b)
+        public void Tracer(Vector3 a, Vector3 b)
         {
             LineRenderer lr;
             if (pool.Count > 0) lr = pool.Pop();

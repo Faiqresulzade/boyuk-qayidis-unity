@@ -57,7 +57,7 @@ namespace BQ.Gameplay
         {
             if (canvas == null) Build();
             Editing = true; Time.timeScale = 0;
-            foreach (var b in btns) { b.finger = -1; b.on = false; if (b.id == "air") b.rt.gameObject.SetActive(true); }   // every button, HAVA too
+            foreach (var b in btns) { b.finger = -1; b.on = false; if (b.id == "air" || b.id == "rev") b.rt.gameObject.SetActive(true); }   // every button, HAVA and QALDIR too
             if (editBar == null)
             {
                 var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

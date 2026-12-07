@@ -167,7 +167,11 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [~] T5.2 Rollar: avtomatçı, pulemyotçu, snayper, RPG, pəncərə garnizonu — D2
       (5.12) Avtomatçı/pulemyotçu/snayper (köhnə məsafə, seriya, snayper nişanı), pəncərə garnizonu (köhnə `combatWindow`). Qalır: RPG.
 - [~] T5.3 Çətinlik və yüngülləşdirmələr (`yg`, `__nbD`, `__lvE`, `__sqF`, `__more`) — D3, C2 (paritet testi ilə)
-- [ ] T5.4 Dəstə: ölçü 2–10 (reklamla 6/8/10), formasiya, əmrlər, yaralı + Qaldır, forma — C1, C3–C5
+- [~] T5.4 Dəstə: ölçü 2–10 (reklamla 6/8/10), formasiya, əmrlər, yaralı + Qaldır, forma — C1, C3–C5
+      (7.12) Core `PlayerSquad` (köhnə `PSq` / `__bqxOrd` / `__rvDown`): 10 ad və formasiya yeri, əmrlər İZLƏ → QAL → HÜC (75 m qaydası),
+      hədəf seçimi (80 m, döyüşən, görünən), seriyalar və isabət, düşmən güllələrini üzərinə çəkmə (absorb), partlayışlar, yıxılma / sürünmə / 60 s,
+      Qaldır; yeni: nav grid A* + divar boyu sürüşmə. `SquadLayer` (müvəqqəti bədənlər), brifinqdə DƏSTƏ sətri. Qalır: real dost modelləri (asset),
+      forma (C5), ✚ işarəsi / minimap nöqtələri, düşmən sayının dəstəyə görə artması (C2).
 - [ ] T5.5 Dost personajlar: konvoy mühafizəsi, girovlar, yaralılar — C6
 - [ ] T5.6 Düşmən artilleriyası/minomyotu — D5
 - [ ] T5.7 AI LOD + animasiya LOD (100 düşmən üçün) — battleground hazırlığı
@@ -295,7 +299,7 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 | 2 | ✅ Gecə variantında otun/torpağın parlaqlığı (TodLook gecə post-effekti) | T3.5 | Gecə kadrı luma 0.200 / gündüz 0.363 (≤ 0.75 şərti) — keçdi |
 | 3 | ✅ Çanta/inventar UI + "Yaxınlıqda" siyahısı (I / Tab / ÇANTA) | A5 / T4.8 | PlayMode: siyahı açılır, element götürülür — keçdi |
 | 4 | ✅ Düymələrin yeri redaktoru (toxunma layout, saxlanır) | K4 / T4.10 | Test: yer dəyişir, yenidən açanda qalır — keçdi |
-| 5 | Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: əmr → dostlar yer dəyişir |
+| 5 | ✅ Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: QAL-da yerində qalırlar, HÜC nöqtəsinə gedirlər, döyüşdə atəş, Qaldır — keçdi |
 | 6 | Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | Menyu dili dəyişir, saxlanır |
 | 7 | Bot sürücüsü: bütün missiyalar bir testdə (T6.10) | T6.10 | Tək test 13 missiyanı keçir |
 | 8 | Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | Ölçü + ekran görüntüsü |

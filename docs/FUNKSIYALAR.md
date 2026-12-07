@@ -34,10 +34,10 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 - [ ] B6 Real atış səsləri, uzaq/yaxın/şəhər/dağ əks-sədası (indi `gunshot221.js` prosedur səs; Unity-də yeni real səslər — Q20)
 
 ## C. Dəstə (squad)
-- [ ] C1 Dəstə ölçüsü 2/4 pulsuz, 6/8/10 reklamla (həmin missiya üçün açılır, ✓ nişanı) — `bq_squadn` (HO §1.9.8–1.9.9)
+- [x] C1 (7.12: brifinqdə DƏSTƏ 2/4/6/8/10, `bq_squadn`; 6/8/10 xəritəyə görə açılır — reklam SDK-sı gələnə qədər redaktor/dev build-də reklamsız, release-də "Reklam hazır deyil") Dəstə ölçüsü 2/4 pulsuz, 6/8/10 reklamla (həmin missiya üçün açılır, ✓ nişanı) — `bq_squadn` (HO §1.9.8–1.9.9)
 - [ ] C2 Düşmən sayı dəstəyə görə böyüyür: `__sqF() = (1+0.3·N)/1.9`, dalğalar `n·F·1.15`
-- [ ] C3 Əmrlər: izlə (İZLƏ), dayan/saxla (hold — 75 m-də ləğv olunmur), hücum; formasiya (10 yer)
-- [ ] C4 Yaralı dəstə üzvü: sürünür, radio çağırır, ✚ işarəsi + minimapda, 3 s "Qaldır" (aptek −1, can 50), 60 s → şəhid (HO §2.9.5)
+- [x] C3 (7.12: O / toxunma ƏMR: İZLƏ → QAL → HÜC, 75 m qaydası, 10 formasiya yeri; yeni: A* ilə evlərin ətrafından keçid) Əmrlər: izlə (İZLƏ), dayan/saxla (hold — 75 m-də ləğv olunmur), hücum; formasiya (10 yer)
+- [~] C4 (7.12: yıxılır, sürünür, radio çağırır, 60 s → şəhid, F / QALDIR 3 s → aptek −1, can 50, +200; ✚ işarəsi və minimap nöqtəsi qalır) Yaralı dəstə üzvü: sürünür, radio çağırır, ✚ işarəsi + minimapda, 3 s "Qaldır" (aptek −1, can 50), 60 s → şəhid (HO §2.9.5)
 - [ ] C5 Dəstə seçilmiş formanı geyinir (mağaza)
 - [ ] C6 Konvoy mühafizəçiləri, girovlar, yaralılar — dost personajlar
 

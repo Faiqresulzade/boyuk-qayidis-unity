@@ -716,9 +716,12 @@ namespace BQ.Core.Ai
         {
             MuzzleAt();
             bool moving = AiMath.G(Vx, Vz) > .5;
-            var r = EnemyShot.Fire(w, this, (moving ? .45 : 1) * (Role == "mg" ? .55 : 1) * acc, 1, sniper, blind);
             Shots++;
-            w.EnemyShot(this, r);
+            if (!w.Absorb(this, sniper))
+            {
+                var r = EnemyShot.Fire(w, this, (moving ? .45 : 1) * (Role == "mg" ? .55 : 1) * acc, 1, sniper, blind);
+                w.EnemyShot(this, r);
+            }
             w.Noise(X, Y + 1.5, Z, 90, "gunshot", "enemy");
         }
 

@@ -94,6 +94,7 @@ namespace BQ.Gameplay
             Txt("mh", mission, TL, TL, new Vector2(0, 0), new Vector2(380, 24), 17, TextAnchor.UpperLeft, Gold, FontStyle.Bold).text = "MİSSİYA";
             btnStart = Button("start", brief, BR, new Vector2(-110, 70), new Vector2(380, 62), "BAŞLA", true, out startBg, 24);
             btnBack = Button("back", brief, BL, new Vector2(120, 78), new Vector2(200, 46), "GERİ", false, out _);
+            BuildSquad();
         }
 
         static string Up(string s) => s.Replace("i", "İ").ToUpperInvariant();
@@ -136,6 +137,7 @@ namespace BQ.Gameplay
         void HiliteMissions()
         {
             for (int i = 0; i < mbtns.Count; i++) mbtns[i].bg.color = i == msel ? new Color(1f, .835f, .29f, .35f) : new Color(1, 1, 1, .12f);
+            HiliteSquad();
         }
 
         void StartMission()
@@ -151,6 +153,7 @@ namespace BQ.Gameplay
         void Update()
         {
             if (Loading) return;
+            TickSquadMsg(Time.unscaledDeltaTime);
             if (settings != null && settings.Open) { settings.Tick(); return; }
             var kb = Keyboard.current; Vector2 at = default; bool press = false;
             var ts = Touchscreen.current; var ms = Mouse.current;
@@ -181,6 +184,7 @@ namespace BQ.Gameplay
             if (!press) return;
             if (Hit(btnStart, at)) { StartMission(); return; }
             if (Hit(btnBack, at)) { Show(false); return; }
+            if (SquadInput(at)) return;
             for (int i = 0; i < mbtns.Count; i++) if (Hit(mbtns[i].rt, at)) { msel = i; HiliteMissions(); }
         }
     }

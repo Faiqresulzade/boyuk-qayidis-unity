@@ -54,6 +54,8 @@ namespace BQ.Core.Ai
         IReadOnlyList<EnemyBrain> Enemies { get; }
         /// <summary>An enemy rifle round (M2): hit → the player takes the damage; the world draws the tracer / impact.</summary>
         void EnemyShot(EnemyBrain e, EnemyShot.Result r);
+        /// <summary>The player's squad takes the round instead (the old x.psq.absorb, before M2): true = the round is spent on a mate.</summary>
+        bool Absorb(EnemyBrain e, bool sniper) => false;
         void Noise(double x, double y, double z, double radius, string type, string src);   // Er()
         double NextEnemyGrenade { get; set; }   // x.nextEnemyGrenade: one enemy grenade every 14–22 s map-wide
         /// <summary>w2(): an enemy frag leaves the hand (old coordinates, velocity, fuse).</summary>

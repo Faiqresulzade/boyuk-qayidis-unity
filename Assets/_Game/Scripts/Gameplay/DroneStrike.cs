@@ -182,9 +182,13 @@ namespace BQ.Gameplay
         }
 
         /// <summary>A blast at (x, z) on the ground: soldiers dmg · (1 − d / r)^1.3, vehicles vdmg · (1 − d / r), the player pdmg · (1 − d / r)^1.3.</summary>
+        /// <summary>A strike's blast (old coordinates, radius): the squad takes it too (SquadLayer).</summary>
+        public static event System.Action<double, double, double, double> Blasted;
+
         void Blast(double x, double z, float r, float dmg, float pdmg, double vdmg)
         {
             var w = md.Map != null ? md.Map.World : null; double gy = (w != null ? w.Ground(x, z) : 0) + .5;
+            Blasted?.Invoke(x, gy, z, r);
             var at = MapRuntime.ToUnity(x, gy, z);
             if (pc.grenadeFx != null) pc.grenadeFx.Explode(at, false);
             if (pc.sound != null) pc.sound.Oe("explosion", at);
