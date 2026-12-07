@@ -37,12 +37,17 @@ namespace BQ.Core.Mission
             bool Detected => false;
             /// <summary>The old alertGroup: the group is spawned and goes into combat knowing where the player is.</summary>
             void AlertGroup(int group) { }
+            /// <summary>The endless stage's attack points around the zone (the old eFrom: a ring of 24 angles at 60 / 70 / 52 / 82 / 44 m, the first free
+            /// spot of each, hidden ones first, 0.8 rad apart, at most 6) as {x, z}; null = the runner's two fallback points.</summary>
+            double[][] EndlessFrom(double zx, double zz) => null;
+            /// <summary>An endless wave soldier (group 77) at (x, z), facing the zone, with the role ("mg", "sniper" or null).</summary>
+            void SpawnEndless(double x, double z, double zx, double zz, string role) => SpawnWave(77, x, z);
         }
 
         public const double SpawnRange = 110;   // AH
 
         /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
-        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue" };
+        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue", "endless" };
         public static bool Supports(JObject mission) => ((JArray)mission["stages"] ?? new JArray()).OfType<JObject>().All(st => Array.IndexOf(SupportedTypes, (string)st["type"] ?? "clear") >= 0);
 
         public readonly JObject Map;
@@ -65,6 +70,11 @@ namespace BQ.Core.Mission
         public event Action<double, double, double> ChargeBeep;   // the depot x, z; the seconds left (the host: the beep)
         public event Action<double, double> DepotBlown;           // the depot x, z (the host: the blast, fire, the player's share)
         public event Action<int> Scored;                          // points (the old stats.score)
+        // ---- the endless stage (T6.2): waves for ever from the ring around the zone, a resupply between them, the best wave is the score
+        public int EndlessWave; public double EndlessT; int ewQueue, ewSpawnN; double ewSpawnT, ewLone; bool ewCleared, ewMG, ewSn; List<double[]> eFrom = new List<double[]>(); List<int> ewDir = new List<int> { 0 };
+        public int EndlessQueue => ewQueue;
+        public event Action<int> EndlessCleared;   // wave n beaten (the host: the resupply crate)
+        public int AliveWaveHint;   // the host's live wave soldiers (for the objective line)
         public bool Aided;   // the rescue stage's wounded man has had his first aid
         public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
@@ -239,6 +249,13 @@ namespace BQ.Core.Mission
             int g = (int?)e["group"] ?? 0;
             if (g != 0) SpawnGroup(h, g);
             done = false; Timer = (double?)e["timer"]; timerWarn = false;
+            if ((string)e["type"] == "endless")
+            {
+                EndlessWave = 0; EndlessT = 5; ewQueue = 0; ewCleared = true; ewDir = new List<int> { 0 }; ewSpawnN = 0; Phase = "endless";
+                var z = (JArray)e["zone"]; double zx = (double)z[0], zz = (double)z[1];
+                var f = h.EndlessFrom(zx, zz); eFrom = f != null && f.Length > 0 ? f.ToList() : new List<double[]> { new[] { zx + 40, zz }, new[] { zx - 40, zz } };
+                Banner?.Invoke("HAZIRLAŞ", "ilk dalğa 5 saniyədən sonra");
+            }
             Alarm = false; Aided = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak"; else if ((string)e["type"] == "rescue") Phase = "reach";
             Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
@@ -278,6 +295,7 @@ namespace BQ.Core.Mission
             }
             if (type == "destroy") { if (TargetsLeft(r) == 0) CompleteStage(h); return; }
             if (type == "stealth") { UpdateStealth(h, r, t); return; }
+            if (type == "endless") { UpdateEndless(h, r, t); return; }
             if (type == "rescue" && Phase == "reach")
             {
                 // the wounded man lies at "at": [F] held 4 s within 2.4 m is the first aid (old aided()); then the counter-attack waves (the defend
@@ -357,6 +375,50 @@ namespace BQ.Core.Mission
             }
         }
 
+        /// <summary>The old updateEndless / startEndlessWave.</summary>
+        void UpdateEndless(IHost h, JObject r, double t)
+        {
+            int alive = h.AliveWave(); AliveWaveHint = alive; var z = (JArray)r["zone"]; double zx = (double)z[0], zz = (double)z[1];
+            const int cap = 13;
+            if (ewQueue > 0 && alive < cap && (ewSpawnT -= t) <= 0)
+            {
+                int n = Math.Min(Math.Min(ewQueue, cap - alive), EndlessWave >= 6 ? 4 : 3);
+                var a = eFrom[ewDir[ewSpawnN++ % ewDir.Count] % eFrom.Count];
+                for (int o = 0; o < n; o++)
+                {
+                    string role = null;
+                    if (EndlessWave >= 4 && !ewMG) { role = "mg"; ewMG = true; }
+                    else if (EndlessWave >= 6 && !ewSn && o == 0) { role = "sniper"; ewSn = true; }
+                    h.SpawnEndless(a[0] + (h.Rand() * 12 - 6), a[1] + (h.Rand() * 12 - 6), zx, zz, role);
+                }
+                ewQueue -= n; ewSpawnT = 1.4;
+            }
+            if (EndlessT > 0) { EndlessT -= t; if (EndlessT <= 0) StartEndlessWave(); return; }
+            ewLone = ewQueue == 0 && alive <= 1 ? ewLone + t : 0;
+            if ((alive == 0 || ewLone > 15) && ewQueue == 0 && !ewCleared)
+            {
+                ewLone = 0; ewCleared = true; EndlessT = 6;
+                int pts = 250 * EndlessWave; Scored?.Invoke(pts);
+                Banner?.Invoke($"DALĞA {EndlessWave} DƏF EDİLDİ", $"+{pts} · növbəti dalğa 6 saniyədən sonra");
+                Hint?.Invoke("Sursat yeşiyi yeniləndi — ona yaxınlaş.", 4);
+                EndlessCleared?.Invoke(EndlessWave);
+            }
+        }
+
+        void StartEndlessWave()
+        {
+            EndlessWave++; ewCleared = false; ewMG = ewSn = false; ewSpawnN = 0; ewSpawnT = 0;
+            ewQueue = Math.Max(1, (int)Math.Round((3 + EndlessWave + EndlessWave * EndlessWave / 7) * 1.15));
+            int k = EndlessWave < 3 ? 1 : EndlessWave < 7 ? 2 : 3, e = eFrom.Count, i0 = (int)(Rand01() * e);
+            ewDir = new List<int>(); for (int s = 0; s < Math.Min(k, e); s++) ewDir.Add((i0 + (int)Math.Round(s * (double)e / k)) % e);
+            Banner?.Invoke($"DALĞA {EndlessWave}", $"{ewQueue} düşmən yaxınlaşır");
+        }
+        double Rand01() => rnd.NextDouble();
+        readonly Random rnd = new Random(7);
+
+        /// <summary>The player is down in an endless run: the run is over (the best wave is what counts).</summary>
+        public void EndRun(string text) => Fail(text);
+
         void RaiseAlarm(IHost h, string text)
         {
             if (Alarm) return; Alarm = true;
@@ -435,6 +497,7 @@ namespace BQ.Core.Mission
             {
                 if (Victory) return "";
                 var s = Stage;
+                if ((string)s["type"] == "endless") return EndlessT > 0 ? $"{(EndlessWave == 0 ? "Hazırlaş" : "Dalğa " + EndlessWave + " dəf edildi")} · növbəti dalğa {Math.Ceiling(EndlessT)} san" : $"Dalğa {EndlessWave} · qalan düşmən: {ewQueue + AliveWaveHint}";
                 if ((string)s["type"] == "stealth")
                 {
                     if (Phase == "charge") return $"Uzaqlaş! Partlayışa {Math.Ceiling(Math.Max(0, ChargeT))} san";

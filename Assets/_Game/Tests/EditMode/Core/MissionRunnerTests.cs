@@ -26,6 +26,8 @@ namespace BQ.Tests
             public bool Interact => true;
             public double Rand() => rng.NextDouble();
             public void Kill(int g) => alive[g] = 0;
+            public int endlessSpawned; public readonly List<string> roles = new List<string>();
+            public void SpawnEndless(double x, double z, double zx, double zz, string role) { wave++; endlessSpawned++; roles.Add(role); }
             public bool Detected { get; set; } public int Alerted;
             public void AlertGroup(int g) => Alerted = g;
         }
@@ -187,6 +189,28 @@ namespace BQ.Tests
             Assert.IsTrue(r.Aided); Assert.AreEqual(300, score); Assert.AreEqual("defend", r.Phase);
             for (int i = 0; i < 600 && !r.Victory; i++) { h.T += .1; h.wave = 0; r.Update(h, .1); }
             Assert.IsTrue(r.Victory, "the waves came and went");
+        }
+
+        [Test]
+        public void Endless_Waves_QueueSpawnClearAndGrow()
+        {
+            var r = Stealth("fuzuli", "endless", 0, out var h);
+            int cleared = 0, score = 0; r.EndlessCleared += n => cleared = n; r.Scored += p => score += p;
+            Assert.AreEqual(0, r.EndlessWave); Assert.That(r.Objective, Does.Contain("Hazırlaş"));
+            for (int i = 0; i < 49; i++) r.Update(h, .1);   // 4.9 s of the 5 s first wait
+            Assert.AreEqual(0, r.EndlessWave); r.Update(h, .1); r.Update(h, .1);
+            Assert.AreEqual(1, r.EndlessWave, "wave 1 started"); Assert.AreEqual(5, r.EndlessQueue + h.endlessSpawned, "3 + 1 + 0 = 4, × 1.15 = 5");
+            for (int i = 0; i < 40; i++) r.Update(h, .1);   // all spawned (3 then 2)
+            Assert.AreEqual(5, h.endlessSpawned); Assert.AreEqual(0, r.EndlessQueue);
+            for (int i = 0; i < 50; i++) r.Update(h, .1); Assert.AreEqual(0, cleared, "enemies still alive");
+            h.wave = 0;   // all dead
+            r.Update(h, .1); Assert.AreEqual(1, cleared); Assert.AreEqual(250, score);
+            for (int i = 0; i < 62; i++) r.Update(h, .1);   // 6 s later wave 2 begins
+            Assert.AreEqual(2, r.EndlessWave); Assert.IsFalse(r.Victory); Assert.IsFalse(r.IsFailed);
+            // wave 4 brings the machine gunner, wave 6 the sniper
+            for (int w = 3; w <= 6; w++) { h.wave = 0; for (int i = 0; i < 400 && r.EndlessWave < w; i++) { h.wave = 0; r.Update(h, .1); } for (int i = 0; i < 60; i++) r.Update(h, .1); }
+            Assert.Contains("mg", h.roles); Assert.Contains("sniper", h.roles);
+            r.EndRun("down"); Assert.IsTrue(r.IsFailed);
         }
 
         [Test]

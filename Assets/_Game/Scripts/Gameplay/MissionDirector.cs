@@ -78,6 +78,9 @@ namespace BQ.Gameplay
         public void Retry()
         {
             if (Runner == null || !Runner.IsFailed) return;
+            foreach (var ws in waveSoldiers)   // an endless run starts over: no wave soldier is left (silently dead, switched off — the AI keeps its list)
+                if (ws != null && !ws.Dead) { if (ws.Brain != null && dir != null) ws.Brain.Damage(dir, 1e9, null, null, false, true); ws.gameObject.SetActive(false); }
+            waveSoldiers.Clear();
             Runner.RetryStage(this);
             pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));
             deadT = 0; bannerT = 0; hint = "Yenidən cəhd — son nəzarət nöqtəsi"; hintT = 3;
@@ -113,7 +116,9 @@ namespace BQ.Gameplay
                     foreach (var so in all) { if (used.Contains(so)) continue; var d = new Vector2(so.transform.position.x - at.x, so.transform.position.z - at.z).magnitude; if (d < bd) { bd = d; best = so; } }
                     if (best != null) { soldierOf[o] = best; used.Add(best); best.gameObject.SetActive(false); }
                 }
-            template = all.FirstOrDefault(s => !s.isStatic && s.windows == null && float.IsNaN(s.fixedY));
+            template = all.FirstOrDefault(s => !s.isStatic && (s.windows == null || s.windows.Length == 0) && float.IsNaN(s.fixedY));
+            // a mission with no soldiers of its own (the endless one) takes the template from any mission's group (inactive too)
+            if (template == null) template = FindObjectsByType<Soldier>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(s => !s.isStatic && (s.windows == null || s.windows.Length == 0) && float.IsNaN(s.fixedY));
         }
 
         void Start()
@@ -130,11 +135,19 @@ namespace BQ.Gameplay
             pc.Notice += a => { hint = a; hintT = 2f; };
             dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
             Runner.StageDone += _ => Score += 500;
+            Runner.Scored += p => { if (Runner.Stage["type"] != null && (string)Runner.Stage["type"] == "endless") AddScore(p); };
+            Runner.EndlessCleared += n =>   // the resupply crate (old eCrate): ammo, a medkit, a grenade
+            {
+                for (int i = 0; i < pc.Gun.Ammo.Length; i++) pc.Gun.Ammo[i].Reserve = System.Math.Min(pc.Gun.Guns[i].ReserveMax, pc.Gun.Ammo[i].Reserve + pc.Gun.Guns[i].MagSize * 3);
+                pc.medkits = System.Math.Min(3, pc.medkits + 1); pc.Nades.Frags = System.Math.Min(3, pc.Nades.Frags + 1);
+                int best = PlayerPrefs.GetInt("bq.endless." + map.info.id, 0); if (n > best) PlayerPrefs.SetInt("bq.endless." + map.info.id, n);
+                Toast("Təchizat yeniləndi", "güllə · aptek · qumbara");
+            };
             Runner.Start(this);
             if (missionId != "main") pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));   // the side mission's own start
             gameObject.AddComponent<MineLayer>().Init(this, pc);     // the minefield stages (mines, signs, defusing)
             gameObject.AddComponent<StealthLayer>().Init(this, pc); gameObject.AddComponent<WoundedLayer>().Init(this); gameObject.AddComponent<DroneStrike>().Init(this, pc); gameObject.AddComponent<TargetLayer>().Init(this, pc);   // the destroy stages (the vehicles, the explosives)
-            Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində");
+            Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində, şablon: {(template != null ? template.name : "YOXDUR")}, səhnədə əsgər: {FindObjectsByType<Soldier>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length}");
         }
 
         // ---------------------------------------------------------------- IHost
@@ -160,7 +173,7 @@ namespace BQ.Gameplay
         public void SpawnWave(int group, double x, double z)
         {
             if (template == null) return;
-            var g = Instantiate(template.gameObject, template.transform.parent);
+            var g = Instantiate(template.gameObject, transform);   // (the director's own, always active: the template may sit under a mission group that is switched off)
             g.name = "Wave_" + group;
             double y = map.World != null ? map.World.Ground(x, z) : 0;
             g.transform.SetPositionAndRotation(MapRuntime.ToUnity(x, y, z), Quaternion.Euler(0, 180, 0));
@@ -172,6 +185,33 @@ namespace BQ.Gameplay
 
         public int AliveIn(int group) => Soldier.All.Count(s => s.group == group && !s.Dead && !s.wave);
         public int AliveWave() => waveSoldiers.Count(s => s != null && !s.Dead);
+        /// <summary>The old setupEndless ring: 24 angles, at 60 / 70 / 52 / 82 / 44 m the first spot inside the map, dry and open; the ones the zone cannot see first, 0.8 rad apart.</summary>
+        public double[][] EndlessFrom(double zx, double zz)
+        {
+            var w = map != null ? map.World : null; if (w == null) return null;
+            double ey = w.Ground(zx, zz) + 1.6; var cand = new List<(double x, double z, double a, bool hid)>();
+            for (int h = 0; h < 24; h++)
+            {
+                double a = h / 24.0 * System.Math.PI * 2;
+                foreach (double u in new[] { 60, 70, 52, 82, 44 })
+                {
+                    double x = zx + System.Math.Cos(a) * u, z = zz + System.Math.Sin(a) * u;
+                    if (x < w.MinX + 6 || x > w.MaxX - 6 || z < w.MinZ + 6 || z > w.MaxZ - 6 || w.Water(x, z)) continue;
+                    double dx = x - zx, dy = w.Ground(x, z) + 1.5 - ey, dz = z - zz, d = System.Math.Sqrt(dx * dx + dy * dy + dz * dz);
+                    cand.Add((x, z, a, w.Bullet(zx, ey, zz, dx / d, dy / d, dz / d, d, out _))); break;
+                }
+            }
+            var ord = cand.OrderByDescending(c => c.hid ? 1 : 0).ToList(); var pick = new List<(double x, double z, double a, bool hid)>();
+            foreach (var c in ord) { if (pick.All(q => System.Math.Abs(System.Math.IEEERemainder(q.a - c.a, System.Math.PI * 2)) > .8)) pick.Add(c); }
+            return pick.Take(6).Select(c => new[] { c.x, c.z }).ToArray();
+        }
+        public void SpawnEndless(double x, double z, double zx, double zz, string role)
+        {
+            SpawnWave(77, x, z);
+            var so = waveSoldiers[waveSoldiers.Count - 1]; if (so == null) return;
+            if (role == "mg") { so.mg = true; so.role = "mg"; } else if (role == "sniper") so.role = "sniper";
+            so.transform.rotation = Quaternion.Euler(0, Mathf.Atan2((float)(zx - x), (float)-(zz - z)) * Mathf.Rad2Deg, 0);
+        }
         public bool Detected => dir != null && dir.AnyCombat();
         public void AlertGroup(int group) { if (group == 0) return; Runner.SpawnGroup(this, group); if (dir != null) dir.Alert(group); }
         public bool Engaged(int group) => dir != null && dir.Engaged(group);
@@ -193,7 +233,12 @@ namespace BQ.Gameplay
                 if (near && press) Runner.FlagRaised(this);
             }
             // death: back at the checkpoint after 3 s (old onPlayerRespawn)
-            if (pc.Motor.Dead)
+            if (pc.Motor.Dead && (string)Runner.Stage["type"] == "endless" && !Runner.IsFailed)
+            {
+                int best = PlayerPrefs.GetInt("bq.endless." + map.info.id, 0); int w = Runner.EndlessWave - 1; if (w < 0) w = 0; if (w > best) PlayerPrefs.SetInt("bq.endless." + map.info.id, w);
+                Runner.EndRun($"Dalğa {Runner.EndlessWave}-də yıxıldın · {w} dalğa dəf edildi" + (w > 0 && w >= best ? " · YENİ REKORD" : best > 0 ? $" · rekord: {best}" : ""));
+            }
+            if (pc.Motor.Dead && !Runner.IsFailed)
             {
                 deadT += dt;
                 // with the HUD the player chooses ("Son nöqtədən davam et": Respawn()); without one (tests, bots) it is automatic as before
