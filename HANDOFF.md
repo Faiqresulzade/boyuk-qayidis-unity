@@ -149,3 +149,6 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 - Menyu (`GameFlow.Daily.cs`): aşağı-solda GÜNDƏLİK paneli (seriya AL, tapşırıqlar irəliləyiş/AL, günün missiyası, sandıq saatı/AÇ). Kartlar 1280×720 istinad ölçüsünə görə yuxarı qaldırıldı (220 hündürlük) — ekran görüntüsü `Temp/menu_daily.png`. Qələbə ekranında «GÜNÜN MİSSİYASI +300».
 - **Testlər redaktorun profilini artıq pozmur:** `PrefsGuard` (PlayMode) — MissionFlow / Endless / Daily testləri `bq.*` açarlarını əvvəl saxlayır, sonra qaytarır (yoxlandı: test öncəsi coin 1234 / done "shusha" → testdən sonra eyni). Qeyd: əvvəlki test qaçışları redaktorun PlayerPrefs-inə test qələbələri yazmışdı (coin, done) — bunlar oyunçu məlumatı deyildi və bu sessiyada sıfırlandı.
 - Test: `DailyTests` (seriya, tapşırıqlar, günün missiyası, sandıq, yeni gün) keçdi.
+
+## 7.12 — Qərargah radio xətti (T6.6)
+`MissionDirector.Say` köhnə `hud.hint` kimi: əvvəlki xətt 4 s-dən az göstərilibsə, uzun (≥3.5 s) yeni xətt növbəyə düşür (ən çox 2, təkrarsız); eyni mətn yalnız müddəti uzadır. `HintSeq` hər yeni xətti sayır → HUD xətti saniyədə ~55 hərf yazır və `radioStatic` səsi çalır. Canlı status xətləri (PUA göstəricisi) `md.Status(...)` ilə — növbəsiz, səssiz, yazısız. Prompt: qutu "[F] Sursat qutusundan götür" (zolaqsız). Regressiya: Şuşa main, PUA, qutu testləri keçdi.

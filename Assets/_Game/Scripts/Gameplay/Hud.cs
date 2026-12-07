@@ -215,7 +215,11 @@ namespace BQ.Gameplay
                 if (left >= 0) obj += $"  ·  qalan {left}";
                 if (dist >= 0) obj += $"  ·  {Mathf.RoundToInt(dist)} m";
                 string key = head + title + obj; if (key != lastStage) { stageLine.text = head; titleLine.text = r.Victory ? "" : title; objLine.text = obj; lastStage = key; }
-                string h = md.HintText; hint.text = h == null ? "" : $"<color=#8fd0ff>Qərargah:</color> {h}";
+                // the radio line types itself out (~55 letters a second) after a crackle of static
+                string h = md.HintText;
+                if (md.HintSeq != hintSeq) { hintSeq = md.HintSeq; hintType = 0; if (h != null && pc.sound != null) pc.sound.Oe("radioStatic"); }
+                hintType += Time.unscaledDeltaTime * 55f;
+                hint.text = h == null ? "" : md.HintIsStatus ? h : $"<color=#8fd0ff>Qərargah:</color> {h.Substring(0, Mathf.Min(h.Length, (int)hintType))}";
                 banner.text = md.BannerText ?? ""; bannerSub.text = md.BannerSubText ?? ""; toast.text = md.ToastText ?? "";
                 var fd = md.Feed;
                 for (int i = 0; i < feed.Count; i++)
@@ -266,6 +270,7 @@ namespace BQ.Gameplay
         }
 
         readonly List<Image> revs = new List<Image>();
+        int hintSeq = -1; float hintType;
         /// <summary>The recon stage's marks: a red diamond over each marked soldier still alive (the old revealGroups).</summary>
         void Reveals(Camera cam)
         {

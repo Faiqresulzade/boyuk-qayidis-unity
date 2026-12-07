@@ -44,7 +44,7 @@ namespace BQ.Gameplay
             if (exitT > 0) { exitT -= dt; if (exitT <= 0) Leave(); }
             Place();
             double dx = tx - pc.Motor.X, dz = tz - pc.Motor.Z;
-            md.Say($"PUA · HÜNDÜRLÜK {Alt:0} m · MƏSAFƏ {System.Math.Sqrt(dx * dx + dz * dz):0} m · ZƏRBƏ: {Left}" + (Striking ? $" · RAKET YOLDADIR {System.Math.Max(0, fuse):0.0} s" : "  (WASD hədəf · klik/Boşluq atəş · B çıxış)"), .2f);
+            md.Status($"PUA · HÜNDÜRLÜK {Alt:0} m · MƏSAFƏ {System.Math.Sqrt(dx * dx + dz * dz):0} m · ZƏRBƏ: {Left}" + (Striking ? $" · RAKET YOLDADIR {System.Math.Max(0, fuse):0.0} s" : "  (WASD hədəf · klik/Boşluq atəş · B çıxış)"), .2f);
         }
 
         public void Enter()

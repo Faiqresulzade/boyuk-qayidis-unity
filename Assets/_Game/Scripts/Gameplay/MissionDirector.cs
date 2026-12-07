@@ -64,7 +64,21 @@ namespace BQ.Gameplay
 
         /// <summary>For the mission's helpers (MineLayer …): score, the HUD's hint line and toast.</summary>
         public void AddScore(int n) { Score += n; }
-        public void Say(string text, float secs) { hint = text; hintT = secs; }
+        /// <summary>The headquarters line (the old hud.hint): a long one arriving within 4 s of the last waits its turn (two at most, no
+        /// repeats); HintSeq counts the lines shown (the HUD types each new one out with a burst of radio static).</summary>
+        public void Say(string text, float secs)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            if (text == hint && hintT > 0) { hintT = Mathf.Max(hintT, secs); return; }
+            if (hintT > 0 && secs >= 3.5f && time - hintAt < 4 && text != hint) { hq.RemoveAll(q => q.text == text); hq.Add((text, secs)); if (hq.Count > 2) hq.RemoveAt(0); return; }
+            hint = text; hintT = secs; hintAt = time; HintSeq++; hintStatus = false;
+        }
+        /// <summary>A live status line (the drone's readout): replaces the line at once, no queue, no static, no typing.</summary>
+        public void Status(string text, float secs) { hint = text; hintT = secs; hintStatus = true; }
+        public bool HintIsStatus => hintStatus;
+        bool hintStatus;
+        readonly List<(string text, float secs)> hq = new List<(string, float)>(); double hintAt = -99;
+        public int HintSeq { get; private set; }
         public void Toast(string a, string b) { toast = $"{a}  {b}"; toastT = 2.5f; }
 
         // the shared "[F] hold" prompt of the mission's helpers (mines, explosives): the last caller's text and progress, for the HUD
@@ -83,7 +97,7 @@ namespace BQ.Gameplay
             waveSoldiers.Clear();
             Runner.RetryStage(this);
             pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));
-            deadT = 0; bannerT = 0; hint = "Yenidən cəhd — son nəzarət nöqtəsi"; hintT = 3;
+            deadT = 0; bannerT = 0; hq.Clear(); hintT = 0; Say("Yenidən cəhd — son nəzarət nöqtəsi", 3);
         }
 
         public double Time => time;
@@ -133,11 +147,11 @@ namespace BQ.Gameplay
             dir = pc.GetComponent<EnemyDirector>() ?? pc.gameObject.AddComponent<EnemyDirector>();
             dir.player = pc;
             Runner.Banner += (a, b) => { banner = a; bannerSub = b; bannerT = 4f; };
-            Runner.Hint += (a, s) => { hint = a; hintT = (float)s; };
+            Runner.Hint += (a, s) => Say(a, (float)s);
             Runner.Toast += (a, b) => { toast = $"{a}  {b}"; toastT = 2.5f; };
             Runner.StageDone += _ => { if (pc.sound != null) pc.sound.Oe("stage"); };
             Runner.Won += () => { var v = Runner.Map["victory"] as JObject; banner = (string)v?["title"] ?? "QƏLƏBƏ"; bannerSub = (string)v?["text"] ?? ""; bannerT = 30f; };
-            pc.Notice += a => { hint = a; hintT = 2f; };
+            pc.Notice += a => Say(a, 2f);
             dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
             Runner.StageDone += _ => Score += 500;
             Runner.Scored += p => AddScore(p);
@@ -262,9 +276,10 @@ namespace BQ.Gameplay
             {
                 deadT += dt;
                 // with the HUD the player chooses ("Son nöqtədən davam et": Respawn()); without one (tests, bots) it is automatic as before
-                if (RespawnRequested || deadT > (hasHud && !pc.useSimulated ? 30f : 3f)) { RespawnRequested = false; deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hint = "Yenidən başla — son nəzarət nöqtəsi"; hintT = 3; }
+                if (RespawnRequested || deadT > (hasHud && !pc.useSimulated ? 30f : 3f)) { RespawnRequested = false; deadT = 0; pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg)); hq.Clear(); hintT = 0; Say("Yenidən başla — son nəzarət nöqtəsi", 3); }
             }
             bannerT -= dt; hintT -= dt; toastT -= dt;
+            if (hintT <= 0 && hq.Count > 0) { var q = hq[0]; hq.RemoveAt(0); hint = q.text; hintT = q.secs; hintAt = time; HintSeq++; }
             for (int i = feed.Count - 1; i >= 0; i--) { var f = feed[i]; f.t -= dt; if (f.t <= 0) feed.RemoveAt(i); else feed[i] = f; }
         }
 
