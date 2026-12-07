@@ -189,7 +189,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       qatı (relyef konturu).
       (6.12) Ölüm ekranı ("ŞƏHİD OLDUN" + pulsuz "SON NÖQTƏDƏN DAVAM ET" / "YENİDƏN BAŞLA": Enter / Space / toxunma) və qələbə ekranı (köhnə
       qələbə mətni, xal `VictoryScore`, öldürülən, başdan, vaxt, `WinCoins` + öldürmə coini, XP) — `Hud.Screens.cs`; coin / XP hələ profilə yazılmır (T9.x).
-- [~] T6.2 (6.12: minefield ✅, destroy ✅ qismən) Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
+- [~] T6.2 (6.12: minefield ✅, destroy ✅; 7.12: stealth ✅, rescue ✅, endless ✅, güllə→texnika ✅; qalır: escort, overwatch, artillery) Ümumi mərhələ handler-ləri: destroy, reach, escort, raise, defend, stealth, overwatch, hold, rescue, recon, minefield, artillery — E1
       (6.12) **minefield**: `BQ.Core.Mission.MineField` (köhnə `buildMinefield` / `updateMines`; mulberry32 e·977+seed — mina yerləri köhnə koddan `node` ilə
       alınmış referansla eyni: Füzuli 44 mina + x oxlu zolaq 30; 3.2 m aralıq, çıxışdan 4 m; 2 m / çömbəlib 4.6 m-də görünür; üstünə basanda klik, .4 s sonra partlayış;
       [F] 2.5 s tutaraq zərərsizləşdirmə +50) + `MissionRunner` (çıxış radiusunda bitir; əvvəl qrupsuz mərhələ dərhal keçilirdi) + `MineLayer` (səhnədə: mina, lövhələr,
@@ -282,3 +282,5 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T14.1 Xocalı xəritəsi (əsas + yan missiyalar, radio, faktlar yoxlanmış)
 - [ ] T14.2 Laçın dəhlizi xəritəsi
 - [ ] T14.3 TikTok video pipeline-ı (Unity Recorder) — M2
+
+> 7.12 (yeniləmə): T6.2 — stealth, rescue, endless mərhələləri Core-da (`MissionRunner`) + host qatları (`StealthLayer`, `WoundedLayer`, endless `MissionDirector`-də); T6.8 — PUA zərbəsi (`DroneStrike`); T6.9 — yan missiyalar və variantlar (`GameFlow.MissionId`, `TodLook`); mərhələ başlanğıcında radio xətti (`radio` → `hint`-dən əvvəl). Core testləri 102/102; PlayMode: MissionFlow (Füzuli/Şuşa əsas + xətt/gecə/vaqif), DroneStrikeTests, EndlessTests, VariantTests. Qalır: escort, overwatch (dost dəstələr), ART/HAVA dəstəyi, gecə otunun parlaqlığı, real texnika modelləri (T8.8).

@@ -75,6 +75,7 @@ namespace BQ.Core.Mission
         public int EndlessQueue => ewQueue;
         public event Action<int> EndlessCleared;   // wave n beaten (the host: the resupply crate)
         public int AliveWaveHint;   // the host's live wave soldiers (for the objective line)
+        string pendingHint; double pendingHintT;
         public bool Aided;   // the rescue stage's wounded man has had his first aid
         public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
@@ -256,10 +257,16 @@ namespace BQ.Core.Mission
                 var f = h.EndlessFrom(zx, zz); eFrom = f != null && f.Length > 0 ? f.ToList() : new List<double[]> { new[] { zx + 40, zz }, new[] { zx - 40, zz } };
                 Banner?.Invoke("HAZIRLAŞ", "ilk dalğa 5 saniyədən sonra");
             }
-            Alarm = false; Aided = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak"; else if ((string)e["type"] == "rescue") Phase = "reach";
+            pendingHint = null; Alarm = false; Aided = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak"; else if ((string)e["type"] == "rescue") Phase = "reach";
             Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
-            else if (!first && e["hint"] != null) Hint?.Invoke((string)e["hint"], 7);
+            else if (!first && e["hint"] != null)
+            {
+                // the old stage start: the radio call first (headquarters), the tip after it
+                if (e["radio"] != null) { Hint?.Invoke((string)e["radio"], 6); pendingHint = (string)e["hint"]; pendingHintT = 6.5; }
+                else Hint?.Invoke((string)e["hint"], 7);
+            }
+            else if (e["radio"] != null) Hint?.Invoke((string)e["radio"], 6);
             StageBegan?.Invoke(StageIdx);
         }
 
@@ -284,6 +291,7 @@ namespace BQ.Core.Mission
         {
             if (Victory || Total == 0 || IsFailed) return;
             Pacing(h, t);
+            if (pendingHint != null && (pendingHintT -= t) <= 0) { Hint?.Invoke(pendingHint, 7); pendingHint = null; }
             var r = Stage; string type = (string)r["type"] ?? "clear"; int g = (int?)r["group"] ?? 0;
             UpdateCharges(t);
             // the stage's clock (the old this.timer): a hint under 30 s, the failure at 0 (not while the flag goes up)
