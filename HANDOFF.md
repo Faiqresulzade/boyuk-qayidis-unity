@@ -98,8 +98,7 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   PUA zərbəsi, güllənin texnikaya zərəri, escort / overwatch / rescue / endless / stealth handler-ləri, missiya variantları (gecə / snayper).
   **Missiya axını testi** (`MissionFlow`, PlayMode): Füzuli (6 mərhələ: mina → səngər → türbə → karvansaray → Qrad → bayraq) və Şuşa (7, müdafiə dalğaları daxil) başdan qələbə ekranına qədər keçir — MCP `run_tests`.
   Köhnə oyunun mənbəyi (məntiqi oxumaq üçün): `gh api repos/Faiqresulzade/boyuk-qayidis/contents/app/src/main/assets/game.html -H "Accept: application/vnd.github.raw"` (9 MB, tək fayl).
-  Qeyd: yerli idxal yalnız Şuşa + Füzuli-ni qurur; **Murovdağ səhnəsi bu kompüterdə açılmır** (rock_07 / stone_01 / boulder_01 … Poly Haven prefabları yoxdur, `murovdag_Terrain.asset` yüklənmir) —
-  menyuda kart görünür, amma başlatmazdan əvvəl `BQ_MAPS="murovdag" bash tools/local/setup.sh` (və lazım olan Poly Haven modelləri) lazımdır.
+  Qeyd (7.12): Murovdağ səhnəsi redaktorda `MapImporter.Import("murovdag")` ilə yerli olaraq yenidən quruldu (əvvəlki səhnə CI-nin GUID-lərinə istinad edirdi və terrain faylı yüklənmirdi) — indi açılır, 3 missiya testi keçir.
 
 ## 7.12 — güllənin texnikaya zərəri
 `TargetLayer.Shoot` (hər texnikaya trigger BoxCollider, `PlayerController.OnFired` döyüşçüdən sonra çağırır): yumşaq texnika (yük maşını, Qrad) `dmg × .15` alır (köhnə `bulletMul` default), tank/BTR piyada silahına tab gətirir (yalnız partlayış/RPG). `MissionFlow.Fuzuli` testi bunu yoxlayır (30 × .15 = 4.5). Qalır: köhnə `ap` cədvəli (silah üzrə zireh deşmə), RPG-nin texnikaya zərəri.
@@ -141,3 +140,6 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
 - **Core:** `Crate` (`Mission/Loot.cs`): missiyanın `crates` siyahısı; `TakeInto(Gunner, Grenades)` sığanı götürür (ehtiyat `ReserveMax`-a qədər, qumbara ≤4, tüstü ≤3), qalanı qutuda qalır; raket/İqla/attachment hələ götürülmür (silahları yoxdur).
 - **Host:** `CrateLayer` — hər qutu yerində zeytun rəngli sursat yeşiyi (sarı zolaq), 2.5 m-də **[F] bas** (saxlamaq yox) → götürülənlər toast-da; boş qutu qaralır. Missiyanın `items` (tarix qeydləri) — yerdə kağız, [F] mətni Qərargah xəttində göstərir (+100). HUD prompt-u: `SetPrompt(text, -1)` = "bas" (zolaqsız), ≥0 = "basıb saxla" + zolaq.
 - **Testlər:** Core 104/104 (+Crates), PlayMode `CrateTests` keçdi (ekran görüntüsü `Temp/crate.png`); uzun dəstdə PUA testinin gözləməsi 60 s-ə qaldırıldı (keçir). Regressiya: 7 MissionFlow + Endless + Variant + Drone + Crate — hamısı yaşıl.
+
+## 7.12 — Murovdağ yerli olaraq quruldu
+Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-ləri bu kompüterdəkindən fərqli idi (164 «Missing Prefab») və `murovdag_Terrain.asset` yüklənmirdi. Redaktorda `BQ.EditorTools.MapImporter.Import("murovdag")` (execute_code ilə, ~30 s) səhnəni yerli assetlərlə yenidən qurdu: 0 çatışmayan prefab, terrain 460×460, 52 əsgər, 6 missiya. Səhnə faylları yaradılandır (commit olunmur). Testlər: `MissionFlow.Murovdag_Main` (post → yəhər → kəşfiyyat → zirvə → yol/texnika), `Murovdag_Eks` (recon → hold → rescue), `Murovdag_Yargan` (stealth → clear → stealth) — hamısı keçdi. Güllə→texnika yoxlaması indi zirehli texnikada (tank/BTR) zərər gözləmir.

@@ -36,6 +36,15 @@ namespace BQ.Tests
         [UnityTest, Timeout(900000)]
         public IEnumerator Fuzuli_Karvan_Overwatch() => Play("fuzuli", "karvan");
 
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Murovdag_Main_AllStagesToTheWin() => Play("murovdag");
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Murovdag_Eks_ReconHoldRescue() => Play("murovdag", "eks");
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Murovdag_Yargan_Stealth() => Play("murovdag", "yargan");
+
         [TearDown] public void Reset() { GameFlow.MissionId = null; }
 
         IEnumerator Play(string map, string mission = null)
@@ -82,7 +91,7 @@ namespace BQ.Tests
                     yield return null;
                     var mid = MapRuntime.ToUnity(tv.X, 1.3 + md.Map.World.Ground(tv.X, tv.Z), tv.Z); double hp0 = tv.Hp;
                     Assert.IsTrue(tl.Shoot(mid + Vector3.forward * 15, Vector3.back, 30, 30, out float ht), "güllə texnikaya dəymədi");
-                    Assert.That(ht, Is.InRange(8f, 15f), "dəymə məsafəsi gövdənin ətrafında"); Assert.AreEqual(hp0 - 4.5, tv.Hp, .01, "güllənin zərəri (30 × .15)");
+                    Assert.That(ht, Is.InRange(8f, 15f), "dəymə məsafəsi gövdənin ətrafında"); bool armour = tv.Type == "tank" || tv.Type == "btr"; Assert.AreEqual(armour ? hp0 : hp0 - 4.5, tv.Hp, .01, armour ? "zireh güllədən zərər almır" : "güllənin zərəri (30 × .15)");
                     foreach (var v in r.Targets(st)) { Assert.IsTrue(r.Plant(v), id + ": şarj qoyulmadı " + v.Key); }
                 }
                 // wait for it (with the help clear / raise stages need)
