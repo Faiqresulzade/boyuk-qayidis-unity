@@ -42,12 +42,16 @@ namespace BQ.Core.Mission
             double[][] EndlessFrom(double zx, double zz) => null;
             /// <summary>An endless wave soldier (group 77) at (x, z), facing the zone, with the role ("mg", "sniper" or null).</summary>
             void SpawnEndless(double x, double z, double zx, double zz, string role) => SpawnWave(77, x, z);
+            /// <summary>The live enemies of these groups as {x, z, kind} (kind 0 rifle, 1 machine gun, 2 sniper) — the overwatch stage's threats.</summary>
+            IList<double[]> EnemiesOf(IList<int> groups) => new List<double[]>();
+            /// <summary>The difficulty's enemy damage (the old Ss().dmg; normal 9).</summary>
+            double EnemyDmg => 9;
         }
 
         public const double SpawnRange = 110;   // AH
 
         /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
-        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue", "endless" };
+        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue", "endless", "overwatch" };
         public static bool Supports(JObject mission) => ((JArray)mission["stages"] ?? new JArray()).OfType<JObject>().All(st => Array.IndexOf(SupportedTypes, (string)st["type"] ?? "clear") >= 0);
 
         public readonly JObject Map;
@@ -77,6 +81,8 @@ namespace BQ.Core.Mission
         public int AliveWaveHint;   // the host's live wave soldiers (for the objective line)
         string pendingHint; double pendingHintT;
         public double RevealT; public readonly HashSet<int> RevealGroups = new HashSet<int>();   // the recon stage's marked groups, for RevealT more seconds
+        /// <summary>The overwatch stage's friendly squad (null otherwise).</summary>
+        public AllySquad Squad; bool? allyHold;
         public bool Aided;   // the rescue stage's wounded man has had his first aid
         public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
@@ -258,6 +264,7 @@ namespace BQ.Core.Mission
                 var f = h.EndlessFrom(zx, zz); eFrom = f != null && f.Length > 0 ? f.ToList() : new List<double[]> { new[] { zx + 40, zz }, new[] { zx - 40, zz } };
                 Banner?.Invoke("HAZIRLAŞ", "ilk dalğa 5 saniyədən sonra");
             }
+            Squad = (string)e["type"] == "overwatch" && e["squad"] is JObject sq ? new AllySquad(sq) : null; allyHold = null;
             pendingHint = null; Alarm = false; Aided = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak"; else if ((string)e["type"] == "rescue") Phase = "reach";
             Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
@@ -306,6 +313,7 @@ namespace BQ.Core.Mission
             if (type == "destroy") { if (TargetsLeft(r) == 0) CompleteStage(h); return; }
             if (type == "stealth") { UpdateStealth(h, r, t); return; }
             if (type == "endless") { UpdateEndless(h, r, t); return; }
+            if (type == "overwatch" && Squad != null) { UpdateAlly(h, r, t); return; }
             if (type == "rescue" && Phase == "reach")
             {
                 // the wounded man lies at "at": [F] held 4 s within 2.4 m is the first aid (old aided()); then the counter-attack waves (the defend
@@ -390,6 +398,28 @@ namespace BQ.Core.Mission
                 if (type == "raise") { Phase = "raise"; Toast?.Invoke("Ərazi təmizləndi", "+500"); Hint?.Invoke($"{(string)r["title"]} azaddır! Bayraq dirəyinə yaxınlaş və [F] ilə bayrağı qaldır.", 7); if (r["cp"] is JArray cp) { CheckX = (double)cp[0]; CheckZ = (double)cp[1]; } }
                 else CompleteStage(h);
             }
+        }
+
+        /// <summary>The old updateAlly for the overwatch squad: the nearest enemy of the stage's groups within stopR (70 m) of the squad
+        /// makes it lie down (hold); the enemies near it fire at it (rifle ~2.5 shots/s, machine gun 6, sniper one per 2.8 s; each the old
+        /// tS chance and damage); its hit points gone is the failure, the path's end the stage.</summary>
+        void UpdateAlly(IHost h, JObject r, double t)
+        {
+            var groups = ((JArray)r["groups"] ?? new JArray()).Select(g => (int)g).ToList(); double stopR = (double?)r["stopR"] ?? 70;
+            double[] threat = null; double best = 1e9; double dmg = h.EnemyDmg;
+            foreach (var en in h.EnemiesOf(groups))
+            {
+                double d = Squad.DistTo(en[0], en[1]); if (d >= stopR) continue;
+                if (d < best) { best = d; threat = en; }
+                double rate = en.Length > 2 && en[2] == 2 ? 1 / 2.8 : en.Length > 2 && en[2] == 1 ? 6 : 2.5;
+                if (h.Rand() < rate * t) Squad.OnShot(en.Length > 2 && en[2] == 2, en.Length > 2 && en[2] == 1 ? "mg" : "rifle", dmg, h.Rand());
+            }
+            bool hold = threat != null;
+            if (allyHold != null && hold != allyHold && !Squad.Done)
+                Hint?.Invoke(hold ? "Dəstə atəş altındadır və yerə yatdı — təhlükəni aradan qaldır!" : "Dəstə irəliləyir.", hold ? 4 : 3);
+            allyHold = hold; Squad.Threat = threat; Squad.Hold = hold; Squad.Update(t);
+            if (!Squad.Alive) { Fail((string)r["failText"] ?? "Dəstə ağır itki verdi — tapşırıq uğursuz oldu."); return; }
+            if (Squad.Done) CompleteStage(h);
         }
 
         /// <summary>The old updateEndless / startEndlessWave.</summary>
@@ -514,6 +544,7 @@ namespace BQ.Core.Mission
             {
                 if (Victory) return "";
                 var s = Stage;
+                if ((string)s["type"] == "overwatch" && Squad != null) return $"{(string)s["obj"]} · dəstə: {Math.Ceiling(Squad.Hp / Squad.MaxHp * 100)}%" + (Squad.Hold ? " · DƏSTƏ DAYANIB" : "");
                 if ((string)s["type"] == "endless") return EndlessT > 0 ? $"{(EndlessWave == 0 ? "Hazırlaş" : "Dalğa " + EndlessWave + " dəf edildi")} · növbəti dalğa {Math.Ceiling(EndlessT)} san" : $"Dalğa {EndlessWave} · qalan düşmən: {ewQueue + AliveWaveHint}";
                 if ((string)s["type"] == "stealth")
                 {
@@ -529,6 +560,7 @@ namespace BQ.Core.Mission
         public double[] StagePoint()
         {
             var e = Stage;
+            if ((string)e["type"] == "overwatch" && Squad != null) return new[] { Squad.Anchor.X, Squad.Anchor.Z };
             if ((string)e["type"] == "stealth" && Phase == "exfil" && e["exit"] is JObject sx) return new[] { (double)sx["x"], (double)sx["z"] };
             if ((string)e["type"] == "defend" && e["target"] is JObject tg) return new[] { (double)tg["x"], (double)tg["z"] };
             if ((string)e["type"] == "minefield" && e["exit"] is JObject mx) return new[] { (double)mx["x"], (double)mx["z"] };

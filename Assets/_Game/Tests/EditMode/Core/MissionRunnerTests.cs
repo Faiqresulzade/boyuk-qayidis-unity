@@ -28,6 +28,8 @@ namespace BQ.Tests
             public void Kill(int g) => alive[g] = 0;
             public int endlessSpawned; public readonly List<string> roles = new List<string>();
             public void SpawnEndless(double x, double z, double zx, double zz, string role) { wave++; endlessSpawned++; roles.Add(role); }
+            public List<double[]> enemies = new List<double[]>();
+            public IList<double[]> EnemiesOf(IList<int> g) => enemies;
             public bool Detected { get; set; } public int Alerted;
             public void AlertGroup(int g) => Alerted = g;
         }
@@ -211,6 +213,28 @@ namespace BQ.Tests
             for (int w = 3; w <= 6; w++) { h.wave = 0; for (int i = 0; i < 400 && r.EndlessWave < w; i++) { h.wave = 0; r.Update(h, .1); } for (int i = 0; i < 60; i++) r.Update(h, .1); }
             Assert.Contains("mg", h.roles); Assert.Contains("sniper", h.roles);
             r.EndRun("down"); Assert.IsTrue(r.IsFailed);
+        }
+
+        [Test]
+        public void Overwatch_SquadWalks_HoldsUnderFire_FailsWhenBled()
+        {
+            var r = Stealth("fuzuli", "karvan", 1, out var h);   // the reconnaissance squad from the caravanserai to the town's edge
+            Assert.IsNotNull(r.Squad); Assert.AreEqual(4, r.Squad.M.Count); double L = r.Squad.Length; Assert.That(L, Is.GreaterThan(100));
+            for (int i = 0; i < 100; i++) r.Update(h, .1);   // 10 s, nothing in the way: walking (2.2 m/s after 1.1 s of speeding up)
+            Assert.That(r.Squad.S, Is.InRange(19, 22)); Assert.IsFalse(r.Squad.Hold);
+            var a = r.Squad.Anchor; h.enemies.Add(new[] { a.X + 30, a.Z, 1.0 });   // a machine gunner 30 m off
+            int hints = 0; r.Hint += (x, y) => hints++;
+            for (int i = 0; i < 30; i++) r.Update(h, .1);
+            Assert.IsTrue(r.Squad.Hold); Assert.That(r.Objective, Does.Contain("DAYANIB")); Assert.AreEqual(1, hints);
+            double s0 = r.Squad.S; for (int i = 0; i < 20; i++) r.Update(h, .1); Assert.AreEqual(s0, r.Squad.S, .01, "lying down");
+            Assert.That(r.Squad.Hp, Is.LessThan(100), "the gunner chips at it");
+            h.enemies.Clear(); for (int i = 0; i < 3000 && !r.Victory; i++) r.Update(h, .1);
+            Assert.IsTrue(r.Victory, "the path's end"); Assert.IsFalse(r.IsFailed);
+            // bled out: a crowd at the start
+            var r2 = Stealth("fuzuli", "karvan", 1, out var h2);
+            for (int k = 0; k < 8; k++) h2.enemies.Add(new[] { r2.Squad.Anchor.X + 20, r2.Squad.Anchor.Z + k, 0.0 });
+            for (int i = 0; i < 6000 && !r2.IsFailed; i++) r2.Update(h2, .1);
+            Assert.IsTrue(r2.IsFailed); StringAssert.Contains("itki", r2.FailText);
         }
 
         [Test]

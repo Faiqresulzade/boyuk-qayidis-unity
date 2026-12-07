@@ -152,7 +152,7 @@ namespace BQ.Gameplay
             if (Runner.Map["lend"]?["rifle"]?["muzzle"] != null && (string)Runner.Map["lend"]["rifle"]["muzzle"] == "supp") { var rg = pc.Gun.Guns[0]; rg.Suppressed = true; rg.Noise = 24; }   // the night loadout: a suppressed rifle (old noise 24)
             if (missionId != "main") pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));   // the side mission's own start
             gameObject.AddComponent<MineLayer>().Init(this, pc);     // the minefield stages (mines, signs, defusing)
-            gameObject.AddComponent<StealthLayer>().Init(this, pc); gameObject.AddComponent<WoundedLayer>().Init(this); gameObject.AddComponent<DroneStrike>().Init(this, pc); gameObject.AddComponent<TargetLayer>().Init(this, pc);   // the destroy stages (the vehicles, the explosives)
+            gameObject.AddComponent<StealthLayer>().Init(this, pc); gameObject.AddComponent<WoundedLayer>().Init(this); gameObject.AddComponent<AllyLayer>().Init(this, pc); gameObject.AddComponent<DroneStrike>().Init(this, pc); gameObject.AddComponent<TargetLayer>().Init(this, pc);   // the destroy stages (the vehicles, the explosives)
             Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində, şablon: {(template != null ? template.name : "YOXDUR")}, səhnədə əsgər: {FindObjectsByType<Soldier>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length}");
         }
 
@@ -218,6 +218,18 @@ namespace BQ.Gameplay
             if (role == "mg") { so.mg = true; so.role = "mg"; } else if (role == "sniper") so.role = "sniper";
             so.transform.rotation = Quaternion.Euler(0, Mathf.Atan2((float)(zx - x), (float)-(zz - z)) * Mathf.Rad2Deg, 0);
         }
+        public IList<double[]> EnemiesOf(IList<int> groups)
+        {
+            var l = new List<double[]>();
+            foreach (var so in Soldier.All)
+            {
+                if (so == null || so.Dead || !so.gameObject.activeInHierarchy || !groups.Contains(so.group)) continue;
+                MapRuntime.ToOld(so.transform.position, out double x, out _, out double z);
+                l.Add(new[] { x, z, so.mg || so.role == "mg" ? 1 : so.role == "sniper" ? 2 : 0 });
+            }
+            return l;
+        }
+        public double EnemyDmg => dir != null && dir.Stats != null ? dir.Stats.Dmg : 9;
         /// <summary>A soldier of a group the recon stage marked (the binocular look), while the marks last.</summary>
         public bool IsRevealed(Soldier so) => Runner != null && Runner.RevealT > 0 && so != null && !so.Dead && Runner.RevealGroups.Contains(so.group);
         public bool Detected => dir != null && dir.AnyCombat();

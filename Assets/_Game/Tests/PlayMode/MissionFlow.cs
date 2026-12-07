@@ -33,6 +33,9 @@ namespace BQ.Tests
         [UnityTest, Timeout(900000)]
         public IEnumerator Fuzuli_Qrad_ReconDestroyDefend() => Play("fuzuli", "qrad");
 
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Fuzuli_Karvan_Overwatch() => Play("fuzuli", "karvan");
+
         [TearDown] public void Reset() { GameFlow.MissionId = null; }
 
         IEnumerator Play(string map, string mission = null)
@@ -92,6 +95,12 @@ namespace BQ.Tests
                     }
                     if (type == "raise" && r.Phase == "raise" && st["flag"] is JObject fl)
                         pc.Spawn(MapRuntime.ToUnity((double)fl["x"] - 1.0, 0, (double)fl["z"]), 0);   // beside the flag: the simulated player holds [F]
+                    if (type == "overwatch" && r.Squad != null)
+                    {
+                        r.Squad.VMax = 25;   // the squad hurried along (game time runs slow in the editor); the stage's groups cleared
+                        var og = ((Newtonsoft.Json.Linq.JArray)st["groups"]).Select(x => (int)x).ToList();
+                        foreach (var so in Soldier.All.Where(q => q != null && !q.Dead && og.Contains(q.group)).ToList()) so.Damage(100000, so.transform.position + Vector3.forward, null);
+                    }
                     if (type == "hold" && r.Phase == "hold" && st["zone"] is Newtonsoft.Json.Linq.JArray hz) { pc.Spawn(MapRuntime.ToUnity((double)hz[0], 0, (double)hz[1]), 0); r.HoldLeft = System.Math.Min(r.HoldLeft, 4); }   // in the zone; the clock shortened (game time runs slow in the editor)
                     if (type == "stealth" && r.Phase == "exfil" && st["exit"] is JObject sx) pc.Spawn(MapRuntime.ToUnity((double)sx["x"], 0, (double)sx["z"]), 0);
                     pc.Motor.InvulnUntil = 1e9;
