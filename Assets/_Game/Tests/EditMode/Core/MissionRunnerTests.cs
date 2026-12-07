@@ -238,6 +238,17 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void Corpse_Loot_ByRole()
+        {
+            var q = new Queue<double>(new[] { .2, .9 });
+            var c = Crate.ForCorpse("rifle", 1, 2, () => q.Count > 0 ? q.Dequeue() : .9);
+            Assert.AreEqual(3, c.Items.Count); Assert.IsTrue(c.Items.Exists(i => i.k == "a545" && i.n == 30)); Assert.IsTrue(c.Items.Exists(i => i.k == "frag"));
+            var g = new BQ.Core.Player.Gunner(); var n = new BQ.Core.Player.Grenades { Frags = 0, Smokes = 0 }; int r0 = g.Ammo[0].Reserve;
+            c.TakeInto(g, n); Assert.AreEqual(r0 + 30, g.Ammo[0].Reserve); Assert.AreEqual(1, n.Frags); Assert.IsTrue(c.Empty);
+            var mg = Crate.ForCorpse("mg", 0, 0, () => .99); Assert.IsTrue(mg.Items.Exists(i => i.k == "wpn" && i.a == "pkm")); mg.TakeInto(g, n); Assert.IsFalse(mg.Empty, "the PKM and 7.62 wait for their gun");
+        }
+
+        [Test]
         public void Crates_TakeWhatFits_LeaveTheRest()
         {
             var m = (JObject)TestData.Json("maps/fuzuli/mission_main.json");

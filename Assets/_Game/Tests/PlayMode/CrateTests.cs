@@ -35,5 +35,28 @@ namespace BQ.Tests
             Assert.That(pc.Gun.Ammo[0].Reserve, Is.GreaterThan(30), "güllə götürülmədi"); Assert.That(pc.Nades.Frags, Is.GreaterThan(1), "qumbara götürülmədi");
             ScreenCapture.CaptureScreenshot("Temp/crate.png"); yield return null; yield return null;
         }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator Fuzuli_Corpse_LootedByWalkingOver()
+        {
+#if UNITY_EDITOR
+            const string scene = "Assets/_Game/Maps/fuzuli/fuzuli.unity";
+            if (!File.Exists(scene)) Assert.Ignore("səhnə yoxdur");
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(scene, new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+#else
+            Assert.Ignore("yalnız redaktorda"); yield break;
+#endif
+            yield return null; yield return null;
+            var pc = Object.FindAnyObjectByType<PlayerController>(); var cl = Object.FindAnyObjectByType<CrateLayer>();
+            pc.useSimulated = true; pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
+            yield return null; pc.Motor.InvulnUntil = 1e9;
+            var so = Soldier.All.First(s => s != null && !s.Dead && s.role != "mg" && !s.mg && s.role != "sniper");
+            so.Damage(100000, so.transform.position + Vector3.forward, null);
+            for (int i = 0; i < 10; i++) yield return null;
+            pc.Gun.Ammo[0].Reserve = 10;
+            pc.Spawn(so.transform.position, 0); pc.Motor.InvulnUntil = 1e9;
+            float t0 = Time.realtimeSinceStartup; while (cl.CorpsesLooted == 0 && Time.realtimeSinceStartup - t0 < 20) yield return null;
+            Assert.AreEqual(1, cl.CorpsesLooted, "meyitdən götürülmədi"); Assert.AreEqual(40, pc.Gun.Ammo[0].Reserve, "10 + 30");
+        }
     }
 }

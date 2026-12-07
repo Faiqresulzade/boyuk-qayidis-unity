@@ -152,3 +152,6 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 
 ## 7.12 — Qərargah radio xətti (T6.6)
 `MissionDirector.Say` köhnə `hud.hint` kimi: əvvəlki xətt 4 s-dən az göstərilibsə, uzun (≥3.5 s) yeni xətt növbəyə düşür (ən çox 2, təkrarsız); eyni mətn yalnız müddəti uzadır. `HintSeq` hər yeni xətti sayır → HUD xətti saniyədə ~55 hərf yazır və `radioStatic` səsi çalır. Canlı status xətləri (PUA göstəricisi) `md.Status(...)` ilə — növbəsiz, səssiz, yazısız. Prompt: qutu "[F] Sursat qutusundan götür" (zolaqsız). Regressiya: Şuşa main, PUA, qutu testləri keçdi.
+
+## 7.12 — düşmən meyitlərindən götürmə (A5)
+`Crate.ForCorpse(role)` (köhnə meyit lootu): avtomatçı 30 × 5.45 + 6 × 9 mm, pulemyotçu PKM + 100 × 7.62, snayper SVD + 20 × 7.62 (bizdə hələ silahları yoxdur — qalır), üstəlik 30% qumbara, yoxsa 12% tüstü. `CrateLayer.Corpses`: meyitin üstündən (1.6 m) keçəndə sığan özü götürülür (toast), yarımçıq qalan meyit oyunçu 3 m uzaqlaşıb qayıdana qədər gözləyir. Testlər: Core 105/105 (+Corpse), PlayMode `Fuzuli_Corpse_LootedByWalkingOver` keçdi.

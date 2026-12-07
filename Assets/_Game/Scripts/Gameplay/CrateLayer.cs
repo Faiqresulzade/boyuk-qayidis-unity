@@ -1,7 +1,8 @@
 // E9 — the mission's supply crates in the scene (Core Crate): an olive ammo box with a yellow band at each crate spot; within
 // 2.5 m [F] (touch: the interact button) takes what fits (rounds up to the reserve's maximum, grenades, smoke) and leaves the rest;
 // an empty crate goes dark. Also the mission's "items" (the history notes, old collectibles): a small paper on the ground, [F]
-// reads it out (the hint line) and keeps it taken.
+// reads it out (the hint line) and keeps it taken. And the fallen enemies' pockets (Crate.ForCorpse): walking over a body
+// (1.6 m) takes what fits by itself; a body half emptied waits until the player has stepped 3 m away and comes back.
 using System.Collections.Generic;
 using BQ.Core.Mission;
 using Newtonsoft.Json.Linq;
@@ -17,6 +18,8 @@ namespace BQ.Gameplay
         readonly List<(JObject o, Transform t)> notes = new List<(JObject, Transform)>();
         static Material olive, band, empty, paper;
         public IReadOnlyList<(Crate c, Transform t)> Crates => crates;
+        readonly Dictionary<Soldier, (Crate c, bool wait)> corpses = new Dictionary<Soldier, (Crate, bool)>();
+        public int CorpsesLooted { get; private set; }
 
         public void Init(MissionDirector director, PlayerController player)
         {
@@ -56,6 +59,7 @@ namespace BQ.Gameplay
         void Update()
         {
             if (md == null || pc == null || !pc.Spawned || pc.Motor.Dead || md.Runner == null) return;
+            Corpses();
             if (md.PromptText != null && md.PromptText != lastPrompt) return;   // another interaction (flag, depot, aid …) owns [F] now
             var m = pc.Motor; bool press = (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame) || TakeRequested;
             TakeRequested = false; lastPrompt = null;
@@ -85,6 +89,24 @@ namespace BQ.Gameplay
                 return;
             }
         }
+        void Corpses()
+        {
+            var m = pc.Motor;
+            foreach (var so in Soldier.All)
+            {
+                if (so == null || !so.Dead || !so.gameObject.activeInHierarchy) continue;
+                MapRuntime.ToOld(so.transform.position, out double x, out _, out double z);
+                if (!corpses.TryGetValue(so, out var e)) { e = (Crate.ForCorpse(so.mg ? "mg" : so.role, x, z, () => Random.value), false); corpses[so] = e; }
+                if (e.c.Empty) continue;
+                double d = System.Math.Sqrt((m.X - x) * (m.X - x) + (m.Z - z) * (m.Z - z));
+                if (e.wait) { if (d > 3) corpses[so] = (e.c, false); continue; }
+                if (d > 1.6) continue;
+                var got = e.c.TakeInto(pc.Gun, pc.Nades);
+                corpses[so] = (e.c, true);
+                if (got.Count > 0) { CorpsesLooted++; md.Toast("Götürüldü", string.Join(" · ", got)); if (pc.sound != null) pc.sound.Oe("pickup"); }
+            }
+        }
+
         string lastPrompt;
         /// <summary>The touch interact button / tests: take from the crate in reach this frame.</summary>
         public bool TakeRequested;

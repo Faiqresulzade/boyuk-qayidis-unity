@@ -29,6 +29,18 @@ namespace BQ.Core.Mission
 
         public const int FragMax = 4, SmokeMax = 3;
 
+        /// <summary>A fallen enemy's pockets (the old corpse loot): a rifleman 30 rounds of 5.45 and 6 of 9 mm; the machine gunner / sniper
+        /// their own guns and 7.62 (not ours yet); then a grenade (30 %) or else a smoke (12 %). <paramref name="r"/> gives 0..1.</summary>
+        public static Crate ForCorpse(string role, double x, double z, Func<double> r)
+        {
+            var c = new Crate { X = x, Z = z };
+            if (role == "mg") { c.Items.Add(("wpn", 1, "pkm")); c.Items.Add(("a762", 100, null)); }
+            else if (role == "sniper") { c.Items.Add(("wpn", 1, "svd")); c.Items.Add(("a762", 20, null)); }
+            else { c.Items.Add(("a545", 30, null)); c.Items.Add(("a9", 6, null)); }
+            if (r() < .3) c.Items.Add(("frag", 1, null)); else if (r() < .12) c.Items.Add(("smoke", 1, null));
+            return c;
+        }
+
         /// <summary>What the player can carry from it; returns the taken lines ("5.45 ×90", "qumbara ×2").</summary>
         public List<string> TakeInto(Gunner g, Grenades n)
         {
