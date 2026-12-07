@@ -123,7 +123,8 @@ namespace BQ.Gameplay
             mbtns.Clear(); msel = 0;
             // the main mission and the side missions made of the stage kinds the runner plays (the night / sniper variants need their own
             // time of day and weather in the scene; endless, escort, overwatch, rescue come with their stage kinds)
-            var list = (m.missions ?? new List<MissionInfo>()).Where(q => q.id == "main" || (q.json != null && BQ.Core.Mission.MissionRunner.Supports(JObject.Parse(q.json.text)))).ToList();
+            var list = (m.missions ?? new List<MissionInfo>()).Where(q => q.id == "main" || (q.json != null && BQ.Core.Mission.MissionRunner.Supports(JObject.Parse(q.json.text))))
+                .OrderBy(q => q.id == "main" ? 0 : q.id.StartsWith("main@") ? 1 : q.id == "endless" ? 3 : 2).ThenBy(q => q.id).ToList();   // the main mission first (selected), the endless last
             for (int i = 0; i < list.Count; i++)
             {
                 var rt = Button("m" + i, mission, TL, new Vector2(0, -36 - i * 54), new Vector2(380, 46), MissionTitle(list[i]), false, out var bg, 18);
@@ -140,14 +141,16 @@ namespace BQ.Gameplay
         void StartMission()
         {
             if (cur == null) return;
-            MissionId = mbtns.Count > 0 ? mbtns[msel].mi.id : null;
-            string path = cur.scenePath;
-            SceneManager.LoadScene(path);
+            if (Loading) return;
+            var mi = mbtns.Count > 0 ? mbtns[msel].mi : null;
+            MissionId = mi != null ? mi.id : null;
+            StartCoroutine(LoadMission(cur, cur.scenePath, mi));
         }
 
         // ------------------------------------------------------------------------------------------------ input
         void Update()
         {
+            if (Loading) return;
             if (settings != null && settings.Open) { settings.Tick(); return; }
             var kb = Keyboard.current; Vector2 at = default; bool press = false;
             var ts = Touchscreen.current; var ms = Mouse.current;

@@ -168,3 +168,8 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 ## 7.12 — klaviatura və toxunma: dəstək düymələri
 - Klaviatura: **B** PUA, **N** ART, **H** aptek (əvvəldən), **Y** — üçüncü şəxs çiyin dəyişmə (əvvəl B idi, sonra səhvən H-yə köçürülmüşdü və aptek ilə toqquşurdu — düzəldildi).
 - Toxunma (`TouchControls`): NİŞAN üstündə dəstək sırası **PUA · ART · ✚** (köhnə `bqx` sırası); dron görünüşündə hərəkət çubuğu hədəfi sürüşdürür, ATƏŞ təsdiqləyir; ✚ aptek. Qeyd: redaktor pəncərəsində (Screen.dpi 480, cəmi 648 px hündürlük) düymələr həddən böyük görünür — `u` = dpi/160 × hündürlük əmsalı; real telefonda (1080 px, 480 dpi) normaldır (köhnə məlum kosmetik qeyd).
+
+## 7.12 — yükləmə ekranı və brifinqdə missiya sırası
+- `GameFlow.Loading.cs`: BAŞLA → yükləmə ekranı (tarix · koordinat, xəritə adı, missiya, xəritənin faktlarından biri, irəliləyiş zolağı); səhnə `LoadSceneAsync` ilə yüklənir — menyu daha donmur. Ekran görüntüsü `Temp/loading.png`.
+- **Tapılan xəta:** brifinqdə missiyalar idxal sırası ilə idi və ilk (avtomatik seçilən) «endless» idi — BAŞLA əsas missiyanı yox, sonsuz müdafiəni açırdı. İndi sıra: əsas → variantlar (gecə/snayper) → yan missiyalar → sonsuz.
+- Test: `FlowTests.Menu_Brief_Start_LoadingScreen_Mission` (Boot → brifinq → BAŞLA → yükləmə → Füzuli «main») keçdi. PlayMode asmdef-ə `BQ.Data` istinadı əlavə olundu.
