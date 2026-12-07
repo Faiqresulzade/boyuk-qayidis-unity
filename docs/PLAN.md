@@ -204,7 +204,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [~] T6.5 (7.12: "SON VURUŞ" kamerası ✅ — `KillCam`: 1/5 sürət 2 s, ölən düşmənin ətrafında dairə, kadr `son_vurus.png`; paylaşma (native) Faz 12) Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5
 - [~] T6.6 (7.12: radio xətti — yazı effekti, statik səsi, köhnə növbə qaydası ✅; VO qalır) Radio + VO + yazı effekti — E7
 - [ ] T6.7 HUD: kompas, minimap, naviqasiya, işarələr, HVT etiketləri, mərhələ qutuları — E8, E9
-- [~] T6.8 Dəstək (PUA zərbəsi ✅ 7.12: `DroneStrike` — B; ART ✅ — N, ≥30 m, 7 s sonra 6 mərmi R9; seriya mükafatları ✅; HAVA hələ PUA kimi, dron kəşfiyyat seriyası ✅): PUA zərbəsi, ART (dron görünüşündən koordinat), HAVA, dron kəşfiyyatı, seriyalar — H8, I7
+- [~] T6.8 Dəstək (PUA zərbəsi ✅ 7.12: `DroneStrike` — B; ART ✅ — N, ≥30 m, 7 s sonra 6 mərmi R9; seriya mükafatları ✅; HAVA ✅ — K, öz nişanı ilə 25–300 m, 3 s sonra 5 bomba; dron kəşfiyyat seriyası ✅): PUA zərbəsi, ART (dron görünüşündən koordinat), HAVA, dron kəşfiyyatı, seriyalar — H8, I7
 - [~] T6.9 (6.12: ana menyu + xəritə brifinqi — `GameFlow`: 3 xəritə kartı köhnə sıra ilə, brifinq mətni / faktlar xəritənin öz verilənindən, "BAŞLA" səhnəni yükləyir; pauza menyusundan geri; qalır: 2 səhifəli kampaniya, icmal xəritəsi, jurnal, kilidlər, missiya variantları (gecə / snayper — səhnədə öz başlanğıc / tod / hava lazımdır)) Kampaniya ekranı (2 səhifə), icmal xəritəsi, jurnal, yan missiya kilidi — F18, E10
 - [ ] T6.10 Bot sürücüsü (köhnə `qa/sweep.js` portu) — hər missiyanı avtomatik keçir (CI-da)
 
@@ -291,7 +291,7 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 
 | # | Bənd | Plan bəndi | Qəbul meyarı |
 |---|------|-----------|--------------|
-| 1 | HAVA zərbəsi öz rejimində (10 seriya; Su-25 keçidi, xətt üzrə bombalama) | T6.8 / H8 | PlayMode: xətt üzrə düşmən ölür, ≥30 m qaydası |
+| 1 | ✅ HAVA zərbəsi öz rejimində (10 seriya; Su-25 keçidi, xətt üzrə bombalama) | T6.8 / H8 | PlayMode: xətt üzrə düşmən ölür, ≥25 m qaydası — keçdi |
 | 2 | Gecə variantında otun/torpağın parlaqlığı (TodLook-un materiallara təsiri) | T3.5 | Ekran görüntüsü: gecə kadrı köhnə ilə luma uyğun |
 | 3 | Çanta/inventar UI + "Yaxınlıqda" siyahısı (götürmə [F] siyahıdan) | A5 / T4.8 | PlayMode: siyahı açılır, element götürülür |
 | 4 | Düymələrin yeri redaktoru (toxunma layout, saxlanır) | K4 / T4.10 | Test: yer dəyişir, yenidən açanda qalır |

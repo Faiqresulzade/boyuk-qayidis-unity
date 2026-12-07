@@ -69,5 +69,39 @@ namespace BQ.Tests
             float t0 = Time.realtimeSinceStartup; while ((ds.ArtyFiring || DroneStrike.Active) && Time.realtimeSinceStartup - t0 < 120) yield return null;
             Assert.IsFalse(ds.ArtyFiring, "mərmilər düşmədi"); Assert.IsFalse(DroneStrike.Active, "görünüş qayıtmadı");
         }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator AirStrike_AlongTheLineOfSight()
+        {
+#if UNITY_EDITOR
+            string scene = "Assets/_Game/Maps/fuzuli/fuzuli.unity";
+            if (!File.Exists(scene)) Assert.Ignore("səhnə yoxdur");
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(scene, new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+#else
+            Assert.Ignore("yalnız redaktorda"); yield break;
+#endif
+            yield return null; yield return null;
+            var pc = Object.FindAnyObjectByType<PlayerController>(); var ds = Object.FindAnyObjectByType<DroneStrike>();
+            pc.useSimulated = true; pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
+            yield return null; pc.Motor.InvulnUntil = 1e9;
+            var victim = Soldier.All.First(s => s != null && !s.Dead && s.gameObject.activeInHierarchy);
+            MapRuntime.ToOld(victim.transform.position, out double ex, out double ey, out double ez);
+            var m = pc.Motor;
+            DroneStrike.AirLeft = 1;
+            // too close: 12 m
+            pc.Spawn(MapRuntime.ToUnity(ex + 12, 0, ez), 0); m.InvulnUntil = 1e9; yield return null;
+            LookAt(m, ex, ey + .05, ez); Assert.IsFalse(ds.Air(), "25 m-dən yaxın qəbul edildi"); Assert.AreEqual(1, DroneStrike.AirLeft);
+            // 45 m off, the crosshair on his feet
+            pc.Spawn(MapRuntime.ToUnity(ex + 45, 0, ez), 0); m.InvulnUntil = 1e9; yield return null;
+            LookAt(m, ex, ey + .05, ez); Assert.IsTrue(ds.Air(), "hava zərbəsi qəbul edilmədi"); Assert.AreEqual(0, DroneStrike.AirLeft); Assert.IsTrue(ds.AirInbound);
+            float t0 = Time.realtimeSinceStartup; while (ds.AirInbound && Time.realtimeSinceStartup - t0 < 90) yield return null;
+            Assert.IsFalse(ds.AirInbound, "bombalar düşmədi"); Assert.IsTrue(victim.Dead, "xətt üzərindəki düşmən sağ qaldı");
+        }
+
+        static void LookAt(BQ.Core.Player.PlayerMotor m, double tx, double ty, double tz)
+        {
+            double dx = tx - m.HeadX, dy = ty - m.HeadY, dz = tz - m.HeadZ;
+            m.Yaw = System.Math.Atan2(-dx, -dz); m.Pitch = System.Math.Atan2(dy, System.Math.Sqrt(dx * dx + dz * dz));
+        }
     }
 }

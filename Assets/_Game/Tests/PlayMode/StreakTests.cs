@@ -41,7 +41,7 @@ namespace BQ.Tests
             Assert.IsTrue(md.IsRevealed(alive[5]), "yaxındakı düşmən işarələnmədi");
             for (int i = 5; i < 10; i++) { alive[i].Damage(100000, alive[i].transform.position + Vector3.forward, null); yield return null; }
             yield return null;
-            Assert.AreEqual(left0 + 1, DroneStrike.Left, "10 seriya: hava zərbəsi");
+            Assert.AreEqual(1, DroneStrike.AirLeft, "10 seriya: hava zərbəsi"); Assert.AreEqual(left0, DroneStrike.Left);
 
             // the kill camera
             KillCam.Play(alive[10].transform.position, pc.transform.position);

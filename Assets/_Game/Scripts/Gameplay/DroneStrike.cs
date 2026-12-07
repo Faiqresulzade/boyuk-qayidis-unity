@@ -4,6 +4,8 @@
 //    420 · (1 − d / R)^1.3, vehicles 3500 · (1 − d / R), the player 160 — and the view returns after 1.8 s.
 //  • ART [N]: the same view (out to 250 m), the coordinates at least 30 m off; seven seconds later six shells fall 0.5–0.9 s apart,
 //    each within 9 m of the point (R 9: soldiers 380, the player 150, vehicles 2500); the view returns after 1.4 s.
+//  • HAVA [K] (the 10-kill streak, old __ksAir): no drone — the player's own crosshair on the ground (25–300 m); three seconds
+//    later a Su-25 lays five bombs along the line of sight, 7.5 m apart, 0.16 s apart (R 10: soldiers 420, the player 150, vehicles 3000).
 // While the view is up the player's own input is dead (PlayerController.ReadDevices).
 using BQ.Core.Mission;
 using UnityEngine;
@@ -19,6 +21,11 @@ namespace BQ.Gameplay
         public static int Left = 1;
         /// <summary>Artillery strikes left (the old player.arty: the 15-kill streak, …).</summary>
         public static int ArtyLeft;
+        /// <summary>Air strikes left (the old player.air: the 10-kill streak).</summary>
+        public static int AirLeft;
+        // the jet run on its way: the aim point, the direction of the line, the 3 s, the bombs left, the gap, the whistle played
+        double airX, airZ, airUx, airUz; float airT, airNext; int airN; bool airWhistle;
+        public bool AirInbound => airN > 0;
         public static bool ArtMode { get; private set; }
 
         MissionDirector md; PlayerController pc; Camera dcam;
@@ -30,7 +37,7 @@ namespace BQ.Gameplay
         public bool ArtyFiring => artN > 0;
         public double TargetX => tx; public double TargetZ => tz;
 
-        public void Init(MissionDirector director, PlayerController player) { md = director; pc = player; Left = 1; ArtyLeft = 0; Active = false; }
+        public void Init(MissionDirector director, PlayerController player) { md = director; pc = player; Left = 1; ArtyLeft = 0; AirLeft = 0; airN = 0; Active = false; }
         void OnDestroy() { Active = false; if (dcam != null) Destroy(dcam.gameObject); }
 
         void Update()
@@ -38,9 +45,12 @@ namespace BQ.Gameplay
             if (md == null || pc == null || !pc.Spawned) return;
             float dt = Mathf.Min(Time.deltaTime, .05f);
             if (artN > 0) TickArty(dt);
+            if (airN > 0) TickAir(dt);
+            if (pc.touch != null) pc.touch.SetAir(AirLeft > 0 && airN == 0);
             var kb = Keyboard.current; var ms = Mouse.current;
             var tc = pc.touch != null && pc.touch.Active ? pc.touch : null;
             bool b = (kb != null && kb.bKey.wasPressedThisFrame) || (tc != null && tc.DronePressed), n = (kb != null && kb.nKey.wasPressedThisFrame) || (tc != null && tc.ArtPressed);
+            if (!Active && ((kb != null && kb.kKey.wasPressedThisFrame) || (tc != null && tc.AirPressed)) && Time.timeScale > 0 && !pc.Motor.Dead) Air();
             if (!Active) { if ((b || n) && Time.timeScale > 0 && !pc.Motor.Dead) Enter(n); return; }
             t += dt;
             if (pc.Motor.Dead) { Leave(); return; }
@@ -131,6 +141,35 @@ namespace BQ.Gameplay
             if (beep <= 0 && fuse > .4f) { beep = 1; if (pc.sound != null) pc.sound.Oe("beep"); }
             if (fuse <= .45f && !fired) fired = true;
             if (fuse <= 0) { Blast(tx, tz, R, 420, 160, 3500); fuse = -1; if (Active) exitT = 1.8f; }
+        }
+
+        /// <summary>The air strike on the ground the crosshair rests on (the old __ksAir: the view ray stepped 2 m at a time against the ground).</summary>
+        public bool Air()
+        {
+            if (airN > 0) { md.Say("Hava zərbəsi artıq yoldadır", 2); return false; }
+            if (AirLeft <= 0) return false;
+            var m = pc.Motor; var w = md.Map != null ? md.Map.World : null; if (w == null) return false;
+            double cp = System.Math.Cos(m.Pitch), dx = -System.Math.Sin(m.Yaw) * cp, dy = System.Math.Sin(m.Pitch), dz = -System.Math.Cos(m.Yaw) * cp;
+            double hx = 0, hz = 0, hd = -1;
+            for (double d = 4; d < 300; d += 2) { double px = m.HeadX + dx * d, py = m.HeadY + dy * d, pz = m.HeadZ + dz * d; if (w.Ground(px, pz) >= py) { hx = px; hz = pz; hd = d; break; } }
+            if (hd < 0) { md.Say("Hədəf tapılmadı — nişanı yerə tut", 2.5f); return false; }
+            if (hd < 25) { md.Say("Çox yaxındır — ən azı 25 m uzağa nişan al", 2.5f); return false; }
+            double l = System.Math.Sqrt(dx * dx + dz * dz); if (l < 1e-6) l = 1;
+            AirLeft--; airX = hx; airZ = hz; airUx = dx / l; airUz = dz / l; airT = 3; airN = 5; airNext = 0; airWhistle = false;
+            md.Say($"Su-25: hədəf qəbul edildi, {hd:0} m. Üç saniyə!", 4); md.Toast("Hava zərbəsi", "3 saniyə");
+            if (pc.sound != null) pc.sound.Oe("radioStatic");
+            return true;
+        }
+
+        void TickAir(float dt)
+        {
+            airT -= dt;
+            if (airT <= 1.2f && !airWhistle) { airWhistle = true; if (pc.sound != null) pc.sound.Oe("seek", MapRuntime.ToUnity(airX, (md.Map.World != null ? md.Map.World.Ground(airX, airZ) : 0) + 30, airZ)); }
+            if (airT > 0) return;
+            airNext -= dt; if (airNext > 0) return;
+            int i = 5 - airN; double o = (i - 2) * 7.5;
+            Blast(airX + airUx * o + Random.Range(-1.5f, 1.5f), airZ + airUz * o + Random.Range(-1.5f, 1.5f), 10, 420, 150, 3000);
+            airN--; airNext = .16f;
         }
 
         void TickArty(float dt)

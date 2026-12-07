@@ -85,7 +85,7 @@ Hər xəritə: əsas missiya + 2–3 yan missiya, tarix/koordinat/işğal/azadl�
 - [ ] H5 Zirehli texnika `zr`: T-90S, BMP-3, Kobra 4×4, MRAP (fuqas/IED) — hər biri 1 missiya
 - [ ] H6 Hava qüvvələri `jt`: Su-25, MiG-29, JF-17 — 3 missiya, raketlər, bombalar (CCIP, LS-6), hava-hava raketləri, flare
 - [ ] H7 Hər texnikanın öz HUD-u, kamerası, zərər modeli, təmir/doldurma nöqtəsi, reklamla təmir (limitlə)
-- [~] H8 (7.12: PUA zərbəsi ✅ B, ART ✅ N, seriya: 5 PUA kəşfiyyatı ✅ / 10 HAVA (hələ PUA zərbəsi kimi) / 15 ART ✅; reklam qalır) Piyada dəstək: PUA zərbəsi (PUA düyməsi + reklam), artilleriya (ART — dron görünüşündən koordinat, ≥30 m), hava zərbəsi (HAVA — 10 seriya), dron kəşfiyyatı (5 seriya)
+- [~] H8 (7.12: PUA zərbəsi ✅ B, ART ✅ N, seriya: 5 PUA kəşfiyyatı ✅ / 10 HAVA ✅ (K) / 15 ART ✅; reklam qalır) Piyada dəstək: PUA zərbəsi (PUA düyməsi + reklam), artilleriya (ART — dron görünüşündən koordinat, ≥30 m), hava zərbəsi (HAVA — 10 seriya), dron kəşfiyyatı (5 seriya)
 
 ## I. Meta / iqtisadiyyat
 - [ ] I1 Coin: öldürmə 2 (çətin 3), qələbə 120/180/260, reklam +150 / 1 dəq, rütbə mükafatları, gündəlik
