@@ -122,3 +122,9 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
 - **Tapılan xətalar:** (1) `MissionDirector` şablon əsgəri `windows == null` ilə axtarırdı, amma səhnədə boş massiv (`Length 0`) idi — yan missiyalarda (öz əsgəri olmayan) şablon yox idi → dalğalar doğulmurdu; (2) dalğa əsgəri şablonun valideyninə (söndürülmüş `Mission_main`) doğulurdu → aktiv olmurdu; indi direktorun öz altına. Hər ikisi düzəldildi (Şuşa main hələ keçir).
 - **Testlər:** Core 102/102 (+Endless), PlayMode `EndlessTests` keçdi (dalğa 1 → 2, yıxılma, retry). MCP qeydi: kompilyasiyadan sonra `run_tests` işi bəzən «failed to initialize» deyir, amma test aslında gec başlayır — nəticəni `AppData/LocalLow/Faig/Böyük Qayıdış/TestResults.xml`-dən oxu.
 - Qalır: `escort`, `overwatch`.
+
+## 7.12 — missiya variantları (gecə / snayper) və hər missiyanın öz işığı
+- `MissionDirector.Awake`: `GameFlow.MissionId` indi `main@night` / `main@sniper` kimi variantları da qəbul edir: **düzən** (əsgərlər, başlanğıc) əsas missiyanın `Mission_main` qrupundan (`layout = id.Split('@')[0]`), **JSON** isə variantın öz faylından. Gecə variantında `lend.rifle.muzzle == "supp"` → səsboğuculu tüfəng (Noise 24, `Suppressed`).
+- `BQ.World.TodLook` (yeni): səhnə əsas missiyanın vaxt presetinə bişirilib; missiyanın `tod`/`rain`-i fərqlidirsə, işləmə zamanı tətbiq olunur (günəş rəngi/şiddəti × `LightScale`, hemisfer işığı, duman, `MapLighting` vasitəsilə FPS qolunun işıqları, səma materialının `_Exposure/_Tint`, `RainFx.amount`). Səma şəkli bişirilmiş qalır (gecə səmasında ulduz yoxdur).
+- Menyu indi bütün dəstəklənən missiyaları göstərir (əsas, gecə, snayper, yan missiyalar, sonsuz).
+- Test: `VariantTests.Fuzuli_Night_…` keçdi (işıq azalır, səsboğuculu tüfəng, 6 mərhələ); ekran görüntüsü `Temp/variant_night.png` — səma qaralır, amma **ot hələ də çox işıqlıdır** (torpaq/ot şeyderi gecə işığına tam uyğun deyil) — sonra baxılmalıdır.

@@ -96,16 +96,21 @@ namespace BQ.Gameplay
         {
             map = GetComponent<MapRuntime>() ?? FindAnyObjectByType<MapRuntime>();
             // the mission the menu chose (GameFlow.MissionId; the variants "main@night" still run the base layout): its soldiers' group on, main's off
-            string want = GameFlow.MissionId; if (!string.IsNullOrEmpty(want) && !want.Contains("@")) missionId = want;
-            if (missionId != "main")
+            string want = GameFlow.MissionId; if (!string.IsNullOrEmpty(want)) missionId = want;
+            string layout = missionId.Split('@')[0];   // the variants (main@night, main@sniper) share their base mission's markers and soldiers
+            if (layout != "main")
             {
-                var ms = transform.Find("Missions"); var mm = ms != null ? ms.Find("Mission_main") : null; var cur = ms != null ? ms.Find("Mission_" + missionId) : null;
+                var ms = transform.Find("Missions"); var mm = ms != null ? ms.Find("Mission_main") : null; var cur = ms != null ? ms.Find("Mission_" + layout) : null;
                 if (cur != null) { if (mm != null) mm.gameObject.SetActive(false); cur.gameObject.SetActive(true); }
             }
             var mi = map != null && map.info != null ? map.info.Mission(missionId) : null;
             if (mi == null || mi.json == null) { enabled = false; return; }
             Runner = new MissionRunner(JObject.Parse(mi.json.text));
-            var root = transform.Find("Missions/Mission_" + missionId);
+            // the mission's own time of day and rain (the scene is baked with the main mission's)
+            var baked = map.info.Mission("main"); var tt = Profile.Tables;
+            if (baked != null && (mi.tod != baked.tod || System.Math.Abs(mi.rain - baked.rain) > .01f) && tt != null && mi.tod >= 0 && mi.tod < tt.tod.Count)
+                BQ.World.TodLook.Apply(mi.tod != baked.tod ? tt.tod[mi.tod] : null, mi.tod, mi.rain);
+            var root = transform.Find("Missions/Mission_" + layout);
             var all = root != null ? root.GetComponentsInChildren<Soldier>(true).ToList() : new List<Soldier>();
             var used = new HashSet<Soldier>();
             foreach (var u in Runner.Units)
@@ -144,6 +149,7 @@ namespace BQ.Gameplay
                 Toast("Təchizat yeniləndi", "güllə · aptek · qumbara");
             };
             Runner.Start(this);
+            if (Runner.Map["lend"]?["rifle"]?["muzzle"] != null && (string)Runner.Map["lend"]["rifle"]["muzzle"] == "supp") { var rg = pc.Gun.Guns[0]; rg.Suppressed = true; rg.Noise = 24; }   // the night loadout: a suppressed rifle (old noise 24)
             if (missionId != "main") pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));   // the side mission's own start
             gameObject.AddComponent<MineLayer>().Init(this, pc);     // the minefield stages (mines, signs, defusing)
             gameObject.AddComponent<StealthLayer>().Init(this, pc); gameObject.AddComponent<WoundedLayer>().Init(this); gameObject.AddComponent<DroneStrike>().Init(this, pc); gameObject.AddComponent<TargetLayer>().Init(this, pc);   // the destroy stages (the vehicles, the explosives)

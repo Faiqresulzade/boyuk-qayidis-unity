@@ -48,8 +48,8 @@ namespace BQ.Gameplay
         static string MissionTitle(MissionInfo m)
         {
             if (m.id == "main") return "Əsas missiya";   // (MissionInfo.title of the main mission is its first stage's name)
+            if (m.id == "main@night") return "Əsas missiya · gecə (səssiz tüfəng)"; if (m.id == "main@sniper") return "Əsas missiya · snayper"; if (m.id == "endless") return "Sonsuz müdafiə";
             if (!string.IsNullOrEmpty(m.title)) return m.title;
-            if (m.id == "main@night") return "Gecə variantı"; if (m.id == "main@sniper") return "Snayper variantı"; if (m.id == "endless") return "Sonsuz müdafiə";
             return m.id;
         }
 
@@ -122,7 +122,7 @@ namespace BQ.Gameplay
             mbtns.Clear(); msel = 0;
             // the main mission and the side missions made of the stage kinds the runner plays (the night / sniper variants need their own
             // time of day and weather in the scene; endless, escort, overwatch, rescue come with their stage kinds)
-            var list = (m.missions ?? new List<MissionInfo>()).Where(q => q.id == "main" || (!q.id.Contains("@") && q.json != null && BQ.Core.Mission.MissionRunner.Supports(JObject.Parse(q.json.text)))).ToList();
+            var list = (m.missions ?? new List<MissionInfo>()).Where(q => q.id == "main" || (q.json != null && BQ.Core.Mission.MissionRunner.Supports(JObject.Parse(q.json.text)))).ToList();
             for (int i = 0; i < list.Count; i++)
             {
                 var rt = Button("m" + i, mission, TL, new Vector2(0, -36 - i * 54), new Vector2(380, 46), MissionTitle(list[i]), false, out var bg, 18);
