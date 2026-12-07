@@ -241,7 +241,7 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T9.5 Dostunu çağır — I6
 - [ ] T9.6 Reytinq sayğacları (Play Games-ə Faz 12-də bağlanır) — I8
 - [ ] T9.7 Test build-i (sonsuz coin, hamısı açıq) — I9
-- [~] T9.8 (6.12: əsas hissə — menyu və pauza; 7.12: avto-atəş ✅, giroskop (bağlı / nişanda / həmişə + həssaslıq) ✅; dil / reklam razılığı qalır) Parametrlər ekranı (bütün seçimlər), dil, keyfiyyət — K5, K6
+- [~] T9.8 (6.12: əsas hissə — menyu və pauza; 7.12: avto-atəş ✅, giroskop (bağlı / nişanda / həmişə + həssaslıq) ✅; 8.12: dil az/en ✅ (köhnə oyunun az→en cədvəli + yeni sətirlər, `Loc` + `LocRuntime`), cihaz dili ✅; reklam razılığı qalır) Parametrlər ekranı (bütün seçimlər), dil, keyfiyyət — K5, K6
 
 ## Faz 10 — Müharibədən sonra (sonsuz bölgələr)
 - [~] T10.1 Generator C# portu (PRNG eyni, T1.7 testləri keçir) — G3 (`BQ.Core.Inf`: adlar, rayon, plan, relyef hündürlüyü/su, əlamətdar yerlər, 3 missiya + 11 yan şablon, texnika versiyaları, faktlar — 30 bölgə × az/en paritet testli; qalır: spawn siyahıları — dünya qurulması ilə, T10.2)
@@ -300,7 +300,7 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 | 3 | ✅ Çanta/inventar UI + "Yaxınlıqda" siyahısı (I / Tab / ÇANTA) | A5 / T4.8 | PlayMode: siyahı açılır, element götürülür — keçdi |
 | 4 | ✅ Düymələrin yeri redaktoru (toxunma layout, saxlanır) | K4 / T4.10 | Test: yer dəyişir, yenidən açanda qalır — keçdi |
 | 5 | ✅ Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: QAL-da yerində qalırlar, HÜC nöqtəsinə gedirlər, döyüşdə atəş, Qaldır — keçdi |
-| 6 | Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | Menyu dili dəyişir, saxlanır |
+| 6 | ✅ Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | PlayMode: menyu və brifinq ingiliscəyə keçir, yenidən açanda qalır, az-a qayıdır — keçdi |
 | 7 | Bot sürücüsü: bütün missiyalar bir testdə (T6.10) | T6.10 | Tək test 13 missiyanı keçir |
 | 8 | Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | Ölçü + ekran görüntüsü |
 

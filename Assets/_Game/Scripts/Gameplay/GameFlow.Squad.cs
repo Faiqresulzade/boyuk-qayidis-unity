@@ -23,19 +23,28 @@ namespace BQ.Gameplay
         static bool AdStandIn => Application.isEditor || Debug.isDebugBuild;
 
         readonly List<(int n, RectTransform rt, Image bg, Text tx)> sqBtns = new List<(int, RectTransform, Image, Text)>();
-        Text sqMsg; float sqMsgT;
+        Text sqMsg, sqHead; float sqMsgT;
 
         void BuildSquad()
         {
-            Txt("sqh", brief, BR, BR, new Vector2(-110, 210), new Vector2(380, 24), 17, TextAnchor.LowerLeft, Gold, FontStyle.Bold).text = "DƏSTƏ";
+            sqHead = Txt("sqh", mission, TL, TL, Vector2.zero, new Vector2(380, 22), 15, TextAnchor.LowerLeft, Gold, FontStyle.Bold); sqHead.text = "DƏSTƏ";
             for (int i = 0; i < SquadOpts.Length; i++)
             {
                 int n = SquadOpts[i];
-                var rt = Button("sq" + n, brief, BR, new Vector2(-110 - (SquadOpts.Length - 1 - i) * 78, 146), new Vector2(68, 54), n.ToString(), false, out var bg, 20);
+                var rt = Button("sq" + n, mission, TL, new Vector2(i * 78, 0), new Vector2(68, 36), n.ToString(), false, out var bg, 16);
                 var tx = rt.GetComponentInChildren<Text>();
                 sqBtns.Add((n, rt, bg, tx));
             }
-            sqMsg = Txt("sqm", brief, BR, BR, new Vector2(-110, 120), new Vector2(380, 22), 15, TextAnchor.UpperLeft, new Color(1, 1, 1, .7f));
+            sqMsg = Txt("sqm", mission, TL, TL, Vector2.zero, new Vector2(380, 20), 14, TextAnchor.UpperLeft, new Color(1, 1, 1, .7f));
+        }
+
+        /// <summary>The squad row right under the brief's mission list (n missions), so a short screen keeps it above BAŞLA.</summary>
+        void PlaceSquad(int n)
+        {
+            float y = -32 - n * MissionStep - 4;
+            sqHead.rectTransform.anchoredPosition = new Vector2(0, y);
+            foreach (var b in sqBtns) b.rt.anchoredPosition = new Vector2(b.rt.anchoredPosition.x, y - 22);
+            sqMsg.rectTransform.anchoredPosition = new Vector2(0, y - 60);
         }
 
         /// <summary>The squad row for the brief's map: hidden on the vehicle maps (none of them are in the catalog yet) and the sniper

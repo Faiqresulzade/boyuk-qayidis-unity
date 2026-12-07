@@ -219,7 +219,7 @@ namespace BQ.Gameplay
                 if (dist >= 0) obj += $"  ·  {Mathf.RoundToInt(dist)} m";
                 string key = head + title + obj; if (key != lastStage) { stageLine.text = head; titleLine.text = r.Victory ? "" : title; objLine.text = obj; lastStage = key; }
                 // the radio line types itself out (~55 letters a second) after a crackle of static
-                string h = md.HintText;
+                string h = BQ.Core.Loc.T(md.HintText);   // (typed out letter by letter: put into the language before, not on screen)
                 if (md.HintSeq != hintSeq) { hintSeq = md.HintSeq; hintType = 0; if (h != null && pc.sound != null) pc.sound.Oe("radioStatic"); }
                 hintType += Time.unscaledDeltaTime * 55f;
                 hint.text = h == null ? "" : md.HintIsStatus ? h : $"<color=#8fd0ff>Qərargah:</color> {h.Substring(0, Mathf.Min(h.Length, (int)hintType))}";

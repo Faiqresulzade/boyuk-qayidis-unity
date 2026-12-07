@@ -92,8 +92,8 @@ namespace BQ.Gameplay
             bFacts = Txt("facts", brief, TL, TL, new Vector2(120, -450), new Vector2(700, 200), 16, TextAnchor.UpperLeft, new Color(1, 1, 1, .62f), FontStyle.Normal, true);
             mission = Rt("missions", brief, TR, TR, new Vector2(-110, -110), new Vector2(380, 400));
             Txt("mh", mission, TL, TL, new Vector2(0, 0), new Vector2(380, 24), 17, TextAnchor.UpperLeft, Gold, FontStyle.Bold).text = "MİSSİYA";
-            btnStart = Button("start", brief, BR, new Vector2(-110, 70), new Vector2(380, 62), "BAŞLA", true, out startBg, 24);
-            btnBack = Button("back", brief, BL, new Vector2(120, 78), new Vector2(200, 46), "GERİ", false, out _);
+            btnStart = Button("start", brief, BR, new Vector2(-110, 24), new Vector2(380, 50), "BAŞLA", true, out startBg, 22);
+            btnBack = Button("back", brief, TL, new Vector2(120, -22), new Vector2(150, 40), "← GERİ", false, out _, 17);   // top left: the facts run to the bottom on a short screen
             BuildSquad();
         }
 
@@ -128,11 +128,14 @@ namespace BQ.Gameplay
                 .OrderBy(q => q.id == "main" ? 0 : q.id.StartsWith("main@") ? 1 : q.id == "endless" ? 3 : 2).ThenBy(q => q.id).ToList();   // the main mission first (selected), the endless last
             for (int i = 0; i < list.Count; i++)
             {
-                var rt = Button("m" + i, mission, TL, new Vector2(0, -36 - i * 54), new Vector2(380, 46), MissionTitle(list[i]), false, out var bg, 18);
+                var rt = Button("m" + i, mission, TL, new Vector2(0, -32 - i * MissionStep), new Vector2(380, MissionStep - 6), MissionTitle(list[i]), false, out var bg, 16);   // compact: a wide phone is ~580 units tall
                 mbtns.Add(new MBtn { mi = list[i], rt = rt, bg = bg });
             }
+            PlaceSquad(list.Count);
             HiliteMissions();
         }
+
+        const int MissionStep = 38;
 
         void HiliteMissions()
         {

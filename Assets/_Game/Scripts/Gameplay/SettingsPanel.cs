@@ -35,6 +35,7 @@ namespace BQ.Gameplay
             Add("FPS göstər", () => GameSettings.ShowFps ? "Açıq" : "Bağlı", d => GameSettings.ShowFps = !GameSettings.ShowFps);
             Add("Avto-atəş (toxunma)", () => GameSettings.AutoFire ? "Açıq" : "Bağlı", d => GameSettings.AutoFire = !GameSettings.AutoFire);
             Add("Giroskop", () => GameSettings.GyroNames[GameSettings.Gyro], d => GameSettings.Gyro += d);
+            Add("Dil", () => BQ.Core.Loc.En ? "English" : "Azərbaycanca", d => LocRuntime.SetLang(BQ.Core.Loc.En ? "az" : "en"));
             Add("Giroskop həssaslığı", () => GameSettings.SensGyro.ToString("0.0"), d => GameSettings.SensGyro = Mathf.Round((GameSettings.SensGyro + d * .1f) * 10) / 10f);
 
             btnClose = Button("close", root, BC, new Vector2(0, 60), new Vector2(320, 54), "BAĞLA", true, out _);
@@ -51,7 +52,7 @@ namespace BQ.Gameplay
         void Add(string label, Func<string> value, Action<int> change)
         {
             int i = rows.Count;
-            var bg = Img("row" + i, root, TC, TC, new Vector2(0, -108 - i * 47), new Vector2(640, 40), new Color(1, 1, 1, .08f));   // ten rows above BAĞLA (1280×720)
+            var bg = Img("row" + i, root, TC, TC, new Vector2(0, -108 - i * 47), new Vector2(640, 40), new Color(1, 1, 1, .08f));   // eleven rows above BAĞLA (1280×720)
             Txt("l", bg.transform, CC, CC, new Vector2(-150, 0), new Vector2(300, 40), 18, TextAnchor.MiddleLeft, new Color(1, 1, 1, .85f), FontStyle.Bold).text = label;
             var v = Txt("v", bg.transform, CC, CC, new Vector2(170, 0), new Vector2(300, 40), 20, TextAnchor.MiddleRight, Gold, FontStyle.Bold);
             rows.Add(new Row { label = label, value = value, change = change, rt = bg.rectTransform, bg = bg, txt = v });
