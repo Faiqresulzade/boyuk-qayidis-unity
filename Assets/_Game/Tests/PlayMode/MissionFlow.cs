@@ -55,6 +55,12 @@ namespace BQ.Tests
                 }
                 else if (type == "destroy")
                 {
+                    // bullets hurt a soft vehicle (dmg × .15): shot from 15 m at its middle
+                    var tl = Object.FindAnyObjectByType<TargetLayer>(); var tv = r.Targets(st).First();
+                    yield return null;
+                    var mid = MapRuntime.ToUnity(tv.X, 1.3 + md.Map.World.Ground(tv.X, tv.Z), tv.Z); double hp0 = tv.Hp;
+                    Assert.IsTrue(tl.Shoot(mid + Vector3.forward * 15, Vector3.back, 30, 30, out float ht), "güllə texnikaya dəymədi");
+                    Assert.AreEqual(15f, ht, 1.5f); Assert.AreEqual(hp0 - 4.5, tv.Hp, .01, "güllənin zərəri (30 × .15)");
                     foreach (var v in r.Targets(st)) { Assert.IsTrue(r.Plant(v), id + ": şarj qoyulmadı " + v.Key); }
                 }
                 // wait for it (with the help clear / raise stages need)

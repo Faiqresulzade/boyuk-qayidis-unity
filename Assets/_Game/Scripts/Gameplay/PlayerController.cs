@@ -305,6 +305,15 @@ namespace BQ.Gameplay
                     int pi = so.Hit(s.Ox, s.Oy, s.Oz, s.Dx, s.Dy, s.Dz, maxT, out double st);
                     if (pi >= 0 && st < maxT) { maxT = st; hitS = so; part = pi; }
                 }
+                if (targets == null) targets = FindAnyObjectByType<TargetLayer>();
+                if (targets != null && targets.Shoot(from, dir, (float)maxT, s.Gun.Dmg, out float vt))
+                {
+                    var vp = from + dir * vt;
+                    ShotHit?.Invoke(from, vp, null, s.Gun);
+                    if (shotFx != null) shotFx.Play(vp, -dir, "metal");
+                    if (sound != null) sound.Oe("impact", vp, kind: "metal", near: vt < 6);
+                    goto kick;
+                }
                 if (hitS != null)
                 {
                     var hp = from + dir * (float)maxT;
@@ -340,6 +349,7 @@ namespace BQ.Gameplay
                 lastKick = Time.frameCount;
             }
         }
+        TargetLayer targets;
         int lastKick = -1;   // one kick per trigger pull (pellets share it)
 
         /// <summary>Third person: the shot leaves the eye but must land on what the crosshair (the camera's centre ray)

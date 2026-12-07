@@ -13,7 +13,7 @@ namespace BQ.Gameplay
     public sealed class TargetLayer : MonoBehaviour
     {
         MissionDirector md; PlayerController pc; int stage = -1; bool failedSeen;
-        sealed class Vis { public VehicleTarget v; public Transform root; public Renderer[] rs; public bool wrecked; public float beep; }
+        sealed class Vis { public VehicleTarget v; public Transform root; public Renderer[] rs; public bool wrecked; public float beep; public BoxCollider box; }
         readonly List<Vis> vis = new List<Vis>(); GameObject holder;
         VehicleTarget holdV; float holdT;
         static Material olive, dark, burnt;
@@ -96,9 +96,24 @@ namespace BQ.Gameplay
                         var rd = t.GetComponent<Renderer>(); rd.sharedMaterial = dark; rs.Add(rd);
                     }
                 }
-                vis.Add(new Vis { v = v, root = root, rs = rs.ToArray() });
+                var bc = root.gameObject.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 1.3f, 0); bc.size = new Vector3(hw * 2, 2.6f, hd * 2); bc.isTrigger = true;
+                vis.Add(new Vis { v = v, root = root, rs = rs.ToArray(), box = bc });
                 if (v.Dead) Wreck(vis[vis.Count - 1]);
             }
+        }
+
+        /// <summary>A bullet against the live vehicles: the nearest hit within maxT (a box per vehicle), damaged by the old soft-body rule.</summary>
+        public bool Shoot(Vector3 from, Vector3 dir, float maxT, double dmg, out float t)
+        {
+            t = maxT; Vis best = null;
+            foreach (var x in vis)
+            {
+                if (x.v.Dead || x.box == null) continue;
+                if (x.box.Raycast(new Ray(from, dir), out var h, t)) { t = h.distance; best = x; }
+            }
+            if (best == null) return false;
+            if (best.v.Type != "tank" && best.v.Type != "btr") best.v.Damage(dmg * .15);   // armour shrugs rifles off
+            return true;
         }
 
         void Wreck(Vis x)

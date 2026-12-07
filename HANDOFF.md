@@ -100,3 +100,6 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
   Köhnə oyunun mənbəyi (məntiqi oxumaq üçün): `gh api repos/Faiqresulzade/boyuk-qayidis/contents/app/src/main/assets/game.html -H "Accept: application/vnd.github.raw"` (9 MB, tək fayl).
   Qeyd: yerli idxal yalnız Şuşa + Füzuli-ni qurur; **Murovdağ səhnəsi bu kompüterdə açılmır** (rock_07 / stone_01 / boulder_01 … Poly Haven prefabları yoxdur, `murovdag_Terrain.asset` yüklənmir) —
   menyuda kart görünür, amma başlatmazdan əvvəl `BQ_MAPS="murovdag" bash tools/local/setup.sh` (və lazım olan Poly Haven modelləri) lazımdır.
+
+## 7.12 — güllənin texnikaya zərəri
+`TargetLayer.Shoot` (hər texnikaya trigger BoxCollider, `PlayerController.OnFired` döyüşçüdən sonra çağırır): yumşaq texnika (yük maşını, Qrad) `dmg × .15` alır (köhnə `bulletMul` default), tank/BTR piyada silahına tab gətirir (yalnız partlayış/RPG). `MissionFlow.Fuzuli` testi bunu yoxlayır (30 × .15 = 4.5). Qalır: köhnə `ap` cədvəli (silah üzrə zireh deşmə), RPG-nin texnikaya zərəri.
