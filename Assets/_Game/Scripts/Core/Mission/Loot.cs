@@ -45,24 +45,44 @@ namespace BQ.Core.Mission
         public List<string> TakeInto(Gunner g, Grenades n)
         {
             var got = new List<string>();
-            for (int i = Items.Count - 1; i >= 0; i--)
-            {
-                var (k, cnt, a) = Items[i]; int take = 0; string name = null;
-                if (k == "a545" || k == "a9")
-                {
-                    string gid = k == "a545" ? "rifle" : "pistol";
-                    int wi = Array.FindIndex(g.Guns, x => x.Id == gid);
-                    if (wi >= 0) { var am = g.Ammo[wi]; take = Math.Min(cnt, Math.Max(0, g.Guns[wi].ReserveMax - am.Reserve)); am.Reserve += take; }
-                    name = k == "a545" ? "5.45" : "9 mm";
-                }
-                else if (k == "frag") { take = Math.Min(cnt, Math.Max(0, FragMax - n.Frags)); n.Frags += take; name = "qumbara"; }
-                else if (k == "smoke") { take = Math.Min(cnt, Math.Max(0, SmokeMax - n.Smokes)); n.Smokes += take; name = "tüstü"; }
-                else continue;   // rocket, sam, att, gear: their weapons / the bag come later
-                if (take <= 0) continue;
-                got.Insert(0, $"{name} ×{take}");
-                if (take >= cnt) Items.RemoveAt(i); else Items[i] = (k, cnt - take, a);
-            }
+            for (int i = Items.Count - 1; i >= 0; i--) { var line = TakeItem(i, g, n); if (line != null) got.Insert(0, line); }
             return got;
+        }
+
+        /// <summary>Whether the player can carry this kind at all (rounds, grenades); weapons, 7.62, rockets, missiles, sights wait.</summary>
+        public static bool Carryable(string k) => k == "a545" || k == "a9" || k == "frag" || k == "smoke";
+
+        /// <summary>The item's name in the bag ("5.45×39 güllə", "PKM pulemyotu", …).</summary>
+        public static string NameOf(string k, string a)
+        {
+            switch (k)
+            {
+                case "a545": return "5.45×39 güllə"; case "a9": return "9×18 güllə"; case "a762": return "7.62 güllə";
+                case "frag": return "Qumbara"; case "smoke": return "Tüstü qumbarası"; case "rocket": return "RPG raketi"; case "sam": return "İqla raketi";
+                case "wpn": return a == "pkm" ? "PKM pulemyotu" : a == "svd" ? "SVD snayper tüfəngi" : "Silah (" + a + ")";
+                case "att": return a == "x2" ? "2× nişangah" : a == "grip" ? "Tutacaq" : a == "reddot" ? "Kollimator" : a == "supp" ? "Səsboğucu" : "Əlavə (" + a + ")";
+            }
+            return k;
+        }
+
+        /// <summary>One item into the player's pockets, as much as fits (the rest stays); the taken line or null (nothing fit / not carryable).</summary>
+        public string TakeItem(int i, Gunner g, Grenades n)
+        {
+            if (i < 0 || i >= Items.Count) return null;
+            var (k, cnt, a) = Items[i]; int take = 0; string name;
+            if (k == "a545" || k == "a9")
+            {
+                string gid = k == "a545" ? "rifle" : "pistol";
+                int wi = Array.FindIndex(g.Guns, x => x.Id == gid);
+                if (wi >= 0) { var am = g.Ammo[wi]; take = Math.Min(cnt, Math.Max(0, g.Guns[wi].ReserveMax - am.Reserve)); am.Reserve += take; }
+                name = k == "a545" ? "5.45" : "9 mm";
+            }
+            else if (k == "frag") { take = Math.Min(cnt, Math.Max(0, FragMax - n.Frags)); n.Frags += take; name = "qumbara"; }
+            else if (k == "smoke") { take = Math.Min(cnt, Math.Max(0, SmokeMax - n.Smokes)); n.Smokes += take; name = "tüstü"; }
+            else return null;   // rocket, sam, att, wpn, a762: their weapons come later
+            if (take <= 0) return null;
+            if (take >= cnt) Items.RemoveAt(i); else Items[i] = (k, cnt - take, a);
+            return $"{name} ×{take}";
         }
     }
 }

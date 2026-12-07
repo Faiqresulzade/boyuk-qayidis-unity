@@ -182,8 +182,9 @@ namespace BQ.Gameplay
             if (deadPanel == null) return;
             UpdateFps();
             bool deadUi = pc.Motor.Dead && md != null && md.DeadTime > 1.1f;
-            UpdateCursor(paused || winShown || deadUi || (md != null && md.Runner != null && md.Runner.IsFailed));
+            UpdateCursor(paused || BagOpen || winShown || deadUi || (md != null && md.Runner != null && md.Runner.IsFailed));
             if (UpdatePause()) return;
+            if (UpdateBag()) return;
             UpdatePrompt(); UpdateClockAndFail();
             var kb = Keyboard.current; bool press = Pressed(out var at);
             // ---- death

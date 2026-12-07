@@ -107,6 +107,21 @@ namespace BQ.Gameplay
             }
         }
 
+        /// <summary>The bag's "Yaxınlıqda": the crates and fallen enemies within r (3 m) that still hold something, nearest first.</summary>
+        public List<(string name, Crate c)> Nearby(double r = 3)
+        {
+            var l = new List<(string, Crate, double)>(); var m = pc.Motor;
+            foreach (var (c, _) in crates) { if (c.Empty) continue; double d = Dist(c.X, c.Z, m.X, m.Z); if (d < r) l.Add(("Sursat qutusu", c, d)); }
+            foreach (var kv in corpses)
+            {
+                var c = kv.Value.c; if (c.Empty || kv.Key == null) continue; double d = Dist(c.X, c.Z, m.X, m.Z);
+                if (d < r) l.Add((kv.Key.mg || kv.Key.role == "mg" ? "Pulemyotçu" : kv.Key.role == "sniper" ? "Snayper" : "Düşmən əsgəri", c, d));
+            }
+            l.Sort((a, b) => a.Item3.CompareTo(b.Item3));
+            return l.ConvertAll(x => (x.Item1, x.Item2));
+        }
+        static double Dist(double ax, double az, double bx, double bz) => System.Math.Sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
+
         string lastPrompt;
         /// <summary>The touch interact button / tests: take from the crate in reach this frame.</summary>
         public bool TakeRequested;

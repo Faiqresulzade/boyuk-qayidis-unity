@@ -26,7 +26,7 @@ namespace BQ.Gameplay
         public bool Sprint { get; private set; }
         public bool JumpPressed, CrouchPressed, PronePressed, ReloadPressed, GrenadePressed, SwapPressed;
         /// <summary>The support column (the old bqx row): the drone strike, the artillery, the medkit.</summary>
-        public bool DronePressed, ArtPressed, MedPressed, AirPressed;
+        public bool DronePressed, ArtPressed, MedPressed, AirPressed, BagPressed;
         public bool Active => forceShow || Touchscreen.current != null && Application.isMobilePlatform;
 
         sealed class Btn { public string id, label; public float right, bottom, size; public RectTransform rt; public Image img; public int finger = -1; public bool toggle, on; }
@@ -104,7 +104,8 @@ namespace BQ.Gameplay
             Add("pua", "PUA", 134, 232, 46);   // the support row (the old bqx: drone, artillery, medkit) over NİŞAN
             Add("art", "ART", 80, 232, 46);
             Add("med", "✚", 26, 232, 46);
-            Add("air", "HAVA", 188, 232, 46);   // shown only while an air strike is ready (SetAir)
+            Add("air", "HAVA", 188, 232, 46);
+            Add("bag", "ÇANTA", 26, 286, 46);   // shown only while an air strike is ready (SetAir)
             var sb = new GameObject("stick", typeof(RectTransform), typeof(Image)); sb.layer = UiLayer; sb.transform.SetParent(go.transform, false);
             stickBase = (RectTransform)sb.transform; sb.GetComponent<Image>().sprite = Circle(); sb.GetComponent<Image>().raycastTarget = false;
             stickBase.anchorMin = stickBase.anchorMax = Vector2.zero; stickBase.sizeDelta = Vector2.one * 124 * u;
@@ -128,7 +129,7 @@ namespace BQ.Gameplay
         void Update()
         {
             JumpPressed = CrouchPressed = PronePressed = ReloadPressed = GrenadePressed = SwapPressed = false;
-            DronePressed = ArtPressed = MedPressed = AirPressed = false;
+            DronePressed = ArtPressed = MedPressed = AirPressed = BagPressed = false;
             var ld = Vector2.zero;
             var ts = Touchscreen.current;
             if (ts != null)
@@ -144,7 +145,7 @@ namespace BQ.Gameplay
                             if (b.toggle) b.on = !b.on;
                             switch (b.id) { case "jump": JumpPressed = true; break; case "crouch": CrouchPressed = true; break; case "prone": PronePressed = true; break;
                                             case "reload": ReloadPressed = true; break; case "gren": GrenadePressed = true; break; case "swap": SwapPressed = true; break;
-                                            case "pua": DronePressed = true; break; case "art": ArtPressed = true; break; case "med": MedPressed = true; break; case "air": AirPressed = true; break; }
+                                            case "pua": DronePressed = true; break; case "art": ArtPressed = true; break; case "med": MedPressed = true; break; case "air": AirPressed = true; break; case "bag": BagPressed = true; break; }
                         }
                         else if (pos.x < Screen.width * .42f && stickFinger < 0) { stickFinger = id; stickOrigin = pos; }
                         else if (lookFinger < 0) { lookFinger = id; lookLast = pos; }

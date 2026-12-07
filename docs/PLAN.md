@@ -293,7 +293,7 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 |---|------|-----------|--------------|
 | 1 | ✅ HAVA zərbəsi öz rejimində (10 seriya; Su-25 keçidi, xətt üzrə bombalama) | T6.8 / H8 | PlayMode: xətt üzrə düşmən ölür, ≥25 m qaydası — keçdi |
 | 2 | ✅ Gecə variantında otun/torpağın parlaqlığı (TodLook gecə post-effekti) | T3.5 | Gecə kadrı luma 0.200 / gündüz 0.363 (≤ 0.75 şərti) — keçdi |
-| 3 | Çanta/inventar UI + "Yaxınlıqda" siyahısı (götürmə [F] siyahıdan) | A5 / T4.8 | PlayMode: siyahı açılır, element götürülür |
+| 3 | ✅ Çanta/inventar UI + "Yaxınlıqda" siyahısı (I / Tab / ÇANTA) | A5 / T4.8 | PlayMode: siyahı açılır, element götürülür — keçdi |
 | 4 | Düymələrin yeri redaktoru (toxunma layout, saxlanır) | K4 / T4.10 | Test: yer dəyişir, yenidən açanda qalır |
 | 5 | Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: əmr → dostlar yer dəyişir |
 | 6 | Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | Menyu dili dəyişir, saxlanır |

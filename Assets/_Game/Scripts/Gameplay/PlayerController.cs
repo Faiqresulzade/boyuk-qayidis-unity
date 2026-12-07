@@ -410,7 +410,7 @@ namespace BQ.Gameplay
             var kb = Keyboard.current; var ms = Mouse.current; var gp = Gamepad.current;
             var inp = new MotorInput { CanAim = true, CanFire = true };
             any = false; lastLook = Vector2.zero;
-            if (DroneStrike.Active) return new MotorInput { CanAim = false, CanFire = false };   // the drone view: the soldier stands still
+            if (DroneStrike.Active || Hud.BagOpen) return new MotorInput { CanAim = false, CanFire = false };   // the drone view: the soldier stands still
             if (kb != null)
             {
                 inp.Forward = (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);

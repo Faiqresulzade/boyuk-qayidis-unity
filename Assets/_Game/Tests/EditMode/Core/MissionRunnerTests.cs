@@ -279,6 +279,16 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void Crate_TakeOneItem_AndNames()
+        {
+            var c = Crate.ForCorpse("mg", 0, 0, () => .1);   // PKM, 100 × 7.62, a grenade
+            var g = new BQ.Core.Player.Gunner(); var n = new BQ.Core.Player.Grenades { Frags = 0, Smokes = 0 };
+            Assert.IsNull(c.TakeItem(0, g, n), "the PKM waits for its gun"); Assert.AreEqual("PKM pulemyotu", Crate.NameOf("wpn", "pkm"));
+            int fi = c.Items.FindIndex(i => i.k == "frag"); Assert.AreEqual("qumbara ×1", c.TakeItem(fi, g, n)); Assert.AreEqual(1, n.Frags);
+            Assert.AreEqual(2, c.Items.Count); Assert.IsFalse(Crate.Carryable("a762")); Assert.IsTrue(Crate.Carryable("a9"));
+        }
+
+        [Test]
         public void Groups_SpawnWhenNear()
         {
             var m = (JObject)TestData.Json("maps/shusha/mission_main.json");
