@@ -187,3 +187,6 @@ Səbəb: Füzuli səhnəsində lightmap yoxdur (işıq tam real vaxt), amma səh
 
 ## 7.12 — çanta və "Yaxınlıqda" (plan bəndi 3)
 `Hud.Bag.cs`: **I / Tab** (toxunmada **ÇANTA**) çantanı açır, oyun dayanır (`timeScale 0`, `Hud.BagOpen` zamanı oyunçu girişi ölüdür). Sol tərəfdə oyunçunun cibləri (hər silahın darağı / ehtiyatı / maksimumu, qumbara, tüstü, aptek, PUA·ART·HAVA zərbələri), sağda **YAXINLIQDA** — 3 m-dəki qutular və yıxılmış düşmənlər (`CrateLayer.Nearby`, yaxından uzağa), hər element ayrıca **GÖTÜR** (sığan qədər) və ya konteyner üzrə **HAMISI**. Silahı olmayanlar (PKM, SVD, 7.62, RPG/İqla raketi, nişangahlar) boz, "silahı yoxdur". Core: `Crate.TakeItem`, `NameOf`, `Carryable` (+test, 107/107). PlayMode `BagTests` keçdi (ekran görüntüsü `Temp/bag.png`). Qalır: yerə atmaq (köhnə `dropToGround` yığınları).
+
+## 7.12 — düymələrin yeri (plan bəndi 4, K4)
+`TouchControls.Layout.cs`: pauza menyusunda (yalnız toxunma aktivdirsə) **DÜYMƏLƏRİN YERİ** → oyun dayanır, düymələr barmaqla (redaktorda siçanla) sürüşdürülür, ekrandan kənara çıxmır; **HAZIR** yerləri `PlayerPrefs bq.layout` ("id:sağ,aşağı;…", yalnız defoltdan fərqlənənlər) saxlayır, **SIFIRLA** defoltları qaytarır. `Build()` sonunda `LoadLayout()`. Test: `LayoutTests` (yer dəyişir, səhnə yenidən yükləndikdə qalır, SIFIRLA) keçdi; oyunçunun öz düzəni test öncəsi saxlanılıb qaytarılır.

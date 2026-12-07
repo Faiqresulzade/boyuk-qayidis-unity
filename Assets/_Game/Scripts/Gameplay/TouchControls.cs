@@ -11,7 +11,7 @@ using UnityEngine.UI;
 namespace BQ.Gameplay
 {
     [DefaultExecutionOrder(-60)]
-    public sealed class TouchControls : MonoBehaviour
+    public sealed partial class TouchControls : MonoBehaviour
     {
         [Tooltip("Show and use the touch controls off phones too (tests, videos)")]
         public bool forceShow;
@@ -29,7 +29,7 @@ namespace BQ.Gameplay
         public bool DronePressed, ArtPressed, MedPressed, AirPressed, BagPressed;
         public bool Active => forceShow || Touchscreen.current != null && Application.isMobilePlatform;
 
-        sealed class Btn { public string id, label; public float right, bottom, size; public RectTransform rt; public Image img; public int finger = -1; public bool toggle, on; }
+        sealed class Btn { public string id, label; public float right, bottom, size, defRight, defBottom; public RectTransform rt; public Image img; public int finger = -1; public bool toggle, on; }
         readonly List<Btn> btns = new List<Btn>();
         Canvas canvas; RectTransform stickBase, stickKnob;
         int stickFinger = -1, lookFinger = -1; Vector2 stickOrigin, lookLast;
@@ -81,7 +81,7 @@ namespace BQ.Gameplay
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             void Add(string id, string label, float right, float bottom, float size, bool toggle = false)
             {
-                var b = new Btn { id = id, label = label, right = right, bottom = bottom, size = size, toggle = toggle };
+                var b = new Btn { id = id, label = label, right = right, bottom = bottom, size = size, toggle = toggle, defRight = right, defBottom = bottom };
                 var o = new GameObject("tb-" + id, typeof(RectTransform), typeof(Image)); o.layer = UiLayer;
                 o.transform.SetParent(go.transform, false);
                 b.rt = (RectTransform)o.transform; b.img = o.GetComponent<Image>(); b.img.sprite = Circle(); b.img.raycastTarget = false;
@@ -104,8 +104,8 @@ namespace BQ.Gameplay
             Add("pua", "PUA", 134, 232, 46);   // the support row (the old bqx: drone, artillery, medkit) over NİŞAN
             Add("art", "ART", 80, 232, 46);
             Add("med", "✚", 26, 232, 46);
-            Add("air", "HAVA", 188, 232, 46);
-            Add("bag", "ÇANTA", 26, 286, 46);   // shown only while an air strike is ready (SetAir)
+            Add("air", "HAVA", 188, 232, 46);   // shown only while an air strike is ready (SetAir)
+            Add("bag", "ÇANTA", 26, 286, 46);
             var sb = new GameObject("stick", typeof(RectTransform), typeof(Image)); sb.layer = UiLayer; sb.transform.SetParent(go.transform, false);
             stickBase = (RectTransform)sb.transform; sb.GetComponent<Image>().sprite = Circle(); sb.GetComponent<Image>().raycastTarget = false;
             stickBase.anchorMin = stickBase.anchorMax = Vector2.zero; stickBase.sizeDelta = Vector2.one * 124 * u;
@@ -113,6 +113,7 @@ namespace BQ.Gameplay
             stickKnob = (RectTransform)kn.transform; kn.GetComponent<Image>().sprite = Circle(); kn.GetComponent<Image>().raycastTarget = false;
             stickKnob.sizeDelta = Vector2.one * 52 * u;
             stickBase.anchoredPosition = new Vector2(160 * u, 120 * u);   // its rest place; it jumps to the thumb
+            LoadLayout();   // the player's own places ("Düymələrin yeri")
         }
 
         Btn Hit(Vector2 p)
@@ -128,6 +129,7 @@ namespace BQ.Gameplay
 
         void Update()
         {
+            if (Editing) { UpdateEdit(); return; }
             JumpPressed = CrouchPressed = PronePressed = ReloadPressed = GrenadePressed = SwapPressed = false;
             DronePressed = ArtPressed = MedPressed = AirPressed = BagPressed = false;
             var ld = Vector2.zero;

@@ -58,6 +58,7 @@ namespace BQ.Gameplay
             btnResume = Button("btnResume", pausePanel, new Vector2(0, 20), new Vector2(380, 54), "DAVAM ET", true);
             btnSettings = Button("btnSettings", pausePanel, new Vector2(0, -46), new Vector2(380, 46), "PARAMETRLƏR", false);
             btnMenu = Button("btnMenu", pausePanel, new Vector2(0, -106), new Vector2(380, 46), "MENYUYA QAYIT", false);
+            btnLayout = Button("btnLayout", pausePanel, new Vector2(0, -166), new Vector2(380, 46), "DÜYMƏLƏRİN YERİ", false);   // touch only
             pausePanel.gameObject.SetActive(false);
             settings = new SettingsPanel(root, true, () => pc.ApplySettings());
             fpsText = Txt("fps", root, BR, BR, new Vector2(-26, 150), new Vector2(200, 22), 15, TextAnchor.LowerRight, new Color(1, 1, 1, .7f), FontStyle.Bold);
@@ -87,6 +88,7 @@ namespace BQ.Gameplay
 
         Text promptText; Image promptBg, promptBar;
         RectTransform failPanel, btnRetry, btnRestart2, pausePanel, btnResume, btnMenu, btnSettings; Text failText, clockText, fpsText;
+        RectTransform btnLayout;
         bool paused; SettingsPanel settings; float fpsT, fpsAcc; int fpsN;
 
         /// <summary>A panel that needs the mouse is up (pause, settings, an end screen): the cursor is free; else locked for the look.</summary>
@@ -106,12 +108,17 @@ namespace BQ.Gameplay
             if (fpsAcc >= .5f) { fpsText.text = Mathf.RoundToInt(fpsN / fpsAcc) + " FPS"; fpsAcc = 0; fpsN = 0; }
         }
 
-        void SetPaused(bool on) { paused = on; Time.timeScale = on ? 0 : 1; pausePanel.gameObject.SetActive(on); }
+        void SetPaused(bool on)
+        {
+            paused = on; Time.timeScale = on ? 0 : 1; pausePanel.gameObject.SetActive(on);
+            if (on) btnLayout.gameObject.SetActive(pc.touch != null && pc.touch.Active);
+        }
 
         /// <summary>Esc: pause / resume. Not while an end screen is up. Returns true while paused (the other screens wait).</summary>
         bool UpdatePause()
         {
             if (settings.Open) { settings.Tick(); return true; }
+            if (pc.touch != null && pc.touch.Editing) return true;   // the layout editor holds the screen (its HAZIR ends it)
             var kb = Keyboard.current; bool press = Pressed(out var at);
             bool endScreen = winShown || (md != null && md.Runner != null && md.Runner.IsFailed) || (pc != null && pc.Motor.Dead && md != null && md.DeadTime > 1.1f);
             if (!paused)
@@ -121,6 +128,7 @@ namespace BQ.Gameplay
             }
             if ((kb != null && (kb.escapeKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame)) || (press && Hit(btnResume, at))) SetPaused(false);
             else if (press && Hit(btnSettings, at)) settings.Show();
+            else if (press && btnLayout.gameObject.activeInHierarchy && Hit(btnLayout, at)) { paused = false; pausePanel.gameObject.SetActive(false); pc.touch.BeginEdit(); }
             else if (press && Hit(btnMenu, at)) { Time.timeScale = 1; SceneManager.LoadScene(GameFlow.BootScene); }
             return paused;
         }
