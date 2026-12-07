@@ -35,18 +35,24 @@ namespace BQ.Gameplay
         /// <summary>XP to the next rank (0 at the top).</summary>
         public static int XpToNext { get { var r = Ranks; int l = r.Count == 0 ? 0 : BQ.Core.Ranks.Level(r, Xp); return l + 1 < r.Count ? r[l + 1].Xp - Xp : 0; } }
 
-        public static bool IsDone(string mapId) => (PlayerPrefs.GetString(KDone, "")).Split(',').Contains(mapId);
+        /// <summary>A finished map ("fuzuli": its main mission) or side mission ("fuzuli:qrad"), as the old bq_done keys.</summary>
+        public static bool IsDone(string key) => (PlayerPrefs.GetString(KDone, "")).Split(',').Contains(key);
+        /// <summary>The maps whose main mission is finished (the old count of bq_done's map keys).</summary>
+        public static int MapsDone => PlayerPrefs.GetString(KDone, "").Split(',').Count(k => k != "" && !k.Contains(":"));
+        public static void AddCoins(int n) { Coins += n; PlayerPrefs.Save(); }
 
         public struct Award { public int XpGained, LevelFrom, LevelTo, RankCoins; public string NewRank, Reward; }
 
         /// <summary>Banks a win: the XP and coins, the rank coins of every level crossed, the map marked finished.</summary>
-        public static Award AwardWin(Hud.MissionResult r, string mapId)
+        public static Award AwardWin(Hud.MissionResult r, string mapId, string missionId = "main")
         {
             var ranks = Ranks; int l0 = ranks.Count == 0 ? 0 : BQ.Core.Ranks.Level(ranks, Xp);
             Xp += r.Xp; int l1 = ranks.Count == 0 ? 0 : BQ.Core.Ranks.Level(ranks, Xp);
             int rc = 0; if (Tables != null) for (int q = l0 + 1; q <= l1 && q < Tables.ranks.Count; q++) rc += Tables.ranks[q].coins;
             Coins += r.Coins + rc;
-            if (!string.IsNullOrEmpty(mapId) && !IsDone(mapId)) PlayerPrefs.SetString(KDone, string.Join(",", PlayerPrefs.GetString(KDone, "").Split(',').Where(s => s != "").Append(mapId)));
+            string mid = string.IsNullOrEmpty(missionId) ? "main" : missionId.Split('@')[0];   // a variant counts as its base mission
+            string key = string.IsNullOrEmpty(mapId) ? null : mid == "main" ? mapId : mapId + ":" + mid;
+            if (key != null && !IsDone(key)) PlayerPrefs.SetString(KDone, string.Join(",", PlayerPrefs.GetString(KDone, "").Split(',').Where(s => s != "").Append(key)));
             PlayerPrefs.Save();
             return new Award
             {

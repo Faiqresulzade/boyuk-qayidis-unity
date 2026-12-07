@@ -45,7 +45,8 @@ namespace BQ.Tests
         [UnityTest, Timeout(900000)]
         public IEnumerator Murovdag_Yargan_Stealth() => Play("murovdag", "yargan");
 
-        [TearDown] public void Reset() { GameFlow.MissionId = null; }
+        [SetUp] public void Keep() => PrefsGuard.Save();
+        [TearDown] public void Reset() { GameFlow.MissionId = null; PrefsGuard.Restore(); }
 
         IEnumerator Play(string map, string mission = null)
         {

@@ -91,7 +91,7 @@ Hər xəritə: əsas missiya + 2–3 yan missiya, tarix/koordinat/işğal/azadl�
 - [ ] I1 Coin: öldürmə 2 (çətin 3), qələbə 120/180/260, reklam +150 / 1 dəq, rütbə mükafatları, gündəlik
 - [ ] I2 19 rütbə (Əsgər → Ordu generalı, 0 → 350 000 XP), çiyin nişanları (SVG), rütbə mükafatları (coin, optika, qumbara, can +15/25 %)
 - [ ] I3 Mağaza: Silahlar, Upgrade-lər, Texnika, Formalar (QQ pulsuz / XTQ 500 / DSX 800 / XTQ qış 1200 / Komando 1500), Rənglər
-- [ ] I4 Gündəlik: 7 günlük seriya (100…1000), qayıdış bonusu +300, günün missiyası (+300), 3 gündəlik tapşırıq, yavaş açılan sandıq (3–4 saat, reklamla dərhal)
+- [~] I4 (7.12: seriya, qayıdış bonusu, 3 tapşırıq, günün missiyası, sandıq — menyuda GÜNDƏLİK paneli ✅; sandığı reklamla dərhal açmaq qalır) Gündəlik: 7 günlük seriya (100…1000), qayıdış bonusu +300, günün missiyası (+300), 3 gündəlik tapşırıq, yavaş açılan sandıq (3–4 saat, reklamla dərhal)
 - [ ] I5 "Adın divarda" (7 günlük seriya → ad həftə ərzində divarda + başqalarının adları, söyüş filtri), hədiyyə kodları (`gifts/<CODE>`)
 - [ ] I6 "Dostunu çağır": link, dost ilk qələbədən sonra çağırana +1500 (max 10), `refs/` RTDB
 - [ ] I7 Seriya mükafatları: 5 → dron kəşfiyyatı, 10 → HAVA, 15 → +1 ART + Od seriyası skin

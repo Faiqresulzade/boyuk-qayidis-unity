@@ -219,8 +219,10 @@ namespace BQ.Gameplay
             winTitle.text = (string)v?["title"] ?? "QƏLƏBƏ";
             winText.text = (string)v?["text"] ?? "";
             winStats.text = $"XAL\n<color=#ffffff><size=30><b>{score}</b></size></color>\nÖLDÜRÜLƏN  <b>{md.Kills}</b>\nBAŞDAN  <b>{md.Heads}</b>\nVAXT  <b>{secs / 60}:{secs % 60:00}</b>";
-            var aw = Profile.AwardWin(Result, md.Map != null && md.Map.info != null ? md.Map.info.id : null);
-            winPay.text = $"+{coins + aw.RankCoins} COIN\n+{xp} XP";
+            string mapId = md.Map != null && md.Map.info != null ? md.Map.info.id : null;
+            var aw = Profile.AwardWin(Result, mapId, md.missionId);
+            int dayBonus = DailyProfile.OnWin(Result, mapId, (md.missionId ?? "main").Split('@')[0], "normal", md.Runner != null ? md.Runner.Silent : 0, DailyProfile.Pool);
+            winPay.text = $"+{coins + aw.RankCoins + dayBonus} COIN\n+{xp} XP" + (dayBonus > 0 ? $"\n<size=16>GÜNÜN MİSSİYASI +{dayBonus}</size>" : "");
             winRank.text = aw.NewRank != null ? $"YENİ RÜTBƏ: <color=#ffd54a>{aw.NewRank}</color>" + (string.IsNullOrEmpty(aw.Reward) ? "" : $"   ·   {aw.Reward}")
                 : $"RÜTBƏ: {Profile.RankName}" + (Profile.XpToNext > 0 ? $"   ·   növbətiyə {Profile.XpToNext} XP" : "");
             deadPanel.gameObject.SetActive(false);

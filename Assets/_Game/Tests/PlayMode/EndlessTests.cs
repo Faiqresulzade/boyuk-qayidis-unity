@@ -12,7 +12,8 @@ namespace BQ.Tests
 {
     public class EndlessTests
     {
-        [TearDown] public void Reset() { GameFlow.MissionId = null; }
+        [SetUp] public void Keep() => PrefsGuard.Save();
+        [TearDown] public void Reset() { GameFlow.MissionId = null; PrefsGuard.Restore(); }
 
         [UnityTest, Timeout(900000)]
         public IEnumerator Fuzuli_Endless_WavesThenTheRunEnds()

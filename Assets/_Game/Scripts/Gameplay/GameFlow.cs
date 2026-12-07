@@ -14,7 +14,7 @@ using static BQ.Gameplay.Ui;
 
 namespace BQ.Gameplay
 {
-    public sealed class GameFlow : MonoBehaviour
+    public sealed partial class GameFlow : MonoBehaviour
     {
         public MapCatalog catalog;
         public const string BootScene = "Assets/_Game/Scenes/Boot.unity";
@@ -38,14 +38,15 @@ namespace BQ.Gameplay
             canvas = Canvas("Menu", transform);
             Build();
             settings = new SettingsPanel(canvas.transform, false, null);
-            profile.text = $"COIN {Profile.Coins}    ·    {Up(Profile.RankName)}    ·    XP {Profile.Xp}" + (Profile.XpToNext > 0 ? $" / {Profile.Xp + Profile.XpToNext}" : "");
+            RefreshProfile();
+            BuildDaily();
             Show(false);
         }
 
         // ------------------------------------------------------------------------------------------------ build
         static void Stretch(RectTransform r) { r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero; }
 
-        static string MissionTitle(MissionInfo m)
+        internal static string MissionTitle(MissionInfo m)
         {
             if (m.id == "main") return "Əsas missiya";   // (MissionInfo.title of the main mission is its first stage's name)
             if (m.id == "main@night") return "Əsas missiya · gecə (səssiz tüfəng)"; if (m.id == "main@sniper") return "Əsas missiya · snayper"; if (m.id == "endless") return "Sonsuz müdafiə";
@@ -70,7 +71,7 @@ namespace BQ.Gameplay
             for (int i = 0; i < maps.Count; i++)
             {
                 var m = maps[i]; float x = -total / 2 + w / 2 + i * (w + gap);
-                var bg = Img("card" + i, menu, CC, CC, new Vector2(x, -40), new Vector2(w, 260), new Color(1, 1, 1, .08f));
+                var bg = Img("card" + i, menu, CC, CC, new Vector2(x, 22), new Vector2(w, 220), new Color(1, 1, 1, .08f));
                 Img("top", bg.transform, TC, TC, Vector2.zero, new Vector2(w, 5), Gold);
                 Txt("date", bg.transform, TC, TC, new Vector2(0, -30), new Vector2(w - 30, 24), 17, TextAnchor.MiddleCenter, Gold, FontStyle.Bold).text = Up(m.date ?? "");
                 Txt("name", bg.transform, CC, CC, new Vector2(0, 28), new Vector2(w - 20, 60), 40, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold).text = m.nameAz;
@@ -80,7 +81,7 @@ namespace BQ.Gameplay
                 if (Profile.IsDone(m.id)) Txt("done", bg.transform, BC, BC, new Vector2(0, 96), new Vector2(w - 30, 22), 16, TextAnchor.MiddleCenter, new Color(.55f, .9f, .5f), FontStyle.Bold).text = "✔  TAMAMLANDI";
                 cards.Add(new Card { map = m, rt = bg.rectTransform, bg = bg });
             }
-            Txt("hint", menu, BC, BC, new Vector2(0, 30), new Vector2(900, 24), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .55f)).text = "← →  seç  ·  Enter  ·  P  parametrlər  ·  və ya toxun";
+            Txt("hint", menu, BC, BC, new Vector2(0, 16), new Vector2(900, 24), 16, TextAnchor.MiddleCenter, new Color(1, 1, 1, .55f)).text = "← →  seç  ·  Enter  ·  P  parametrlər  ·  və ya toxun";
             btnSettings = Button("settings", menu, BR, new Vector2(-60, 60), new Vector2(240, 46), "PARAMETRLƏR", false, out _, 18);
 
             // ---- the brief
@@ -156,6 +157,7 @@ namespace BQ.Gameplay
             if (!inBrief)
             {
                 if (press && Hit(btnSettings, at)) { settings.Show(); return; }
+                if (DailyInput(press, at)) return;
                 if (kb != null)
                 {
                     if (kb.pKey.wasPressedThisFrame) { settings.Show(); return; }
