@@ -14,6 +14,23 @@ namespace BQ.World
         public static float AmbientScale(int tod) => 0.7f;
         public static float SkyExposure(int tod) => Night(tod) ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : tod == 9 || tod == 13 ? 0.55f : 1f;
 
+        /// <summary>The look of the importer's PostFx for this time (MapImporter.PostFx): night — cooler white balance (−12), less
+        /// saturation (−12), less contrast (6), a little exposure (.15), more bloom (.35); day — saturation +6, contrast 10, bloom .22.
+        /// Changed on an instance of the scene's global volume profile (the baked asset stays as it was).</summary>
+        public static void Post(bool night)
+        {
+            foreach (var vol in Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
+            {
+                if (!vol.isGlobal || vol.sharedProfile == null) continue;
+                var prof = vol.profile;   // an instance
+                if (prof.TryGet<UnityEngine.Rendering.Universal.ColorAdjustments>(out var ca))
+                { ca.contrast.Override(night ? 6f : 10f); ca.saturation.Override(night ? -12f : 6f); ca.postExposure.Override(night ? .15f : 0f); }
+                if (prof.TryGet<UnityEngine.Rendering.Universal.Bloom>(out var bl)) bl.intensity.Override(night ? .35f : .22f);
+                if (!prof.TryGet<UnityEngine.Rendering.Universal.WhiteBalance>(out var wb)) wb = prof.Add<UnityEngine.Rendering.Universal.WhiteBalance>();
+                wb.active = night; wb.temperature.Override(night ? -12f : 0f);
+            }
+        }
+
         /// <summary>The scene's rain (the baked RainFx, if the map has one) to the mission's amount.</summary>
         public static void SetRain(float rain)
         {
@@ -53,6 +70,7 @@ namespace BQ.World
                 RenderSettings.skybox = m;
             }
             SetRain(rain);
+            Post(Night(idx));
             DynamicGI.UpdateEnvironment();
             return true;
         }

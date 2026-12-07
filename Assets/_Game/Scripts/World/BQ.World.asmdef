@@ -3,7 +3,9 @@
     "rootNamespace": "BQ.World",
     "references": [
         "BQ.Core",
-        "BQ.Data"
+        "BQ.Data",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
