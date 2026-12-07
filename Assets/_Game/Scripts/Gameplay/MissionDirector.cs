@@ -47,7 +47,7 @@ namespace BQ.Gameplay
             {
                 case "uav": Toast("PUA kəşfiyyatı", "5 seriya · düşmənlər işarələndi"); Say("PUA havadadır, düşmənləri işarələyirik.", 4); break;
                 case "air": DroneStrike.Left++; Toast("Hava zərbəsi hazırdır", "10 seriya · B"); Say("Su-25 yoldadır. Hədəfi göstər — B.", 4); if (pc.sound != null) pc.sound.Oe("stage"); break;
-                case "arty": DroneStrike.Left++; Toast("Artilleriya dəstəyi", "15 seriya · +1 zərbə"); if (pc.sound != null) pc.sound.Oe("stage"); break;
+                case "arty": DroneStrike.ArtyLeft++; Toast("Artilleriya dəstəyi", "15 seriya · N"); if (pc.sound != null) pc.sound.Oe("stage"); break;
             }
             Kills++; int i = 100; string t = "Düşmən zərərsizləşdirildi";
             if (blast) t = "Qumbara ilə";

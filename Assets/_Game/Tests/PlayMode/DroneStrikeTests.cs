@@ -47,5 +47,27 @@ namespace BQ.Tests
             Assert.IsFalse(DroneStrike.Active, "görünüş qayıtmadı");
             ds.Enter(); Assert.IsFalse(DroneStrike.Active, "zərbə qalmayıb, amma PUA açıldı");
         }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator Artillery_SixShells_NotTooClose()
+        {
+#if UNITY_EDITOR
+            string scene = "Assets/_Game/Maps/fuzuli/fuzuli.unity";
+            if (!File.Exists(scene)) Assert.Ignore("səhnə yoxdur");
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(scene, new UnityEngine.SceneManagement.LoadSceneParameters(UnityEngine.SceneManagement.LoadSceneMode.Single));
+#else
+            Assert.Ignore("yalnız redaktorda"); yield break;
+#endif
+            yield return null; yield return null;
+            var pc = Object.FindAnyObjectByType<PlayerController>(); var ds = Object.FindAnyObjectByType<DroneStrike>();
+            pc.useSimulated = true; pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
+            yield return null; pc.Motor.InvulnUntil = 1e9;
+            ds.Enter(true); Assert.IsFalse(DroneStrike.Active, "zərbə yoxdur, amma açıldı");
+            DroneStrike.ArtyLeft = 1; ds.Enter(true); Assert.IsTrue(DroneStrike.Active); Assert.IsTrue(DroneStrike.ArtMode);
+            ds.Aim(pc.Motor.X + 10, pc.Motor.Z); Assert.IsFalse(ds.Fire(), "30 m-dən yaxın qəbul edildi");
+            ds.Aim(pc.Motor.X + 60, pc.Motor.Z); Assert.IsTrue(ds.Fire()); Assert.AreEqual(0, DroneStrike.ArtyLeft); Assert.IsTrue(ds.ArtyFiring);
+            float t0 = Time.realtimeSinceStartup; while ((ds.ArtyFiring || DroneStrike.Active) && Time.realtimeSinceStartup - t0 < 120) yield return null;
+            Assert.IsFalse(ds.ArtyFiring, "mərmilər düşmədi"); Assert.IsFalse(DroneStrike.Active, "görünüş qayıtmadı");
+        }
     }
 }

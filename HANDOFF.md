@@ -161,3 +161,6 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 - **Host:** `MissionDirector.Streak/Deaths`; mükafat toast + Qərargah xətti; hava/artilleriya hələlik **+1 PUA zərbəsi** kimi (B) — ART/HAVA nişan rejimi gələnə qədər. HUD: slotların üstündə seriya çipi ("SERİYA n · növbəti · PUA saniyə"), işarələr `Hud.Reveals` ilə (recon + seriya PUA-sı).
 - **`KillCam`:** son mərhələni bitirən öldürmə (1.5 s ərzində) → vaxt 1/5, 2 s real vaxt düşmənin ətrafında dairəvi kamera, kino zolaqları, "SON VURUŞ", HUD gizlənir, 0.6 s-də kadr `persistentDataPath/son_vurus.png`; qələbə ekranı kamera bitənə qədər gözləyir. Paylaşma (Android share sheet) Faz 12-də.
 - Test: PlayMode `StreakTests` (5 → işarə, 10 → +1 zərbə, kamera vaxtı qaytarır, kadr saxlanır) keçdi; kadr `Temp/son_vurus.png`.
+
+## 7.12 — ART (artilleriya) zərbəsi
+`DroneStrike` iki rejimdə: **B** — PUA (əvvəlki kimi), **N** — ART (köhnə `__artFire`): eyni dron görünüşü (250 m-ə qədər), oyunçudan ≥30 m; 7 s sonra 6 mərmi 0.5–0.9 s aralıqla nöqtənin ±9 m-inə düşür (R 9: əsgər 380, oyunçu 150, texnika 2500). `ArtyLeft` (15 seriya +1). Status xətti rejimə görə. Partlayışlar ümumi `Blast(x, z, r, dmg, pdmg, vdmg)`. Test: `DroneStrikeTests.Artillery_SixShells_NotTooClose` + PUA + Streak keçdi.

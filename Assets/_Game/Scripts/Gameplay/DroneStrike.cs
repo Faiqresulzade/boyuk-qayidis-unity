@@ -1,7 +1,10 @@
-// T6.8 — the PUA (drone) strike, the old G2 / bp / YE: [B] sends the drone up (135 m, looking down on a point 45 m ahead that
-// WASD slides, within 170 m of the player), a click / [Space] confirms the target (not within 20 m of the player), 3.2 s of
-// beeps, then the missile: the blast R 10 — soldiers 420 · (1 − d / R)^1.3, vehicles 3500 · (1 − d / R), the player 160 —
-// and the view returns after 1.8 s. While it is up the player's own input is dead (PlayerController.ReadDevices).
+// T6.8 — the support strikes from the drone's view, the old G2 / bp / YE / __artFire:
+//  • PUA [B]: the drone goes up (135 m, looking down on a point 45 m ahead that WASD slides, within 170 m of the player), a click /
+//    [Space] confirms the target (not within 20 m of the player), 3.2 s of beeps, then the missile: the blast R 10 — soldiers
+//    420 · (1 − d / R)^1.3, vehicles 3500 · (1 − d / R), the player 160 — and the view returns after 1.8 s.
+//  • ART [N]: the same view (out to 250 m), the coordinates at least 30 m off; seven seconds later six shells fall 0.5–0.9 s apart,
+//    each within 9 m of the point (R 9: soldiers 380, the player 150, vehicles 2500); the view returns after 1.4 s.
+// While the view is up the player's own input is dead (PlayerController.ReadDevices).
 using BQ.Core.Mission;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,48 +13,61 @@ namespace BQ.Gameplay
 {
     public sealed class DroneStrike : MonoBehaviour
     {
-        public const float Alt = 135, MaxRange = 170, MinRange = 20, Fuse = 3.2f, R = 10;
+        public const float Alt = 135, MaxRange = 170, ArtRange = 250, MinRange = 20, ArtMin = 30, Fuse = 3.2f, R = 10;
         public static bool Active { get; private set; }
-        /// <summary>Strikes left (the old player.drones; the maps' "drones": 1 each).</summary>
+        /// <summary>Drone strikes left (the old player.drones; the maps' "drones": 1 each).</summary>
         public static int Left = 1;
+        /// <summary>Artillery strikes left (the old player.arty: the 15-kill streak, …).</summary>
+        public static int ArtyLeft;
+        public static bool ArtMode { get; private set; }
 
         MissionDirector md; PlayerController pc; Camera dcam;
         double tx, tz, yaw; float t, fuse = -1, beep, exitT; bool fired;
+        // the artillery on its way: the point, the 7 s before the first shell, the shells left, the gap to the next
+        double ax, az; float artT, artNext; int artN;
         public bool Striking => fuse >= 0;
+        public bool ArtyFiring => artN > 0;
         public double TargetX => tx; public double TargetZ => tz;
 
-        public void Init(MissionDirector director, PlayerController player) { md = director; pc = player; Left = 1; Active = false; }
+        public void Init(MissionDirector director, PlayerController player) { md = director; pc = player; Left = 1; ArtyLeft = 0; Active = false; }
         void OnDestroy() { Active = false; if (dcam != null) Destroy(dcam.gameObject); }
 
         void Update()
         {
             if (md == null || pc == null || !pc.Spawned) return;
+            float dt = Mathf.Min(Time.deltaTime, .05f);
+            if (artN > 0) TickArty(dt);
             var kb = Keyboard.current; var ms = Mouse.current;
-            bool b = kb != null && kb.bKey.wasPressedThisFrame;
-            if (!Active) { if (b && Time.timeScale > 0 && !pc.Motor.Dead) Enter(); return; }
-            float dt = Mathf.Min(Time.deltaTime, .05f); t += dt;
+            bool b = kb != null && kb.bKey.wasPressedThisFrame, n = kb != null && kb.nKey.wasPressedThisFrame;
+            if (!Active) { if ((b || n) && Time.timeScale > 0 && !pc.Motor.Dead) Enter(n); return; }
+            t += dt;
             if (pc.Motor.Dead) { Leave(); return; }
-            if (b && fuse < 0) { Leave(); return; }
+            if ((b || n) && fuse < 0 && exitT <= 0) { Leave(); return; }
 
-            if (fuse < 0 && kb != null)
+            if (fuse < 0 && exitT <= 0 && kb != null)
             {
-                double ax = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0), ay = (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
+                double mx = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0), my = (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
                 double sp = 38 * dt, c = System.Math.Cos(yaw), s = System.Math.Sin(yaw);
-                tx += (c * ax - s * ay) * sp; tz += (-s * ax - c * ay) * sp; Clamp();
+                tx += (c * mx - s * my) * sp; tz += (-s * mx - c * my) * sp; Clamp();
                 if (kb.spaceKey.wasPressedThisFrame || (ms != null && ms.leftButton.wasPressedThisFrame)) Fire();
             }
             if (fuse >= 0) Tick(dt);
             if (exitT > 0) { exitT -= dt; if (exitT <= 0) Leave(); }
             Place();
-            double dx = tx - pc.Motor.X, dz = tz - pc.Motor.Z;
-            md.Status($"PUA · HÜNDÜRLÜK {Alt:0} m · MƏSAFƏ {System.Math.Sqrt(dx * dx + dz * dz):0} m · ZƏRBƏ: {Left}" + (Striking ? $" · RAKET YOLDADIR {System.Math.Max(0, fuse):0.0} s" : "  (WASD hədəf · klik/Boşluq atəş · B çıxış)"), .2f);
+            double dx = tx - pc.Motor.X, dz = tz - pc.Motor.Z, dist = System.Math.Sqrt(dx * dx + dz * dz);
+            if (ArtMode)
+                md.Status($"ARTİLLERİYA · KOORDİNAT · MƏSAFƏ {dist:0} m · ZƏRBƏ: {ArtyLeft}" + (artN > 0 ? " · MƏRMİLƏR YOLDADIR" : dist < ArtMin ? "  · ÇOX YAXINDIR" : "  (WASD hədəf · klik/Boşluq atəş · N çıxış)"), .2f);
+            else
+                md.Status($"PUA · HÜNDÜRLÜK {Alt:0} m · MƏSAFƏ {dist:0} m · ZƏRBƏ: {Left}" + (Striking ? $" · RAKET YOLDADIR {System.Math.Max(0, fuse):0.0} s" : "  (WASD hədəf · klik/Boşluq atəş · B çıxış)"), .2f);
         }
 
-        public void Enter()
+        /// <summary>Up with the drone (art: the artillery's coordinates).</summary>
+        public void Enter(bool art = false)
         {
             if (Active) return;
-            if (Left <= 0) { md.Say("PUA zərbəsi qalmayıb", 2.5f); return; }
-            Active = true; t = 0; fuse = -1; exitT = 0; fired = false;
+            if (art) { if (artN > 0) { md.Say("Artilleriya artıq atəş açır", 2); return; } if (ArtyLeft <= 0) { md.Say("Artilleriya zərbəsi qalmayıb", 2); return; } }
+            else { if (Striking) { md.Say("PUA zərbəsi artıq yoldadır", 2); return; } if (Left <= 0) { md.Say("PUA zərbəsi qalmayıb", 2.5f); return; } }
+            ArtMode = art; Active = true; t = 0; fuse = -1; exitT = 0; fired = false;
             yaw = pc.Motor.Yaw;
             tx = pc.Motor.X - System.Math.Sin(yaw) * 45; tz = pc.Motor.Z - System.Math.Cos(yaw) * 45; Clamp();
             if (dcam == null)
@@ -61,15 +77,16 @@ namespace BQ.Gameplay
                 dcam.depth = (pc.cam != null ? pc.cam.depth : 0) + 5; dcam.clearFlags = CameraClearFlags.Skybox;
             }
             dcam.enabled = true; Place();
-            if (pc.sound != null) pc.sound.Oe("click");
+            if (pc.sound != null) pc.sound.Oe("radioStatic");
         }
 
         void Leave() { Active = false; fuse = -1; exitT = 0; if (dcam != null) dcam.enabled = false; }
 
         void Clamp()
         {
+            double max = ArtMode ? ArtRange : MaxRange;
             double dx = tx - pc.Motor.X, dz = tz - pc.Motor.Z, d = System.Math.Sqrt(dx * dx + dz * dz);
-            if (d > MaxRange) { tx = pc.Motor.X + dx / d * MaxRange; tz = pc.Motor.Z + dz / d * MaxRange; }
+            if (d > max) { tx = pc.Motor.X + dx / d * max; tz = pc.Motor.Z + dz / d * max; }
             var w = md.Map != null ? md.Map.World : null;
             if (w != null) { tx = System.Math.Max(w.MinX, System.Math.Min(w.MaxX, tx)); tz = System.Math.Max(w.MinZ, System.Math.Min(w.MaxZ, tz)); }
         }
@@ -87,9 +104,18 @@ namespace BQ.Gameplay
 
         public bool Fire()
         {
-            if (!Active || Striking) return false;
-            double dx = tx - pc.Motor.X, dz = tz - pc.Motor.Z;
-            if (System.Math.Sqrt(dx * dx + dz * dz) < MinRange) { md.Say("Çox yaxındır — öz mövqeyinizə zərbə endirmək olmaz!", 2.5f); if (pc.sound != null) pc.sound.Oe("click"); return false; }
+            if (!Active) return false;
+            double dx = tx - pc.Motor.X, dz = tz - pc.Motor.Z, d = System.Math.Sqrt(dx * dx + dz * dz);
+            if (ArtMode)
+            {
+                if (artN > 0 || ArtyLeft <= 0) return false;
+                if (d < ArtMin) { md.Say("Çox yaxındır — özündən ən azı 30 m uzaq seç", 2.5f); if (pc.sound != null) pc.sound.Oe("beep"); return false; }
+                ArtyLeft--; ax = tx; az = tz; artT = 7; artN = 6; artNext = 0;
+                md.Say($"Artilleriya: koordinat qəbul edildi, {d:0} m. Yeddi saniyəyə atəş!", 5); md.Toast("Artilleriya zərbəsi", "7 saniyə");
+                exitT = 1.4f; return true;
+            }
+            if (Striking) return false;
+            if (d < MinRange) { md.Say("Çox yaxındır — öz mövqeyinizə zərbə endirmək olmaz!", 2.5f); if (pc.sound != null) pc.sound.Oe("click"); return false; }
             Left--; fuse = Fuse; beep = 0; fired = false;
             md.Toast("PUA zərbəsi", "hədəf təsdiqləndi");
             return true;
@@ -98,26 +124,37 @@ namespace BQ.Gameplay
         void Tick(float dt)
         {
             fuse -= dt; beep -= dt;
-            if (beep <= 0 && fuse > .4f) { beep = 1; if (pc.sound != null) pc.sound.Oe("click"); }
+            if (beep <= 0 && fuse > .4f) { beep = 1; if (pc.sound != null) pc.sound.Oe("beep"); }
             if (fuse <= .45f && !fired) fired = true;
-            if (fuse <= 0) { Blast(); fuse = -1; if (Active) exitT = 1.8f; }
+            if (fuse <= 0) { Blast(tx, tz, R, 420, 160, 3500); fuse = -1; if (Active) exitT = 1.8f; }
         }
 
-        void Blast()
+        void TickArty(float dt)
         {
-            var w = md.Map != null ? md.Map.World : null; double gy = (w != null ? w.Ground(tx, tz) : 0) + .5;
-            var at = MapRuntime.ToUnity(tx, gy, tz);
+            if (artT > 0) { artT -= dt; return; }
+            artNext -= dt; if (artNext > 0) return;
+            double sx = ax + Random.Range(-9f, 9f), sz = az + Random.Range(-9f, 9f);
+            Blast(sx, sz, 9, 380, 150, 2500);
+            artN--; artNext = Random.Range(.5f, .9f);
+        }
+
+        /// <summary>A blast at (x, z) on the ground: soldiers dmg · (1 − d / r)^1.3, vehicles vdmg · (1 − d / r), the player pdmg · (1 − d / r)^1.3.</summary>
+        void Blast(double x, double z, float r, float dmg, float pdmg, double vdmg)
+        {
+            var w = md.Map != null ? md.Map.World : null; double gy = (w != null ? w.Ground(x, z) : 0) + .5;
+            var at = MapRuntime.ToUnity(x, gy, z);
             if (pc.grenadeFx != null) pc.grenadeFx.Explode(at, false);
             if (pc.sound != null) pc.sound.Oe("explosion", at);
             foreach (var so in Soldier.All.ToArray())
             {
                 if (so == null || so.Dead) continue;
                 float d = Vector3.Distance(so.transform.position + Vector3.up * .9f, at);
-                if (d < R) so.Damage(420 * Mathf.Pow(1 - d / R, 1.3f), at, null, true);
+                if (d < r) so.Damage(dmg * Mathf.Pow(1 - d / r, 1.3f), at, null, true);
             }
-            if (md.Runner != null) foreach (var v in md.Runner.Veh.Values) v.Blast(tx, tz, R, 3500);
-            double pd = System.Math.Sqrt((pc.Motor.X - tx) * (pc.Motor.X - tx) + (pc.Motor.Z - tz) * (pc.Motor.Z - tz));
-            if (pd < R && !pc.Motor.Dead) { pc.Hit(at, null); pc.Motor.TakeDamage(160 * System.Math.Pow(1 - pd / R, 1.3), null, true); }
+            if (md.Runner != null) foreach (var v in md.Runner.Veh.Values) v.Blast(x, z, r, vdmg);
+            double pd = System.Math.Sqrt((pc.Motor.X - x) * (pc.Motor.X - x) + (pc.Motor.Z - z) * (pc.Motor.Z - z));
+            if (pd < r && !pc.Motor.Dead) { pc.Hit(at, null); pc.Motor.TakeDamage(pdmg * System.Math.Pow(1 - pd / r, 1.3), null, true); }
+            pc.shake = Mathf.Max(pc.shake, Mathf.Clamp01(1.2f - (float)pd / 40f));
         }
     }
 }
