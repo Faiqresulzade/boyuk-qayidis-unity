@@ -157,7 +157,9 @@ namespace BQ.Gameplay
             bool on = p != null && !pc.Motor.Dead;
             if (promptText.gameObject.activeSelf != on) { promptText.gameObject.SetActive(on); promptBg.gameObject.SetActive(on); promptBar.gameObject.SetActive(on); }
             if (!on) return;
-            promptText.text = $"<color=#ffd54a>[F]</color> basıb saxla — {p}";
+            bool press = md.PromptProgress < 0;   // a press (a crate, a note), not a hold
+            promptText.text = press ? $"<color=#ffd54a>[F]</color> {p}" : $"<color=#ffd54a>[F]</color> basıb saxla — {p}";
+            if (promptBar.gameObject.activeSelf == press) { promptBar.gameObject.SetActive(!press); promptBg.gameObject.SetActive(!press); }
             promptBar.rectTransform.sizeDelta = new Vector2(200 * Mathf.Clamp01(md.PromptProgress), 7);
         }
 

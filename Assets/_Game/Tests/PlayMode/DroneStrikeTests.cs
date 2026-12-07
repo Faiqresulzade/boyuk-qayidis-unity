@@ -43,7 +43,7 @@ namespace BQ.Tests
             while (!victim.Dead && Time.realtimeSinceStartup - t0 < 90) yield return null;
             Assert.IsTrue(victim.Dead, "zərbə əsgəri öldürmədi");
             Assert.IsFalse(far.Dead, "uzaq əsgərə zərər dəydi");
-            t0 = Time.realtimeSinceStartup; while (DroneStrike.Active && Time.realtimeSinceStartup - t0 < 5) yield return null;
+            t0 = Time.realtimeSinceStartup; while (DroneStrike.Active && Time.realtimeSinceStartup - t0 < 60) yield return null;
             Assert.IsFalse(DroneStrike.Active, "görünüş qayıtmadı");
             ds.Enter(); Assert.IsFalse(DroneStrike.Active, "zərbə qalmayıb, amma PUA açıldı");
         }

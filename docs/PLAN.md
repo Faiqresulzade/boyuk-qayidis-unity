@@ -199,7 +199,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       Füzuli "qrad" mərhələsi (800 HP Qrad ×2, 240 s) — `TargetLayer` (yer tutan Qrad gövdəsi + qurğu, şarj, qalıq) + HUD taymeri + uğursuzluq ekranı ("YENİDƏN CƏHD ET").
       Testlər 98/98. **Qalır:** real texnika modelləri (T8.8), `escort`, `overwatch`,
       `rescue`, `endless`, `stealth` handler-ləri.
-- [ ] T6.3 Pacing, dalğalar, sonsuz müdafiə — E6
+- [~] T6.3 (7.12: sonsuz müdafiə ✅ — `UpdateEndless`; pacing/ehtiyat T6.1-də) Pacing, dalğalar, sonsuz müdafiə — E6
 - [~] T6.4 (6.12: ölüm, qələbə, uğursuzluq, pauza ✅; brifinq ✅ xəritə brifinqi; reklam düymələri və "əlavə təchizat" qalır) Brifinq / qələbə / uğursuzluq / ölüm ekranları + reklam düymələri (supply, double, revive, pulsuz revive) — E3, E4
 - [ ] T6.5 Kinematika: qələbə, "Son vuruş" + şəkil paylaşma — E5
 - [ ] T6.6 Radio + VO + yazı effekti — E7

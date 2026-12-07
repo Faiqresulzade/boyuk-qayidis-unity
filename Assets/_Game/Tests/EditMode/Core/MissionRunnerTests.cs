@@ -238,6 +238,23 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void Crates_TakeWhatFits_LeaveTheRest()
+        {
+            var m = (JObject)TestData.Json("maps/fuzuli/mission_main.json");
+            var cs = Crate.From(m); Assert.That(cs.Count, Is.GreaterThan(1));
+            var c = cs[0]; Assert.AreEqual(7, c.Items.Count);   // x2 sight, 120 + 36 rounds, 2 frags, a smoke, 2 rockets, a missile
+            var g = new BQ.Core.Player.Gunner(); var n = new BQ.Core.Player.Grenades { Frags = 3, Smokes = 2 };
+            g.Ammo[0].Reserve = 200;   // room for 40 of the 120 (ReserveMax 240)
+            var got = c.TakeInto(g, n);
+            Assert.AreEqual(240, g.Ammo[0].Reserve); Assert.AreEqual(84, g.Ammo[1].Reserve, "60 + 24 of the 36 (ReserveMax 84)");
+            Assert.AreEqual(4, n.Frags, "up to 4"); Assert.AreEqual(3, n.Smokes);
+            CollectionAssert.Contains(got, "5.45 ×40"); CollectionAssert.Contains(got, "qumbara ×1");
+            Assert.IsTrue(c.Items.Exists(i => i.k == "a545" && i.n == 80), "the rest stays"); Assert.IsTrue(c.Items.Exists(i => i.k == "frag" && i.n == 1));
+            Assert.IsTrue(c.Items.Exists(i => i.k == "rocket")); Assert.IsTrue(c.Items.Exists(i => i.k == "a9" && i.n == 12));
+            Assert.AreEqual(0, c.TakeInto(g, n).Count, "full: nothing more");
+        }
+
+        [Test]
         public void Groups_SpawnWhenNear()
         {
             var m = (JObject)TestData.Json("maps/shusha/mission_main.json");

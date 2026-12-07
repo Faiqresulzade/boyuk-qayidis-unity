@@ -50,15 +50,15 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 - [ ] D6 Düşmənlər köhnə instanced əsgər görünüşündə idi (2.2.0) — Unity-də real pulsuz model (Q19)
 
 ## E. Missiya sistemi
-- [~] E1 (6.12: `minefield` ✅; `destroy`, `escort`, `overwatch`, `rescue`, `endless`, `stealth` qalır) Mərhələ növləri: `destroy`, `reach`, `escort`, `raise` (bayraq), `defend` (dalğalar), `stealth`, `overwatch`, `hold` (taymer), `rescue`, `recon`, `minefield`, `artillery`, `grad`, `attack`, `endless` + xüsusi: `xt:snipe/demine/cover/evac`, `bt:drop/board/load/intercept`, `dr:spot/fly/intercept`, `jt:intercept`, `zr:ied`, antiterror `hostage/cqb/hvt/hevac`
+- [~] E1 (6.12: `minefield` ✅, `destroy` ✅; 7.12: `stealth` ✅, `rescue` ✅, `endless` ✅, `overwatch` ✅, `recon` durbin + işarələr ✅; qalır: `escort`, `artillery`, `grad`, `attack` və xüsusi növlər) Mərhələ növləri: `destroy`, `reach`, `escort`, `raise` (bayraq), `defend` (dalğalar), `stealth`, `overwatch`, `hold` (taymer), `rescue`, `recon`, `minefield`, `artillery`, `grad`, `attack`, `endless` + xüsusi: `xt:snipe/demine/cover/evac`, `bt:drop/board/load/intercept`, `dr:spot/fly/intercept`, `jt:intercept`, `zr:ied`, antiterror `hostage/cqb/hvt/hevac`
 - [~] E2 (6.12: mərhələ taymeri, uğursuzluq ekranı + yenidən cəhd; konvoy / girov / dəstə şərtləri qalır) Taymerlər, uğursuzluq şərtləri (konvoy çatdı, girov öldü, dəstə itdi, Harop bitdi…)
 - [~] E3 (6.12: ölüm ekranında pulsuz "Son nöqtədən davam et" + "Yenidən başla" — `Hud.Screens.cs`; reklamla dirilmə reklamla gələcək) Checkpoint-dən davam ("Son nöqtədən davam et", pulsuz), reklamla dirilmə (5/missiya), pulsuz dirilmə reklam yoxdursa (3/missiya)
 - [~] E4 (6.12: qələbə ekranı — mətn, xal, öldürülən, başdan, vaxt, coin, XP: `Economy.VictoryScore / WinCoins / Xp`; qalır: brifinq, uğursuzluq, reklam düymələri) Brifinq ekranı ("Reklam — əlavə təchizat": +2 qumbara, +1 aptek, +1 RPG, +1 PUA), qələbə ekranı (xal, XP, coin, "Reklam — xalı ikiqat"), uğursuzluq ekranı
 - [ ] E5 Qələbə kinematikası, "Son vuruş" kamerası (×0.2 zaman 2.1 s, orbit, "SON VURUŞ", kadr paylaşma — HO §2.9.4)
-- [ ] E6 Sonsuz müdafiə rejimi (endless defence, revive limitsiz)
+- [~] E6 (7.12: dalğalar halqadan, təchizat, rekord, yıxılanda qaçış bitir ✅; reklamla bir dəfə davam qalır) Sonsuz müdafiə rejimi (endless defence, revive limitsiz)
 - [ ] E7 Radio mesajları + səs (90 səsli xətt `vo/<fnv1a32>.mp3`, qalanları mətn), yazı maşını effekti
 - [~] E8 (6.12: hədəf almazı + məsafə, kompas, minimap, düşmən işarələri 170 m — `Hud.cs`; HVT etiketləri qalır) Hədəf göstəricisi, naviqasiya nöqtəsi, kompas, minimap, düşmən işarələri (170 m), HVT işarələri (ad + məsafə)
-- [ ] E9 Mərhələ qutuları (crate), loot
+- [~] E9 (7.12: sursat qutuları — `Crate` + `CrateLayer`: [F] sığanı götürür, qalanı qutuda; tarix qeydləri [F] oxunur; raket/İqla/attachment silahları ilə gələcək) Mərhələ qutuları (crate), loot
 - [ ] E10 Yan missiyalar kilidi: növbəti xəritə yalnız əvvəlkilərin əsas + yan missiyaları bitəndə açılır (`__blk`, HO §2.0.1)
 - [ ] E11 Missiya vaxtı (`tod` = 16 `dc` presetindən biri), hava (yağış, duman), mərhələdə vaxt dəyişməsi (məs. 6→10)
 
@@ -85,7 +85,7 @@ Hər xəritə: əsas missiya + 2–3 yan missiya, tarix/koordinat/işğal/azadl�
 - [ ] H5 Zirehli texnika `zr`: T-90S, BMP-3, Kobra 4×4, MRAP (fuqas/IED) — hər biri 1 missiya
 - [ ] H6 Hava qüvvələri `jt`: Su-25, MiG-29, JF-17 — 3 missiya, raketlər, bombalar (CCIP, LS-6), hava-hava raketləri, flare
 - [ ] H7 Hər texnikanın öz HUD-u, kamerası, zərər modeli, təmir/doldurma nöqtəsi, reklamla təmir (limitlə)
-- [ ] H8 Piyada dəstək: PUA zərbəsi (PUA düyməsi + reklam), artilleriya (ART — dron görünüşündən koordinat, ≥30 m), hava zərbəsi (HAVA — 10 seriya), dron kəşfiyyatı (5 seriya)
+- [~] H8 (7.12: PUA zərbəsi ✅ — `DroneStrike`, B; reklam, ART, HAVA, dron kəşfiyyatı qalır) Piyada dəstək: PUA zərbəsi (PUA düyməsi + reklam), artilleriya (ART — dron görünüşündən koordinat, ≥30 m), hava zərbəsi (HAVA — 10 seriya), dron kəşfiyyatı (5 seriya)
 
 ## I. Meta / iqtisadiyyat
 - [ ] I1 Coin: öldürmə 2 (çətin 3), qələbə 120/180/260, reklam +150 / 1 dəq, rütbə mükafatları, gündəlik
