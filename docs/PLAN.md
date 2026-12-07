@@ -210,7 +210,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
 - [ ] T6.7 HUD: kompas, minimap, naviqasiya, işarələr, HVT etiketləri, mərhələ qutuları — E8, E9
 - [~] T6.8 Dəstək (PUA zərbəsi ✅ 7.12: `DroneStrike` — B; ART ✅ — N, ≥30 m, 7 s sonra 6 mərmi R9; seriya mükafatları ✅; HAVA ✅ — K, öz nişanı ilə 25–300 m, 3 s sonra 5 bomba; dron kəşfiyyat seriyası ✅): PUA zərbəsi, ART (dron görünüşündən koordinat), HAVA, dron kəşfiyyatı, seriyalar — H8, I7
 - [~] T6.9 (6.12: ana menyu + xəritə brifinqi — `GameFlow`: 3 xəritə kartı köhnə sıra ilə, brifinq mətni / faktlar xəritənin öz verilənindən, "BAŞLA" səhnəni yükləyir; pauza menyusundan geri; qalır: 2 səhifəli kampaniya, icmal xəritəsi, jurnal, kilidlər, missiya variantları (gecə / snayper — səhnədə öz başlanğıc / tod / hava lazımdır)) Kampaniya ekranı (2 səhifə), icmal xəritəsi, jurnal, yan missiya kilidi — F18, E10
-- [ ] T6.10 Bot sürücüsü (köhnə `qa/sweep.js` portu) — hər missiyanı avtomatik keçir (CI-da)
+- [x] T6.10 (8.12: PlayMode `BotSweep.AllMissions_OneRun` — kataloqdakı hər xəritənin brifinqdə təklif olunan bütün missiyaları (sonsuzdan başqa) `MissionFlow.Play` ilə; uğursuz olan dayandırmır, sonda cədvəl; yerli 17/17, 23 dəq) Bot sürücüsü (köhnə `qa/sweep.js` portu) — hər missiyanı avtomatik keçir
 
 ## Faz 7 — Xəritələr (F3-də təsdiqlənmiş standartla)
 Hər xəritə üçün eyni addımlar: import (plan) → ev/landmark yığımı → bitki/terrain → işıq (istifadə olunan presetlər) →
@@ -301,7 +301,7 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 | 4 | ✅ Düymələrin yeri redaktoru (toxunma layout, saxlanır) | K4 / T4.10 | Test: yer dəyişir, yenidən açanda qalır — keçdi |
 | 5 | ✅ Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: QAL-da yerində qalırlar, HÜC nöqtəsinə gedirlər, döyüşdə atəş, Qaldır — keçdi |
 | 6 | ✅ Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | PlayMode: menyu və brifinq ingiliscəyə keçir, yenidən açanda qalır, az-a qayıdır — keçdi |
-| 7 | Bot sürücüsü: bütün missiyalar bir testdə (T6.10) | T6.10 | Tək test 13 missiyanı keçir |
+| 7 | ✅ Bot sürücüsü: bütün missiyalar bir testdə (T6.10) | T6.10 | Tək test 17 missiyanı keçir (3 xəritə × əsas + gecə + snayper + yan missiyalar) — 17/17, 23 dəq |
 | 8 | Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | Ölçü + ekran görüntüsü |
 
 Asset tələb edənlər (silah/texnika/dost modelləri) və servislər (reklam, Firebase, Play Games, co-op) bu plandan kənardadır — Faiqin qərarı / hazır model lazımdır.

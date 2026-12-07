@@ -48,7 +48,7 @@ namespace BQ.Tests
         [SetUp] public void Keep() => PrefsGuard.Save();
         [TearDown] public void Reset() { GameFlow.MissionId = null; PrefsGuard.Restore(); }
 
-        IEnumerator Play(string map, string mission = null)
+        internal static IEnumerator Play(string map, string mission = null)
         {
             GameFlow.MissionId = mission;
 #if UNITY_EDITOR
