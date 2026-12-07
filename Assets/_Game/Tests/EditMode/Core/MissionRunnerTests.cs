@@ -173,6 +173,23 @@ namespace BQ.Tests
         }
 
         [Test]
+        public void Rescue_FirstAid_ThenTheWavesThenDone()
+        {
+            var r = Stealth("shusha", "vaqif", 2, out var h);   // the wounded fighter (waves 4, 5)
+            Assert.AreEqual("reach", r.Phase); var at = (JObject)r.Stage["at"]; int score = 0; r.Scored += p => score += p;
+            Assert.AreEqual((double)at["x"], r.StagePoint()[0]);
+            for (int i = 0; i < 60; i++) r.Update(h, .1);   // far away: nothing
+            Assert.IsNull(r.PromptText); Assert.IsFalse(r.Aided);
+            h.X = (double)at["x"] + 1; h.Z = (double)at["z"];
+            for (int i = 0; i < 20; i++) r.Update(h, .1);   // 2 s of 4
+            Assert.IsFalse(r.Aided); Assert.That(r.PromptProgress, Is.InRange(.45, .55));
+            for (int i = 0; i < 25; i++) r.Update(h, .1);
+            Assert.IsTrue(r.Aided); Assert.AreEqual(300, score); Assert.AreEqual("defend", r.Phase);
+            for (int i = 0; i < 600 && !r.Victory; i++) { h.T += .1; h.wave = 0; r.Update(h, .1); }
+            Assert.IsTrue(r.Victory, "the waves came and went");
+        }
+
+        [Test]
         public void Groups_SpawnWhenNear()
         {
             var m = (JObject)TestData.Json("maps/shusha/mission_main.json");

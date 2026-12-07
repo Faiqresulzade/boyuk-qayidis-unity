@@ -42,7 +42,7 @@ namespace BQ.Core.Mission
         public const double SpawnRange = 110;   // AH
 
         /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
-        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth" };
+        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue" };
         public static bool Supports(JObject mission) => ((JArray)mission["stages"] ?? new JArray()).OfType<JObject>().All(st => Array.IndexOf(SupportedTypes, (string)st["type"] ?? "clear") >= 0);
 
         public readonly JObject Map;
@@ -65,6 +65,7 @@ namespace BQ.Core.Mission
         public event Action<double, double, double> ChargeBeep;   // the depot x, z; the seconds left (the host: the beep)
         public event Action<double, double> DepotBlown;           // the depot x, z (the host: the blast, fire, the player's share)
         public event Action<int> Scored;                          // points (the old stats.score)
+        public bool Aided;   // the rescue stage's wounded man has had his first aid
         public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
 
@@ -238,7 +239,7 @@ namespace BQ.Core.Mission
             int g = (int?)e["group"] ?? 0;
             if (g != 0) SpawnGroup(h, g);
             done = false; Timer = (double?)e["timer"]; timerWarn = false;
-            Alarm = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak";
+            Alarm = false; Aided = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak"; else if ((string)e["type"] == "rescue") Phase = "reach";
             Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
             else if (!first && e["hint"] != null) Hint?.Invoke((string)e["hint"], 7);
@@ -277,7 +278,23 @@ namespace BQ.Core.Mission
             }
             if (type == "destroy") { if (TargetsLeft(r) == 0) CompleteStage(h); return; }
             if (type == "stealth") { UpdateStealth(h, r, t); return; }
-            if (type == "defend")
+            if (type == "rescue" && Phase == "reach")
+            {
+                // the wounded man lies at "at": [F] held 4 s within 2.4 m is the first aid (old aided()); then the counter-attack waves (the defend
+                // logic, "waves" / "waveFrom") until they are beaten, or the stage is done at once without waves
+                var at = (JObject)r["at"]; PromptText = null;
+                bool near = at != null && Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < 2.4;
+                if (near && h.Interact) holdT += t; else holdT = Math.Max(0, holdT - t * 2);
+                if (near) { PromptText = (string)r["aidText"] ?? "İlk yardım göstər"; PromptProgress = holdT / 4; }
+                if (holdT >= 4)
+                {
+                    holdT = 0; PromptText = null; Aided = true; Scored?.Invoke(300); Toast?.Invoke((string)r["aidToast"] ?? "İlk yardım göstərildi", "+300");
+                    if (r["waves"] != null) { Phase = "defend"; Wave = 0; waveT = 2.5; waveClock = 0; Hint?.Invoke((string)r["waveHint"] ?? "Düşmən yaralını aparmağa imkan vermir — əks-hücum! Mövqe tut.", 6); }
+                    else CompleteStage(h);
+                }
+                return;
+            }
+            if (type == "defend" || type == "rescue" && Phase == "defend")
             {
                 var waves = (JArray)r["waves"] ?? new JArray(); int a = waves.Count;
                 if (waveT > 0)
@@ -435,7 +452,7 @@ namespace BQ.Core.Mission
             if ((string)e["type"] == "stealth" && Phase == "exfil" && e["exit"] is JObject sx) return new[] { (double)sx["x"], (double)sx["z"] };
             if ((string)e["type"] == "defend" && e["target"] is JObject tg) return new[] { (double)tg["x"], (double)tg["z"] };
             if ((string)e["type"] == "minefield" && e["exit"] is JObject mx) return new[] { (double)mx["x"], (double)mx["z"] };
-            if (((string)e["type"] == "reach" || (string)e["type"] == "stealth") && e["at"] is JObject at) return new[] { (double)at["x"], (double)at["z"] };
+            if (((string)e["type"] == "reach" || (string)e["type"] == "stealth" || (string)e["type"] == "rescue") && e["at"] is JObject at) return new[] { (double)at["x"], (double)at["z"] };
             if (e["zone"] is JArray z) return new[] { (double)z[0], (double)z[1] };
             return null;
         }

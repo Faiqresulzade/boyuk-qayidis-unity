@@ -27,6 +27,9 @@ namespace BQ.Tests
         [UnityTest, Timeout(900000)]
         public IEnumerator Shusha_Gece_TwoStealthDepots() => Play("shusha", "gece");
 
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Shusha_Vaqif_Rescue() => Play("shusha", "vaqif");
+
         [TearDown] public void Reset() { GameFlow.MissionId = null; }
 
         IEnumerator Play(string map, string mission = null)
@@ -58,7 +61,7 @@ namespace BQ.Tests
                     Assert.IsNotNull(r.Mines, id + ": mina yoxdur");
                     pc.Spawn(MapRuntime.ToUnity((double)ex["x"], 0, (double)ex["z"]), 0); pc.Motor.InvulnUntil = 1e9;
                 }
-                else if (type == "stealth" && st["at"] is JObject sa)
+                else if ((type == "stealth" || type == "rescue") && st["at"] is JObject sa)
                 {
                     pc.Spawn(MapRuntime.ToUnity((double)sa["x"], 0, (double)sa["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the depot: the simulated player holds [F]
                 }
@@ -80,12 +83,13 @@ namespace BQ.Tests
                 while (r.StageIdx == idx && !r.Victory && Time.realtimeSinceStartup - t0 < 150)
                 {
                     pc.simulated = new BQ.Core.Player.MotorInput { CanAim = true, CanFire = true };
-                    if (type == "clear" || type == "hold" || type == "defend" || type == "raise" && r.Phase == "clear")
+                    if (type == "clear" || type == "hold" || type == "defend" || type == "rescue" && r.Phase == "defend" || type == "raise" && r.Phase == "clear")
                     {
                         foreach (var so in Soldier.All.Where(s => s != null && s.group == g && !s.Dead).ToList()) so.Damage(100000, so.transform.position + Vector3.forward, null);
                     }
                     if (type == "raise" && r.Phase == "raise" && st["flag"] is JObject fl)
                         pc.Spawn(MapRuntime.ToUnity((double)fl["x"] - 1.0, 0, (double)fl["z"]), 0);   // beside the flag: the simulated player holds [F]
+                    if (type == "hold" && r.Phase == "hold" && st["zone"] is Newtonsoft.Json.Linq.JArray hz) { pc.Spawn(MapRuntime.ToUnity((double)hz[0], 0, (double)hz[1]), 0); r.HoldLeft = System.Math.Min(r.HoldLeft, 4); }   // in the zone; the clock shortened (game time runs slow in the editor)
                     if (type == "stealth" && r.Phase == "exfil" && st["exit"] is JObject sx) pc.Spawn(MapRuntime.ToUnity((double)sx["x"], 0, (double)sx["z"]), 0);
                     pc.Motor.InvulnUntil = 1e9;
                     yield return null;

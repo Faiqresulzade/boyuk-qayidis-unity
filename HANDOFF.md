@@ -113,3 +113,6 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
 - **Missiya seçimi:** `MissionDirector.Awake` indi `GameFlow.MissionId`-i oxuyur (əvvəl sənəd belə deyirdi, amma oxumurdu!): yan missiyanın `Mission_<id>` qrupu açılır, `Mission_main` söndürülür, oyunçu missiyanın öz `start`-ında doğulur. `@night/@sniper` variantları hələ əsas planı işlədir (özünün gün vaxtı/havası yoxdur) — menyuda yoxdur.
 - **Menyu:** əsas missiya + dəstəklənən yan missiyalar (Füzuli: qrad, xətt; Şuşa: gecə, qapı; Murovdağ: yarğan).
 - **Testlər:** Core 100/100 (+2 stealth), PlayMode `Fuzuli_Xett_StealthDepot`, `Shusha_Gece_TwoStealthDepots` keçdi (anbar + çıxış, həyəcansız). Qalır: `escort`, `overwatch`, `rescue`, `endless`; hər missiyanın tod/rain-i.
+
+## 7.12 — rescue mərhələsi
+`MissionRunner`: faza `reach` → yaralının 2.4 m-də [F] 4 s (`PromptText/PromptProgress`, `Aided`, +300) → `waves` varsa faza `defend` (defend məntiqi: dalğalar `waveFrom`-dan) → bitdi; yoxdursa dərhal. `WoundedLayer` — yatan/oturan yer tutan bədən (dost rig-ləri gələnə qədər). Menyuya `rescue` mərhələli missiyalar düşdü (Şuşa «vaqif», Murovdağ «eks»). Test: Core 101/101 (+Rescue), PlayMode `Shusha_Vaqif_Rescue` (bulaq → hold → yaralı) keçdi; testdə `hold` zonasında vaxt `HoldLeft = 4`-ə qısaldılır (redaktorda oyun vaxtı yavaş axır). Qalır: `escort`, `overwatch`, `endless`.
