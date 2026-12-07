@@ -380,6 +380,7 @@ namespace BQ.Gameplay
             var kb = Keyboard.current; var ms = Mouse.current; var gp = Gamepad.current;
             var inp = new MotorInput { CanAim = true, CanFire = true };
             any = false; lastLook = Vector2.zero;
+            if (DroneStrike.Active) return new MotorInput { CanAim = false, CanFire = false };   // the drone view: the soldier stands still
             if (kb != null)
             {
                 inp.Forward = (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
@@ -397,7 +398,7 @@ namespace BQ.Gameplay
                 if (kb.gKey.wasPressedThisFrame) Nades.StartThrow(false);
                 if (kb.tKey.wasPressedThisFrame) Nades.StartThrow(true);
                 if (kb.f5Key.wasPressedThisFrame) ToggleView();
-                if (kb.bKey.wasPressedThisFrame) shoulder = -shoulder;   // third person: the other shoulder
+                if (kb.hKey.wasPressedThisFrame) shoulder = -shoulder;   // third person: the other shoulder ([B] is the drone)
                 Motor.Lean = (kb.qKey.isPressed ? -1 : 0) + (kb.eKey.isPressed ? 1 : 0);
                 // Space while down: stand up (the jump is used up), as the old main loop
                 if (inp.Jump && (proneToggle || crouchToggle)) { proneToggle = crouchToggle = false; inp.Jump = false; Motor.CanJump = false; }

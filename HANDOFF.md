@@ -103,3 +103,6 @@ sonra hər dəyişiklikdən sonra `lab.sh` (PlayerLab videosu dəqiqələrlə). 
 
 ## 7.12 — güllənin texnikaya zərəri
 `TargetLayer.Shoot` (hər texnikaya trigger BoxCollider, `PlayerController.OnFired` döyüşçüdən sonra çağırır): yumşaq texnika (yük maşını, Qrad) `dmg × .15` alır (köhnə `bulletMul` default), tank/BTR piyada silahına tab gətirir (yalnız partlayış/RPG). `MissionFlow.Fuzuli` testi bunu yoxlayır (30 × .15 = 4.5). Qalır: köhnə `ap` cədvəli (silah üzrə zireh deşmə), RPG-nin texnikaya zərəri.
+
+## 7.12 — PUA zərbəsi (T6.8)
+`DroneStrike` (MissionDirector əlavə edir): **B** dronu qaldırır (135 m, hədəf oyunçudan 45 m irəlidə, WASD sürüşdürür, ≤170 m), klik/Boşluq təsdiqləyir (oyunçudan <20 m rədd), 3.2 s siqnal, partlayış R10: əsgər 420·(1−d/R)^1.3, texnika 3500·(1−d/R), oyunçu 160. Dron zamanı oyunçu girişi ölüdür (`ReadDevices`). Hər missiyada 1 zərbə (`Left`). Üçüncü şəxs çiyin dəyişməsi B-dən **H**-yə keçdi. Test: `DroneStrikeTests` (oyun vaxtı arxa planda yavaş axır — gözləmə 90 s). Qalır: raket effekti, dron səsi/UI çərçivəsi, ART/HAVA, xəritə üzrə zərbə sayı, reklam.
