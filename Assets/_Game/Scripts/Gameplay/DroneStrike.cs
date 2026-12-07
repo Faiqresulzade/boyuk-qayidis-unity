@@ -25,6 +25,7 @@ namespace BQ.Gameplay
         double tx, tz, yaw; float t, fuse = -1, beep, exitT; bool fired;
         // the artillery on its way: the point, the 7 s before the first shell, the shells left, the gap to the next
         double ax, az; float artT, artNext; int artN;
+        bool touchFireWas;
         public bool Striking => fuse >= 0;
         public bool ArtyFiring => artN > 0;
         public double TargetX => tx; public double TargetZ => tz;
@@ -38,18 +39,21 @@ namespace BQ.Gameplay
             float dt = Mathf.Min(Time.deltaTime, .05f);
             if (artN > 0) TickArty(dt);
             var kb = Keyboard.current; var ms = Mouse.current;
-            bool b = kb != null && kb.bKey.wasPressedThisFrame, n = kb != null && kb.nKey.wasPressedThisFrame;
+            var tc = pc.touch != null && pc.touch.Active ? pc.touch : null;
+            bool b = (kb != null && kb.bKey.wasPressedThisFrame) || (tc != null && tc.DronePressed), n = (kb != null && kb.nKey.wasPressedThisFrame) || (tc != null && tc.ArtPressed);
             if (!Active) { if ((b || n) && Time.timeScale > 0 && !pc.Motor.Dead) Enter(n); return; }
             t += dt;
             if (pc.Motor.Dead) { Leave(); return; }
             if ((b || n) && fuse < 0 && exitT <= 0) { Leave(); return; }
 
-            if (fuse < 0 && exitT <= 0 && kb != null)
+            bool touchFire = tc != null && tc.Fire && !touchFireWas; touchFireWas = tc != null && tc.Fire;
+            if (fuse < 0 && exitT <= 0 && (kb != null || tc != null))
             {
-                double mx = (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0), my = (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
+                double mx = kb == null ? 0 : (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0), my = kb == null ? 0 : (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
+                if (tc != null && tc.StickActive) { mx += tc.Stick.x; my += tc.Stick.y; }   // touch: the move stick slides the crosshair, ATƏŞ fires
                 double sp = 38 * dt, c = System.Math.Cos(yaw), s = System.Math.Sin(yaw);
                 tx += (c * mx - s * my) * sp; tz += (-s * mx - c * my) * sp; Clamp();
-                if (kb.spaceKey.wasPressedThisFrame || (ms != null && ms.leftButton.wasPressedThisFrame)) Fire();
+                if ((kb != null && kb.spaceKey.wasPressedThisFrame) || (ms != null && ms.leftButton.wasPressedThisFrame) || touchFire) Fire();
             }
             if (fuse >= 0) Tick(dt);
             if (exitT > 0) { exitT -= dt; if (exitT <= 0) Leave(); }

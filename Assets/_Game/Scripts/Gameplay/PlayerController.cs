@@ -398,7 +398,7 @@ namespace BQ.Gameplay
                 if (kb.gKey.wasPressedThisFrame) Nades.StartThrow(false);
                 if (kb.tKey.wasPressedThisFrame) Nades.StartThrow(true);
                 if (kb.f5Key.wasPressedThisFrame) ToggleView();
-                if (kb.hKey.wasPressedThisFrame) shoulder = -shoulder;   // third person: the other shoulder ([B] is the drone)
+                if (kb.yKey.wasPressedThisFrame) shoulder = -shoulder;   // third person: the other shoulder ([B] drone, [N] artillery, [H] medkit)
                 Motor.Lean = (kb.qKey.isPressed ? -1 : 0) + (kb.eKey.isPressed ? 1 : 0);
                 // Space while down: stand up (the jump is used up), as the old main loop
                 if (inp.Jump && (proneToggle || crouchToggle)) { proneToggle = crouchToggle = false; inp.Jump = false; Motor.CanJump = false; }
@@ -432,6 +432,7 @@ namespace BQ.Gameplay
                 if (touch.ReloadPressed) Gun.StartReload(Motor);
                 if (touch.GrenadePressed) Nades.StartThrow(false);
                 if (touch.SwapPressed) Gun.SwitchTo(Motor, Gun.Wi == 0 ? 1 : 0);
+                if (touch.MedPressed) UseMedkit();
                 Motor.Prone = proneToggle; Motor.Crouch = !Motor.Prone && crouchToggle;
             }
             if (Motor.Sprinting) { crouchToggle = false; Motor.Lean = 0; }

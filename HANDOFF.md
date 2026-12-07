@@ -164,3 +164,7 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 
 ## 7.12 — ART (artilleriya) zərbəsi
 `DroneStrike` iki rejimdə: **B** — PUA (əvvəlki kimi), **N** — ART (köhnə `__artFire`): eyni dron görünüşü (250 m-ə qədər), oyunçudan ≥30 m; 7 s sonra 6 mərmi 0.5–0.9 s aralıqla nöqtənin ±9 m-inə düşür (R 9: əsgər 380, oyunçu 150, texnika 2500). `ArtyLeft` (15 seriya +1). Status xətti rejimə görə. Partlayışlar ümumi `Blast(x, z, r, dmg, pdmg, vdmg)`. Test: `DroneStrikeTests.Artillery_SixShells_NotTooClose` + PUA + Streak keçdi.
+
+## 7.12 — klaviatura və toxunma: dəstək düymələri
+- Klaviatura: **B** PUA, **N** ART, **H** aptek (əvvəldən), **Y** — üçüncü şəxs çiyin dəyişmə (əvvəl B idi, sonra səhvən H-yə köçürülmüşdü və aptek ilə toqquşurdu — düzəldildi).
+- Toxunma (`TouchControls`): NİŞAN üstündə dəstək sırası **PUA · ART · ✚** (köhnə `bqx` sırası); dron görünüşündə hərəkət çubuğu hədəfi sürüşdürür, ATƏŞ təsdiqləyir; ✚ aptek. Qeyd: redaktor pəncərəsində (Screen.dpi 480, cəmi 648 px hündürlük) düymələr həddən böyük görünür — `u` = dpi/160 × hündürlük əmsalı; real telefonda (1080 px, 480 dpi) normaldır (köhnə məlum kosmetik qeyd).
