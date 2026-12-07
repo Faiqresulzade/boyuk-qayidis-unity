@@ -237,7 +237,7 @@ missiyalar (mərhələ data-sı) → bot keçidi → köhnə vs yeni skrinşotla
 - [ ] T9.5 Dostunu çağır — I6
 - [ ] T9.6 Reytinq sayğacları (Play Games-ə Faz 12-də bağlanır) — I8
 - [ ] T9.7 Test build-i (sonsuz coin, hamısı açıq) — I9
-- [~] T9.8 (6.12: əsas hissə — menyu və pauza; dil / giroskop / avtomatik atəş / reklam razılığı qalır) Parametrlər ekranı (bütün seçimlər), dil, keyfiyyət — K5, K6
+- [~] T9.8 (6.12: əsas hissə — menyu və pauza; 7.12: avto-atəş ✅, giroskop (bağlı / nişanda / həmişə + həssaslıq) ✅; dil / reklam razılığı qalır) Parametrlər ekranı (bütün seçimlər), dil, keyfiyyət — K5, K6
 
 ## Faz 10 — Müharibədən sonra (sonsuz bölgələr)
 - [~] T10.1 Generator C# portu (PRNG eyni, T1.7 testləri keçir) — G3 (`BQ.Core.Inf`: adlar, rayon, plan, relyef hündürlüyü/su, əlamətdar yerlər, 3 missiya + 11 yan şablon, texnika versiyaları, faktlar — 30 bölgə × az/en paritet testli; qalır: spawn siyahıları — dünya qurulması ilə, T10.2)

@@ -21,7 +21,7 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 - [ ] A6 Silah yuvaları: AK + mağazadan 2 silah, slota toxunub dəyişmək; avtomatik silah dəyişmə yoxdur
 - [ ] A7 Qumbara, tüstü qumbarası, bıçaq
 - [ ] A8 Nişan alma (ADS), hipfire, geri təpmə, səpələnmə, nişangahlar: kollimator (red-dot), 2×, 3×, PSO (SVD), öz optikası olan snayperlər (M24, Vashag, İstiqlal…), lazer, səsboğucu (gecə tapşırıqları)
-- [ ] A9 Yüngül avtomatik nişan (touch auto-aim) və "avtomatik atəş" seçimi
+- [x] A9 (7.12: toxunmada nişan düşmənin üstündə — baxış ×.55 / ×.7 yavaşlayır, avto-atəş açıqdırsa özü atır; parametr "Avto-atəş") Yüngül avtomatik nişan (touch auto-aim) və "avtomatik atəş" seçimi
 - [ ] A10 Durbin (kəşfiyyatçı tapşırığı, ×9) və mina detektoru (1.5 m, səs + göstərici, [F] zərərsizləşdirmə)
 - [ ] A11 Bayraq qaldırma, ilk yardım (rescue), interaksiya düyməsi [F]
 

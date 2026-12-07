@@ -150,7 +150,13 @@ namespace BQ.Gameplay
             var inp = useSimulated ? simulated : ReadDevices(out _);
             Vector2 look = useSimulated ? simulatedLook : lastLook;
             weaponZoom = Gun.Gun.Zoom;
+            // touch: the crosshair on an enemy slows the look (old ×.55 with auto-fire, ×.7 without) and, with auto-fire, pulls the trigger
+            bool onTouch = !useSimulated && touch != null && touch.Active;
+            AimOnEnemy = onTouch && CrosshairOnEnemy();
+            if (AimOnEnemy) look *= GameSettings.AutoFire ? .55f : .7f;
+            if (onTouch && AimOnEnemy && GameSettings.AutoFire) inp.Fire = true;
             if (Time.timeScale > 0) Motor.Look(look.x, look.y, sensitivity, sensitivityAds, weaponZoom, invertY);   // (paused: the menu's mouse does not turn the view)
+            if (onTouch && Time.timeScale > 0) Gyro(dt);
             if (viewmodel != null) viewmodel.Look(look.x, look.y);
             inp.CanAim = Gun.ReloadT <= 0 && Gun.SwitchT <= 0;
             inp.CanFire = Gun.ReloadT <= 0 && (Gun.Am.Mag > 0 || Motor.Holstered);
@@ -350,6 +356,30 @@ namespace BQ.Gameplay
             }
         }
         TargetLayer targets;
+        /// <summary>The centre of the view rests on a live enemy within 120 m (touch aim assist / auto-fire).</summary>
+        public bool AimOnEnemy { get; private set; }
+        int aimCheckFrame; bool aimCheck;
+        bool CrosshairOnEnemy()
+        {
+            if (Time.frameCount - aimCheckFrame < 3) return aimCheck;   // every third frame is enough
+            aimCheckFrame = Time.frameCount; aimCheck = false;
+            double cp = System.Math.Cos(Motor.Pitch), dx = -System.Math.Sin(Motor.Yaw) * cp, dy = System.Math.Sin(Motor.Pitch), dz = -System.Math.Cos(Motor.Yaw) * cp;
+            double maxT = 120;
+            if (map != null && map.World != null && map.World.Bullet(Motor.HeadX, Motor.HeadY, Motor.HeadZ, dx, dy, dz, 120, out var b)) maxT = b.T;
+            foreach (var so in Soldier.All) { if (so == null || so.Dead) continue; if (so.Hit(Motor.HeadX, Motor.HeadY, Motor.HeadZ, dx, dy, dz, maxT, out _) >= 0) { aimCheck = true; break; } }
+            return aimCheck;
+        }
+
+        /// <summary>The gyroscope (touch, the old cS): its turn rate moves the view, while aiming or always (settings).</summary>
+        void Gyro(double dt)
+        {
+            int mode = GameSettings.Gyro; if (mode == 0 || (mode == 1 && Motor.AdsT < .5)) return;
+            var g = UnityEngine.InputSystem.Gyroscope.current; if (g == null) return;
+            if (!g.enabled) UnityEngine.InputSystem.InputSystem.EnableDevice(g);
+            var w = g.angularVelocity.ReadValue();   // rad/s, the device's axes; landscape: y turns the view sideways, x up / down
+            double k = GameSettings.SensGyro * (Motor.AdsT > .5 ? .8 : 1) * dt;
+            Motor.Yaw += w.y * k; Motor.Pitch = System.Math.Max(-1.5, System.Math.Min(1.5, Motor.Pitch + w.x * k));
+        }
         int lastKick = -1;   // one kick per trigger pull (pellets share it)
 
         /// <summary>Third person: the shot leaves the eye but must land on what the crosshair (the camera's centre ray)

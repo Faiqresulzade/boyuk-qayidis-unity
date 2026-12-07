@@ -33,6 +33,9 @@ namespace BQ.Gameplay
             Add("Səs", () => Mathf.RoundToInt(GameSettings.Volume * 100) + " %", d => GameSettings.Volume = Mathf.Round((GameSettings.Volume + d * .1f) * 10) / 10f);
             Add("Keyfiyyət", () => QualityName(), d => { int n = QualitySettings.names.Length; int q = GameSettings.Quality < 0 ? QualitySettings.GetQualityLevel() : GameSettings.Quality; GameSettings.Quality = Mathf.Clamp(q + d, 0, n - 1); });
             Add("FPS göstər", () => GameSettings.ShowFps ? "Açıq" : "Bağlı", d => GameSettings.ShowFps = !GameSettings.ShowFps);
+            Add("Avto-atəş (toxunma)", () => GameSettings.AutoFire ? "Açıq" : "Bağlı", d => GameSettings.AutoFire = !GameSettings.AutoFire);
+            Add("Giroskop", () => GameSettings.GyroNames[GameSettings.Gyro], d => GameSettings.Gyro += d);
+            Add("Giroskop həssaslığı", () => GameSettings.SensGyro.ToString("0.0"), d => GameSettings.SensGyro = Mathf.Round((GameSettings.SensGyro + d * .1f) * 10) / 10f);
 
             btnClose = Button("close", root, BC, new Vector2(0, 60), new Vector2(320, 54), "BAĞLA", true, out _);
             Txt("hint", root, BC, BC, new Vector2(0, 24), new Vector2(900, 22), 15, TextAnchor.MiddleCenter, new Color(1, 1, 1, .5f)).text = "↑ ↓  sətir  ·  ← →  dəyiş  ·  Esc";
@@ -48,9 +51,9 @@ namespace BQ.Gameplay
         void Add(string label, Func<string> value, Action<int> change)
         {
             int i = rows.Count;
-            var bg = Img("row" + i, root, TC, TC, new Vector2(0, -128 - i * 58), new Vector2(640, 48), new Color(1, 1, 1, .08f));
-            Txt("l", bg.transform, CC, CC, new Vector2(-150, 0), new Vector2(300, 48), 20, TextAnchor.MiddleLeft, new Color(1, 1, 1, .85f), FontStyle.Bold).text = label;
-            var v = Txt("v", bg.transform, CC, CC, new Vector2(170, 0), new Vector2(300, 48), 22, TextAnchor.MiddleRight, Gold, FontStyle.Bold);
+            var bg = Img("row" + i, root, TC, TC, new Vector2(0, -108 - i * 47), new Vector2(640, 40), new Color(1, 1, 1, .08f));   // ten rows above BAĞLA (1280×720)
+            Txt("l", bg.transform, CC, CC, new Vector2(-150, 0), new Vector2(300, 40), 18, TextAnchor.MiddleLeft, new Color(1, 1, 1, .85f), FontStyle.Bold).text = label;
+            var v = Txt("v", bg.transform, CC, CC, new Vector2(170, 0), new Vector2(300, 40), 20, TextAnchor.MiddleRight, Gold, FontStyle.Bold);
             rows.Add(new Row { label = label, value = value, change = change, rt = bg.rectTransform, bg = bg, txt = v });
         }
 

@@ -173,3 +173,8 @@ Köhnə `murovdag.unity` CI-də yaradılmışdı: Poly Haven modellərinin GUID-
 - `GameFlow.Loading.cs`: BAŞLA → yükləmə ekranı (tarix · koordinat, xəritə adı, missiya, xəritənin faktlarından biri, irəliləyiş zolağı); səhnə `LoadSceneAsync` ilə yüklənir — menyu daha donmur. Ekran görüntüsü `Temp/loading.png`.
 - **Tapılan xəta:** brifinqdə missiyalar idxal sırası ilə idi və ilk (avtomatik seçilən) «endless» idi — BAŞLA əsas missiyanı yox, sonsuz müdafiəni açırdı. İndi sıra: əsas → variantlar (gecə/snayper) → yan missiyalar → sonsuz.
 - Test: `FlowTests.Menu_Brief_Start_LoadingScreen_Mission` (Boot → brifinq → BAŞLA → yükləmə → Füzuli «main») keçdi. PlayMode asmdef-ə `BQ.Data` istinadı əlavə olundu.
+
+## 7.12 — avto-atəş və giroskop (A9 / T9.8)
+- `GameSettings`: `AutoFire` (default açıq, köhnə v4 kimi), `Gyro` (0 bağlı / 1 nişanda / 2 həmişə), `SensGyro` (1.2). Parametrlər panelində 3 yeni sətir (sətirlər 1280×720-yə sığsın deyə sıxlaşdırıldı).
+- `PlayerController`: toxunmada hər 3 kadrdan bir mərkəz şüası (köhnə `aimEnemy`) — canlı düşmən 120 m-də, divarsız → `AimOnEnemy`: baxış ×.55 (avto-atəşlə) / ×.7 yavaşlayır, avto-atəş açıqdırsa tətik basılır. Giroskop: Input System `Gyroscope.angularVelocity` (rad/s) × həssaslıq (nişanda ×.8) yaw/pitch-ə.
+- Test: `AutoFireTests.Touch_AutoFire_OnEnemy` keçdi (düşmənə baxanda daraq azalır). Giroskopu redaktorda yoxlamaq mümkün deyil (cihaz yoxdur) — telefonda yoxlanmalıdır.
