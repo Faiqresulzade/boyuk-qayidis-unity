@@ -156,6 +156,7 @@ namespace BQ.Gameplay
             Img("dot", cross, CC, CC, Vector2.zero, new Vector2(3, 3), new Color(1, 1, 1, .9f), circle);
 
             // ---- the objective in the world
+            for (int i = 0; i < 24; i++) { var rv = Img("rev" + i, root, CC, CC, Vector2.zero, new Vector2(16, 16), new Color(1f, .25f, .2f, .95f), diamond); rv.gameObject.SetActive(false); revs.Add(rv); }
             marker = Img("marker", root, CC, CC, Vector2.zero, new Vector2(26, 26), Color.white, diamond); marker.gameObject.SetActive(false);
             markerDist = Txt("dist", marker.transform, CC, CC, new Vector2(0, -26), new Vector2(120, 24), 19, TextAnchor.UpperCenter, Color.white, FontStyle.Bold);
 
@@ -223,7 +224,7 @@ namespace BQ.Gameplay
                     string t = fd[i].text; int k = t.LastIndexOf("  +"); feed[i].text = k > 0 ? $"<color=#ffd54a>{t.Substring(k + 2)}</color> {t.Substring(0, k)}" : t;
                     feed[i].color = new Color(1, 1, 1, Mathf.Clamp01(fd[i].t * 2));
                 }
-                Marker(cam, sp, dist);
+                Marker(cam, sp, dist); Reveals(cam);
                 MiniMap(heading, sp);
             }
             else { MiniMap(heading, null); marker.gameObject.SetActive(false); }
@@ -262,6 +263,25 @@ namespace BQ.Gameplay
             vignette.color = new Color(.85f, 0, 0, Mathf.Max(flash, low, m.Dead ? .55f : 0));
             dead.gameObject.SetActive(m.Dead && !winShown); if (m.Dead) dead.text = "ŞƏHİD OLDUN";
             UpdateScreens(m);
+        }
+
+        readonly List<Image> revs = new List<Image>();
+        /// <summary>The recon stage's marks: a red diamond over each marked soldier still alive (the old revealGroups).</summary>
+        void Reveals(Camera cam)
+        {
+            int n = 0;
+            if (md != null && md.Runner != null && md.Runner.RevealT > 0)
+                foreach (var so in Soldier.All)
+                {
+                    if (n >= revs.Count) break;
+                    if (so == null || !md.IsRevealed(so)) continue;
+                    var sc = cam.WorldToScreenPoint(so.transform.position + Vector3.up * 2.3f);
+                    if (sc.z <= 0.2f || sc.x < 20 || sc.x > Screen.width - 20 || sc.y < 60 || sc.y > Screen.height - 20) continue;
+                    var im = revs[n++]; im.gameObject.SetActive(true);
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(root, sc, canvas.worldCamera, out var lp);
+                    im.rectTransform.anchoredPosition = lp;
+                }
+            for (; n < revs.Count; n++) if (revs[n].gameObject.activeSelf) revs[n].gameObject.SetActive(false);
         }
 
         /// <summary>The objective diamond over the spot (in front of the camera) with its distance.</summary>

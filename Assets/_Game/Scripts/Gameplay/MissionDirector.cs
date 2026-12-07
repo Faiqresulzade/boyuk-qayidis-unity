@@ -140,7 +140,7 @@ namespace BQ.Gameplay
             pc.Notice += a => { hint = a; hintT = 2f; };
             dir.Killed += b => { if (b.Tag is Soldier so && !counted.Contains(so)) { counted.Add(so); OnKill(so, so.LastPart == "head", so.LastBlast); } };
             Runner.StageDone += _ => Score += 500;
-            Runner.Scored += p => { if (Runner.Stage["type"] != null && (string)Runner.Stage["type"] == "endless") AddScore(p); };
+            Runner.Scored += p => AddScore(p);
             Runner.EndlessCleared += n =>   // the resupply crate (old eCrate): ammo, a medkit, a grenade
             {
                 for (int i = 0; i < pc.Gun.Ammo.Length; i++) pc.Gun.Ammo[i].Reserve = System.Math.Min(pc.Gun.Guns[i].ReserveMax, pc.Gun.Ammo[i].Reserve + pc.Gun.Guns[i].MagSize * 3);
@@ -218,6 +218,8 @@ namespace BQ.Gameplay
             if (role == "mg") { so.mg = true; so.role = "mg"; } else if (role == "sniper") so.role = "sniper";
             so.transform.rotation = Quaternion.Euler(0, Mathf.Atan2((float)(zx - x), (float)-(zz - z)) * Mathf.Rad2Deg, 0);
         }
+        /// <summary>A soldier of a group the recon stage marked (the binocular look), while the marks last.</summary>
+        public bool IsRevealed(Soldier so) => Runner != null && Runner.RevealT > 0 && so != null && !so.Dead && Runner.RevealGroups.Contains(so.group);
         public bool Detected => dir != null && dir.AnyCombat();
         public void AlertGroup(int group) { if (group == 0) return; Runner.SpawnGroup(this, group); if (dir != null) dir.Alert(group); }
         public bool Engaged(int group) => dir != null && dir.Engaged(group);

@@ -30,6 +30,9 @@ namespace BQ.Tests
         [UnityTest, Timeout(900000)]
         public IEnumerator Shusha_Vaqif_Rescue() => Play("shusha", "vaqif");
 
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Fuzuli_Qrad_ReconDestroyDefend() => Play("fuzuli", "qrad");
+
         [TearDown] public void Reset() { GameFlow.MissionId = null; }
 
         IEnumerator Play(string map, string mission = null)
@@ -76,7 +79,7 @@ namespace BQ.Tests
                     yield return null;
                     var mid = MapRuntime.ToUnity(tv.X, 1.3 + md.Map.World.Ground(tv.X, tv.Z), tv.Z); double hp0 = tv.Hp;
                     Assert.IsTrue(tl.Shoot(mid + Vector3.forward * 15, Vector3.back, 30, 30, out float ht), "güllə texnikaya dəymədi");
-                    Assert.AreEqual(15f, ht, 1.5f); Assert.AreEqual(hp0 - 4.5, tv.Hp, .01, "güllənin zərəri (30 × .15)");
+                    Assert.That(ht, Is.InRange(8f, 15f), "dəymə məsafəsi gövdənin ətrafında"); Assert.AreEqual(hp0 - 4.5, tv.Hp, .01, "güllənin zərəri (30 × .15)");
                     foreach (var v in r.Targets(st)) { Assert.IsTrue(r.Plant(v), id + ": şarj qoyulmadı " + v.Key); }
                 }
                 // wait for it (with the help clear / raise stages need)

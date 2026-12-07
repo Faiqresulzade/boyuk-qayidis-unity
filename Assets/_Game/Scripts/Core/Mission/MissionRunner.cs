@@ -76,6 +76,7 @@ namespace BQ.Core.Mission
         public event Action<int> EndlessCleared;   // wave n beaten (the host: the resupply crate)
         public int AliveWaveHint;   // the host's live wave soldiers (for the objective line)
         string pendingHint; double pendingHintT;
+        public double RevealT; public readonly HashSet<int> RevealGroups = new HashSet<int>();   // the recon stage's marked groups, for RevealT more seconds
         public bool Aided;   // the rescue stage's wounded man has had his first aid
         public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
@@ -291,6 +292,7 @@ namespace BQ.Core.Mission
         {
             if (Victory || Total == 0 || IsFailed) return;
             Pacing(h, t);
+            if (RevealT > 0) RevealT -= t;
             if (pendingHint != null && (pendingHintT -= t) <= 0) { Hint?.Invoke(pendingHint, 7); pendingHint = null; }
             var r = Stage; string type = (string)r["type"] ?? "clear"; int g = (int?)r["group"] ?? 0;
             UpdateCharges(t);
@@ -344,11 +346,18 @@ namespace BQ.Core.Mission
             }
             if (type == "recon")
             {
-                // stand at the spot and hold [F] for the binocular look (old interact → reconDone: the reveal groups come)
-                var at = (JObject)r["at"];
-                if (at != null && h.Interact && Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < 4)
+                // stand within 3.2 m of the spot and hold [F] 4 s for the binocular look (old reconDone): the reveal groups come and
+                // are marked for `revealFor` seconds (RevealT / RevealGroups; the host draws the marks)
+                var at = (JObject)r["at"]; PromptText = null;
+                bool near = at != null && Math.Sqrt(Math.Pow(h.PlayerX - (double)at["x"], 2) + Math.Pow(h.PlayerZ - (double)at["z"], 2)) < 3.2;
+                if (near && h.Interact) holdT += t; else holdT = Math.Max(0, holdT - t * 2);
+                if (near) { PromptText = "Durbinlə müşahidə et"; PromptProgress = holdT / 4; }
+                if (holdT >= 4)
                 {
-                    foreach (var rg in ((JArray)r["reveal"] ?? new JArray())) SpawnGroup(h, (int)rg);
+                    holdT = 0; PromptText = null;
+                    RevealGroups.Clear(); RevealT = (double?)r["revealFor"] ?? 90;
+                    foreach (var rg in ((JArray)r["reveal"] ?? new JArray())) { SpawnGroup(h, (int)rg); RevealGroups.Add((int)rg); }
+                    Scored?.Invoke(300);
                     Toast?.Invoke("Kəşfiyyat", "düşmən mövqeləri aşkarlandı");
                     CompleteStage(h);
                 }

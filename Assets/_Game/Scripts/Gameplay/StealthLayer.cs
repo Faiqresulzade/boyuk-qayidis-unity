@@ -16,7 +16,6 @@ namespace BQ.Gameplay
             var r = md.Runner;
             r.ChargeBeep += (x, z, left) => { if (pc.sound != null) pc.sound.Oe("click", MapRuntime.ToUnity(x, Ground(x, z) + 1, z)); };
             r.DepotBlown += Blow;
-            r.Scored += p => md.AddScore(p);
         }
 
         double Ground(double x, double z) => md.Map != null && md.Map.World != null ? md.Map.World.Ground(x, z) : 0;
