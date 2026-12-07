@@ -131,7 +131,7 @@ namespace BQ.Gameplay
             }
             var mi = map != null && map.info != null ? map.info.Mission(missionId) : null;
             if (mi == null || mi.json == null) { enabled = false; return; }
-            Runner = new MissionRunner(JObject.Parse(mi.json.text));
+            Runner = new MissionRunner(JObject.Parse(mi.json.text)); if (map.info != null) Runner.MapName = map.info.nameAz.Replace("i", "İ").ToUpperInvariant();
             // the mission's own time of day and rain (the scene is baked with the main mission's)
             var baked = map.info.Mission("main"); var tt = Profile.Tables;
             if (baked != null && (mi.tod != baked.tod || System.Math.Abs(mi.rain - baked.rain) > .01f) && tt != null && mi.tod >= 0 && mi.tod < tt.tod.Count)

@@ -205,6 +205,10 @@ namespace BQ.Gameplay
         float hipDrop;                     // the hips lowered so the lower foot reaches (m, ≤ 0)
         const float FootReach = .55f;      // how far below / above the root a foot may be put
 
+        /// <summary>(8.12, FootSlipTests at 120 fps) the clips' own speeds (EnemySetup.DefaultSpeed) a little short of their strides: the
+        /// planted foot was pushed back at 5–16 % of the body's speed (run −5…−10 %, crouch −14 %, sprint −16 %) — played that much slower.</summary>
+        static float StrideFix(string pose) => pose == "Sprint" ? .86f : pose == "CrouchWalk" ? .88f : pose == "Run" ? .93f : 1f;
+
         void OnAnimatorIK(int layer)
         {
             if (layer != 0 || !footIk) return;
@@ -328,7 +332,7 @@ namespace BQ.Gameplay
                 local.y = 0; local.Normalize();
                 an.SetFloat(MoveXId, local.x, .12f, dt); an.SetFloat(MoveZId, local.z, .12f, dt);
             }
-            an.SetFloat(GroundSpeedId, Mathf.Max(prone ? .15f : .5f, (float)sp));   // the gait plays at the real ground speed (no sliding)
+            an.SetFloat(GroundSpeedId, Mathf.Max(prone ? .15f : .5f, (float)sp * StrideFix(pose)));   // the gait plays at the real ground speed (no sliding)
             if (hold != null)
             {
                 bool clipAct = action != null;

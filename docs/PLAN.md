@@ -130,7 +130,9 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (6.12, Q33 — docs/Q33_OYUNCU_PLANI.md) `GunHold.aim` (lülə baxışa: kliplər 21° sola tuturdu), reload / qumbara / bıçaq (tüfəng sol
       əldə, prosedur bıçaq), Animator oyun saatında, yerində dönmə, tullanma, uzanma keçidləri, lean, ölüm zərbədən uzağa, foot IK,
       qobur = aşağı hazır, atəş təpməsi; səsboğuculu tapança (TPS + FPS), tapança çıxanda tüfəng kürəkdə. Qalır: RPG / İqla
-      (modellər T4.12), sağ əlin barmaq tutuşu (tətik), ayaq sürüşməsinin ölçülməsi.
+      (modellər T4.12), sağ əlin barmaq tutuşu (tətik).
+      (8.12) Ayaq sürüşməsi ölçüldü (PlayMode `FootSlipTests`, 120 fps, açıq istiqamət sınaqla seçilir): klipin öz sürəti bir az qısa idi —
+      dayaqdakı ayaq geri itələnirdi; `TpsBody.StrideFix` (qaçış ×.93, çöməlib ×.88, sprint ×.86) → sürüşmə 5 / 8 / 4 / 18 / 15 %, işarəli hissə ±3 %.
 - [~] T4.4 Silah sistemi: atış, ADS, səpələnmə, geri təpmə, reload, daraq/ehtiyat, `pool`, pump qırmaları, `ap` — B1–B3
       (5.12) `Gunner` (Unity-siz, 13 ssenari paritet, telefonda geri təpmə ×0.5), oyunçuda: atəş/ADS/reload/dəyiş/qobur, hitscan,
       zərbə effektləri (toz, qırıntı, qığılcım, iz), gilizlər; köhnə güllə dünyası (`ao`: qutular, qaya ellipsoidləri, ağac
@@ -302,6 +304,6 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 | 5 | ✅ Dəstə əmrləri: izlə / mövqe tut / hücum, dəstə ölçüsü 2–10 (dost bədənlər müvəqqəti) | T5.4 | PlayMode: QAL-da yerində qalırlar, HÜC nöqtəsinə gedirlər, döyüşdə atəş, Qaldır — keçdi |
 | 6 | ✅ Dil seçimi az/en (UI mətnləri cədvəldən) | T9.8 | PlayMode: menyu və brifinq ingiliscəyə keçir, yenidən açanda qalır, az-a qayıdır — keçdi |
 | 7 | ✅ Bot sürücüsü: bütün missiyalar bir testdə (T6.10) | T6.10 | Tək test 17 missiyanı keçir (3 xəritə × əsas + gecə + snayper + yan missiyalar) — 17/17, 23 dəq |
-| 8 | Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | Ölçü + ekran görüntüsü |
+| 8 | ✅ Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | 120 fps ölçü: sürüşmə qaçış 5 %, yan 8 %, geri 4 %, çöməlib 18 %, sprint 15 % (əvvəl 8/11/11/21/27); gecə qolu gündüzün 77 %-i (əvvəl 110 %) — `Temp/fps_night.png`, `Temp/sprint_side.png` |
 
 Asset tələb edənlər (silah/texnika/dost modelləri) və servislər (reklam, Firebase, Play Games, co-op) bu plandan kənardadır — Faiqin qərarı / hazır model lazımdır.

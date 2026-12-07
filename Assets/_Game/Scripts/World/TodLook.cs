@@ -12,6 +12,9 @@ namespace BQ.World
         static bool Night(int tod) => tod == 0 || tod == 1 || tod == 14;
         public static float LightScale(int tod) => Night(tod) ? 0.4f : 0.62f;
         public static float AmbientScale(int tod) => 0.7f;
+        /// <summary>(8.12) The view model at night: the old floors and the strong old moon (hemi 1.66 > day .85) left the FPS arms brighter at
+        /// night (luma .23) than by day (.21) while the world was at 46 %; × .35 (measured: the sleeve at night .215 → ~.17, by day .25).</summary>
+        public const float NightArms = .35f;
         public static float SkyExposure(int tod) => Night(tod) ? 0.12f : tod == 2 || tod == 3 || tod == 15 ? 0.6f : tod == 4 || tod == 5 ? 0.55f : tod == 11 ? 0.8f : tod == 9 || tod == 13 ? 0.55f : 1f;
 
         /// <summary>The look of the importer's PostFx for this time (MapImporter.PostFx): night — cooler white balance (−12), less
@@ -55,6 +58,7 @@ namespace BQ.World
             ml.vmHemi = p.hemiSky; ml.vmHemiI = Mathf.Max(1f, p.hemi * 1.38f * .8f);
             ml.vmKey = p.sunColor; ml.vmKeyI = Mathf.Max(.9f, p.sun * 2.2f * 1.1f);
             ml.vmLight = Mathf.Clamp01(p.sun * 2.2f / 2.6f);
+            if (Night(idx)) { ml.vmHemiI *= NightArms; ml.vmKeyI *= NightArms; }
             ml.Apply();
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear; RenderSettings.fogColor = p.fog;
             RenderSettings.fogStartDistance = p.far * 0.3f; RenderSettings.fogEndDistance = p.far * (k < .5f ? 4f : 2.4f);

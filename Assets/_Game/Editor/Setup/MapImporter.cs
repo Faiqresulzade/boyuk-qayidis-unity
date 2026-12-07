@@ -488,6 +488,7 @@ namespace BQ.EditorTools
                 ml.vmHemi = p.hemiSky; ml.vmHemiI = Mathf.Max(1f, p.hemi * 1.38f * .8f);
                 ml.vmKey = p.sunColor; ml.vmKeyI = Mathf.Max(.9f, p.sun * 2.2f * 1.1f);
                 ml.vmLight = Mathf.Clamp01(p.sun * 2.2f / 2.6f);
+                if (idx == 0 || idx == 1 || idx == 14) { ml.vmHemiI *= BQ.World.TodLook.NightArms; ml.vmKeyI *= BQ.World.TodLook.NightArms; }
                 ml.Apply();
                 RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
                 RenderSettings.fogColor = p.fog; RenderSettings.fogStartDistance = p.far * 0.3f; RenderSettings.fogEndDistance = p.far * (k < .5f ? 4f : 2.4f);   // day: the old haze is close

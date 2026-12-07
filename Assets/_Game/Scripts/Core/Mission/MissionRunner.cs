@@ -48,6 +48,9 @@ namespace BQ.Core.Mission
             double EnemyDmg => 9;
         }
 
+        /// <summary>The map's name for the banner (the host sets it; the old x.map.name), else the map id.</summary>
+        public string MapName;
+
         public const double SpawnRange = 110;   // AH
 
         /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
@@ -248,7 +251,7 @@ namespace BQ.Core.Mission
         {
             StageIdx = 0; Phase = "clear";
             BeginStage(h, true);
-            Banner?.Invoke($"{(string)Map["mapId"] ?? ""} · MƏRHƏLƏ 1 / {Total}", (string)Stage["title"]);
+            Banner?.Invoke($"{MapName ?? (string)Map["mapId"] ?? ""} · MƏRHƏLƏ 1 / {Total}", (string)Stage["title"]);
         }
 
         void BeginStage(IHost h, bool first)

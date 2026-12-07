@@ -23,7 +23,7 @@ Player prefabı gizli preview səhnəsində, kliplərdən pozalanır, `GunHold` 
       divar yanında kamera, diaqonal yeriş, qobur (X), tapança (2), ölüm
 
 ## M2 — TPS bədəni (hərəkət)
-- [~] Lokomosiya: 8 istiqamət, klip `GroundSpeed`-lə real sürətdə. Ölçmə (6.12, yerə basan ayağın üfüqi sürəti, ən aşağı 10 %): çöməlib .13 m/s (5 %), yana .35, geri .32 (~7 %) — yaxşı; qaçış / sprint üçün bu metod etibarsızdır (uçuş fazası, 30 fps-də təmas 3–6 kadr: eyni şəraitdə .26 və 1.27 m/s). Düzgün ölçmə: klipin öz ayaq-təmas əyriləri ilə — qalır
+- [~] Lokomosiya: 8 istiqamət, klip `GroundSpeed`-lə real sürətdə. Ölçmə (6.12, yerə basan ayağın üfüqi sürəti, ən aşağı 10 %): çöməlib .13 m/s (5 %), yana .35, geri .32 (~7 %) — yaxşı; qaçış / sprint üçün bu metod etibarsızdır (uçuş fazası, 30 fps-də təmas 3–6 kadr: eyni şəraitdə .26 və 1.27 m/s). (8.12) Yeni ölçmə: 120 fps, `LateUpdate`-də hər ayaq + motor, dayaq = ayaq minimumdan ≤3 sm və şaquli sürət <.25 m/s; açıq istiqamət sprint sınağı ilə seçilir (başlanğıc qum kisələrinə baxırdı — bədən dururdu). Nəticə (sürüşmə / bədən sürəti, median): qaçış 8 %, yan 11 %, geri 11 %, çöməlib 21 %, sprint 27 %; işarə mənfi — klip sürətli oynayırdı. `TpsBody.StrideFix` (×.93 / ×.88 / ×.86) sonra: 5 / 8 / 4 / 18 / 15 %, işarəli ±3 % (qalan hissə yan/şaquli səs-küy). `FootSlipTests.Slip_PerGait_At120fps`
 - [x] Yerində dönmə: ayaqlar yerində, onurğa baxışı izləyir (`GunHold.aimYaw`); 50°-dən sonra `turn 90` / `crouching turn 90` klipləri, 145°/s (klipin 90°-si .62 s); hərəkət / nişan / atəş / aksiya zamanı bədən dərhal baxışa dönür
 - [x] Tullanma: `JumpUp` (Vy > 1.5) → `JumpLoop` (havada) → `JumpDown` (> .3 s düşmədən sonra .28 s); pilləkən enişi (.15 s-dən qısa) tullanma sayılmır
 - [x] Duruş keçidləri: `CrouchToProne` / `ProneToCrouch` motorun `ProneT` dəyişməsi boyunca (`PoseSpeed` 2.7: 1.8 s klip ≈ .67 s)
@@ -52,7 +52,7 @@ Controller-ə yeni vəziyyətlər `EnemySetup.AddExtras` ilə (mövcud controlle
 - [x] Kliplər vəziyyətə bağlı (əvvəlki sessiya: `ViewmodelRig.ArmsAnim`): idle, walk, sprint, shot, reload fast / complete, draw / holster, jump — lab FPS hissəsində
 - [x] ADS: arxa nişangah + mürgü bir xətdə, göz .3 m (b3895ce); tapança: arxa nişangah oxda, .32 m
 - [ ] Sway/bob/nəfəs/geri təpmə yayları — kliplərlə üst-üstə düşsün, ikiqat hərəkət yox
-- [~] Qolların teksturu: forma kamuflyajı (#7); gecə işığında yoxlanmayıb
+- [x] Qolların teksturu: forma kamuflyajı (#7); gecə (8.12): köhnə görünüş işıqlarının alt hədləri və güclü köhnə ay (hemi 1.66) qolları gecə gündüzdən parlaq edirdi (.23 / .21, dünya 46 %) — `TodLook.NightArms` ×.35 (runtime + idxalçı) → qol gecə .195 / gündüz .252; `FootSlipTests.FpsArms_NightAndDay`, `Temp/fps_night.png`
 
 ## M6 — TPS ↔ FPS və idarəetmə
 - [x] F5 / ekran düyməsi: keçid zamanı vəziyyət itmir — play-də yoxlandı (6.12): reload TPS-də başlayıb FPS-ə keçəndə davam edir (`ReloadT` 1.65 → 1.30 → .96), FPS qolları `ReloadFast` vəziyyətində (animasiya gizlin də addımlayır); ADS motorun `AdsT`-sindədir, görünüşdən asılı deyil
