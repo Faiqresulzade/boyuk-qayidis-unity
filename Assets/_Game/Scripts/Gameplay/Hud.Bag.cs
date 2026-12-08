@@ -70,7 +70,7 @@ namespace BQ.Gameplay
                 bagRows.Add(new BagRow { rt = head, btn = all, c = c, all = true }); y -= 34;
                 for (int i = 0; i < c.Items.Count && y > -400; i++)
                 {
-                    var (k, cnt, a) = c.Items[i]; bool ok = Crate.Carryable(k);
+                    var (k, cnt, a) = c.Items[i]; bool ok = Crate.Carryable(k, pc.Gun);
                     var row = Rt("i", bagList, TL, TL, new Vector2(16, y), new Vector2(504, 28));
                     Txt("t", row, TL, TL, Vector2.zero, new Vector2(340, 28), 17, TextAnchor.MiddleLeft, ok ? Color.white : new Color(1, 1, 1, .4f)).text = $"{Crate.NameOf(k, a)}  ×{cnt}" + (ok ? "" : "  — silahı yoxdur");
                     RectTransform b = null; if (ok) b = Button("take", row, new Vector2(187, 0), new Vector2(130, 24), "GÖTÜR", true);
@@ -104,7 +104,7 @@ namespace BQ.Gameplay
 
         void Take(BagRow r)
         {
-            var got = r.all ? r.c.TakeInto(pc.Gun, pc.Nades) : (r.c.TakeItem(r.item, pc.Gun, pc.Nades) is string s ? new List<string> { s } : new List<string>());
+            var got = r.all ? r.c.TakeInto(pc.Gun, pc.Nades, Arsenal.Get) : (r.c.TakeItem(r.item, pc.Gun, pc.Nades, Arsenal.Get) is string s ? new List<string> { s } : new List<string>());
             if (got.Count > 0) { BagTaken.AddRange(got); if (pc.sound != null) pc.sound.Oe("pickup"); if (md != null) md.Toast("Götürüldü", string.Join(" · ", got)); }
             else if (md != null) md.Say("Daha götürə bilmirsən — hər şey doludur", 2);
             FillBag();

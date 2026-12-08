@@ -190,7 +190,7 @@ namespace BQ.Gameplay
 
         // ------------------------------------------------------------------------------------------------ per frame
         static string Up(string s) => s.Replace("i", "İ").ToUpperInvariant();   // "füzuli" → "FÜZULİ" (the invariant culture would give I)
-        static string Short(GunDef g) => g.Id == "pistol" ? "PM" : g.Name.Length > 11 ? g.Name.Substring(0, 11) : g.Name;
+        static string Short(GunDef g) => g.Id == "pistol" ? "PM" : g.Id == "rpg" ? "RPG-7" : g.Id == "sam" ? "İqla" : g.Name.Length > 11 ? g.Name.Substring(0, 11) : g.Name;
         static string Card(float deg) => deg < 45 || deg >= 315 ? "ŞM" : deg < 135 ? "ŞQ" : deg < 225 ? "CN" : "QB";
         static readonly string[] Cardinals = { "ŞM", "ŞQ", "CN", "QB" };
 
@@ -262,7 +262,12 @@ namespace BQ.Gameplay
                 string st = sn < 2 ? "" : $"SERİYA {sn}" + (nx != null ? $"  ·  {nx.Value.name} {nx.Value.at - sn}" : "") + (md.Streak.UavT > 0 ? $"  ·  PUA {Mathf.CeilToInt((float)md.Streak.UavT)} san" : "");
                 if (streakChip.text != st) streakChip.text = st;
             }
-            for (int i = 0; i < slots.Count; i++) { slots[i].text = $"{i + 1} · {Short(g.Guns[i])}"; slots[i].color = new Color(1, 1, 1, i == g.Wi && !m.Holstered ? 1 : .45f); }
+            for (int i = 0; i < slots.Count; i++)
+            {
+                bool empty = g.Guns[i].Projectile && g.Ammo[i].Mag + g.Ammo[i].Reserve <= 0;   // a launcher without a rocket: dimmer, its count
+                string more = i == 0 && g.Prim.Count > 1 ? $" <size=12>({g.Pw + 1}/{g.Prim.Count})</size>" : g.Guns[i].Projectile ? $" <size=12>×{g.Ammo[i].Mag + g.Ammo[i].Reserve}</size>" : "";
+                slots[i].text = $"{i + 1} · {Short(g.Guns[i])}{more}"; slots[i].color = new Color(1, 1, 1, i == g.Wi && !m.Holstered ? 1 : empty ? .22f : .45f);
+            }
             if (g.Wi != lastSlot) { lastSlot = g.Wi; }
             slotMark.anchoredPosition = new Vector2((g.Wi - (slots.Count - 1) / 2f) * 118, 20); slotMark.gameObject.SetActive(!m.Holstered);
 

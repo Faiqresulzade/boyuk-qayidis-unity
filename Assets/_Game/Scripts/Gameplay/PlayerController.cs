@@ -25,7 +25,10 @@ namespace BQ.Gameplay
         public double weaponZoom = 52;
 
         public readonly PlayerMotor Motor = new PlayerMotor();
-        public readonly Gunner Gun = new Gunner(GunDef.Ak74m(), GunDef.Pistol());
+        /// <summary>The slots (the old wi): 0 the primary (the AK, or a picked / bought gun — tap 1 again), 1 the pistol, 2 RPG-7, 3 İqla.</summary>
+        public readonly Gunner Gun = new Gunner(GunDef.Ak74m(), GunDef.Pistol(), GunDef.Rpg(), GunDef.Sam());
+        /// <summary>The player's rockets in flight (RocketLayer flies and draws them).</summary>
+        public readonly Projectiles Rockets = new Projectiles();
         public readonly Grenades Nades = new Grenades();
         public GrenadeFx grenadeFx;
         /// <summary>The camera shake of blasts (old x.shake), decays.</summary>
@@ -89,6 +92,8 @@ namespace BQ.Gameplay
             Gun.Touch = Application.isMobilePlatform;
             Gun.Fired += OnFired;
             if (grenadeFx == null) { grenadeFx = gameObject.AddComponent<GrenadeFx>(); grenadeFx.fx = shotFx; }
+            if (GetComponent<RocketLayer>() == null) gameObject.AddComponent<RocketLayer>();
+            if (GetComponent<WeaponStandIns>() == null) gameObject.AddComponent<WeaponStandIns>();
             Nades.Exploded += OnBlast;
             WireSounds();
             if (body == null) body = GetComponentInChildren<TpsBody>(true);
@@ -255,7 +260,7 @@ namespace BQ.Gameplay
         {
             if (sound == null) sound = GetComponent<SoundBank>() ?? gameObject.AddComponent<SoundBank>();
             sound.listener = () => (Motor.HeadX, Motor.HeadY, Motor.HeadZ, Motor.Yaw);
-            Gun.Fired += s => { if (lastSnd != Time.frameCount) { lastSnd = Time.frameCount; sound.Oe(s.Gun.Id == "pistol" ? "pistol" : s.Gun.Suppressed ? "rifleSup" : "rifle"); } };
+            Gun.Fired += s => { if (lastSnd != Time.frameCount) { lastSnd = Time.frameCount; sound.Oe(s.Gun.Id == "pistol" ? "pistol" : s.Gun.Projectile ? "sniper" : s.Gun.Suppressed ? "rifleSup" : s.Gun.Sound == "mg" ? "mg" : s.Gun.Scope == "pso" ? "sniper" : "rifle"); } };
             Gun.Sound += n => sound.Oe(n);
             Motor.Step += (vol, radius) => sound.Oe("step", MapRuntime.ToUnity(Motor.X, Motor.Y, Motor.Z), vol, Surface(Motor.X, Motor.Z, Motor.Y));
             Motor.Damaged += _ => sound.Oe("hurt");
@@ -299,6 +304,11 @@ namespace BQ.Gameplay
         void OnFired(Shot s)
         {
             if (TpsOn && cam != null && map != null && map.World != null) Converge(ref s);
+            if (s.Gun.Projectile)   // RPG-7 / İqla: a rocket from just in front of the eye (İqla unguided until the enemy aircraft, T8)
+            {
+                Rockets.Fire(s.Gun.Id == "sam" ? "sam" : "rocket", s.Ox + s.Dx * .8, s.Oy + s.Dy * .8 - .05, s.Oz + s.Dz * .8, s.Dx, s.Dy, s.Dz);
+                shake = Mathf.Max(shake, .3f); return;
+            }
             Vector3 from = MapRuntime.ToUnity(s.Ox, s.Oy, s.Oz), dir = new Vector3((float)s.Dx, (float)s.Dy, (float)-s.Dz);
             // the old bullet world (ao: boxes, rocks, trunks, terrain, 300 m) — where the old bullet stopped, this one stops
             if (map != null && map.World != null)
@@ -421,7 +431,9 @@ namespace BQ.Gameplay
                 if (kb.zKey.wasPressedThisFrame) { proneToggle = !proneToggle; if (proneToggle) crouchToggle = false; }
                 if (kb.xKey.wasPressedThisFrame) Gun.SetHolster(Motor, !Motor.Holstered);
                 if (kb.rKey.wasPressedThisFrame) Gun.StartReload(Motor);
-                if (kb.digit1Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 0);
+                if (kb.digit1Key.wasPressedThisFrame) { if (Gun.Wi == 0) Gun.CyclePrimary(Motor); else Gun.SwitchTo(Motor, 0); }   // the slot again: the next primary gun
+                if (kb.digit3Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 2);
+                if (kb.digit4Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 3);
                 if (kb.digit2Key.wasPressedThisFrame) Gun.SwitchTo(Motor, 1);
                 if (kb.hKey.wasPressedThisFrame) UseMedkit();
                 if (kb.vKey.wasPressedThisFrame) Melee();
@@ -448,7 +460,7 @@ namespace BQ.Gameplay
                 inp.Sprint |= gp.leftStickButton.isPressed; inp.Jump |= gp.buttonSouth.isPressed;
                 inp.Aim |= gp.leftTrigger.isPressed; inp.Fire |= gp.rightTrigger.isPressed;
                 if (gp.buttonWest.wasPressedThisFrame) Gun.StartReload(Motor);
-                if (gp.buttonNorth.wasPressedThisFrame) Gun.SwitchTo(Motor, Gun.Wi == 0 ? 1 : 0);
+                if (gp.buttonNorth.wasPressedThisFrame) Gun.SwitchTo(Motor, Gun.NextSlot());
                 lastLook += gp.rightStick.ReadValue() * new Vector2(12f, -9f);
             }
             if (touch != null && touch.isActiveAndEnabled)
@@ -461,7 +473,7 @@ namespace BQ.Gameplay
                 if (touch.JumpPressed) { if (proneToggle || crouchToggle) { proneToggle = crouchToggle = false; Motor.CanJump = false; } else inp.Jump = true; }
                 if (touch.ReloadPressed) Gun.StartReload(Motor);
                 if (touch.GrenadePressed) Nades.StartThrow(false);
-                if (touch.SwapPressed) Gun.SwitchTo(Motor, Gun.Wi == 0 ? 1 : 0);
+                if (touch.SwapPressed) Gun.SwitchTo(Motor, Gun.NextSlot());
                 if (touch.MedPressed) UseMedkit();
                 Motor.Prone = proneToggle; Motor.Crouch = !Motor.Prone && crouchToggle;
             }

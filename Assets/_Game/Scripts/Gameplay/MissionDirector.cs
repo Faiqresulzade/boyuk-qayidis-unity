@@ -209,6 +209,11 @@ namespace BQ.Gameplay
             };
             Runner.Start(this);
             if (Runner.Map["lend"]?["rifle"]?["muzzle"] != null && (string)Runner.Map["lend"]["rifle"]["muzzle"] == "supp") { var rg = pc.Gun.Guns[0]; rg.Suppressed = true; rg.Noise = 24; }   // the night loadout: a suppressed rifle (old noise 24)
+            // B1: the map's rockets (the old def "rpg": one in the tube, the rest in reserve) and the sniper variant's SVD (the old "SVD ilə")
+            var defj = map.info != null && map.info.defJson != null ? JObject.Parse(map.info.defJson.text) : null;
+            int rpg = (int?)defj?["rpg"] ?? 0; var ra = pc.Gun.Ammo[2]; ra.Mag = rpg > 0 ? 1 : 0; ra.Reserve = System.Math.Max(0, System.Math.Min(rpg - 1, pc.Gun.Guns[2].ReserveMax));
+            if (missionId.EndsWith("@sniper") && Arsenal.Get("svd") is BQ.Core.Player.GunDef svd && pc.Gun.AddPrimary(svd))
+            { pc.Gun.PoolOf("762").Reserve = 60; while (pc.Gun.Gun.Name != svd.Name && pc.Gun.CyclePrimary(pc.Motor)) pc.Gun.SwitchT = 0; pc.Gun.SwitchT = 0; }
             if (missionId != "main") pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));   // the side mission's own start
             gameObject.AddComponent<MineLayer>().Init(this, pc);     // the minefield stages (mines, signs, defusing)
             gameObject.AddComponent<StealthLayer>().Init(this, pc); gameObject.AddComponent<WoundedLayer>().Init(this); gameObject.AddComponent<AllyLayer>().Init(this, pc); gameObject.AddComponent<CrateLayer>().Init(this, pc); gameObject.AddComponent<DroneStrike>().Init(this, pc); gameObject.AddComponent<TargetLayer>().Init(this, pc); gameObject.AddComponent<SquadLayer>().Init(this, pc, dir); gameObject.AddComponent<ConvoyLayer>().Init(this, pc, dir);   // the destroy stages (the vehicles, the explosives)

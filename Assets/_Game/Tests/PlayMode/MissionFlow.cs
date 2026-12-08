@@ -81,6 +81,10 @@ namespace BQ.Tests
                 {
                     pc.Spawn(MapRuntime.ToUnity((double)sa["x"], 0, (double)sa["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the depot: the simulated player holds [F]
                 }
+                else if (type == "reach" && st["at"] is JObject rr)
+                {
+                    pc.Spawn(MapRuntime.ToUnity((double)rr["x"], 0, (double)rr["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the spot
+                }
                 else if (type == "recon" && st["at"] is JObject ra)
                 {
                     pc.Spawn(MapRuntime.ToUnity((double)ra["x"], 0, (double)ra["z"]), 0); pc.Motor.InvulnUntil = 1e9;   // at the spot: the simulated player holds [F]
@@ -110,6 +114,13 @@ namespace BQ.Tests
                         r.Squad.VMax = 25;   // the squad hurried along (game time runs slow in the editor); the stage's groups cleared
                         var og = ((Newtonsoft.Json.Linq.JArray)st["groups"]).Select(x => (int)x).ToList();
                         foreach (var so in Soldier.All.Where(q => q != null && !q.Dead && og.Contains(q.group)).ToList()) so.Damage(100000, so.transform.position + Vector3.forward, null);
+                    }
+                    if (type == "escort" && r.Convoy != null)
+                    {
+                        r.Convoy.VMax = 25;   // the convoy hurried along (game time runs slow in the editor); the ambushers cleared; the player beside its head
+                        var eg = ((Newtonsoft.Json.Linq.JArray)st["groups"] ?? new Newtonsoft.Json.Linq.JArray()).Select(x => (int)x).ToList();
+                        foreach (var so in Soldier.All.Where(q => q != null && !q.Dead && eg.Contains(q.group)).ToList()) so.Damage(100000, so.transform.position + Vector3.forward, null);
+                        if (Time.frameCount % 20 == 0) pc.Spawn(MapRuntime.ToUnity(r.Convoy.Anchor.X + 6, 0, r.Convoy.Anchor.Z), 0);
                     }
                     if (type == "hold" && r.Phase == "hold" && st["zone"] is Newtonsoft.Json.Linq.JArray hz) { pc.Spawn(MapRuntime.ToUnity((double)hz[0], 0, (double)hz[1]), 0); r.HoldLeft = System.Math.Min(r.HoldLeft, 4); }   // in the zone; the clock shortened (game time runs slow in the editor)
                     if (type == "stealth" && r.Phase == "exfil" && st["exit"] is JObject sx) pc.Spawn(MapRuntime.ToUnity((double)sx["x"], 0, (double)sx["z"]), 0);

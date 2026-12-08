@@ -27,7 +27,7 @@ namespace BQ.Tests
                 .OrderBy(q => q.id == "main" ? 0 : q.id.StartsWith("main@") ? 1 : 2).ThenBy(q => q.id)
                 .Select(q => q.id);
 
-        [UnityTest, Timeout(5400000)]
+        [UnityTest, Timeout(7200000)]
         public IEnumerator AllMissions_OneRun()
         {
 #if UNITY_EDITOR
@@ -36,7 +36,9 @@ namespace BQ.Tests
             MapCatalog cat = null; Assert.Ignore("yalnız redaktorda"); yield break;
 #endif
             Assert.IsNotNull(cat, "kataloq yoxdur");
-            var all = cat.maps.Where(m => m != null).OrderBy(m => m.order).SelectMany(m => Offered(m).Select(id => (map: m.id, id))).ToList();
+            // BQ_SWEEP="agdam talis" — only these maps (a batch: the whole campaign is ~100 missions, too long for one run on this PC)
+            var only = (Environment.GetEnvironmentVariable("BQ_SWEEP") ?? "").Split(new[] { ' ', ',' }, StringSplitOptions.RemoveEmptyEntries);
+            var all = cat.maps.Where(m => m != null && (only.Length == 0 || only.Contains(m.id))).OrderBy(m => m.order).SelectMany(m => Offered(m).Select(id => (map: m.id, id))).ToList();
             Assert.Greater(all.Count, 0);
             var rows = new List<string>(); var failed = new List<string>();
             foreach (var (map, id) in all)

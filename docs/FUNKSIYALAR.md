@@ -18,7 +18,7 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 - [ ] A3 TPS bədəni: Mixamo motion-capture animasiyalar (76 klip: 8 istiqamət yerimə/qaçış/sprint/crouch, prone crawl, keçidlər, reload ayaq üstə/oturaq/uzanaraq, qumbara, bıçaq, silahı çiyinə asma), ayaqlar yerdə sabit (foot IK, sürüşmə yox), tüfəng çiyində (rshoulder), RPG/İqla çiyində, tapança budda qobur (HO §2.1.3–2.1.7, 2.9.5)
 - [ ] A4 Can, zireh (dəbilqə + jilet səviyyələri), aptek (medkit; 3 ədəd, mərhələ qutusunda +1, max 5), ölüm ekranı + məsləhətlər
 - [~] A5 (7.12: sursat qutuları və meyitlərdən götürmə ✅; çanta (I / Tab / ÇANTA) + "Yaxınlıqda" siyahısı ✅ — tək-tək və ya hamısı; `wpn`/`a762`/`att` silahları gələnə qədər boz göstərilir, yerə atmaq qalır) Çanta / inventar: loot növləri `wpn`, `a545`, `a762`, `a9`, `frag`, `smoke`, `gear`, `att`; "Yaxınlıqda" siyahısı; öldürülən düşməndən loot (silahlar avtomatik götürülmür — HO §2.9.15)
-- [ ] A6 Silah yuvaları: AK + mağazadan 2 silah, slota toxunub dəyişmək; avtomatik silah dəyişmə yoxdur
+- [~] A6 (8.12: 4 yuva — əsas (AK + götürülən/alınan silahlar, 1-ə yenidən bas → növbəti), PM, RPG-7, İqla; toxunmada SİLAH raketsiz yuvaları ötür; mağaza qalır) Silah yuvaları: AK + mağazadan 2 silah, slota toxunub dəyişmək; avtomatik silah dəyişmə yoxdur
 - [ ] A7 Qumbara, tüstü qumbarası, bıçaq
 - [ ] A8 Nişan alma (ADS), hipfire, geri təpmə, səpələnmə, nişangahlar: kollimator (red-dot), 2×, 3×, PSO (SVD), öz optikası olan snayperlər (M24, Vashag, İstiqlal…), lazer, səsboğucu (gecə tapşırıqları)
 - [x] A9 (7.12: toxunmada nişan düşmənin üstündə — baxış ×.55 / ×.7 yavaşlayır, avto-atəş açıqdırsa özü atır; parametr "Avto-atəş") Yüngül avtomatik nişan (touch auto-aim) və "avtomatik atəş" seçimi
@@ -26,7 +26,7 @@ köhnə prettified versiya `workspace/h/pretty.js` (daha köhnə build, ümumi q
 - [ ] A11 Bayraq qaldırma, ilk yardım (rescue), interaksiya düyməsi [F]
 
 ## B. Silahlar (hamısı köhnə statistikalarla)
-- [ ] B1 Baza: AK-74M, səsboğuculu tapança (+ Zəfər), RPG-7 (PGO-7), İqla PZRK, PKM, SVD
+- [~] B1 (8.12: RPG-7 / İqla raketləri (köhnə uçuş, partlayış), PKM / SVD ölüdən götürülür (ortaq 7.62), snayper variantında SVD; modellər kub əvəzedici — `WeaponStandIns`; PSO nişangahı və İqla hədəf kilidi qalır) Baza: AK-74M, səsboğuculu tapança (+ Zəfər), RPG-7 (PGO-7), İqla PZRK, PKM, SVD
 - [ ] B2 Mağaza 2.0: M24, UP-7.62 (HP-7.62), M762, Groza, UZI, pump (9 qırma), Vaşaq, İstiqlal (`ap` — zirehə zərər), Zəfər tapança
 - [ ] B3 2.9.15 silahları: M416, SCAR, AUG, Tavor, AKS-74U, UMP, Vector, M249, Negev, SKS, Kar98, Galil (snayper), AWM — `workspace/ks/arms.js`
 - [ ] B4 Upgrade-lər: 5 səviyyə × zərər / daraq / dəqiqlik / reload (`__shopStats`)

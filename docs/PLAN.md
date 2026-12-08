@@ -313,8 +313,8 @@ Qayda: asset tələb edən hər şey müvəqqəti kub/primitiv bədənlə (bir y
 
 | # | Bənd | Plan |
 |---|------|------|
-| 1 | Qalan 14 kampaniya xəritəsini yerli idxal et (`MapImporter.Import`), kataloq, bot sürücüsü | F7, T6.10 |
-| 2 | Baza silahlar: PKM, SVD (PSO), RPG-7, İqla — kub modellər, çanta / qutularla | B1, T4.6 |
+| 1 | [~] Qalan 14 kampaniya xəritəsini yerli idxal et (`MapImporter.Import`), kataloq, bot sürücüsü — 8.12: 14 xəritə idxal olundu (kataloq 17), partiya 1 (Mərcanlı, Talış, Ağdam) 9/13, 4 uğursuzluq sürücünün `reach`/`escort` bilməməsi idi — düzəldildi, qalan partiyalar gedir | F7, T6.10 |
+| 2 | ✅ Baza silahlar: PKM, SVD (PSO), RPG-7, İqla — kub modellər, çanta / qutularla (8.12) | B1, T4.6 |
 | 3 | Düşmən RPG atıcısı, düşmən artilleriyası / minomyot | D2, D5, T5.2, T5.6 |
 | 4 | Nişangahlar və attachment-lər (red-dot, 2×, 3×, PSO, səsboğucu, lazer) | A8, T4.5 |
 | 5 | Mağaza silahları (B2 + B3) kub modellərlə, `pool` / `ap` / qırma | B2, B3, T4.4 |

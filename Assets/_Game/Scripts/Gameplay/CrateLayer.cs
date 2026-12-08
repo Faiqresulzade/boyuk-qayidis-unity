@@ -70,7 +70,7 @@ namespace BQ.Gameplay
                 lastPrompt = "Sursat qutusundan götür"; md.SetPrompt(lastPrompt, -1);
                 if (press)
                 {
-                    var got = c.TakeInto(pc.Gun, pc.Nades);
+                    var got = c.TakeInto(pc.Gun, pc.Nades, Arsenal.Get);
                     if (got.Count > 0) { md.Toast("Götürüldü", string.Join(" · ", got)); if (pc.sound != null) pc.sound.Oe("pickup"); }
                     else md.Say("Daha götürə bilmirsən — hər şey doludur", 2);
                     if (c.Empty) foreach (var r in t.GetComponentsInChildren<Renderer>()) r.sharedMaterial = empty;
@@ -101,7 +101,7 @@ namespace BQ.Gameplay
                 double d = System.Math.Sqrt((m.X - x) * (m.X - x) + (m.Z - z) * (m.Z - z));
                 if (e.wait) { if (d > 3) corpses[so] = (e.c, false); continue; }
                 if (d > 1.6) continue;
-                var got = e.c.TakeInto(pc.Gun, pc.Nades);
+                var got = e.c.TakeInto(pc.Gun, pc.Nades, Arsenal.Get);
                 corpses[so] = (e.c, true);
                 if (got.Count > 0) { CorpsesLooted++; md.Toast("Götürüldü", string.Join(" · ", got)); if (pc.sound != null) pc.sound.Oe("pickup"); }
             }

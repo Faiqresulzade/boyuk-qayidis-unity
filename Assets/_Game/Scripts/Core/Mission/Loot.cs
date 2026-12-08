@@ -42,15 +42,19 @@ namespace BQ.Core.Mission
         }
 
         /// <summary>What the player can carry from it; returns the taken lines ("5.45 ×90", "qumbara ×2").</summary>
-        public List<string> TakeInto(Gunner g, Grenades n)
+        public List<string> TakeInto(Gunner g, Grenades n, Func<string, GunDef> armory = null)
         {
             var got = new List<string>();
-            for (int i = Items.Count - 1; i >= 0; i--) { var line = TakeItem(i, g, n); if (line != null) got.Insert(0, line); }
+            // the weapons first: a PKM taken makes its 7.62 carryable in the same go
+            for (int i = Items.Count - 1; i >= 0; i--) if (Items[i].k == "wpn") { var line = TakeItem(i, g, n, armory); if (line != null) got.Insert(0, line); }
+            for (int i = Items.Count - 1; i >= 0; i--) { if (Items[i].k == "wpn") continue; var line = TakeItem(i, g, n, armory); if (line != null) got.Insert(0, line); }
             return got;
         }
 
-        /// <summary>Whether the player can carry this kind at all (rounds, grenades); weapons, 7.62, rockets, missiles, sights wait.</summary>
-        public static bool Carryable(string k) => k == "a545" || k == "a9" || k == "frag" || k == "smoke";
+        /// <summary>Whether the player can carry this kind at all (rounds, grenades, rockets, missiles, weapons); sights wait (T4.5).</summary>
+        public static bool Carryable(string k) => k == "a545" || k == "a9" || k == "frag" || k == "smoke" || k == "rocket" || k == "sam" || k == "wpn" || k == "a762";
+        /// <summary>With the player's guns: 7.62 only with a 7.62 gun carried (the old greyed "silahı yoxdur").</summary>
+        public static bool Carryable(string k, Gunner g) => k == "a762" ? g != null && g.Pools.ContainsKey("762") : Carryable(k);
 
         /// <summary>The item's name in the bag ("5.45×39 güllə", "PKM pulemyotu", …).</summary>
         public static string NameOf(string k, string a)
@@ -66,7 +70,7 @@ namespace BQ.Core.Mission
         }
 
         /// <summary>One item into the player's pockets, as much as fits (the rest stays); the taken line or null (nothing fit / not carryable).</summary>
-        public string TakeItem(int i, Gunner g, Grenades n)
+        public string TakeItem(int i, Gunner g, Grenades n, Func<string, GunDef> armory = null)
         {
             if (i < 0 || i >= Items.Count) return null;
             var (k, cnt, a) = Items[i]; int take = 0; string name;
@@ -79,7 +83,27 @@ namespace BQ.Core.Mission
             }
             else if (k == "frag") { take = Math.Min(cnt, Math.Max(0, FragMax - n.Frags)); n.Frags += take; name = "qumbara"; }
             else if (k == "smoke") { take = Math.Min(cnt, Math.Max(0, SmokeMax - n.Smokes)); n.Smokes += take; name = "tüstü"; }
-            else return null;   // rocket, sam, att, wpn, a762: their weapons come later
+            else if (k == "rocket" || k == "sam")
+            {
+                int wi = Array.FindIndex(g.Guns, x => x.Id == (k == "rocket" ? "rpg" : "sam"));
+                if (wi < 0) return null;
+                var am = g.Ammo[wi]; int room = Math.Max(0, g.Guns[wi].ReserveMax + g.Guns[wi].MagSize - am.Mag - am.Reserve);
+                take = Math.Min(cnt, room); for (int q = 0; q < take; q++) { if (am.Mag < g.Guns[wi].MagSize) am.Mag++; else am.Reserve++; }
+                name = k == "rocket" ? "RPG raketi" : "İqla raketi";
+            }
+            else if (k == "a762")
+            {
+                if (!g.Pools.TryGetValue("762", out var p)) return null;
+                take = Math.Min(cnt, Math.Max(0, Gunner.PoolMax - p.Reserve)); p.Reserve += take; name = "7.62";
+            }
+            else if (k == "wpn")
+            {
+                var def = armory?.Invoke(a); if (def == null || !g.AddPrimary(def)) return null;
+                take = cnt; name = def.Name;
+                if (take <= 0) return null;
+                Items.RemoveAt(i); return name;
+            }
+            else return null;   // att: the sights come with T4.5
             if (take <= 0) return null;
             if (take >= cnt) Items.RemoveAt(i); else Items[i] = (k, cnt - take, a);
             return $"{name} ×{take}";

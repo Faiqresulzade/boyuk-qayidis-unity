@@ -33,12 +33,12 @@ namespace BQ.Gameplay
             md = director; pc = player; dir = enemies; Current = this;
             if (dir != null) dir.AbsorbHook = Absorb;
             if (pc != null) pc.Nades.Exploded += OnGrenade;
-            DroneStrike.Blasted += OnStrike;
+            DroneStrike.Blasted += OnStrike; RocketLayer.Blasted += OnStrike;
         }
 
         void OnDestroy()
         {
-            DroneStrike.Blasted -= OnStrike;
+            DroneStrike.Blasted -= OnStrike; RocketLayer.Blasted -= OnStrike;
             if (pc != null) pc.Nades.Exploded -= OnGrenade;
             if (dir != null && dir.AbsorbHook == (System.Func<EnemyBrain, bool, bool>)Absorb) dir.AbsorbHook = null;
             if (Current == this) Current = null;
