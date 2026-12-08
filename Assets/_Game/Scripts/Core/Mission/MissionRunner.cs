@@ -18,6 +18,8 @@ namespace BQ.Core.Mission
         {
             public int Group; public List<JObject> List = new List<JObject>(); public bool Spawned; public List<JObject> Reserve = new List<JObject>();
             public double WaveCd, Cx, Cz, R; public int Total;
+            /// <summary>A group an escort / overwatch stage names: it comes in by the convoy / squad (the old anchorOnly: the player counts 50 m farther).</summary>
+            public bool AnchorOnly;
         }
 
         public interface IHost
@@ -60,7 +62,7 @@ namespace BQ.Core.Mission
         public const double SpawnRange = 110;   // AH
 
         /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
-        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue", "endless", "overwatch" };
+        public static readonly string[] SupportedTypes = { "clear", "raise", "reach", "defend", "hold", "destroy", "recon", "minefield", "stealth", "rescue", "endless", "overwatch", "escort" };
         public static bool Supports(JObject mission) => ((JArray)mission["stages"] ?? new JArray()).OfType<JObject>().All(st => Array.IndexOf(SupportedTypes, (string)st["type"] ?? "clear") >= 0);
 
         public readonly JObject Map;
@@ -92,6 +94,8 @@ namespace BQ.Core.Mission
         public double RevealT; public readonly HashSet<int> RevealGroups = new HashSet<int>();   // the recon stage's marked groups, for RevealT more seconds
         /// <summary>The overwatch stage's friendly squad (null otherwise).</summary>
         public AllySquad Squad; bool? allyHold;
+        /// <summary>The escort stages' convoy (made at the first, extended by the next ones; null before / without one).</summary>
+        public Convoy Convoy;
         public bool Aided;   // the rescue stage's wounded man has had his first aid
         public int Silent;                                        // stealth stages finished without the alarm
         public event Action<VehicleTarget> ChargeBlast;     // an explosive went off on it (the host: effect, sound, the blast's share to the player)
@@ -204,6 +208,8 @@ namespace BQ.Core.Mission
                 foreach (var o in i.List) a = Math.Max(a, Math.Sqrt(Math.Pow((double)o["x"] - s, 2) + Math.Pow((double)o["z"] - r, 2)));
                 i.Cx = s; i.Cz = r; i.R = a; i.Total = i.List.Count;
             }
+            foreach (var st in Stages)   // the old build(): every group a stage names in "groups" waits for the ally (anchorOnly)
+                if (st["groups"] is JArray gs) foreach (var g in gs) if (unitOf.TryGetValue((int)g, out var u)) u.AnchorOnly = true;
         }
 
         static bool Fixed(JObject c) => (c["y"] != null && c["y"].Type != JTokenType.Null) || c["garrison"] != null ||
@@ -250,6 +256,15 @@ namespace BQ.Core.Mission
             return added;
         }
 
+        /// <summary>The convoy's / overwatch squad's head during its stage (the old x.allyTarget.anchor), else null.</summary>
+        double[] AllyAnchor()
+        {
+            string ty = (string)Stage["type"];
+            if (ty == "escort" && Convoy != null) return new[] { Convoy.Anchor.X, Convoy.Anchor.Z };
+            if (ty == "overwatch" && Squad != null) return new[] { Squad.Anchor.X, Squad.Anchor.Z };
+            return null;
+        }
+
         public void SpawnGroup(IHost h, int g) { if (unitOf.TryGetValue(g, out var u)) SpawnUnit(h, u); }
         public int ReserveOf(int g) => unitOf.TryGetValue(g, out var e) ? (e.Spawned ? e.Reserve.Count : e.List.Count) : 0;
 
@@ -261,8 +276,9 @@ namespace BQ.Core.Mission
             {
                 if (!s.Spawned)
                 {
-                    double l = Math.Sqrt(Math.Pow(h.PlayerX - s.Cx, 2) + Math.Pow(h.PlayerZ - s.Cz, 2));
-                    if (l < SpawnRange + s.R) SpawnUnit(h, s);
+                    double l = Math.Sqrt(Math.Pow(h.PlayerX - s.Cx, 2) + Math.Pow(h.PlayerZ - s.Cz, 2)) + (s.AnchorOnly ? 50 : 0);
+                    var an = AllyAnchor(); double o = an != null ? Math.Sqrt(Math.Pow(an[0] - s.Cx, 2) + Math.Pow(an[1] - s.Cz, 2)) : 1e9;
+                    if (Math.Min(o, l) < SpawnRange + s.R) SpawnUnit(h, s);
                     continue;
                 }
                 if (s.Reserve.Count == 0) continue;
@@ -299,6 +315,11 @@ namespace BQ.Core.Mission
                 Banner?.Invoke("HAZIRLAŞ", "ilk dalğa 5 saniyədən sonra");
             }
             Squad = (string)e["type"] == "overwatch" && e["squad"] is JObject sq ? new AllySquad(sq) : null; allyHold = null;
+            if ((string)e["type"] == "escort" && e["convoy"] is JObject cv)
+            {
+                if (Convoy == null || !Convoy.Alive) Convoy = new Convoy(cv, FirstConvoyTypes());   // (a retried stage: the convoy anew from its start)
+                else if (Convoy.Cfg != cv) Convoy.Extend(cv);
+            }
             pendingHint = null; Alarm = false; Aided = false; holdT = 0; PromptText = null; if ((string)e["type"] == "stealth") Phase = "sneak"; else if ((string)e["type"] == "rescue") Phase = "reach";
             Mines =(string)e["type"] == "minefield" && e["zone"] is JObject ? new MineField(e, StageIdx, (int?)Map["seed"] ?? 1) : null;   // the old buildMinefield
             if ((string)e["type"] == "defend") { Wave = 0; waveT = 3; waveClock = 0; if (e["hint"] != null) Hint?.Invoke((string)e["hint"], 6); }
@@ -348,6 +369,7 @@ namespace BQ.Core.Mission
             if (type == "stealth") { UpdateStealth(h, r, t); return; }
             if (type == "endless") { UpdateEndless(h, r, t); return; }
             if (type == "overwatch" && Squad != null) { UpdateAlly(h, r, t); return; }
+            if (type == "escort" && Convoy != null) { UpdateEscort(h, r, t); return; }
             if (type == "rescue" && Phase == "reach")
             {
                 // the wounded man lies at "at": [F] held 4 s within 2.4 m is the first aid (old aided()); then the counter-attack waves (the defend
@@ -454,6 +476,35 @@ namespace BQ.Core.Mission
             allyHold = hold; Squad.Threat = threat; Squad.Hold = hold; Squad.Update(t);
             if (!Squad.Alive) { Fail((string)r["failText"] ?? "Dəstə ağır itki verdi — tapşırıq uğursuz oldu."); return; }
             if (Squad.Done) CompleteStage(h);
+        }
+
+        /// <summary>The first escort stage's vehicle list (an export "$ref" in a later one points at it).</summary>
+        JArray FirstConvoyTypes() { foreach (var s in Stages) if ((string)s["type"] == "escort" && s["convoy"]?["types"] is JArray a) return a; return null; }
+
+        /// <summary>The old updateAlly for the escort: the nearest enemy of the stage's groups within stopR (55 m) of a vehicle stops the
+        /// convoy (an ambush), so does the player more than waitR (85 m) from its head; the enemies' rounds chip its hit points; at 0 the
+        /// mission fails, at the path's end the stage is done.</summary>
+        void UpdateEscort(IHost h, JObject r, double t)
+        {
+            var groups = ((JArray)r["groups"] ?? new JArray()).Select(g => (int)g).ToList(); double stopR = (double?)r["stopR"] ?? 55, waitR = (double?)r["waitR"] ?? 85;
+            double[] threat = null; double best = 1e9; double dmg = h.EnemyDmg;
+            foreach (var en in h.EnemiesOf(groups))
+            {
+                double d = Convoy.DistTo(en[0], en[1]); if (d >= stopR) continue;
+                if (d < best) { best = d; threat = en; }
+                double rate = en.Length > 2 && en[2] == 2 ? 1 / 2.8 : en.Length > 2 && en[2] == 1 ? 6 : 2.5;
+                if (h.Rand() < rate * t) Convoy.OnShot(en.Length > 2 && en[2] == 2, en.Length > 2 && en[2] == 1 ? "mg" : "rifle", dmg, h.Rand());
+            }
+            var a = Convoy.Anchor; bool behind = Math.Sqrt(Math.Pow(h.PlayerX - a.X, 2) + Math.Pow(h.PlayerZ - a.Z, 2)) > waitR, hold = threat != null || behind;
+            if (allyHold != null && hold != allyHold && !Convoy.Done)
+            {
+                if (threat != null && allyHold == false) Hint?.Invoke("Kolon dayandı — pusqu! Yolu təmizlə.", 4);
+                else if (hold) { if (behind && threat == null) Hint?.Invoke("Kolon səni gözləyir — ona yaxınlaş.", 3); }
+                else Hint?.Invoke("Yol açıqdır — kolon hərəkətə başladı.", 3);
+            }
+            allyHold = hold; Convoy.Threat = threat; Convoy.Hold = hold; Convoy.Update(t, h.Rand);
+            if (!Convoy.Alive) { Fail((string)r["failText"] ?? "Kolon ağır zədə aldı və dayandı — tapşırıq uğursuz oldu."); return; }
+            if (Convoy.Done) CompleteStage(h);
         }
 
         /// <summary>The old updateEndless / startEndlessWave.</summary>
@@ -578,6 +629,7 @@ namespace BQ.Core.Mission
             {
                 if (Victory) return "";
                 var s = Stage;
+                if ((string)s["type"] == "escort" && Convoy != null) return $"{(string)s["obj"]} · kolon: {Math.Ceiling(Convoy.Hp / Convoy.MaxHp * 100)}%" + (Convoy.Hold ? " · KOLON DAYANIB" : "");
                 if ((string)s["type"] == "overwatch" && Squad != null) return $"{(string)s["obj"]} · dəstə: {Math.Ceiling(Squad.Hp / Squad.MaxHp * 100)}%" + (Squad.Hold ? " · DƏSTƏ DAYANIB" : "");
                 if ((string)s["type"] == "endless") return EndlessT > 0 ? $"{(EndlessWave == 0 ? "Hazırlaş" : "Dalğa " + EndlessWave + " dəf edildi")} · növbəti dalğa {Math.Ceiling(EndlessT)} san" : $"Dalğa {EndlessWave} · qalan düşmən: {ewQueue + AliveWaveHint}";
                 if ((string)s["type"] == "stealth")
@@ -595,6 +647,7 @@ namespace BQ.Core.Mission
         {
             var e = Stage;
             if ((string)e["type"] == "overwatch" && Squad != null) return new[] { Squad.Anchor.X, Squad.Anchor.Z };
+            if ((string)e["type"] == "escort" && Convoy != null) return new[] { Convoy.Anchor.X, Convoy.Anchor.Z };
             if ((string)e["type"] == "stealth" && Phase == "exfil" && e["exit"] is JObject sx) return new[] { (double)sx["x"], (double)sx["z"] };
             if ((string)e["type"] == "defend" && e["target"] is JObject tg) return new[] { (double)tg["x"], (double)tg["z"] };
             if ((string)e["type"] == "minefield" && e["exit"] is JObject mx) return new[] { (double)mx["x"], (double)mx["z"] };
