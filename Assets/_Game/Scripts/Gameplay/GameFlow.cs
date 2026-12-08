@@ -36,6 +36,7 @@ namespace BQ.Gameplay
             if (catalog != null) Profile.Tables = catalog.tables;
             if (catalog == null || catalog.maps.Count == 0) { Debug.LogWarning("[BQ] GameFlow: xəritə kataloqu boşdur"); enabled = false; return; }
             canvas = Canvas("Menu", transform);
+            FitScreen();
             Build();
             settings = new SettingsPanel(canvas.transform, false, null);
             RefreshProfile();
@@ -71,7 +72,7 @@ namespace BQ.Gameplay
             for (int i = 0; i < maps.Count; i++)
             {
                 var m = maps[i]; float x = -total / 2 + w / 2 + i * (w + gap);
-                var bg = Img("card" + i, menu, CC, CC, new Vector2(x, 22), new Vector2(w, 220), new Color(1, 1, 1, .08f));
+                var bg = Img("card" + i, menu, CC, CC, new Vector2(x, 6), new Vector2(w, 220), new Color(1, 1, 1, .08f));
                 Img("top", bg.transform, TC, TC, Vector2.zero, new Vector2(w, 5), Gold);
                 Txt("date", bg.transform, TC, TC, new Vector2(0, -30), new Vector2(w - 30, 24), 17, TextAnchor.MiddleCenter, Gold, FontStyle.Bold).text = Up(m.date ?? "");
                 Txt("name", bg.transform, CC, CC, new Vector2(0, 28), new Vector2(w - 20, 60), 40, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold).text = m.nameAz;
@@ -95,6 +96,15 @@ namespace BQ.Gameplay
             btnStart = Button("start", brief, BR, new Vector2(-110, 24), new Vector2(380, 50), "BAŞLA", true, out startBg, 22);
             btnBack = Button("back", brief, TL, new Vector2(120, -22), new Vector2(150, 40), "← GERİ", false, out _, 17);   // top left: the facts run to the bottom on a short screen
             BuildSquad();
+        }
+
+        /// <summary>The menu canvas fits the height on screens wider than 16:9 (a 20:9 phone gets room at the sides instead of the title on
+        /// the cards and the brief's squad row on BAŞLA) and the width on narrower ones (a 4:3 tablet keeps the three cards on screen).</summary>
+        void FitScreen()
+        {
+            var cs = canvas != null ? canvas.GetComponent<CanvasScaler>() : null; if (cs == null) return;
+            float want = Screen.width >= Screen.height * 16f / 9f ? 1 : 0;
+            if (cs.matchWidthOrHeight != want) cs.matchWidthOrHeight = want;
         }
 
         static string Up(string s) => s.Replace("i", "İ").ToUpperInvariant();
@@ -156,6 +166,7 @@ namespace BQ.Gameplay
         void Update()
         {
             if (Loading) return;
+            FitScreen();   // (a phone turned, a window resized)
             TickSquadMsg(Time.unscaledDeltaTime);
             if (settings != null && settings.Open) { settings.Tick(); return; }
             var kb = Keyboard.current; Vector2 at = default; bool press = false;
