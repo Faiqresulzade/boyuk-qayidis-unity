@@ -307,3 +307,20 @@ Qayda: hər bənd → kod + Core/PlayMode testi (Unity MCP, yerli) → HANDOFF/P
 | 8 | ✅ Sprint ayaq sürüşməsi ölçüsü, gecə FPS qolları | T4.3 / T4.2 | 120 fps ölçü: sürüşmə qaçış 5 %, yan 8 %, geri 4 %, çöməlib 18 %, sprint 15 % (əvvəl 8/11/11/21/27); gecə qolu gündüzün 77 %-i (əvvəl 110 %) — `Temp/fps_night.png`, `Temp/sprint_side.png` |
 
 Asset tələb edənlər (silah/texnika/dost modelləri) və servislər (reklam, Firebase, Play Games, co-op) bu plandan kənardadır — Faiqin qərarı / hazır model lazımdır.
+
+## Yerli plan 2 (8.12, Faiq: "qalan nə varsa ardıcıllıqla et; asset lazımdırsa kublar qoy, asset gələndə əvəzlənsin")
+Qayda: asset tələb edən hər şey müvəqqəti kub/primitiv bədənlə (bir yerdə qurulur ki, model gələndə tək dəyişiklik olsun); hər bənd → test → sənəd → commit.
+
+| # | Bənd | Plan |
+|---|------|------|
+| 1 | Qalan 14 kampaniya xəritəsini yerli idxal et (`MapImporter.Import`), kataloq, bot sürücüsü | F7, T6.10 |
+| 2 | Baza silahlar: PKM, SVD (PSO), RPG-7, İqla — kub modellər, çanta / qutularla | B1, T4.6 |
+| 3 | Düşmən RPG atıcısı, düşmən artilleriyası / minomyot | D2, D5, T5.2, T5.6 |
+| 4 | Nişangahlar və attachment-lər (red-dot, 2×, 3×, PSO, səsboğucu, lazer) | A8, T4.5 |
+| 5 | Mağaza silahları (B2 + B3) kub modellərlə, `pool` / `ap` / qırma | B2, B3, T4.4 |
+| 6 | Mağaza ekranı, upgrade-lər, silah rəngləri, formalar | I3, B4, B5, C5 |
+| 7 | Kilidlər (yan missiyalar), kampaniya ekranı, əsas menyu tabları | E10, F18, K1 |
+| 8 | Xüsusi tapşırıqlar (xt) və antiterror (at) | G1, G2 |
+| 9 | Texnika: helikopter, tank, BTR, PUA, zirehli, təyyarə — kub bədənlər | H1–H7, F8 |
+| 10 | Sonsuz bölgələr, döyüş meydanı | G3, G4 |
+| — | Xidmətlər (reklam, Firebase, Play Games, onlayn, push) — Faiqin hesabları lazımdır | L, J |
