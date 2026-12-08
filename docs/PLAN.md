@@ -173,7 +173,7 @@ Q1: ən önəmli faza. Faiqin təsdiqi olmadan xəritələrin kütləvi istehsal
       (7.12) Core `PlayerSquad` (köhnə `PSq` / `__bqxOrd` / `__rvDown`): 10 ad və formasiya yeri, əmrlər İZLƏ → QAL → HÜC (75 m qaydası),
       hədəf seçimi (80 m, döyüşən, görünən), seriyalar və isabət, düşmən güllələrini üzərinə çəkmə (absorb), partlayışlar, yıxılma / sürünmə / 60 s,
       Qaldır; yeni: nav grid A* + divar boyu sürüşmə. `SquadLayer` (müvəqqəti bədənlər), brifinqdə DƏSTƏ sətri. Qalır: real dost modelləri (asset),
-      forma (C5), ✚ işarəsi / minimap nöqtələri. (8.12) C2 ✅: düşmən sayı dəstəyə görə (`__sqF`, `__more`, `__wv`).
+      forma (C5). (8.12) ✚ işarəsi / minimap nöqtələri ✅, C2 ✅: düşmən sayı dəstəyə görə (`__sqF`, `__more`, `__wv`).
 - [ ] T5.5 Dost personajlar: konvoy mühafizəsi, girovlar, yaralılar — C6
 - [ ] T5.6 Düşmən artilleriyası/minomyotu — D5
 - [ ] T5.7 AI LOD + animasiya LOD (100 düşmən üçün) — battleground hazırlığı

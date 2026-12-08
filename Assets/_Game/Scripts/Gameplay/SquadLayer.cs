@@ -159,7 +159,7 @@ namespace BQ.Gameplay
             if (a == null) { reviveT = 0; return; }
             bool held = (kb != null && kb.fKey.isPressed) || (tc != null && tc.ReviveHeld);
             int left = BQ.Core.Revive.BleedSecondsLeft((float)a.DeathT);
-            if (!held) { reviveT = 0; md.SetPrompt($"[F] saxla — qaldır: {a.Name} ({left} s)", 0); return; }
+            if (!held) { reviveT = 0; md.SetPrompt($"qaldır: {a.Name} ({left} s)", 0); return; }   // (the HUD puts "[F] basıb saxla — " before it)
             if (pc.medkits <= 0) { reviveT = 0; md.Say("Tibbi çanta qalmayıb", 2); return; }
             reviveT += dt;
             md.SetPrompt($"Qaldırılır: {a.Name}", Mathf.Clamp01(reviveT / (float)PlayerSquad.ReviveHold));

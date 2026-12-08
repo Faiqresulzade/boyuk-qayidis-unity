@@ -49,7 +49,7 @@ namespace BQ.Tests
             Assert.AreEqual("  FIRE  ", Loc.T("  ATƏŞ  "));                        // the spaces around kept
             Assert.AreEqual("Bu mətn cədvəldə yoxdur", Loc.T("Bu mətn cədvəldə yoxdur"));   // unknown: as it is
             Assert.AreEqual("Win 1 mission(s)  0/1  +150", Loc.T("1 missiya qazan  0/1  +150"));   // the daily rows (two-space parts)
-            Assert.AreEqual("[F] hold — revive: Elvin (41 s)", Loc.T("[F] saxla — qaldır: Elvin (41 s)"));
+            Assert.AreEqual("revive: Elvin (41 s)", Loc.T("qaldır: Elvin (41 s)"));
         }
 
         [Test]

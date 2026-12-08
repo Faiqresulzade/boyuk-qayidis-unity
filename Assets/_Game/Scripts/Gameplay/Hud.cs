@@ -121,6 +121,7 @@ namespace BQ.Gameplay
                 Img("gh" + i, mapWorld, CC, CC, new Vector2(0, i * 85 * MapHalf / MapRange), new Vector2(2000, 1), new Color(1, 1, 1, .08f));
             }
             for (int i = 0; i < 64; i++) { var d = Img("e" + i, mapWorld, CC, CC, Vector2.zero, new Vector2(7, 7), new Color(1, .3f, .27f, 1)); d.gameObject.SetActive(false); dots.Add(d); }
+            BuildSquadUi();   // the mates (Hud.Squad.cs)
             var og = Img("obj", clip, CC, CC, Vector2.zero, new Vector2(14, 14), Color.white, diamond); objOnMap = og.rectTransform; og.gameObject.SetActive(false);
             Img("me", clip, CC, CC, Vector2.zero, new Vector2(12, 14), new Color(1, 1, 1, .95f), arrow);
             // the frame
@@ -231,7 +232,7 @@ namespace BQ.Gameplay
                     string t = fd[i].text; int k = t.LastIndexOf("  +"); feed[i].text = k > 0 ? $"<color=#ffd54a>{t.Substring(k + 2)}</color> {t.Substring(0, k)}" : t;
                     feed[i].color = new Color(1, 1, 1, Mathf.Clamp01(fd[i].t * 2));
                 }
-                Marker(cam, sp, dist); Reveals(cam);
+                Marker(cam, sp, dist); Reveals(cam); SquadMarks(cam);
                 MiniMap(heading, sp);
             }
             else { MiniMap(heading, null); marker.gameObject.SetActive(false); }
@@ -324,6 +325,7 @@ namespace BQ.Gameplay
                 d.rectTransform.localRotation = Quaternion.Euler(0, 0, -heading);
             }
             for (; di < dots.Count; di++) if (dots[di].gameObject.activeSelf) dots[di].gameObject.SetActive(false);
+            SquadMap(heading, k, pp);
             if (sp == null) { objOnMap.gameObject.SetActive(false); return; }
             var w = MapRuntime.ToUnity(sp[0], 0, sp[1]); var v = new Vector2(w.x - pp.x, w.z - pp.z) * k;
             float mx = Mathf.Max(Mathf.Abs(v.x), Mathf.Abs(v.y)); if (mx > MapHalf - 5) v *= (MapHalf - 5) / mx;

@@ -108,9 +108,12 @@ namespace BQ.Tests
             // down and revived: a medkit, back at 50 hp
             var m = sq.M.First(a => !a.Dead);
             sq.Hurt(L, m, 500); Assert.IsTrue(m.Down);
-            pc.Spawn(MapRuntime.ToUnity(m.X + 2, m.Y, m.Z), 0); pc.Motor.InvulnUntil = 1e9;
+            pc.Spawn(MapRuntime.ToUnity(m.X + 3, m.Y, m.Z), -90); pc.Motor.InvulnUntil = 1e9;   // facing him (old −x is Unity −x)
             yield return null;
             Assert.AreSame(m, sq.DownNear(L));
+            yield return null; yield return null;
+            Assert.IsTrue(Object.FindObjectsByType<UnityEngine.UI.Text>(FindObjectsSortMode.None).Any(t => t.name.StartsWith("mx") && t.text == "✚"), "minimapda ✚ yoxdur");   // Hud.Squad
+            ScreenCapture.CaptureScreenshot("Temp/squad_down.png"); yield return null; yield return null;
             int kits = pc.medkits = 2;
             L.RevivePlayerMate(m);
             Assert.IsFalse(m.Dead); Assert.AreEqual(50, m.Hp, 1e-6); Assert.AreEqual(kits - 1, pc.medkits);
