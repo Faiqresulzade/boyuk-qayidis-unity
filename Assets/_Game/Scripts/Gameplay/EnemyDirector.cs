@@ -142,7 +142,9 @@ namespace BQ.Gameplay
             // Ss(): the yg row eased by map (Mincivan) and map order (__lvE); the new-player ease and co-op come with the save (Faz 6)
             var info = player != null && player.map != null ? player.map.info : null;
             var table = new Dictionary<string, EnemyStats> { { "easy", Table("easy") }, { "normal", Table("normal") }, { "hard", Table("hard") } };
-            stats = Difficulty.Resolve(table, new DifficultyContext { DiffKey = diffKey, MapId = info != null ? info.id : null, MapOrder = info != null ? info.order : 0, Variant = "std", SquadSize = 2 });
+            var md = FindAnyObjectByType<MissionDirector>(); var ctx = md != null && md.Runner != null ? md.Runner.Diff : null;   // the mission's context: the variant, the squad, a new player's ease
+            DifficultyContext c0 = ctx ?? default; c0.DiffKey = diffKey;
+            stats = Difficulty.Resolve(table, ctx.HasValue ? c0 : new DifficultyContext { DiffKey = diffKey, MapId = info != null ? info.id : null, MapOrder = info != null ? info.order : 0, Variant = "std", SquadSize = 2 });
             Build();
             if (player != null)
             {

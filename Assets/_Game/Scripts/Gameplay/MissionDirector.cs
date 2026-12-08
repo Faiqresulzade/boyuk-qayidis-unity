@@ -150,6 +150,34 @@ namespace BQ.Gameplay
             template = all.FirstOrDefault(s => !s.isStatic && (s.windows == null || s.windows.Length == 0) && float.IsNaN(s.fixedY));
             // a mission with no soldiers of its own (the endless one) takes the template from any mission's group (inactive too)
             if (template == null) template = FindObjectsByType<Soldier>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault(s => !s.isStatic && (s.windows == null || s.windows.Length == 0) && float.IsNaN(s.fixedY));
+            // C2: the squad's size makes the groups bigger (__more) and the waves (Runner.Diff)
+            Runner.Diff = Context(missionId, map, Runner.Map);
+            if (template != null && map.World != null)
+                foreach (var o in Runner.More(rng.NextDouble, (x, z) => !map.World.Water(x, z) && (map.Nav == null || map.Nav.Free(x, z))))
+                {
+                    var g = Instantiate(template.gameObject, transform); g.name = "More_" + (int)o["group"];
+                    double y = map.World.Ground((double)o["x"], (double)o["z"]);
+                    g.transform.SetPositionAndRotation(MapRuntime.ToUnity((double)o["x"], y, (double)o["z"]), Quaternion.Euler(0, (float)(-((double?)o["yaw"] ?? 0) * Mathf.Rad2Deg), 0));
+                    var so = g.GetComponent<Soldier>(); so.Brain = null; so.group = (int)o["group"]; so.patrol = null; so.windows = null; so.isStatic = false; so.mg = false; so.role = "rifle"; so.fixedY = float.NaN; so.wave = false;
+                    g.SetActive(false); soldierOf[o] = so; moreN++;
+                }
+        }
+
+        int moreN;
+
+        /// <summary>The difficulty context of this mission (the old Ss() / __sqF inputs): normal, the map's order, the variant, the squad the
+        /// brief chose (one on the sniper variant), a new player's ease by the maps finished, the vehicle maps.</summary>
+        public static BQ.Core.DifficultyContext Context(string missionId, MapRuntime map, JObject def)
+        {
+            string id = map != null && map.info != null ? map.info.id : null;
+            string variant = missionId != null && missionId.EndsWith("@night") ? "night" : missionId != null && missionId.EndsWith("@sniper") ? "sniper" : "std";
+            bool T(string k) { var v = def?[k]; return v != null && v.Type != JTokenType.Null && !(v.Type == JTokenType.Boolean && !(bool)v); }
+            return new BQ.Core.DifficultyContext
+            {
+                DiffKey = "normal", MapId = id, MapOrder = map != null && map.info != null ? map.info.order : 0, Variant = variant,
+                SquadSize = SquadLayer.ForceSize >= 0 ? SquadLayer.ForceSize : variant == "sniper" ? 1 : GameFlow.SquadN(id),
+                NewPlayerLevel = BQ.Core.Difficulty.NewPlayerLevelFor(Profile.MapsDone, false), Heli = T("heli"), Tank = T("tank"), Uav = T("uav")
+            };
         }
 
         void Start()
@@ -184,7 +212,7 @@ namespace BQ.Gameplay
             if (missionId != "main") pc.Spawn(MapRuntime.ToUnity(Runner.CheckX, 0, Runner.CheckZ), (float)(-Runner.CheckYaw * Mathf.Rad2Deg));   // the side mission's own start
             gameObject.AddComponent<MineLayer>().Init(this, pc);     // the minefield stages (mines, signs, defusing)
             gameObject.AddComponent<StealthLayer>().Init(this, pc); gameObject.AddComponent<WoundedLayer>().Init(this); gameObject.AddComponent<AllyLayer>().Init(this, pc); gameObject.AddComponent<CrateLayer>().Init(this, pc); gameObject.AddComponent<DroneStrike>().Init(this, pc); gameObject.AddComponent<TargetLayer>().Init(this, pc); gameObject.AddComponent<SquadLayer>().Init(this, pc, dir);   // the destroy stages (the vehicles, the explosives)
-            Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində, şablon: {(template != null ? template.name : "YOXDUR")}, səhnədə əsgər: {FindObjectsByType<Soldier>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length}");
+            Debug.Log($"[BQ-MIS] {map.info.id}/{missionId}: {Runner.Total} mərhələ, {Runner.Units.Count} qrup, {soldierOf.Count} əsgər yerində (dəstəyə görə əlavə {moreN}, F {BQ.Core.Difficulty.SquadFactor(Runner.Diff ?? default):0.00}), şablon: {(template != null ? template.name : "YOXDUR")}, səhnədə əsgər: {FindObjectsByType<Soldier>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length}");
         }
 
         // ---------------------------------------------------------------- IHost

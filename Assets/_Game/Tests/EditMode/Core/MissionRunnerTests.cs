@@ -302,5 +302,34 @@ namespace BQ.Tests
             for (int k = 0; k < 10; k++) { h.T += .1; r.Update(h, .1); }
             Assert.IsTrue(far.Spawned); Assert.That(h.spawnedTotal, Is.GreaterThan(at0));
         }
+
+        [Test]
+        public void C2_TheSquadMakesTheGroupsBigger()
+        {
+            var m = (JObject)TestData.Json("maps/fuzuli/mission_main.json");
+            var bare = new MissionRunner((JObject)m.DeepClone());
+            Assert.AreEqual(0, bare.More(() => .5, (x, z) => true).Count, "no context: the counts as written");
+            var four = new BQ.Core.DifficultyContext { DiffKey = "normal", SquadSize = 4, Variant = "std" };
+            var r = new MissionRunner((JObject)m.DeepClone()) { Diff = four };
+            var before = r.Units.Where(u => u.Group != 0).ToDictionary(u => u.Group, u => u.List.Count);   // (group 0: one unit per lone soldier)
+            var added = r.More(() => .5, (x, z) => true);
+            Assert.Greater(added.Count, 0);
+            foreach (var u in r.Units.Where(u => u.Group != 0 && before[u.Group] >= 2))
+            {
+                int extra = u.List.Count - before[u.Group];
+                Assert.That(extra, Is.EqualTo(0).Or.EqualTo(BQ.Core.Difficulty.ExtraSoldiers(before[u.Group], four)), "group " + u.Group);   // 0: only fixed posts
+                Assert.AreEqual(u.List.Count, u.Total);
+            }
+            Assert.IsTrue(added.All(o => o["patrol"] == null && o["role"] == null && (bool)o["more"]));
+            // two mates: fewer than four (F .84 against 1.16)
+            var two = new MissionRunner((JObject)m.DeepClone()) { Diff = new BQ.Core.DifficultyContext { DiffKey = "normal", SquadSize = 2, Variant = "std" } };
+            Assert.Less(two.More(() => .5, (x, z) => true).Count, added.Count);
+            // a wall everywhere: none placed; a vehicle map: none
+            var walled = new MissionRunner((JObject)m.DeepClone()) { Diff = four };
+            Assert.AreEqual(0, walled.More(() => .5, (x, z) => false).Count);
+            var heli = new MissionRunner((JObject)m.DeepClone()) { Diff = new BQ.Core.DifficultyContext { DiffKey = "normal", SquadSize = 4, Heli = true } };
+            Assert.AreEqual(0, heli.More(() => .5, (x, z) => true).Count);
+            Assert.AreEqual(5, BQ.Core.Difficulty.ExtraSoldiers(6, four), "old: round(6 · (1.65 · 2.2/1.9 − 1))");
+        }
     }
 }

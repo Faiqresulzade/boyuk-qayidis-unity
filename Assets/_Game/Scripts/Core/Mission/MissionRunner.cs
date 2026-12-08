@@ -51,6 +51,12 @@ namespace BQ.Core.Mission
         /// <summary>The map's name for the banner (the host sets it; the old x.map.name), else the map id.</summary>
         public string MapName;
 
+        /// <summary>C2 — the difficulty context (the squad's size, the variant, the vehicle maps): the groups' first wave and the defend /
+        /// hold / endless waves grow with __sqF (__wv: n · F · 1.15). Null (the tests' runner): the counts as written.</summary>
+        public DifficultyContext? Diff;
+        double SqF => Diff.HasValue ? Difficulty.SquadFactor(Diff.Value) : 1;
+        int Wv(int n) => Diff.HasValue ? Difficulty.Wave(n, Diff.Value) : n;
+
         public const double SpawnRange = 110;   // AH
 
         /// <summary>The stage kinds this runner plays (the menu offers only the missions made of them).</summary>
@@ -212,11 +218,36 @@ namespace BQ.Core.Mission
             if (t.Group != 0 && t.List.Count > 6)
             {
                 var a = t.List.Where(Fixed).ToList(); var o = t.List.Where(c => !Fixed(c)).ToList();
-                int l = Math.Max(2, 5 - a.Count);
+                int l = Math.Max(2, Js.RoundInt(5 * Math.Min(1.8, SqF)) - a.Count);   // old: max(2, round(5 · min(1.8, __sqF())) − posts)
                 i = a.Concat(o.Take(l)).ToList(); s = o.Skip(l).ToList();
             }
             h.Spawn(t, i, false, 0, 0);
             t.Reserve = s; t.WaveCd = 0;
+        }
+
+        /// <summary>__more: each group of two or more gets round(n · ((1 + k) · F − 1)) more soldiers (k: easy .4 / normal .65 / hard .9, eased
+        /// for a new player), copies of its base riflemen (not on a roof, in a window, static, machine gun or sniper) on a ring 2.5–5.5 m
+        /// around one (skipped where ok(x, z) says no: water, a wall). None on the vehicle maps. Returns the new soldiers.</summary>
+        public List<JObject> More(Func<double> rand, Func<double, double, bool> ok)
+        {
+            var added = new List<JObject>();
+            if (!Diff.HasValue || Diff.Value.Heli || Diff.Value.Tank || Diff.Value.Uav) return added;
+            foreach (var u in Units)
+            {
+                if (u.Group == 0 || u.List.Count < 2) continue;
+                var bs = u.List.Where(o => !Fixed(o) && o["fixedY"] == null).ToList(); if (bs.Count == 0) continue;
+                int n = Difficulty.ExtraSoldiers(u.List.Count, Diff.Value);
+                for (int j = 0; j < n; j++)
+                {
+                    var o = bs[j % bs.Count]; double a = rand() * Math.PI * 2, r = 2.5 + rand() * 3;
+                    double px = (double)o["x"] + Math.Cos(a) * r, pz = (double)o["z"] + Math.Sin(a) * r;
+                    if (!ok(px, pz)) continue;
+                    var c = (JObject)o.DeepClone(); c["x"] = px; c["z"] = pz; c.Remove("patrol"); c.Remove("role"); c["more"] = true;
+                    u.List.Add(c); added.Add(c);
+                }
+                u.Total = u.List.Count;
+            }
+            return added;
         }
 
         public void SpawnGroup(IHost h, int g) { if (unitOf.TryGetValue(g, out var u)) SpawnUnit(h, u); }
@@ -341,7 +372,7 @@ namespace BQ.Core.Mission
                     waveT -= t;
                     if (waveT <= 0 && Wave < a)
                     {
-                        var from = (JObject)r["waveFrom"]; int n = (int)waves[Wave]; Wave++;
+                        var from = (JObject)r["waveFrom"]; int n = Wv((int)waves[Wave]); Wave++;
                         double fx = (double?)from?["x"] ?? h.PlayerX, fz = (double?)from?["z"] ?? h.PlayerZ, sp = (double?)from?["spread"] ?? 5, dp = (double?)from?["depth"] ?? 8;
                         for (int s = 0; s < n; s++) h.SpawnWave(g, fx + (h.Rand() * 2 - 1) * sp, fz - h.Rand() * dp);
                         Banner?.Invoke($"DALĞA {Wave} / {a}", "Düşmən yaxınlaşır");
@@ -458,7 +489,7 @@ namespace BQ.Core.Mission
         void StartEndlessWave()
         {
             EndlessWave++; ewCleared = false; ewMG = ewSn = false; ewSpawnN = 0; ewSpawnT = 0;
-            ewQueue = Math.Max(1, (int)Math.Round((3 + EndlessWave + EndlessWave * EndlessWave / 7) * 1.15));
+            ewQueue = Diff.HasValue ? Wv(3 + EndlessWave + EndlessWave * EndlessWave / 7) : Math.Max(1, (int)Math.Round((3 + EndlessWave + EndlessWave * EndlessWave / 7) * 1.15));
             int k = EndlessWave < 3 ? 1 : EndlessWave < 7 ? 2 : 3, e = eFrom.Count, i0 = (int)(Rand01() * e);
             ewDir = new List<int>(); for (int s = 0; s < Math.Min(k, e); s++) ewDir.Add((i0 + (int)Math.Round(s * (double)e / k)) % e);
             Banner?.Invoke($"DALĞA {EndlessWave}", $"{ewQueue} düşmən yaxınlaşır");
@@ -527,7 +558,7 @@ namespace BQ.Core.Mission
             holdWaveT -= e;
             if (holdWaveT <= 0 && HoldLeft > 10 && r.Count > 0)
             {
-                var o = r[holdWave % r.Count]; int l = a[Math.Min(holdWave, a.Count - 1)];
+                var o = r[holdWave % r.Count]; int l = Wv(a[Math.Min(holdWave, a.Count - 1)]);
                 holdWave++; holdWaveT = (double?)s?["every"] ?? 25;
                 double sp = (double?)o["spread"] ?? 8;
                 for (int c = 0; c < l; c++) h.SpawnWave(g, (double)o["x"] + (h.Rand() * 2 - 1) * sp, (double)o["z"] + (h.Rand() * 2 - 1) * sp);
